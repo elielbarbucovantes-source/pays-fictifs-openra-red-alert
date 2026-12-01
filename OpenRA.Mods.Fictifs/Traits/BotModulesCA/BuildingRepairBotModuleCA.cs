@@ -21,16 +21,8 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 	public class BuildingRepairBotModuleCA : ConditionalTrait<BuildingRepairBotModuleCAInfo>, IBotRespondToAttack
 	{
-		RepairableBuilding rb;
-
 		public BuildingRepairBotModuleCA(Actor self, BuildingRepairBotModuleCAInfo info)
 			: base(info) { }
-
-		protected override void Created(Actor self)
-		{
-			base.Created(self);
-			rb = self.TraitOrDefault<RepairableBuilding>();
-		}
 
 		void IBotRespondToAttack.RespondToAttack(IBot bot, Actor self, AttackInfo e)
 		{
@@ -45,6 +37,8 @@ namespace OpenRA.Mods.Fictifs.Traits
 			if (self.IsDead || self.Owner.RelationshipWith(e.Attacker.Owner) == PlayerRelationship.Neutral)
 				return;
 
+			// « self » est le bâtiment attaqué (pas l'acteur joueur qui porte ce module).
+			var rb = self.TraitOrDefault<RepairableBuilding>();
 			if (rb != null)
 			{
 				if (e.DamageState > DamageState.Undamaged && e.PreviousDamageState < e.DamageState && !rb.RepairActive)
