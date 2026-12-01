@@ -1,0 +1,27 @@
+# Pont ferroviaire CPC : tablier du pont (tacbridge.png) et voie (rail.png, 16 images selon les
+# voies voisines, comme les voies à terre : la voie du pont se raccorde à celles des rives).
+pont-rail:
+	ns:
+		Filename: fictifs|bits/tacbridge.png
+		Start: 0
+		ZOffset: -1024
+	ew:
+		Filename: fictifs|bits/tacbridge.png
+		Start: 1
+		ZOffset: -1024
+	idle:
+		Filename: fictifs|bits/rail.png
+		Length: 16
+		ZOffset: -512
+	damaged-idle:
+		Filename: fictifs|bits/rail.png
+		Start: 16
+		Length: 16
+		ZOffset: -512
+
+# Dalles de béton de l'ingénieur CPC (ReseauPontsCPC) : 81 images selon les voisins
+# (dalle, terre, eau), générées par tools/beton_cpc.py.
+beton.cpc:
+	dalle:
+		Filename: fictifs|bits/beton.cpc.png
+		Length: 81

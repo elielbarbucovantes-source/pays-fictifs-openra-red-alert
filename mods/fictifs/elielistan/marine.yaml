@@ -128,7 +128,7 @@ PORTA.AGUILA:
 		Range: 5c0
 	Reservable:
 	AircraftCarrier:
-		# Tous les avions sauf les bombardiers (B-2, Manta, bombardier tactique, Kirov) et le Cormoran.
+		# Avions ; bombardiers, hélicoptères et drones ajoutés dans common/porte-avions.yaml (sauf Cormoran).
 		Types: harpia, pelicano, chasseur.poly, intercepteur, avion.attaque, avion.reco, albatros, warthog, mig, yak
 		MaxAircraft: 5
 		RearmDelay: 250

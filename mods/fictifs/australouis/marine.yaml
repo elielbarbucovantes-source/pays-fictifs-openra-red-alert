@@ -360,7 +360,7 @@ PORTE.AVIONS.AUS:
 		BuildAtProductionType: Boat
 		BuildPaletteOrder: 50
 		Prerequisites: ~ships.australouis, atek, ~techlevel.high
-		Description: Porte-avions et base mobile. 5 avions à bord\n(Albatros, Warthog et avions alliés ;\nclic droit d'un avion dessus pour l'apponter).\nSoute de 15 places (fantassin ou véhicule : 1 place).\nDéploiement (F) : décollage des avions prêts,\net débarquement des troupes s'il touche la côte.\nArmement : défense antiaérienne, missiles mer-mer, canons mer-sol\net nuées de 16 missiles à tête chercheuse contre les unités, à 26 cases.\nChantier de construction mobile (rayon de 8 cases).\nRemplace le centre technique ou le dôme radar détruit.\nRépare et réarme en 4 s toute unité à bord.\n  Faible contre : sous-marins\n  Requiert : centre technique
+		Description: Porte-avions et base mobile. 5 avions à bord\n(Albatros, Warthog et avions alliés ;\nclic droit d'un avion dessus pour l'apponter).\nSoute de 15 places (fantassin ou véhicule : 1 place).\nDéploiement (F) : décollage des avions prêts,\net débarquement des troupes s'il touche la côte.\nArmement : défense antiaérienne, missiles mer-mer, canons mer-sol\net nuées de 16 missiles à tête chercheuse contre les unités, à 26 cases.\nChantier de construction mobile (rayon de 12 cases).\nRemplace le centre technique ou le dôme radar détruit.\nRépare et réarme en 4 s toute unité à bord.\n  Faible contre : sous-marins\n  Requiert : centre technique
 	Selectable:
 		Class: porte.avions.aus
 		Bounds: 2560, 2560

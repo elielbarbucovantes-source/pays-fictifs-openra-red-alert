@@ -204,6 +204,10 @@ def main():
            "  • Les durées sont données à la vitesse de jeu normale (25 images par seconde).",
            "  • Blindage : aucun (infanterie), léger, lourd, béton, léger de bâtiment (bois).",
            "",
+           para("Rayon de construction (tous les pays) : +50 %. On construit à 3 cases de ses bâtiments, "
+                "murs, voies ferrées et pipelines à 10 cases, chantiers navals à 12 cases ; avec l'option "
+                "« rayon de construction limité », 24 cases autour du chantier de construction.", ""),
+           "",
            para("Débarquement amphibie (tous les pays) : transports chargés ou Base logistique amphibie "
                 "sélectionnés, bouton Débarquement (touche K), puis rectangle glissé sur la côte (débarquement "
                 "étendu : les transports se répartissent le long de la zone et chaque unité part vers sa propre "

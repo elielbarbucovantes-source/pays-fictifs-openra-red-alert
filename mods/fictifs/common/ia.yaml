@@ -72,6 +72,16 @@ Player:
 	# Débarquements amphibies quand aucun ennemi n'est joignable par la terre (DebarquementBotModule.cs).
 	DebarquementBotModule:
 		RequiresCondition: enable-rush-ai || enable-normal-ai || enable-turtle-ai || enable-naval-ai
+	# Ingénieur CPC (PontsCPCBotModule.cs) : pont quand l'ennemi est de l'autre
+	# côté de l'eau, béton quand la base manque de place, ponts fortifiés,
+	# réparation des ponts.
+	PontsCPCBotModule:
+		RequiresCondition: enable-rush-ai || enable-normal-ai || enable-turtle-ai || enable-naval-ai
+	# La Desperate AI fortifie plus tôt et bâtit plus de ponts.
+	PontsCPCBotModule@desperate:
+		RequiresCondition: enable-desperate-ai
+		PontsMax: 6
+		ArgentFortification: 2000
 	McvManagerBotModuleCA:
 		RequiresCondition: enable-rush-ai || enable-normal-ai || enable-turtle-ai || enable-naval-ai
 		McvTypes: mcv
@@ -421,7 +431,7 @@ Player:
 		NavalUnitsTypes: ss, msub, dd, ca, lst, pt, centinela, tormenta, tiburon, escorteur, fregate, sous.marin, vasha, ambarkarn, agnikhesh, ulmar, l0u15, porte.drone, sousmarin.icbm
 		AirUnitsTypes: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, moustique
 		HarasserTypes: jeep, gavilan, reco.rub, vidra
-		ExcludeFromSquadsTypes: harv, mcv, dog, e6, badr, badr.bomber, u2, essaim.drone, raid.furtif, pont.aerien, rayo.flyby, rayo.strike, drone.ambaroth, rodeuse
+		ExcludeFromSquadsTypes: harv, mcv, dog, e6, ingenieur.cpc, badr, badr.bomber, u2, essaim.drone, raid.furtif, pont.aerien, rayo.flyby, rayo.strike, drone.ambaroth, rodeuse
 		ConstructionYardTypes: fact
 		NavalProductionTypes: spen, syrd, chantier.rub, chantier.ana, chantier.avance
 		StaticAntiAirTypes: agun, sam, tourelle.aa, sam.rub, batterie.ambar, ruche
@@ -447,7 +457,7 @@ Player:
 		NavalUnitsTypes: ss, msub, dd, ca, lst, pt, centinela, tormenta, tiburon, escorteur, fregate, sous.marin, vasha, ambarkarn, agnikhesh, ulmar, l0u15, porte.drone, sousmarin.icbm
 		AirUnitsTypes: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, moustique
 		HarasserTypes: jeep, gavilan, reco.rub, vidra
-		ExcludeFromSquadsTypes: harv, mcv, dog, e6, badr, badr.bomber, u2, essaim.drone, raid.furtif, pont.aerien, rayo.flyby, rayo.strike, drone.ambaroth, rodeuse
+		ExcludeFromSquadsTypes: harv, mcv, dog, e6, ingenieur.cpc, badr, badr.bomber, u2, essaim.drone, raid.furtif, pont.aerien, rayo.flyby, rayo.strike, drone.ambaroth, rodeuse
 		ConstructionYardTypes: fact
 		NavalProductionTypes: spen, syrd, chantier.rub, chantier.ana, chantier.avance
 		StaticAntiAirTypes: agun, sam, tourelle.aa, sam.rub, batterie.ambar, ruche
@@ -472,7 +482,7 @@ Player:
 		AirToAirPriority: 70
 		NavalUnitsTypes: ss, msub, dd, ca, lst, pt, centinela, tormenta, tiburon, escorteur, fregate, sous.marin, vasha, ambarkarn, agnikhesh, ulmar, l0u15, porte.drone, sousmarin.icbm
 		AirUnitsTypes: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, moustique
-		ExcludeFromSquadsTypes: harv, mcv, dog, e6, badr, badr.bomber, u2, essaim.drone, raid.furtif, pont.aerien, rayo.flyby, rayo.strike, drone.ambaroth, rodeuse
+		ExcludeFromSquadsTypes: harv, mcv, dog, e6, ingenieur.cpc, badr, badr.bomber, u2, essaim.drone, raid.furtif, pont.aerien, rayo.flyby, rayo.strike, drone.ambaroth, rodeuse
 		ConstructionYardTypes: fact
 		NavalProductionTypes: spen, syrd, chantier.rub, chantier.ana, chantier.avance
 		StaticAntiAirTypes: agun, sam, tourelle.aa, sam.rub, batterie.ambar, ruche
@@ -497,7 +507,7 @@ Player:
 		AirToAirPriority: 60
 		NavalUnitsTypes: ss, msub, dd, ca, lst, pt, centinela, tormenta, tiburon, escorteur, fregate, sous.marin, vasha, ambarkarn, agnikhesh, ulmar, l0u15, porte.drone, sousmarin.icbm
 		AirUnitsTypes: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, moustique
-		ExcludeFromSquadsTypes: harv, mcv, dog, e6, badr, badr.bomber, u2, essaim.drone, raid.furtif, pont.aerien, rayo.flyby, rayo.strike, drone.ambaroth, rodeuse
+		ExcludeFromSquadsTypes: harv, mcv, dog, e6, ingenieur.cpc, badr, badr.bomber, u2, essaim.drone, raid.furtif, pont.aerien, rayo.flyby, rayo.strike, drone.ambaroth, rodeuse
 		ConstructionYardTypes: fact
 		NavalProductionTypes: spen, syrd, chantier.rub, chantier.ana, chantier.avance
 		StaticAntiAirTypes: agun, sam, tourelle.aa, sam.rub, batterie.ambar, ruche
@@ -824,7 +834,7 @@ Player:
 		NavalUnitsTypes: ss, msub, dd, ca, lst, pt, centinela, tormenta, tiburon, escorteur, fregate, sous.marin, vasha, ambarkarn, agnikhesh, ulmar, l0u15, porte.drone, sousmarin.icbm
 		AirUnitsTypes: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, moustique
 		HarasserTypes: jeep, gavilan, reco.rub, vidra
-		ExcludeFromSquadsTypes: harv, mcv, dog, e6, badr, badr.bomber, u2, essaim.drone, raid.furtif, pont.aerien, rayo.flyby, rayo.strike, drone.ambaroth, rodeuse
+		ExcludeFromSquadsTypes: harv, mcv, dog, e6, ingenieur.cpc, badr, badr.bomber, u2, essaim.drone, raid.furtif, pont.aerien, rayo.flyby, rayo.strike, drone.ambaroth, rodeuse
 		ConstructionYardTypes: fact
 		NavalProductionTypes: spen, syrd, chantier.rub, chantier.ana, chantier.avance
 		StaticAntiAirTypes: agun, sam, tourelle.aa, sam.rub, batterie.ambar, ruche

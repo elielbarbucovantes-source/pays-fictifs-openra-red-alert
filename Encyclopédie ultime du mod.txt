@@ -134,6 +134,15 @@ SOMMAIRE
   • Furtivité : le Lunkravyn est invisible tant qu'il ne tire pas.
   • Avion radar : le Nayra-Ambar donne +20 % de portée aux avions ananthaniens et alliés à
     10 cases.
+--------------------------------------------------------------------------------------------
+■ RÈGLES COMMUNES À TOUS LES PAYS
+  • Rayon de construction : +50 % pour tous. On construit à 3 cases de ses bâtiments (au
+    lieu de 2), murs, voies ferrées et pipelines à 10 cases (au lieu de 7), chantiers
+    navals à 12 cases (au lieu de 8). Avec l'option « rayon de construction limité » :
+    24 cases autour du chantier de construction, 12 autour des porte-avions, 9 autour de
+    l'Antena.
+  • Corps des ponts et chaussées : l'ingénieur CPC (caserne) construit des ponts, bétonne
+    la mer et transforme ses ponts en ponts ferroviaires ou fortifiés.
 
 ============================================================================================
                                         1. BÂTIMENTS                                        
@@ -412,6 +421,28 @@ SOMMAIRE
     (base ou plage) ; il part plein, ou après 30 s sans nouvelle unité, décharge dans le
     stock de la base ou débarque sur la plage, puis revient. Les troupes embarquées par la
     base subissent 25 % de dégâts en moins pendant 20 s après le débarquement.
+--------------------------------------------------------------------------------------------
+■ PONT CPC (simple, ferroviaire, fortifié)
+  Pays : Tous les pays
+  Lore :
+    Le Corps des ponts et chaussées lance des travées au-dessus de l'eau, de rive à rive.
+    Un pont se renforce ensuite : voie ferrée pour les trains, ou tourelles pour le tenir.
+    Celui qui tient les ponts tient la carte.
+  Statistiques :
+    Construit par l'ingénieur CPC, travée par travée (une case par travée, 16 au plus)
+    Pont simple : 100 $ et 3 s par travée · PV 60 000 · Blindage béton
+    Pont ferroviaire : +75 $ et 2 s par travée · PV 60 000 · les trains y roulent
+    Pont fortifié : +300 $ et 4 s par travée · PV 90 000 · une arme par travée, en
+      alternance : tourelle antiaérienne (ZSU-23), mitrailleuse (M60mg), canon antichar
+      (TurretGun)
+  Stratégie :
+    Les travées sont des bâtiments : un clic du bouton de réparation sur l'une d'elles répare
+    tout le pont. Le pont simple et le ferroviaire ne sont attaqués que volontairement
+    (attaque forcée), le fortifié est une cible comme une défense. Une travée détruite coupe
+    le pont et noie les unités terrestres qui étaient dessus ; retracez le pont d'une rive à
+    l'autre pour le compléter (seules les travées manquantes sont payées). La voie d'un pont
+    ferroviaire se raccorde aux voies posées sur les rives. Tout le monde, ennemi compris,
+    peut emprunter vos ponts : fortifiez ceux qui mènent à votre base.
 
 ============================================================================================
                                         2. DÉFENSES                                         
@@ -852,6 +883,40 @@ SOMMAIRE
   Stratégie :
     Produisez-les en grand nombre : ils sont formés très vite. Ils tiennent le terrain
     pendant que blindés et drones frappent.
+
+  ▶ PAYS : TOUS LES PAYS
+
+--------------------------------------------------------------------------------------------
+■ INGÉNIEUR CPC
+  Pays : Tous les pays
+  Lore :
+    L'ingénieur du Corps des ponts et chaussées : ni arme, ni peur de l'eau.
+    Il jette des ponts au-dessus des rivières et des bras de mer, et bétonne la mer elle-même.
+    Là où il passe, la carte change.
+  Statistiques :
+    Coût 600 $ · PV 3 000 · Blindage aucun
+    Aucune arme · Répare les ponts de la carte
+    Prérequis : Caserne · Niveau technologique : bas
+  Utilisation :
+    Touche de déploiement (F), puis tracer sur la carte (glisser, ou deux clics). F de
+    nouveau : mode suivant. Clic droit : annuler. Maj : à la suite des ordres en cours.
+    • Pont : de la rive vers l'autre rive, 16 travées au plus, 100 $ la travée.
+      L'ingénieur avance sur le pont à mesure qu'il le construit. Retracer sur un pont coupé
+      le complète.
+    • Béton : rectangle de 8 × 8 cases au plus sur l'eau, 40 $ la case. Chaque case d'eau
+      devient pour de bon une dalle de béton, constructible et praticable comme une route,
+      bordée d'un quai le long de l'eau (grise sur la minicarte).
+    • Pont ferroviaire : un clic sur un de vos ponts, 75 $ la travée.
+    • Pont fortifié : un clic sur un de vos ponts, 300 $ la travée.
+    Un pont est soit ferroviaire, soit fortifié. Chaque case est payée au début de son
+    chantier et remboursée si on l'interrompt.
+  Stratégie :
+    Bétonnez la côte pour étendre une base sur la mer, ou pour construire au plus près
+    d'une île. Un pont fortifié verrouille un passage ; un pont ferroviaire prolonge le
+    réseau jusqu'à l'autre rive. Escortez-le : il ne se défend pas.
+    Les IA s'en servent aussi : pont vers un ennemi de l'autre côté de l'eau, béton quand
+    leur base manque de place, puis fortification de leurs ponts quand elles en ont les
+    moyens.
 
 ============================================================================================
                                         4. VÉHICULES                                        
@@ -1844,7 +1909,7 @@ SOMMAIRE
   Pays : Elielistan
   Lore :
     Porte-avions amphibie et base mobile, plus polyvalent que tout ce que l'ennemi aligne.
-    Cinq avions à bord, quinze fantassins ou cinq chars à débarquer, trois canons Trueno à 20 cases, DCA, missiles mer-mer et canons mer-sol.
+    Cinq appareils à bord (avions, bombardiers, hélicoptères, drones), quinze fantassins ou cinq chars à débarquer, trois canons Trueno à 20 cases, DCA, missiles mer-mer et canons mer-sol.
     Frappe aérienne, artillerie et projection terrestre au même endroit, et un chantier de construction qui flotte.
   Statistiques :
     Coût 3 000 $ · PV 80 000 · Blindage lourd · Vitesse 64 · Vision 9 cases
@@ -1857,8 +1922,11 @@ SOMMAIRE
   Stratégie :
     Approchez de la côte ennemie sous escorte, pilonnez-la aux Trueno, faites décoller les
     avions, puis collez-vous au rivage pour débarquer les troupes (touche F). Il bâtit dans
-    un rayon de 8 cases et remplace votre centre technique ou votre dôme radar s'ils
-    tombent. Toute unité à bord est réparée en 4 s.
+    un rayon de 12 cases et remplace votre centre technique ou votre dôme radar s'ils
+    tombent. Toute unité à bord est réparée en 4 s. Seul porte-avions qui accueille aussi
+    les bombardiers (Bombardier tactique, B-2 Spirit, Kirov, Manta), les hélicoptères armés
+    (Black Hawk, MH60, Longbow, Hind) et les drones à munitions (Garra) : ils s'y
+    réarment (5 appareils à bord au plus).
 --------------------------------------------------------------------------------------------
 ■ TIBURÓN
   Pays : Elielistan
@@ -1953,7 +2021,7 @@ SOMMAIRE
   Stratégie :
     Approchez-le d'une côte pour mettre la base ennemie à portée de la bombe : la cible doit
     être à 20 cases au plus d'un porte-avions rubénien (cercles affichés pendant la visée).
-    Il bâtit dans un rayon de 8 cases et remplace votre centre technique ou votre dôme radar
+    Il bâtit dans un rayon de 12 cases et remplace votre centre technique ou votre dôme radar
     s'ils tombent. Escortez-le : il n'a rien contre les sous-marins.
 --------------------------------------------------------------------------------------------
 ■ SOUS-MARIN
@@ -2020,7 +2088,7 @@ SOMMAIRE
     Prérequis : Centre technique allié · Niveau technologique : élevé
   Stratégie :
     Gardez-le derrière la flotte : ses nuées vident les colonnes de chars et les
-    escadrilles. Il bâtit dans un rayon de 8 cases et remplace votre centre technique ou
+    escadrilles. Il bâtit dans un rayon de 12 cases et remplace votre centre technique ou
     votre dôme radar s'ils tombent. Toute unité à bord est réparée en 4 s.
 --------------------------------------------------------------------------------------------
 ■ PORTE-DRONE
@@ -2103,7 +2171,7 @@ SOMMAIRE
     Prérequis : Institut d'innovation · Niveau technologique : élevé
   Stratégie :
     Restez au large et écrasez les défenses côtières aux V2, guidé par le Nayra-Ambar.
-    Construisez une tête de pont dans un rayon de 8 cases du navire. Toute unité à bord est
+    Construisez une tête de pont dans un rayon de 12 cases du navire. Toute unité à bord est
     réparée en 4 s.
 --------------------------------------------------------------------------------------------
 ■ RATHAMBAR

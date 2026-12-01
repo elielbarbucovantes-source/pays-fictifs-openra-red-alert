@@ -110,6 +110,10 @@ Rules:
 	fictifs|rubenie/amphibie.yaml
 	# Porte-avions (après les pays et la logistique amphibie : complète leurs navires).
 	fictifs|common/porte-avions.yaml
+	# Corps des ponts et chaussées : ingénieur CPC, ponts, béton.
+	fictifs|common/ponts-cpc.yaml
+	# Rayon de construction +50 % (en dernier : s'applique à tout ce qui précède).
+	fictifs|common/rayon-construction.yaml
 
 Sequences:
 	ra|sequences/ships.yaml
@@ -126,6 +130,7 @@ Sequences:
 	fictifs|ananthanie/sequences.yaml
 	fictifs|common/sequences-trains-transport.yaml
 	fictifs|common/sequences-amphibie.yaml
+	fictifs|common/sequences-ponts-cpc.yaml
 TileSets:
 	ra|tilesets/snow.yaml
 	ra|tilesets/interior.yaml

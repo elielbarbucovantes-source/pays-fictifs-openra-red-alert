@@ -5,8 +5,8 @@
 #   - Très bien armés : défense antiaérienne, missiles mer-mer, canons
 #     mer-sol. AttackPorteAvions : chaque arme tire dans sa propre portée.
 #   - Chantier de construction mobile : files Bâtiments et Défenses,
-#     zone de construction autour du navire, rayon de 8 cases (la moitié
-#     des 16 cases d'un chantier de construction, MCV déployé).
+#     zone de construction autour du navire, rayon de 12 cases (la moitié
+#     des 24 cases d'un chantier de construction, MCV déployé).
 #   - Remplacent le centre technique et le dôme radar du joueur quand
 #     ceux-ci ont été détruits (RemplaceBatimentPerdu.cs) : prérequis et
 #     radar reviennent tant qu'un porte-avions est en vie.
@@ -49,12 +49,12 @@ Player:
 	Production@CHANTIER:
 		Produces: Building, Defense
 	BaseProvider:
-		Range: 8c0
+		Range: 12c0
 	GivesBuildableArea:
 		AreaTypes: building
 	WithRangeCircle@CONSTRUCTION:
 		Type: ConstructionPorteAvions
-		Range: 8c0
+		Range: 12c0
 		Color: FFD70060
 		Visible: WhenSelected
 	MultiModeProductionQueue@Building:
@@ -98,8 +98,9 @@ Player:
 	ProvidesRadar:
 		RequiresCondition: remplace-radar
 	# --- Réparation et réarmement en 4 secondes ---
+	# (Types : propres à chaque porte-avions ; s'ils étaient ici, l'héritage
+	# écraserait ceux de la Porta Aguila, définis dans un fichier précédent.)
 	AircraftCarrier:
-		Types: harpia, pelicano, chasseur.poly, intercepteur, avion.attaque, avion.reco, albatros, warthog, mig, yak, lunkravyn, vidravyn, agnivyn, ulkar, kheshar
 		RearmDelay: 100
 		PassengerRepairInterval: 5
 	Reservable:
@@ -142,7 +143,7 @@ PORTA.AGUILA:
 		Weapon: PorteAvionsTrueno
 		LocalOffset: -600,250,250
 	AircraftCarrier:
-		Types: harpia, pelicano, chasseur.poly, intercepteur, avion.attaque, avion.reco, albatros, warthog, mig, yak, lunkravyn, vidravyn, agnivyn, ulkar, kheshar
+		Types: harpia, pelicano, chasseur.poly, intercepteur, avion.attaque, avion.reco, albatros, warthog, mig, yak, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, bombardier.tactique, b2.spirit, kirov, manta, garra, blackhawk, mh60, heli, hind
 		RearmDelay: 100
 		PassengerRepairInterval: 5
 	ProvidesPrerequisite@STRUCTURES:
@@ -150,7 +151,7 @@ PORTA.AGUILA:
 	ProvidesPrerequisite@STRUCTURESALLIES:
 		Prerequisite: structures.allies
 	Buildable:
-		Description: Porte-avions amphibie et base mobile.\n5 avions à bord (tous sauf bombardiers et Cormoran ;\nclic droit d'un avion dessus pour l'apponter).\nTransporte 15 fantassins OU 5 chars / pièces d'artillerie.\nDéploiement (F) : décollage des avions prêts,\net débarquement des troupes s'il touche la côte.\nArmement : défense antiaérienne, missiles mer-mer, canons mer-sol\net 3 canons Trueno à 20 cases.\nChantier de construction mobile (rayon de 8 cases).\nRemplace le centre technique ou le dôme radar détruit.\nRépare et réarme en 4 s toute unité à bord.\n  Faible contre : sous-marins
+		Description: Porte-avions amphibie et base mobile.\n5 appareils à bord : avions, bombardiers, hélicoptères armés\net drones à munitions (sauf Cormoran ;\nclic droit d'un appareil dessus pour l'apponter).\nTransporte 15 fantassins OU 5 chars / pièces d'artillerie.\nDéploiement (F) : décollage des avions prêts,\net débarquement des troupes s'il touche la côte.\nArmement : défense antiaérienne, missiles mer-mer, canons mer-sol\net 3 canons Trueno à 20 cases.\nChantier de construction mobile (rayon de 12 cases).\nRemplace le centre technique ou le dôme radar détruit.\nRépare et réarme en 4 s toute unité à bord.\n  Faible contre : sous-marins
 
 # ---------------------------------------------------------------------
 # Rubénie : porte-avions rubénien — bombe atomique miniature (pouvoir
@@ -209,7 +210,7 @@ PORTE.AVIONS.RUB:
 		SupportPowerPaletteOrder: 60
 	SupportPowerChargeBar:
 	Buildable:
-		Description: Porte-avions et base mobile. 3 avions au maximum\n(tous sauf bombardiers et Cormoran, livré vide ;\nclic droit d'un avion dessus pour l'apponter).\nDéploiement (F) : décollage des avions prêts.\nArmement : défense antiaérienne, missiles mer-mer, canons mer-sol.\nBombe atomique miniature : pouvoir avec chrono (4 min),\ncible à 20 cases du porte-avions.\nChantier de construction mobile (rayon de 8 cases).\nRemplace le centre technique ou le dôme radar détruit.\nRépare et réarme en 4 s tout avion apponté.\n  Faible contre : sous-marins
+		Description: Porte-avions et base mobile. 3 avions au maximum\n(tous sauf bombardiers et Cormoran, livré vide ;\nclic droit d'un avion dessus pour l'apponter).\nDéploiement (F) : décollage des avions prêts.\nArmement : défense antiaérienne, missiles mer-mer, canons mer-sol.\nBombe atomique miniature : pouvoir avec chrono (4 min),\ncible à 20 cases du porte-avions.\nChantier de construction mobile (rayon de 12 cases).\nRemplace le centre technique ou le dôme radar détruit.\nRépare et réarme en 4 s tout avion apponté.\n  Faible contre : sous-marins
 
 # ---------------------------------------------------------------------
 # Ananthanie : Ambarnath — missiles de type V2 à 26 cases.
@@ -245,3 +246,58 @@ PORTE.AVIONS.AUS:
 		Prerequisite: structures.australouis
 	ProvidesPrerequisite@STRUCTURESALLIES:
 		Prerequisite: structures.allies
+
+# Ambarnath et Southern Cross : tous les avions, sauf bombardiers et Cormoran.
+PORTE.AVIONS.ANA:
+	AircraftCarrier:
+		Types: harpia, pelicano, chasseur.poly, intercepteur, avion.attaque, avion.reco, albatros, warthog, mig, yak, lunkravyn, vidravyn, agnivyn, ulkar, kheshar
+
+PORTE.AVIONS.AUS:
+	AircraftCarrier:
+		Types: harpia, pelicano, chasseur.poly, intercepteur, avion.attaque, avion.reco, albatros, warthog, mig, yak, lunkravyn, vidravyn, agnivyn, ulkar, kheshar
+
+# ---------------------------------------------------------------------
+# Porta Aguila : appontent aussi les bombardiers (Bombardier tactique,
+# B-2 Spirit, Kirov, Manta), les hélicoptères armés (Black Hawk, MH60,
+# Longbow, Hind) et les drones à munitions (Garra), de tous les pays.
+# Seule la Porta Aguila les accepte ; ils y sont réarmés et réparés.
+# ---------------------------------------------------------------------
+BOMBARDIER.TACTIQUE:
+	Rearmable:
+		RearmActors: aerodromo, porta.aguila
+	CarrierAircraft:
+
+B2.SPIRIT:
+	Rearmable:
+		RearmActors: aerodromo, porta.aguila
+	CarrierAircraft:
+
+KIROV:
+	Rearmable:
+		RearmActors: hpad, porta.aguila
+	CarrierAircraft:
+
+MANTA:
+	Rearmable:
+		RearmActors: base.aeronavale, porta.aguila
+	CarrierAircraft:
+
+GARRA:
+	Rearmable:
+		RearmActors: hpad, wagon.munitions, wagon.atelier.aerien, porta.aguila
+	CarrierAircraft:
+
+MH60:
+	Rearmable:
+		RearmActors: hpad, porta.aguila
+	CarrierAircraft:
+
+HELI:
+	Rearmable:
+		RearmActors: hpad, porta.aguila
+	CarrierAircraft:
+
+HIND:
+	Rearmable:
+		RearmActors: hpad, porta.aguila
+	CarrierAircraft:

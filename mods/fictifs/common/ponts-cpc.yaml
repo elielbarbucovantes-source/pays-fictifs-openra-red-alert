@@ -1,0 +1,247 @@
+# =====================================================================
+# CORPS DES PONTS ET CHAUSSÉES (CPC) — tous les pays
+#
+#   Ingénieur CPC (caserne) → touche de déploiement (F) → choisir les cases
+#   F de nouveau : mode suivant (pont → béton → ferroviaire → fortifié)
+#
+# - Pont : tracer une ligne (glisser, ou deux clics) depuis une rive.
+#   L'ingénieur construit travée après travée en avançant sur le pont.
+#   100 $ et 3 s par travée, 16 travées au plus. Un pont coupé se complète
+#   en retraçant par-dessus (les travées restantes sont enjambées).
+# - Béton : tracer un rectangle (8×8 au plus) sur l'eau. Chaque case
+#   d'eau devient pour de bon une dalle de béton (constructible, praticable
+#   comme une route), avec un quai le long de l'eau.
+#   40 $ et 1,6 s par case, depuis la côte vers le large.
+# - Pont ferroviaire : clic sur un de ses ponts. Les trains y passent.
+#   75 $ et 2 s par travée.
+# - Pont fortifié : clic sur un de ses ponts. Chaque travée reçoit, en
+#   alternance, une tourelle antiaérienne, une mitrailleuse
+#   antipersonnel ou un canon antichar. 300 $ et 4 s par travée.
+#   Un pont est soit ferroviaire, soit fortifié.
+#
+# Les travées sont des bâtiments : on peut les attaquer (attaque forcée
+# pour le pont simple ou ferroviaire), les détruire et les réparer
+# (bouton de réparation : un clic répare tout le pont). Une travée
+# détruite : les unités terrestres qui étaient dessus tombent à l'eau.
+#
+# IA : PontsCPCBotModule (common/ia.yaml).
+#
+# Code : Traits/PontsCPC (ReseauPontsCPC, TraveePontCPC, IngenieurCPC),
+# Activities/TravauxCPC.cs.
+# =====================================================================
+
+World:
+	ReseauPontsCPC:
+		DrownDamageTypes: DefaultDeath
+
+# Bouton de réparation : un clic répare tout le pont (ReparationPontsCPC.cs).
+Player:
+	ReparationPontsCPC:
+
+# Les voies à terre se raccordent aussi aux ponts ferroviaires (WithRailSpriteBody.cs).
+RAIL:
+	-WithWallSpriteBody:
+	WithRailSpriteBody:
+		Type: rail
+
+# ---------------------------------------------------------------------
+# Ingénieur CPC
+# ---------------------------------------------------------------------
+INGENIEUR.CPC:
+	Inherits: ^Soldier
+	Inherits@selection: ^SelectableSupportUnit
+	RenderSprites:
+		Image: e6
+	Buildable:
+		Queue: Infantry
+		BuildAtProductionType: Soldier
+		BuildPaletteOrder: 61
+		Prerequisites: ~barracks, ~techlevel.low
+		Description: Corps des ponts et chaussées. Aucune arme.\nDéploiement (F) puis tracer sur la carte ; F de nouveau : mode suivant.\n- Pont : de la rive vers l'autre rive (100 $ la travée, 16 au plus) ;\n  retracer sur un pont coupé le complète.\n- Béton : rectangle sur l'eau, changé en dalle constructible (40 $ la case).\n- Pont ferroviaire : clic sur un de vos ponts (75 $ la travée).\n- Pont fortifié : clic sur un de vos ponts (300 $ la travée) :\n  tourelles antiaériennes, mitrailleuses et canons antichars.\nRépare aussi les ponts de la carte.\n  Faible contre : tout
+	Valued:
+		Cost: 600
+	Tooltip:
+		Name: Ingénieur CPC
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	Health:
+		HP: 3000
+	WithInfantryBody:
+		RequiresCondition: !parachute
+	WithInfantryBody@PARACHUTE:
+		StandSequences: parachute
+		RequiresCondition: parachute
+		Palette: player-noshadow
+		IsPlayerPalette: true
+	Passenger:
+		CustomPipType: yellow
+	RepairsBridges:
+	Voiced:
+		VoiceSet: EngineerVoice
+	-AttackFrontal:
+	IngenieurCPC:
+		TraveePont: pont.cpc
+
+# ---------------------------------------------------------------------
+# Travées. Bâtiment à empreinte « = » : les unités passent et s'arrêtent
+# dessus ; le terrain de la case devient « Bridge » (ReseauPontsCPC).
+# ---------------------------------------------------------------------
+^PontCPC:
+	Inherits: ^ExistsInWorld
+	BodyOrientation:
+		QuantizedFacings: 1
+	Interactable:
+		Bounds: 1024, 1024
+	OwnerLostAction:
+		Action: ChangeOwner
+	Building:
+		Dimensions: 1,1
+		Footprint: =
+		TerrainTypes: Water, River
+		RemoveSmudgesOnBuild: false
+	HitShape:
+		UseTargetableCellsOffsets: false
+	FrozenUnderFog:
+	Tooltip:
+		Name: Pont CPC
+	Valued:
+		Cost: 100
+	Health:
+		HP: 60000
+	Armor:
+		Type: Concrete
+	Targetable:
+		TargetTypes: GroundActor, Structure, NoAutoTarget
+	RenderSprites:
+		Image: aguilapuente
+	WithSpriteBody@NS:
+		Sequence: ns
+		RequiresCondition: pont-ns
+	WithSpriteBody@EW:
+		Name: body-ew
+		Sequence: ew
+		RequiresCondition: pont-ew
+	TraveePontCPC:
+		Ferroviaire: pont.cpc.rail
+		Fortifie: pont.cpc.fort.aa, pont.cpc.fort.ap, pont.cpc.fort.at
+	RepairableBuilding:
+		RepairStep: 1500
+		PlayerExperience: 5
+		RepairingNotification: Repairing
+	WithBuildingRepairDecoration:
+		Image: allyrepair
+		Sequence: repair
+		Position: Center
+		Palette: player
+		IsPlayerPalette: True
+	Explodes:
+		Weapon: SmallBuildingExplode
+		EmptyWeapon: SmallBuildingExplode
+	SoundOnDamageTransition:
+		DamagedSounds: kaboom1.aud
+		DestroyedSounds: kaboom22.aud
+	RadarColorFromTerrain:
+		Terrain: Bridge
+	AppearsOnRadar:
+	MapEditorData:
+		Categories: Bridge
+
+PONT.CPC:
+	Inherits: ^PontCPC
+
+PONT.CPC.RAIL:
+	Inherits: ^PontCPC
+	Tooltip:
+		Name: Pont ferroviaire CPC
+	Valued:
+		Cost: 175
+	TraveePontCPC:
+		Niveau: Ferroviaire
+		-Ferroviaire:
+		-Fortifie:
+	RenderSprites:
+		Image: pont-rail
+	# Voie sur le tablier, raccordée aux voies des rives et des travées voisines.
+	WithRailSpriteBody@RAILS:
+		Name: rails
+		Type: rail
+	Targetable:
+		TargetTypes: GroundActor, Structure, NoAutoTarget, Rail
+	RailTrack:
+	# Les voies peuvent repartir de l'autre bout du pont.
+	GivesBuildableArea:
+		AreaTypes: rail
+	LineBuildNode:
+		Types: rail
+
+# Pont fortifié : le tablier est dessiné en surimpression, la tourelle par-dessus.
+^PontCPCFortifie:
+	Inherits: ^PontCPC
+	Tooltip:
+		Name: Pont fortifié CPC
+	Valued:
+		Cost: 400
+	Health:
+		HP: 90000
+	Targetable:
+		TargetTypes: GroundActor, Structure, Defense
+	TraveePontCPC:
+		Niveau: Fortifie
+		-Ferroviaire:
+		-Fortifie:
+	-WithSpriteBody@NS:
+	-WithSpriteBody@EW:
+	WithIdleOverlay@NS:
+		Image: aguilapuente
+		Sequence: ns
+		RequiresCondition: pont-ns
+	WithIdleOverlay@EW:
+		Image: aguilapuente
+		Sequence: ew
+		RequiresCondition: pont-ew
+	Turreted:
+		TurnSpeed: 40
+		InitialFacing: 832
+	WithSpriteTurret:
+	AttackTurreted:
+	WithMuzzleOverlay:
+	RevealsShroud:
+		Range: 6c0
+		Type: CenterPosition
+	RenderRangeCircle:
+
+PONT.CPC.FORT.AA:
+	Inherits: ^PontCPCFortifie
+	Inherits@AUTOTARGET: ^AutoTargetAir
+	Tooltip:
+		Name: Pont fortifié CPC (antiaérien)
+	RenderSprites:
+		Image: agun
+	Armament:
+		Weapon: ZSU-23
+		LocalOffset: 520,100,450, 520,-150,450
+		MuzzleSequence: muzzle
+
+PONT.CPC.FORT.AP:
+	Inherits: ^PontCPCFortifie
+	Inherits@AUTOTARGET: ^AutoTargetGround
+	Tooltip:
+		Name: Pont fortifié CPC (antipersonnel)
+	RenderSprites:
+		Image: jeep
+	Armament:
+		Weapon: M60mg
+		LocalOffset: 128,0,43
+		MuzzleSequence: muzzle
+
+PONT.CPC.FORT.AT:
+	Inherits: ^PontCPCFortifie
+	Inherits@AUTOTARGET: ^AutoTargetGround
+	Tooltip:
+		Name: Pont fortifié CPC (antichar)
+	RenderSprites:
+		Image: gun
+	Armament:
+		Weapon: TurretGun
+		LocalOffset: 512,0,112
+		MuzzleSequence: muzzle

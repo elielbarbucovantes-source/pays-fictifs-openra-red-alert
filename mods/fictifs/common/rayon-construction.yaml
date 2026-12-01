@@ -1,0 +1,50 @@
+# =====================================================================
+# RAYON DE CONSTRUCTION +50 % — tous les pays (chargé en dernier)
+#
+#   - Autour de chaque bâtiment : 3 cases au lieu de 2 (valeur du moteur).
+#   - Murs, voies ferrées, pipelines : 10 cases au lieu de 7.
+#   - Chantiers navals (et leurs leurres) : 12 cases au lieu de 8.
+#   - Option de salon « rayon de construction limité » : 24 cases autour
+#     du chantier de construction au lieu de 16, 12 autour des
+#     porte-avions au lieu de 8, 9 autour de l'Antena au lieu de 6.
+# =====================================================================
+
+^BasicBuilding:
+	RequiresBuildableArea:
+		Adjacent: 3
+
+^Wall:
+	RequiresBuildableArea:
+		Adjacent: 10
+
+RAIL:
+	RequiresBuildableArea:
+		Adjacent: 10
+
+PIPELINE:
+	RequiresBuildableArea:
+		Adjacent: 10
+
+SYRD:
+	RequiresBuildableArea:
+		Adjacent: 12
+
+SPEN:
+	RequiresBuildableArea:
+		Adjacent: 12
+
+SYRF:
+	RequiresBuildableArea:
+		Adjacent: 12
+
+SPEF:
+	RequiresBuildableArea:
+		Adjacent: 12
+
+FACT:
+	BaseProvider:
+		Range: 24c0
+
+ANTENA:
+	BaseProvider:
+		Range: 9c0
