@@ -132,6 +132,9 @@ namespace OpenRA.Mods.Fictifs.Traits
 			"their BuildingDelays have passed (e.g. the radar dome that unlocks the aviation).")]
 		public readonly HashSet<string> PriorityTypes = new();
 
+		[Desc("Fictifs: how many of each PriorityTypes building to build first (default 1).")]
+		public readonly Dictionary<string, int> PriorityCounts = new();
+
 		[Desc("Delay (in ticks) between reassigning rally points.")]
 		public readonly int AssignRallyPointsInterval = 100;
 

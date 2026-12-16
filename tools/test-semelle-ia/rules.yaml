@@ -1,0 +1,13 @@
+World:
+	LuaScript:
+		Scripts: semelle.lua
+	-SpawnStartingUnits:
+	-CrateSpawner:
+Player:
+	-ConquestVictoryConditions:
+	BaseBuilderBotModuleCA@desperate:
+		BuildingDelays:
+			cale.semelle: 0
+CALE.SEMELLE:
+	ChantierArche:
+		Total: 3000

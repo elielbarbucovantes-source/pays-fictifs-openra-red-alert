@@ -12,6 +12,9 @@
 #  - l'agent du FIRO (l'IA ne sait pas infiltrer) ;
 #  - la Chaussette (sans arme, inutile dans une escouade) ;
 #  - la Pantoufle (transport d'agents, même raison).
+# Semelle céleste : seule la Desperate AI la construit (cale après 8 min, puis
+# jusqu'à 6 ateliers, même pour un allié du Fétichistan qui a une cale) ; le
+# SemelleBotModule la pose en base avancée et lui achète ses modules.
 # =====================================================================
 
 Player:
@@ -125,12 +128,15 @@ Player:
 			durillon: 4500
 			hallux: 6000
 			coup.de.pied: 3000
+			cale.semelle: 12000
 		BuildingLimits:
 			temple.pied: 1
 			aeroport.hortielle: 1
 			banque.hortielle: 1
 			siege.firo: 1
 			academie: 1
+			cale.semelle: 1
+			atelier.semelle: 6
 		BuildingFractions:
 			temple.pied: 1
 			aeroport.hortielle: 1
@@ -140,6 +146,8 @@ Player:
 			durillon: 4
 			hallux: 2
 			coup.de.pied: 4
+			cale.semelle: 2
+			atelier.semelle: 6
 	UnitBuilderBotModuleCA@rush:
 		UnitsToBuild:
 			maxi.panard: 6
@@ -262,6 +270,8 @@ Player:
 			phalange: 3
 			orteil7: 4
 			sandale: 1
+	SemelleBotModule@desperate:
+		RequiresCondition: enable-desperate-ai
 	# Pouvoirs : Secret bancaire et Réseau FIRO dès qu'ils sont prêts (l'IA vise
 	# n'importe quel bâtiment ennemi, la cible est ignorée) ; Frappe balistique
 	# et Grand Pied sur les grosses concentrations de bâtiments.

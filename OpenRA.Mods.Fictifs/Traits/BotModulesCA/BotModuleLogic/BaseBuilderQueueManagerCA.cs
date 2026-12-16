@@ -356,8 +356,10 @@ namespace OpenRA.Mods.Fictifs.Traits
 				if (baseBuilder.Info.BuildingDelays != null && baseBuilder.Info.BuildingDelays.TryGetValue(name, out var delai) && delai > world.WorldTick)
 					continue;
 
+				// Plusieurs exemplaires possibles (PriorityCounts : ateliers de la Semelle céleste…).
 				var prioritaire = buildableThings.FirstOrDefault(b => b.Name == name);
-				if (prioritaire == null || playerBuildings.Any(a => a.Info.Name == name)
+				var voulus = baseBuilder.Info.PriorityCounts.TryGetValue(name, out var n) ? n : 1;
+				if (prioritaire == null || playerBuildings.Count(a => a.Info.Name == name) >= voulus
 					|| (baseBuilder.BuildingsBeingProduced != null && baseBuilder.BuildingsBeingProduced.ContainsKey(name)))
 					continue;
 

@@ -492,6 +492,9 @@ ATELIER.SEMELLE:
 	AtelierArcheBuilding:
 		Footprint: xx xx
 		Dimensions: 2,2
+		TerrainTypes: Clear,Road
+		BuildSounds: placbldg.aud, build5.aud
+		UndeploySounds: cashturn.aud
 		PorteeChantier: 12c0
 		EspacementMin: 5c0
 	RenderSprites:
