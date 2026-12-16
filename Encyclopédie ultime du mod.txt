@@ -40,11 +40,11 @@ marine et autres escouades convergent sur la cible de l'assaut ou du débarqueme
 triche pas. Elo fixe : 1400.
 
 SOMMAIRE
-  0. LES PAYS (4)
-  1. BÂTIMENTS (17)
-  2. DÉFENSES (12)
-  3. INFANTERIE (17)
-  4. VÉHICULES (34)
+  0. LES PAYS (5)
+  1. BÂTIMENTS (20)
+  2. DÉFENSES (15)
+  3. INFANTERIE (22)
+  4. VÉHICULES (41)
   5. AVIATION (27)
   6. MARINE (19)
   7. TRAINS (23)
@@ -134,6 +134,28 @@ SOMMAIRE
   • Furtivité : le Lunkravyn est invisible tant qu'il ne tire pas.
   • Avion radar : le Nayra-Ambar donne +20 % de portée aux avions ananthaniens et alliés à
     10 cases.
+--------------------------------------------------------------------------------------------
+■ FÉTICHISTAN — « Liberté, égalité, pied »
+  Camp : Alliés (base alliée ; banque, siège du FIRO et académie propres).
+  Devise : « Liberté, égalité, pied. » Capitale : Hortielle. Langue : le podolais.
+  République populaire de Fétichistan : une ville-État insulaire d'Océanie, sur un ancien
+  volcan, fondée au XIXe siècle par les fétichs, peuple dispersé qui se dit descendu d'un
+  ancêtre commun chaussant du 67. Paradis fiscal richissime, universités prestigieuses,
+  services secrets (le FIRO) infiltrés partout. Le Fétichistan ne cherche pas à conquérir :
+  il soutient ses alliés, affaiblit l'ennemi et fait tourner son économie. Ses unités sont
+  peu nombreuses, chères, rapides et précises : il faut les protéger. Et tout ce qui peut
+  être un pied est un pied.
+  Règles propres :
+  • Paradis fiscal : tant que le Fétichistan est en jeu, ses raffineries et celles de ses
+    alliés rapportent 10 % de plus.
+  • Secret bancaire : la Banque d'Hortielle verse 2 % de votre argent chaque minute (250 $
+    au plus).
+  • Infiltration : l'agent du FIRO se déguise et infiltre les bâtiments ; la Phalange prend
+    le contrôle d'un véhicule ennemi pendant 20 s ; la Chaussette cache vos troupes dans le
+    brouillard.
+  • Précision : la Cheville abat un fantassin d'une balle ; la Sandale détruit n'importe
+    quelle unité d'un missile (une seule Sandale par armée).
+  • Faiblesse : le prix. Chaque perte coûte cher.
 --------------------------------------------------------------------------------------------
 ■ RÈGLES COMMUNES À TOUS LES PAYS
   • Rayon de construction : +50 % pour tous. On construit à 3 cases de ses bâtiments (au
@@ -398,6 +420,50 @@ SOMMAIRE
   Stratégie :
     Un seul exemplaire, mais indispensable pour la fin de partie : protégez-le.
 
+  ▶ PAYS : FÉTICHISTAN
+
+--------------------------------------------------------------------------------------------
+■ ACADÉMIE
+  Pays : Fétichistan
+  Lore :
+    Les universités les plus prestigieuses du monde sont podolaises.
+    Le Fétichistan y forme les meilleurs ingénieurs, et en tire les meilleures armes.
+    Un pied d'or tourne au sommet de la tour de l'horloge.
+  Statistiques :
+    Coût 2 000 $ · PV 70 000 · Blindage léger de bâtiment (bois) · Vision 6 cases
+    Énergie -150 · Limite 1 exemplaire
+    Prérequis : Usine d'armement, Radar Dome · Niveau technologique : moyen
+  Stratégie :
+    Débloque l'Orteil-7 et la Sandale, les deux armes à longue portée du Fétichistan.
+--------------------------------------------------------------------------------------------
+■ BANQUE D'HORTIELLE
+  Pays : Fétichistan
+  Lore :
+    Le secret bancaire d'Hortielle, l'un des plus grands paradis fiscaux du monde.
+    Un temple de marbre surmonté d'un pied d'or.
+    L'argent y travaille tout seul.
+  Statistiques :
+    Coût 2 000 $ · PV 80 000 · Blindage béton · Vision 5 cases
+    Énergie -50 · Limite 1 exemplaire
+    Prérequis : Raffinerie · Niveau technologique : bas
+  Stratégie :
+    Construisez-la tôt et gardez de l'argent en réserve : elle verse 2 % de vos fonds chaque
+    minute (250 $ au plus). Protégez-la : c'est une cible de choix.
+--------------------------------------------------------------------------------------------
+■ SIÈGE DU FIRO
+  Pays : Fétichistan
+  Lore :
+    La Fetich International Relationship Organization : le maire d'Hortielle ne gouverne que la ville, le chef du FIRO gouverne le reste.
+    Une tour de verre sombre, une parabole qui écoute le monde entier.
+    Débloque les agents, les pirates et les brouilleurs.
+  Statistiques :
+    Coût 1 500 $ · PV 70 000 · Blindage léger de bâtiment (bois) · Vision 12 cases
+    Énergie -100 · Détecte les furtifs (8 cases) · Limite 1 exemplaire
+    Prérequis : Radar Dome · Niveau technologique : moyen
+  Stratégie :
+    Indispensable à la doctrine du Fétichistan : il voit à 12 cases et repère les unités
+    camouflées.
+
   ▶ PAYS : TOUS LES PAYS
 
 --------------------------------------------------------------------------------------------
@@ -623,6 +689,53 @@ SOMMAIRE
   Stratégie :
     Complète bien le Kheshkarn : elle traite hélicoptères, drones et véhicules légers.
     Faible contre les chars lourds.
+
+  ▶ PAYS : FÉTICHISTAN
+
+--------------------------------------------------------------------------------------------
+■ BATTERIE HALLUX
+  Pays : Fétichistan
+  Lore :
+    Batterie côtière : un canon lourd logé dans un gros orteil (hallux, en latin).
+    Le port d'Hortielle est l'un des plus grands du monde ; il est bien gardé.
+    Longue portée contre les navires et les blindés.
+  Statistiques :
+    Coût 1 200 $ · PV 55 000 · Blindage lourd · Vision 6,5 cases
+    Arme : HalluxCanon : 9 000 dégâts, portée 10 cases, recharge 3,2 s
+    Énergie -40 · Détecte les furtifs (6 cases)
+    Prérequis : Radar Dome · Niveau technologique : moyen
+  Stratégie :
+    Placez-la sur la côte face à la mer, ou sur l'axe d'arrivée des blindés.
+--------------------------------------------------------------------------------------------
+■ COUP DE PIED
+  Pays : Fétichistan
+  Lore :
+    Une jambe mécanique géante qui écrase tout ce qui s'approche.
+    Le pied tombe, la terre tremble.
+    La défense la plus littérale du Fétichistan.
+  Statistiques :
+    Coût 700 $ · PV 50 000 · Blindage lourd · Vision 6,5 cases
+    Arme : CoupDePied : 15 000 dégâts, portée 2,5 cases, recharge 2 s
+    Énergie -40 · Détecte les furtifs (6 cases)
+    Prérequis : Caserne alliée · Niveau technologique : bas
+  Stratégie :
+    Au contact seulement (2,5 cases), mais elle écrase infanterie et véhicules par groupes :
+    placez-la devant les entrées de la base, derrière un Talonnier qui attire l'ennemi.
+--------------------------------------------------------------------------------------------
+■ DURILLON
+  Pays : Fétichistan
+  Lore :
+    Batterie antiaérienne lourde : la défense aérienne podolaise est réputée imprenable.
+    Des salves de deux missiles guidés, à onze cases.
+    Dure comme de la corne.
+  Statistiques :
+    Coût 1 000 $ · PV 45 000 · Blindage lourd · Vision 6,5 cases
+    Arme : DurillonSAM : 5 500 dégâts, rafale de 2, portée 11 cases, recharge 1,6 s
+    Énergie -40
+    Prérequis : Caserne alliée · Niveau technologique : bas
+  Stratégie :
+    Deux ou trois Durillons suffisent à fermer le ciel au-dessus d'une base.
+
 
 ============================================================================================
                                        3. INFANTERIE                                        
@@ -883,6 +996,87 @@ SOMMAIRE
   Stratégie :
     Produisez-les en grand nombre : ils sont formés très vite. Ils tiennent le terrain
     pendant que blindés et drones frappent.
+
+  ▶ PAYS : FÉTICHISTAN
+
+--------------------------------------------------------------------------------------------
+■ AGENT DU FIRO  (AGENT.FIRO)
+  Pays : Fétichistan
+  Lore :
+    Agent de la Fetich International Relationship Organization, le vrai pouvoir du Fétichistan.
+    Il se déguise en soldat ennemi et entre partout.
+    Le FIRO a infiltré toutes les sphères ; il n'y a pas de raison que votre base fasse exception.
+  Statistiques :
+    Coût 600 $ · PV 4 000 · Blindage aucun · Vitesse 70 · Vision 7 cases
+    Arme : SilencedPPK : 15 000 dégâts, portée 2,5 cases, recharge 3,2 s
+    Détecte les furtifs (1 case)
+    Prérequis : Siège du FIRO · Niveau technologique : moyen
+  Stratégie :
+    Infiltrez une raffinerie pour voler de l'argent, une centrale pour couper le courant, un
+    radar pour révéler la carte. Il perd son déguisement s'il tire.
+--------------------------------------------------------------------------------------------
+■ CHEVILLE
+  Pays : Fétichistan
+  Lore :
+    Tireur d'élite des services secrets, invisible tant qu'il ne bouge pas.
+    Une balle, un fantassin, à neuf cases.
+    Personne ne l'a jamais vu venir.
+  Statistiques :
+    Coût 800 $ · PV 3 500 · Blindage aucun · Vitesse 60 · Vision 9 cases
+    Arme : ChevillePrecision : 15 000 dégâts, portée 9 cases, recharge 2,8 s
+    Furtif · Détecte les furtifs (1 case)
+    Prérequis : Radar Dome · Niveau technologique : bas
+  Stratégie :
+    Postez-la sur les accès de votre base ou devant une colonne ennemie : elle abat les
+    fantassins un à un avant qu'ils ne comprennent d'où viennent les tirs. Elle révèle aussi
+    le terrain pour l'Orteil-7 et la Sandale.
+--------------------------------------------------------------------------------------------
+■ PHALANGE
+  Pays : Fétichistan
+  Lore :
+    Pirate informatique : le Fétichistan est « extrêmement boosté en informatique ».
+    Il prend le contrôle d'un véhicule ennemi pendant vingt secondes.
+    Les blindés adverses se retournent contre leurs propres troupes.
+  Statistiques :
+    Coût 900 $ · PV 4 000 · Blindage aucun · Vitesse 60 · Vision 5 cases
+    Arme : PhalangePiratage : portée 5 cases, recharge 15 s
+    Furtif · Détecte les furtifs (1 case)
+    Prérequis : Siège du FIRO · Niveau technologique : moyen
+  Stratégie :
+    Visez le plus gros char de l'ennemi : pendant 20 s, il se bat pour vous. Escortez-la,
+    elle ne se défend pas contre l'infanterie.
+--------------------------------------------------------------------------------------------
+■ TALONNIER
+  Pays : Fétichistan
+  Lore :
+    Le fantassin podolais : peu nombreux, mais le meilleur matériel que l'argent puisse acheter.
+    Fusil de précision moderne, plus de portée et de dégâts qu'un fusilier ordinaire.
+    Il descend, dit-on, de l'ancêtre commun qui chaussait du 67.
+  Statistiques :
+    Coût 160 $ · PV 5 500 · Blindage aucun · Vitesse 60 · Vision 4 cases
+    Arme : TalonnierFusil : 1 800 dégâts, portée 5,75 cases, recharge 0,8 s
+    Arme : Vulcan (en garnison) : 1 000 dégâts, portée 6 cases, recharge 1,4 s
+    Détecte les furtifs (1 case)
+    Prérequis : aucun · Niveau technologique : infanterie seule
+  Stratégie :
+    Gardez-les groupés derrière les blindés : chaque Talonnier coûte cher, mais gagne les
+    échanges de tirs à distance.
+--------------------------------------------------------------------------------------------
+■ VOÛTE
+  Pays : Fétichistan
+  Lore :
+    Fantassin lance-missiles : un missile antichar, un missile antiaérien, tous deux guidés.
+    La voûte plantaire de l'armée : elle soutient tout le reste.
+    Sans elle, le Fétichistan s'effondre.
+  Statistiques :
+    Coût 400 $ · PV 5 000 · Blindage aucun · Vitesse 56 · Vision 4 cases
+    Arme : VouteAA : 2 400 dégâts, portée 7,5 cases, recharge 2 s
+    Arme : VouteAT : 6 000 dégâts, portée 6,5 cases, recharge 2 s
+    Détecte les furtifs (1 case)
+    Prérequis : aucun · Niveau technologique : infanterie seule
+  Stratégie :
+    Accompagnez chaque groupe de Voûtes : elles couvrent la colonne contre les blindés comme
+    contre les hélicoptères.
 
   ▶ PAYS : TOUS LES PAYS
 
@@ -1484,6 +1678,112 @@ SOMMAIRE
   Stratégie :
     Placez-le face à l'axe d'arrivée de l'ennemi pour aligner plusieurs cibles. Protégez-le
     de l'infanterie et des avions.
+
+  ▶ PAYS : FÉTICHISTAN
+
+--------------------------------------------------------------------------------------------
+■ CHAUSSETTE
+  Pays : Fétichistan
+  Lore :
+    Brouilleur furtif : une chaussette rayée sur chenilles, invisible.
+    Elle recouvre la zone autour d'elle d'un brouillard que l'ennemi ne perce pas.
+    Personne ne regarde jamais dans la chaussette.
+  Statistiques :
+    Coût 1 100 $ · PV 18 000 · Blindage lourd · Vitesse 110 · Vision 6 cases
+    Arme : aucune
+    Furtif
+    Prérequis : Siège du FIRO · Niveau technologique : moyen
+  Stratégie :
+    Placez-la au milieu de vos troupes : l'ennemi ne les voit plus approcher. Elle n'a pas
+    d'arme ; si elle est touchée, elle redevient visible.
+--------------------------------------------------------------------------------------------
+■ ESCARPIN
+  Pays : Fétichistan
+  Lore :
+    Défense antiaérienne mobile : un escarpin rouge à talon aiguille.
+    Ses missiles sol-air guidés partent du talon.
+    Élégant et mortel.
+  Statistiques :
+    Coût 900 $ · PV 20 000 · Blindage léger · Vitesse 140 · Vision 7 cases
+    Arme : EscarpinSAM : 4 500 dégâts, portée 9 cases, recharge 1,2 s
+    Prérequis : aucun · Niveau technologique : bas
+  Stratégie :
+    Suivez vos colonnes avec deux ou trois Escarpins : l'aviation ennemie n'approche plus.
+    Seul, il ne vaut rien au sol.
+--------------------------------------------------------------------------------------------
+■ GRAND PANARD
+  Pays : Fétichistan
+  Lore :
+    Le char de combat podolais : un énorme pied blindé sur chenilles.
+    Son canon de 120 mm de précision, monté sur le mollet, porte plus loin que ceux des chars ordinaires.
+    Cher, rare, et précieux : quand on en perd un, on a « un peu le seum ».
+  Statistiques :
+    Coût 1 300 $ · PV 48 000 · Blindage lourd · Vitesse 110 · Vision 6 cases
+    Arme : GrandPanard120 : 7 500 dégâts, portée 6,5 cases, recharge 2,2 s
+    Prérequis : Radar Dome · Niveau technologique : moyen
+  Stratégie :
+    Tenez la distance : à 6,5 cases, il frappe les chars ennemis avant qu'ils ne répondent.
+    Ne le laissez pas sans infanterie contre les lance-roquettes.
+--------------------------------------------------------------------------------------------
+■ ORTEIL-7
+  Pays : Fétichistan
+  Lore :
+    Lanceur de missiles balistiques. Le missile est un orteil géant, ongle compris.
+    Portée extrême, énorme zone d'impact, cadence très lente.
+    On dit qu'il en existe six autres, cachés quelque part.
+  Statistiques :
+    Coût 1 800 $ · PV 16 000 · Blindage léger · Vitesse 90 · Vision 5 cases
+    Arme : OrteilBalistique : 15 000 dégâts, portée 18 cases, recharge 16 s
+    Prérequis : Académie · Niveau technologique : moyen
+  Stratégie :
+    Il lui faut des yeux : Panard, Cheville ou agent du FIRO. Visez les défenses et les
+    bâtiments, jamais une unité qui bouge.
+--------------------------------------------------------------------------------------------
+■ PANARD
+  Pays : Fétichistan
+  Lore :
+    Buggy de reconnaissance en forme de pied, le plus rapide de l'arsenal podolais.
+    Une mitrailleuse montée sur la cheville.
+    Les maxi panards du Fétichistan sont connus dans le monde entier.
+  Statistiques :
+    Coût 650 $ · PV 16 000 · Blindage léger · Vitesse 190 · Vision 8 cases
+    Arme : PanardMG : 1 000 dégâts, rafale de 5, portée 5,5 cases, recharge 0,7 s
+    Transport 1 places
+    Prérequis : aucun · Niveau technologique : bas
+  Stratégie :
+    Éclairez pour l'Orteil-7 et la Sandale, harcelez les récolteurs, fuyez tout ce qui est
+    blindé.
+--------------------------------------------------------------------------------------------
+■ SANDALE
+  Pays : Fétichistan
+  Lore :
+    Lanceur de missile de précision, unique : il n'en existe qu'une par armée.
+    Son missile détruit n'importe quelle unité d'un seul coup : char, navire, avion ou fantassin.
+    Une cible, un missile, trente secondes de rechargement.
+  Statistiques :
+    Coût 2 500 $ · PV 20 000 · Blindage léger · Vitesse 100 · Vision 6 cases
+    Arme : SandaleMissile : détruit la cible d'un seul coup, portée 16 cases, recharge 30 s
+    Limite 1 exemplaire
+    Prérequis : Académie · Niveau technologique : élevé
+  Stratégie :
+    Gardez-la pour ce qui compte : le char lourd, l'unité expérimentale, le bombardier. Il
+    lui faut des yeux, et une escorte : au contact, elle est sans défense.
+--------------------------------------------------------------------------------------------
+■ TONG
+  Pays : Fétichistan
+  Lore :
+    Transport de troupes : un pied chaussé d'une tong géante, sur six roues.
+    Rapide, cinq fantassins à bord, une mitrailleuse.
+    L'été est éternel à Hortielle.
+  Statistiques :
+    Coût 900 $ · PV 30 000 · Blindage lourd · Vitesse 150 · Vision 5 cases
+    Arme : M60mg : 1 000 dégâts, rafale de 5, portée 4 cases, recharge 1,2 s
+    Transport 5 places
+    Prérequis : aucun · Niveau technologique : bas
+  Stratégie :
+    Déposez Voûtes et Talonniers au bon endroit, puis repartez : la Tong n'est pas faite
+    pour encaisser.
+
 
 ============================================================================================
                                         5. AVIATION                                         

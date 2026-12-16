@@ -15,7 +15,7 @@ RA_FLAGS = ["england", "germany", "france", "spain", "turkey", "greece", "ukrain
             "russia", "allies", "soviet", "RandomSoviet", "RandomAllies", "Random"]
 
 # Pays fictifs, dans l'ordre où ils suivent les drapeaux d'origine.
-FICTIFS = ["elielistan", "rubenie", "australouis", "ananthanie"]
+FICTIFS = ["elielistan", "rubenie", "australouis", "ananthanie", "fetichistan"]
 
 NAVY = (22, 40, 92)
 WHITE = (240, 240, 236)
@@ -148,9 +148,27 @@ def ananthanie(w, h):
     return img
 
 
+LAGON = (40, 178, 196)
+
+
+def fetichistan(w, h):
+    """Bleu lagon, bandes blanches haut et bas, empreinte de pied dorée au centre (provisoire :
+    Matthieu dessinera peut-être le vrai)."""
+    img = Image.new("RGBA", (w, h), LAGON + (255,))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, w, h * 0.1], fill=WHITE + (255,))
+    d.rectangle([0, h * 0.9, w, h], fill=WHITE + (255,))
+    cx, cy, s = w * 0.5, h * 0.45, h * 0.3
+    d.ellipse([cx - s * 0.42, cy - s * 0.35, cx + s * 0.42, cy + s * 0.75], fill=GOLD + (255,))      # plante
+    d.ellipse([cx - s * 0.30, cy + s * 0.45, cx + s * 0.30, cy + s * 1.05], fill=GOLD + (255,))      # talon
+    for x, y, r in ((-0.34, -0.62, 0.17), (-0.06, -0.72, 0.13), (0.17, -0.68, 0.115), (0.35, -0.58, 0.10), (0.50, -0.44, 0.085)):
+        d.ellipse([cx + (x - r) * s, cy + (y - r) * s, cx + (x + r) * s, cy + (y + r) * s], fill=GOLD + (255,))
+    return img
+
+
 def flag(name, w, h):
     big = {"elielistan": elielistan, "rubenie": rubenie, "australouis": australouis,
-           "ananthanie": ananthanie}[name](w * 8, h * 8)
+           "ananthanie": ananthanie, "fetichistan": fetichistan}[name](w * 8, h * 8)
     return big.resize((w, h), Image.LANCZOS)
 
 

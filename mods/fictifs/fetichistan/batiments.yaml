@@ -1,0 +1,221 @@
+# =====================================================================
+# FÉTICHISTAN — bâtiments et défenses (lot 1)
+# Ajoutés à la base alliée. La richesse d'Hortielle (banque, paradis
+# fiscal), ses services secrets (FIRO) et ses universités (académie).
+# Défenses : antiaérien lourd, batterie côtière, et le Coup de Pied.
+# =====================================================================
+
+# Paradis fiscal : tant que le Fétichistan est en jeu, ses raffineries et
+# celles de ses alliés rapportent 10 % de plus (Traits/Fetichistan.cs).
+PROC:
+	GrantConditionAvecAllieFaction@PARADIS:
+		Factions: fetichistan
+		Condition: paradis-fiscal
+	ResourceValueMultiplier@PARADIS:
+		Modifier: 110
+		RequiresCondition: paradis-fiscal
+
+# Pirate informatique (Phalange) : tout véhicule peut changer de camp pour
+# un temps (ChangeOwnerWarhead + TemporaryOwnerManager).
+^Vehicle:
+	TemporaryOwnerManager:
+
+# Banque d'Hortielle : 2 % de votre argent toutes les minutes (250 $ au plus).
+BANQUE.HORTIELLE:
+	Inherits: ^Building
+	Inherits@IDISABLE: ^DisableOnLowPower
+	Inherits@shape: ^2x2Shape
+	RenderSprites:
+		Image: banque.hortielle
+	Selectable:
+		Bounds: 2048, 2048
+	Buildable:
+		Queue: Building
+		BuildPaletteOrder: 110
+		BuildLimit: 1
+		Prerequisites: proc, ~structures.fetichistan, ~techlevel.low
+		Description: Banque d'Hortielle. 1 exemplaire maximum.\nSecret bancaire : verse 2 % de votre argent\ntoutes les minutes (250 $ au plus).
+	Valued:
+		Cost: 2000
+	Tooltip:
+		Name: Banque d'Hortielle
+	Building:
+		Footprint: xx xx ==
+		Dimensions: 2,3
+		LocalCenterOffset: 0,-512,0
+	WithBuildingBib:
+	Health:
+		HP: 80000
+	Armor:
+		Type: Concrete
+	RevealsShroud:
+		MinRange: 4c0
+		Range: 5c0
+		RevealGeneratedShroud: False
+	RevealsShroud@GAPGEN:
+		Range: 4c0
+	Power:
+		Amount: -50
+	InteretsBancaires:
+		Interval: 1500
+		Percent: 2
+		Maximum: 250
+		PauseOnCondition: disabled
+	ProvidesPrerequisite@buildingname:
+
+# Siège du FIRO : les services secrets. Débloque l'agent, la Phalange et la
+# Chaussette ; voit loin.
+SIEGE.FIRO:
+	Inherits: ^Building
+	Inherits@IDISABLE: ^DisableOnLowPower
+	Inherits@shape: ^2x2Shape
+	RenderSprites:
+		Image: siege.firo
+	Selectable:
+		Bounds: 2048, 2048
+	Buildable:
+		Queue: Building
+		BuildPaletteOrder: 140
+		BuildLimit: 1
+		Prerequisites: dome, ~structures.fetichistan, ~techlevel.medium
+		Description: Siège du FIRO (Fetich International Relationship\nOrganization). 1 exemplaire maximum. Voit à 12 cases.\nDébloque l'agent du FIRO, la Phalange et la Chaussette.
+	Valued:
+		Cost: 1500
+	Tooltip:
+		Name: Siège du FIRO
+	Building:
+		Footprint: xx xx ==
+		Dimensions: 2,3
+		LocalCenterOffset: 0,-512,0
+	WithBuildingBib:
+	Health:
+		HP: 70000
+	Armor:
+		Type: Wood
+	RevealsShroud:
+		MinRange: 5c0
+		Range: 12c0
+		RevealGeneratedShroud: False
+	RevealsShroud@GAPGEN:
+		Range: 5c0
+	DetectCloaked:
+		Range: 8c0
+	Power:
+		Amount: -100
+	ProvidesPrerequisite@buildingname:
+
+# Académie : les meilleures universités du monde. Débloque l'Orteil-7 et la Sandale.
+ACADEMIE:
+	Inherits: ^Building
+	Inherits@IDISABLE: ^DisableOnLowPower
+	Inherits@shape: ^2x2Shape
+	RenderSprites:
+		Image: academie
+	Selectable:
+		Bounds: 2048, 2048
+	Buildable:
+		Queue: Building
+		BuildPaletteOrder: 150
+		BuildLimit: 1
+		Prerequisites: weap, dome, ~structures.fetichistan, ~techlevel.medium
+		Description: Académie d'Hortielle. 1 exemplaire maximum.\nDébloque l'Orteil-7 et la Sandale.
+	Valued:
+		Cost: 2000
+	Tooltip:
+		Name: Académie
+	Building:
+		Footprint: xx xx ==
+		Dimensions: 2,3
+		LocalCenterOffset: 0,-512,0
+	WithBuildingBib:
+	Health:
+		HP: 70000
+	Armor:
+		Type: Wood
+	RevealsShroud:
+		MinRange: 4c0
+		Range: 6c0
+		RevealGeneratedShroud: False
+	RevealsShroud@GAPGEN:
+		Range: 4c0
+	Power:
+		Amount: -150
+	ProvidesPrerequisite@buildingname:
+
+# ---------------------------------------------------------------------
+# Défenses
+# ---------------------------------------------------------------------
+# Durillon : batterie antiaérienne lourde, salves de missiles à longue portée.
+DURILLON:
+	Inherits: GUN
+	RenderSprites:
+		Image: durillon
+	Buildable:
+		BuildPaletteOrder: 30
+		Prerequisites: tent, ~structures.fetichistan, ~techlevel.low
+		Description: Batterie antiaérienne lourde : salves de 2 missiles\nguidés à 11 cases.\n  Fort contre : aviation\n  Faible contre : cibles au sol
+	Valued:
+		Cost: 1000
+	Tooltip:
+		Name: Durillon
+	Health:
+		HP: 45000
+	Armament:
+		Weapon: DurillonSAM
+		LocalOffset: 0,0,400
+		MuzzleSequence:
+	-WithMuzzleOverlay:
+	-DetectCloaked:
+	AutoTargetPriority@DEFAULT:
+		ValidTargets: AirborneActor
+	AutoTargetPriority@ATTACKANYTHING:
+		ValidTargets: AirborneActor
+
+# Batterie Hallux : canon côtier en forme de gros orteil, longue portée,
+# contre les navires et les blindés.
+HALLUX:
+	Inherits: GUN
+	RenderSprites:
+		Image: hallux
+	Buildable:
+		BuildPaletteOrder: 40
+		Prerequisites: dome, ~structures.fetichistan, ~techlevel.medium
+		Description: Batterie Hallux : canon lourd dans un gros orteil (10 cases).\n  Fort contre : navires, blindés\n  Faible contre : infanterie, aviation\n  Requiert : radar
+	Valued:
+		Cost: 1200
+	Tooltip:
+		Name: Batterie Hallux
+	Health:
+		HP: 55000
+	Armament:
+		Weapon: HalluxCanon
+		LocalOffset: 480,0,240
+	AutoTargetPriority@DEFAULT:
+		ValidTargets: Vehicle, Ship, Defense
+	AutoTargetPriority@ATTACKANYTHING:
+		ValidTargets: Vehicle, Ship, Structure, Defense
+
+# Coup de Pied : une jambe mécanique qui écrase tout ce qui approche.
+COUP.DE.PIED:
+	Inherits: GUN
+	RenderSprites:
+		Image: coup.de.pied
+	Buildable:
+		BuildPaletteOrder: 20
+		Prerequisites: tent, ~structures.fetichistan, ~techlevel.low
+		Description: Le Coup de Pied : un pied géant mécanique qui écrase\ntout ce qui s'approche à moins de 2,5 cases (zone).\n  Fort contre : infanterie, véhicules au contact\n  Faible contre : tout à distance, aviation
+	Valued:
+		Cost: 700
+	Tooltip:
+		Name: Coup de Pied
+	Health:
+		HP: 50000
+	Armament:
+		Weapon: CoupDePied
+		LocalOffset: 700,0,0
+		MuzzleSequence:
+	-WithMuzzleOverlay:
+	AutoTargetPriority@DEFAULT:
+		ValidTargets: Infantry, Vehicle
+	AutoTargetPriority@ATTACKANYTHING:
+		ValidTargets: Infantry, Vehicle, Structure, Defense

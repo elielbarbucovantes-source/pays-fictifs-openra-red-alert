@@ -1,0 +1,239 @@
+# =====================================================================
+# FÉTICHISTAN — séquences (sprites générés par tools/sprites_hd.py,
+# modèles tools/modeles/fetichistan.py)
+# =====================================================================
+
+panard:
+	idle:
+		Filename: fictifs|bits/panard.png
+		Facings: 32
+	turret:
+		Filename: fictifs|bits/panard.png
+		Start: 32
+		Facings: 32
+	muzzle:
+		Filename: minigun.shp
+		Length: 6
+	icon:
+		Filename: fictifs|bits/panardicon.png
+
+grand.panard:
+	idle:
+		Filename: fictifs|bits/grand.panard.png
+		Facings: 32
+	turret:
+		Filename: fictifs|bits/grand.panard.png
+		Start: 32
+		Facings: 32
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	icon:
+		Filename: fictifs|bits/grand.panardicon.png
+
+tong:
+	idle:
+		Filename: fictifs|bits/tong.png
+		Facings: 32
+	muzzle:
+		Filename: minigun.shp
+		Length: 6
+	icon:
+		Filename: fictifs|bits/tongicon.png
+
+escarpin:
+	idle:
+		Filename: fictifs|bits/escarpin.png
+		Facings: 32
+	turret:
+		Filename: fictifs|bits/escarpin.png
+		Start: 32
+		Facings: 32
+	icon:
+		Filename: fictifs|bits/escarpinicon.png
+
+orteil7:
+	idle:
+		Filename: fictifs|bits/orteil7.png
+		Facings: 32
+	empty-idle:
+		Filename: fictifs|bits/orteil7.png
+		Facings: 32
+	icon:
+		Filename: fictifs|bits/orteil7icon.png
+
+sandale:
+	idle:
+		Filename: fictifs|bits/sandale.png
+		Facings: 32
+	turret:
+		Filename: fictifs|bits/sandale.png
+		Start: 32
+		Facings: 32
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 2
+	icon:
+		Filename: fictifs|bits/sandaleicon.png
+
+chaussette:
+	idle:
+		Filename: fictifs|bits/chaussette.png
+		Facings: 32
+	icon:
+		Filename: fictifs|bits/chaussetteicon.png
+
+banque.hortielle:
+	Defaults:
+		Filename: fictifs|bits/banque.hortielle.png
+	idle:
+		Length: 8
+		Tick: 160
+	damaged-idle:
+		Start: 8
+		Length: 8
+		Tick: 160
+	make:
+		Start: 16
+		Length: 12
+		Tick: 60
+	dead:
+		Start: 8
+		Tick: 800
+	bib:
+		Filename: bib3.tem
+		TilesetFilenames:
+			SNOW: bib3.sno
+			DESERT: bib3.des
+		Length: *
+	icon:
+		Filename: fictifs|bits/banque.hortielleicon.png
+
+siege.firo:
+	Defaults:
+		Filename: fictifs|bits/siege.firo.png
+	idle:
+		Length: 8
+		Tick: 160
+	damaged-idle:
+		Start: 8
+		Length: 8
+		Tick: 160
+	make:
+		Start: 16
+		Length: 12
+		Tick: 60
+	dead:
+		Start: 8
+		Tick: 800
+	bib:
+		Filename: bib3.tem
+		TilesetFilenames:
+			SNOW: bib3.sno
+			DESERT: bib3.des
+		Length: *
+	icon:
+		Filename: fictifs|bits/siege.firoicon.png
+
+academie:
+	Defaults:
+		Filename: fictifs|bits/academie.png
+	idle:
+		Length: 8
+		Tick: 160
+	damaged-idle:
+		Start: 8
+		Length: 8
+		Tick: 160
+	make:
+		Start: 16
+		Length: 12
+		Tick: 60
+	dead:
+		Start: 8
+		Tick: 800
+	bib:
+		Filename: bib3.tem
+		TilesetFilenames:
+			SNOW: bib3.sno
+			DESERT: bib3.des
+		Length: *
+	icon:
+		Filename: fictifs|bits/academieicon.png
+
+# Défenses : turret, recoil, damaged-turret, damaged-recoil (32 chacune), make (12)
+
+durillon:
+	Inherits: gun
+	turret:
+		Filename: fictifs|bits/durillon.png
+		Facings: 32
+	recoil:
+		Filename: fictifs|bits/durillon.png
+		Start: 32
+		Facings: 32
+	damaged-turret:
+		Filename: fictifs|bits/durillon.png
+		Start: 64
+		Facings: 32
+	damaged-recoil:
+		Filename: fictifs|bits/durillon.png
+		Start: 96
+		Facings: 32
+	make:
+		Filename: fictifs|bits/durillon.png
+		Start: 128
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: fictifs|bits/durillonicon.png
+
+hallux:
+	Inherits: gun
+	turret:
+		Filename: fictifs|bits/hallux.png
+		Facings: 32
+	recoil:
+		Filename: fictifs|bits/hallux.png
+		Start: 32
+		Facings: 32
+	damaged-turret:
+		Filename: fictifs|bits/hallux.png
+		Start: 64
+		Facings: 32
+	damaged-recoil:
+		Filename: fictifs|bits/hallux.png
+		Start: 96
+		Facings: 32
+	make:
+		Filename: fictifs|bits/hallux.png
+		Start: 128
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: fictifs|bits/halluxicon.png
+
+coup.de.pied:
+	Inherits: gun
+	turret:
+		Filename: fictifs|bits/coup.de.pied.png
+		Facings: 32
+	recoil:
+		Filename: fictifs|bits/coup.de.pied.png
+		Start: 32
+		Facings: 32
+	damaged-turret:
+		Filename: fictifs|bits/coup.de.pied.png
+		Start: 64
+		Facings: 32
+	damaged-recoil:
+		Filename: fictifs|bits/coup.de.pied.png
+		Start: 96
+		Facings: 32
+	make:
+		Filename: fictifs|bits/coup.de.pied.png
+		Start: 128
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: fictifs|bits/coup.de.piedicon.png

@@ -19,6 +19,7 @@ from modeles import ananthanie as N  # noqa: E402
 from modeles import ferroviaire as F  # noqa: E402
 from modeles import convois as V  # noqa: E402
 from modeles import amphibie as M  # noqa: E402
+from modeles import fetichistan as P  # noqa: E402
 
 AIR = dict(shadow=False)
 MER = dict(shadow=False, waterline=0.0)
@@ -97,6 +98,14 @@ UNITES = {
     "rathambar": (N.rathambar, None, 64, 32, MER, dict(zoom=1.3, water=True, facing=215, dz=2)),
     "vidrakarn": (N.vidrakarn_caisse, N.vidrakarn_tourelle, 64, 32, {}, dict(zoom=1.5, dz=3)),
     "ananta": (N.ananta_caisse, N.ananta_tourelle, 48, 32, {}, dict(zoom=1.9, dz=3)),
+    # Fétichistan (2026-12-16) : des pieds partout
+    "panard": (P.panard_caisse, P.panard_tourelle, 36, 32, {}, dict(zoom=2.6, dz=3)),
+    "grand.panard": (P.grand_panard_caisse, P.grand_panard_tourelle, 48, 32, {}, dict(zoom=1.9, dz=3)),
+    "tong": (P.tong, None, 44, 32, {}, dict(zoom=2.1, dz=3)),
+    "escarpin": (P.escarpin_caisse, P.escarpin_tourelle, 40, 32, {}, dict(zoom=2.3, dz=3)),
+    "orteil7": (P.orteil7, None, 48, 32, {}, dict(zoom=1.9, dz=3)),
+    "sandale": (P.sandale_caisse, P.sandale_tourelle, 44, 32, {}, dict(zoom=2.1, dz=3)),
+    "chaussette": (P.chaussette, None, 40, 32, {}, dict(zoom=2.2, dz=4)),
     "ambaroth": (N.ambaroth, None, 96, 32, AIR, dict(zoom=0.85, air=True, facing=150, dz=-6)),
     "pont.aerien": (N.pont_aerien, None, 56, 32, AIR, dict(zoom=1.4, air=True, facing=150, dz=-6)),
     # logistique amphibie
@@ -131,6 +140,10 @@ MONTAGE = {
     "ambarkarn": (0.0, 19.0, 2.8),
     "vidrakarn": (0.0, -1.5, 5.0),
     "ananta": (0.0, -1.0, 5.2),
+    "panard": (0.0, -2.0, 5.8),
+    "grand.panard": (0.0, -4.0, 7.2),
+    "escarpin": (0.0, -1.0, 7.0),
+    "sandale": (0.0, -3.0, 7.0),
 }
 # Voitures de train à l'échelle des unités (2026-10-06, modeles/convois.py) : une voiture de N cases
 # fait N × 24 − 2 px de long ; largeur et hauteur × 1,5, tourelles × 1,2 en longueur.
@@ -355,6 +368,19 @@ def _bat_jobs():
             fr.append((N.socle_ambar, dict(degats=dmg, facing=k * 360 / 32, pose=N.ambar_tourelle()), {}))
     fr += [(N.socle_ambar, dict(t=(k + 1) / MAKE, pose=N.ambar_tourelle(), facing=200), {}) for k in range(MAKE)]
     j["batterie.ambar"] = dict(cel=(2, 1), marge=(4, 12), eau=False, frames=fr)
+    # Fétichistan
+    simple("banque.hortielle", P.banque, (2, 3), (0, 20), 8, feux=[(-8, 8, 14, 1.8), (10, 20, 16, 1.6)])
+    simple("siege.firo", P.siege_firo, (2, 3), (0, 34), 8, feux=[(-6, 6, 20, 2.0)])
+    simple("academie", P.academie, (2, 3), (0, 22), 8, feux=[(-10, 6, 10, 1.8)])
+    for nom, tour, marge in (("durillon", P.durillon_tourelle, (8, 14)), ("hallux", P.hallux_tourelle, (10, 14)),
+                             ("coup.de.pied", P.coup_de_pied_tourelle, (12, 18))):
+        fr = []
+        for dmg in (False, True):
+            for recul in (0.0, 1.6):
+                for k in range(32):
+                    fr.append((P.socle, dict(degats=dmg, facing=k * 360 / 32, pose=tour(recul)), {}))
+        fr += [(P.socle, dict(t=(k + 1) / MAKE, pose=tour(0.0), facing=200), {}) for k in range(MAKE)]
+        j[nom] = dict(cel=(1, 1), marge=marge, eau=False, frames=fr)
     # réseau ferroviaire
     simple("gare", F.gare, (4, 3), (0, 18), 1, feux=[(-20, 24, 16, 2.0)])
     simple("chantier.ferroviaire", F.chantier_ferroviaire, (4, 3), (0, 18), 1, feux=[(-16, 14, 20, 2.2)])

@@ -25,8 +25,13 @@
 		InternalName: ananthanie
 		Side: Soviet
 		Description: Ananthanie : « Je contrôle le champ de bataille. »\nSuperpuissance technologique : blindés modernes, drones\nexplosifs, missiles, aviation. Quantité et qualité.\nPréparer, puis gagner la bataille en 7 minutes.
+	Faction@fetichistan:
+		Name: Fétichistan
+		InternalName: fetichistan
+		Side: Allies
+		Description: Fétichistan : « Liberté, égalité, pied »\nVille-État richissime, paradis fiscal, services secrets.\nPeu d'unités, chères, rapides et précises : du soutien.\nDes pieds partout : Panard, Tong, Escarpin, Sandale.
 	Faction@random:
-		RandomFactionMembers: RandomAllies, RandomSoviet, elielistan, rubenie, australouis, ananthanie
+		RandomFactionMembers: RandomAllies, RandomSoviet, elielistan, rubenie, australouis, ananthanie, fetichistan
 
 World:
 	# Pathfinder qui abandonne tout de suite une cible inatteignable (autre île) : évite les ralentissements.
@@ -42,7 +47,7 @@ World:
 	-ValidateOrder:
 	ValidateOrderFictifs:
 	StartingUnits@mcvonly:
-		Factions: allies, england, france, germany, soviet, russia, ukraine, elielistan, rubenie, australouis, ananthanie
+		Factions: allies, england, france, germany, soviet, russia, ukraine, elielistan, rubenie, australouis, ananthanie, fetichistan
 	StartingUnits@lightelielistan:
 		Class: light
 		ClassName: options-starting-units.light-support
@@ -89,6 +94,22 @@ World:
 		Factions: ananthanie
 		BaseActor: mcv
 		SupportActors: thal,thal,thal,thal,khesh.thal,khesh.thal,vidra,vidra,lunkra,ratha,ambarkesh
+		InnerSupportRadius: 3
+		OuterSupportRadius: 5
+	StartingUnits@lightfetichistan:
+		Class: light
+		ClassName: options-starting-units.light-support
+		Factions: fetichistan
+		BaseActor: mcv
+		SupportActors: talonnier,talonnier,talonnier,voute,voute,panard
+		InnerSupportRadius: 3
+		OuterSupportRadius: 5
+	StartingUnits@heavyfetichistan:
+		Class: heavy
+		ClassName: options-starting-units.heavy-support
+		Factions: fetichistan
+		BaseActor: mcv
+		SupportActors: talonnier,talonnier,talonnier,voute,voute,panard,panard,tong,grand.panard
 		InnerSupportRadius: 3
 		OuterSupportRadius: 5
 	# Australouis : unités alliées, Cheaper à la place du char léger.
@@ -231,10 +252,10 @@ PDOX:
 # (Elielistan) et par l'infanterie rubénienne.
 E1:
 	Buildable:
-		Prerequisites: ~barracks, ~techlevel.infonly, ~!infantry.elielistan, ~!infantry.rubenie, ~!infantry.ananthanie
+		Prerequisites: ~barracks, ~techlevel.infonly, ~!infantry.elielistan, ~!infantry.rubenie, ~!infantry.ananthanie, ~!infantry.fetichistan
 E3:
 	Buildable:
-		Prerequisites: ~barracks, ~techlevel.infonly, ~!infantry.elielistan, ~!infantry.rubenie, ~!infantry.ananthanie
+		Prerequisites: ~barracks, ~techlevel.infonly, ~!infantry.elielistan, ~!infantry.rubenie, ~!infantry.ananthanie, ~!infantry.fetichistan
 
 # Unités et défenses soviétiques génériques remplacées par celles de la Rubénie
 # et de l'Ananthanie.
@@ -383,7 +404,7 @@ TENT:
 		Prerequisite: ftur
 SPY:
 	Buildable:
-		Prerequisites: ~!infantry.england, dome, ~tent, ~techlevel.medium, ~!infantry.australouis
+		Prerequisites: ~!infantry.england, dome, ~tent, ~techlevel.medium, ~!infantry.australouis, ~!infantry.fetichistan
 E7:
 	Buildable:
 		Prerequisites: ~tent, atek, ~techlevel.high, ~!infantry.australouis
@@ -467,3 +488,35 @@ PONT.EW:
 	Inherits: ^PontPermanent
 	WithSpriteBody:
 		Sequence: ew
+
+# ---------------------------------------------------------------------
+# Le Fétichistan construit la base alliée (caserne, héliport, chantier
+# naval), mais sa caserne et son usine produisent ses propres unités ;
+# son agent du FIRO remplace l'espion (voir fetichistan/).
+# ---------------------------------------------------------------------
+FACT:
+	ProvidesPrerequisite@allies:
+		Factions: allies, england, france, germany, elielistan, australouis, fetichistan
+	ProvidesPrerequisite@fetichistan:
+		Factions: fetichistan
+		Prerequisite: structures.fetichistan
+
+TENT:
+	ProvidesPrerequisite@allies:
+		Factions: allies, england, france, germany, elielistan, australouis, fetichistan
+	ProvidesPrerequisite@fetichistan:
+		Factions: fetichistan
+		Prerequisite: infantry.fetichistan
+
+HPAD:
+	ProvidesPrerequisite@allies:
+		Factions: allies, england, france, germany, elielistan, australouis, fetichistan
+
+SYRD:
+	ProvidesPrerequisite@allies:
+		Factions: allies, england, france, germany, elielistan, australouis, fetichistan
+
+WEAP:
+	ProvidesPrerequisite@fetichistan:
+		Factions: fetichistan
+		Prerequisite: vehicles.fetichistan

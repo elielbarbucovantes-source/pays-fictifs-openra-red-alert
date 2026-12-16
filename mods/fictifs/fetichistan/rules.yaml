@@ -1,0 +1,363 @@
+# =====================================================================
+# FÉTICHISTAN — unités terrestres (lot 1)
+# « Liberté, égalité, pied. »
+#
+# Ville-État insulaire richissime, paradis fiscal, services secrets
+# partout. Faction de soutien : peu d'unités, chères, rapides et précises,
+# à protéger. Tout ce qui peut être un pied est un pied.
+# Le Fétichistan construit la base alliée ; sa caserne et son usine
+# produisent ses propres unités (voir common/rules.yaml).
+#
+# Bâtiments et défenses : batiments.yaml. Armes : weapons.yaml.
+# Conception : Matthieu (dossier de faction du 2026-12-16).
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# INFANTERIE (caserne alliée)
+# ---------------------------------------------------------------------
+# Talonnier : fantassin d'élite, bien équipé, plus cher et plus précis.
+TALONNIER:
+	Inherits: E1
+	RenderSprites:
+		Image: e1
+	Buildable:
+		BuildPaletteOrder: 10
+		Prerequisites: ~infantry.fetichistan, ~techlevel.infonly
+		Description: Fantassin podolais. Fusil de précision moderne :\nplus de portée et de dégâts qu'un fusilier.\n  Fort contre : infanterie\n  Faible contre : véhicules, aviation
+	Selectable:
+		Class: talonnier
+	Valued:
+		Cost: 160
+	Tooltip:
+		Name: Talonnier
+	Health:
+		HP: 5500
+	Mobile:
+		Speed: 60
+	Armament@PRIMARY:
+		Weapon: TalonnierFusil
+
+# Voûte : missiles antichars et antiaériens.
+VOUTE:
+	Inherits: E3
+	RenderSprites:
+		Image: e3
+	Buildable:
+		BuildPaletteOrder: 20
+		Prerequisites: ~infantry.fetichistan, ~techlevel.infonly
+		Description: Fantassin lance-missiles : un missile antichar\net un missile antiaérien, guidés.\n  Fort contre : véhicules, aviation\n  Faible contre : infanterie
+	Selectable:
+		Class: voute
+	Valued:
+		Cost: 400
+	Tooltip:
+		Name: Voûte
+	Health:
+		HP: 5000
+	Mobile:
+		Speed: 56
+	Armament@PRIMARY:
+		Weapon: VouteAA
+	Armament@SECONDARY:
+		Weapon: VouteAT
+	Armament@GARRISONED:
+		Weapon: VouteAT
+
+# Cheville : tireur d'élite, invisible à l'arrêt. Une balle, un fantassin.
+CHEVILLE:
+	Inherits: E1
+	RenderSprites:
+		Image: spy
+	Buildable:
+		BuildPaletteOrder: 30
+		Prerequisites: ~infantry.fetichistan, dome, ~techlevel.low
+		Description: Tireur d'élite, invisible à l'arrêt.\nAbat un fantassin d'une balle, à 9 cases.\n  Fort contre : infanterie\n  Faible contre : véhicules, aviation\n  Requiert : radar
+	Selectable:
+		Class: cheville
+	Valued:
+		Cost: 800
+	Tooltip:
+		Name: Cheville
+	Health:
+		HP: 3500
+	Mobile:
+		Speed: 60
+	RevealsShroud:
+		Range: 9c0
+	Armament@PRIMARY:
+		Weapon: ChevillePrecision
+	-Armament@GARRISONED:
+	WithInfantryBody@PARACHUTE:
+		StandSequences: stand
+	AutoTarget:
+		ScanRadius: 9
+	Cloak:
+		InitialDelay: 75
+		CloakDelay: 75
+		CloakSound: appear1.aud
+		UncloakSound: appear1.aud
+		IsPlayerPalette: true
+		UncloakOn: Attack, Move, Load, Unload, Dock, Damage
+
+# Agent du FIRO : espion (déguisement, infiltration : vol d'argent, coupure
+# de courant, carte révélée…), plus rapide et qui voit plus loin.
+AGENT.FIRO:
+	Inherits: SPY
+	RenderSprites:
+		Image: spy
+	Buildable:
+		BuildPaletteOrder: 40
+		Prerequisites: ~infantry.fetichistan, siege.firo, ~techlevel.medium
+		Description: Agent de la Fetich International Relationship Organization.\nSe déguise en soldat ennemi et infiltre les bâtiments :\nvol d'argent, coupure de courant, carte révélée, etc.\nPerd son déguisement en tirant. Repère les espions.\n  Requiert : siège du FIRO
+	Valued:
+		Cost: 600
+	DisguiseTooltip:
+		Name: Agent du FIRO
+	Mobile:
+		Speed: 70
+	RevealsShroud:
+		Range: 7c0
+	Health:
+		HP: 4000
+
+# Phalange : pirate informatique. Prend le contrôle d'un véhicule ennemi
+# pendant 20 s.
+PHALANGE:
+	Inherits: THF
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	RenderSprites:
+		Image: thf
+	Buildable:
+		BuildPaletteOrder: 50
+		Prerequisites: ~infantry.fetichistan, siege.firo, ~techlevel.medium
+		Description: Pirate informatique : prend le contrôle d'un véhicule\nennemi pendant 20 s (5 cases, recharge 15 s).\n  Fort contre : véhicules\n  Faible contre : infanterie, aviation\n  Requiert : siège du FIRO
+	Selectable:
+		Class: phalange
+	Valued:
+		Cost: 900
+	Tooltip:
+		Name: Phalange
+	Health:
+		HP: 4000
+	Mobile:
+		Speed: 60
+	-CaptureManager:
+	-Captures:
+	-Infiltrates:
+	Armament:
+		Weapon: PhalangePiratage
+	AttackFrontal:
+		FacingTolerance: 0
+	AutoTarget:
+		ScanRadius: 5
+
+# ---------------------------------------------------------------------
+# VÉHICULES (usine alliée) — des pieds
+# ---------------------------------------------------------------------
+# Panard : buggy de reconnaissance très rapide.
+PANARD:
+	Inherits: JEEP
+	RenderSprites:
+		Image: panard
+	Buildable:
+		BuildPaletteOrder: 10
+		Prerequisites: ~vehicles.fetichistan, ~techlevel.low
+		Description: Buggy de reconnaissance en forme de pied, très rapide.\nMitrailleuse sur la cheville. Emporte 1 fantassin.\n  Fort contre : infanterie\n  Faible contre : blindés, aviation
+	Selectable:
+		Class: panard
+	Valued:
+		Cost: 650
+	Tooltip:
+		Name: Panard
+	Health:
+		HP: 16000
+	Mobile:
+		Speed: 190
+	RevealsShroud:
+		Range: 8c0
+	Turreted:
+		Offset: -85,0,248
+	Armament:
+		Weapon: PanardMG
+		LocalOffset: 180,0,80
+
+# Tong : transport de troupes rapide (5 fantassins).
+TONG:
+	Inherits: APC
+	RenderSprites:
+		Image: tong
+	Buildable:
+		BuildPaletteOrder: 20
+		Prerequisites: ~vehicles.fetichistan, ~techlevel.low
+		Description: Transport de troupes : un pied en tong géante.\nRapide, transporte 5 fantassins, mitrailleuse.\n  Fort contre : infanterie\n  Faible contre : blindés, aviation
+	Selectable:
+		Class: tong
+	Valued:
+		Cost: 900
+	Tooltip:
+		Name: Tong
+	Health:
+		HP: 30000
+	Mobile:
+		Speed: 150
+
+# Escarpin : défense antiaérienne mobile, missiles sur le talon.
+ESCARPIN:
+	Inherits: ^Vehicle
+	Inherits@GAINSEXPERIENCE: ^GainsExperience
+	Inherits@AUTOTARGET: ^AutoTargetAir
+	RenderSprites:
+		Image: escarpin
+	Buildable:
+		Queue: Vehicle
+		BuildPaletteOrder: 30
+		Prerequisites: ~vehicles.fetichistan, ~techlevel.low
+		Description: Défense antiaérienne mobile : un escarpin à talon aiguille,\nmissiles sol-air guidés à longue portée (9 cases).\n  Fort contre : aviation\n  Faible contre : tout au sol
+	Selectable:
+		Class: escarpin
+		DecorationBounds: 1194, 1194
+	Valued:
+		Cost: 900
+	Tooltip:
+		Name: Escarpin
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	Health:
+		HP: 20000
+	Armor:
+		Type: Light
+	Mobile:
+		TurnSpeed: 40
+		Speed: 140
+	RevealsShroud:
+		MinRange: 4c0
+		Range: 7c0
+		RevealGeneratedShroud: False
+	RevealsShroud@GAPGEN:
+		Range: 4c0
+	Turreted:
+		TurnSpeed: 40
+		Offset: -43,0,298
+	Armament:
+		Weapon: EscarpinSAM
+		LocalOffset: 256,0,128
+	AttackTurreted:
+	WithSpriteTurret:
+
+# Grand Panard : char de combat principal, canon de précision.
+GRAND.PANARD:
+	Inherits: 2TNK
+	RenderSprites:
+		Image: grand.panard
+	Buildable:
+		BuildPaletteOrder: 40
+		Prerequisites: ~vehicles.fetichistan, dome, ~techlevel.medium
+		Description: Char de combat : un énorme pied blindé sur chenilles,\ncanon de 120 mm de précision (6,5 cases) sur le mollet.\n  Fort contre : blindés\n  Faible contre : infanterie, aviation\n  Requiert : radar
+	Selectable:
+		Class: grand.panard
+	Valued:
+		Cost: 1300
+	Tooltip:
+		Name: Grand Panard
+	Health:
+		HP: 48000
+	Mobile:
+		Speed: 110
+	Turreted:
+		Offset: -171,0,307
+	Armament:
+		Weapon: GrandPanard120
+		LocalOffset: 570,0,77
+	-SpawnActorOnDeath:
+
+# Orteil-7 : lanceur de missiles balistiques (le missile est un orteil géant).
+ORTEIL7:
+	Inherits: V2RL
+	RenderSprites:
+		Image: orteil7
+	Buildable:
+		BuildPaletteOrder: 60
+		Prerequisites: ~vehicles.fetichistan, academie, ~techlevel.medium
+		Description: Lanceur de missiles balistiques. Portée extrême (18 cases),\nénormes dégâts de zone. Cadence très lente.\nIl lui faut des yeux : Panard, Cheville, Agent du FIRO.\n  Fort contre : bâtiments, défenses, concentrations\n  Faible contre : tout au contact, aviation\n  Requiert : académie
+	Selectable:
+		Class: orteil7
+	Valued:
+		Cost: 1800
+	Tooltip:
+		Name: Orteil-7
+	Health:
+		HP: 16000
+	Mobile:
+		Speed: 90
+	Armament:
+		Weapon: OrteilBalistique
+		LocalOffset: 300,0,400
+	AutoTarget:
+		ScanRadius: 18
+
+# Sandale : missile de précision à très longue portée, détruit n'importe
+# quelle unité d'un seul coup (une cible à la fois). Une seule Sandale.
+SANDALE:
+	Inherits: 2TNK
+	RenderSprites:
+		Image: sandale
+	Buildable:
+		BuildPaletteOrder: 70
+		BuildLimit: 1
+		Prerequisites: ~vehicles.fetichistan, academie, ~techlevel.high
+		Description: Lanceur de missile de précision, 1 au maximum.\nDétruit n'importe quelle unité d'un seul missile\n(sol, mer ou air ; pas les bâtiments), à 16 cases.\nUne cible à la fois, rechargement de 30 s.\n  Fort contre : toutes les unités\n  Faible contre : tout au contact\n  Requiert : académie
+	Selectable:
+		Class: sandale
+	Valued:
+		Cost: 2500
+	Tooltip:
+		Name: Sandale
+	Health:
+		HP: 20000
+	Armor:
+		Type: Light
+	Mobile:
+		Speed: 100
+	Turreted:
+		Offset: -128,0,298
+		TurnSpeed: 24
+	Armament:
+		Weapon: SandaleMissile
+		LocalOffset: 400,0,200
+	-SpawnActorOnDeath:
+	AutoTarget:
+		ScanRadius: 16
+	AutoTargetPriority@DEFAULT:
+		ValidTargets: Infantry, Vehicle, Ship, Underwater, AirborneActor
+	AutoTargetPriority@ATTACKANYTHING:
+		ValidTargets: Infantry, Vehicle, Ship, Underwater, AirborneActor
+
+# Chaussette : brouilleur furtif. Invisible, recouvre de brouillard la zone
+# autour d'elle (6 cases) : l'ennemi n'y voit plus rien.
+CHAUSSETTE:
+	Inherits: MGG
+	RenderSprites:
+		Image: chaussette
+	Buildable:
+		BuildPaletteOrder: 50
+		Prerequisites: ~vehicles.fetichistan, siege.firo, ~techlevel.medium
+		Description: Brouilleur furtif : une chaussette rayée, invisible.\nRecouvre de brouillard la zone autour d'elle (6 cases) :\nl'ennemi n'y voit plus vos unités.\n  Sans arme\n  Requiert : siège du FIRO
+	Selectable:
+		Class: chaussette
+	Valued:
+		Cost: 1100
+	Tooltip:
+		Name: Chaussette
+	Health:
+		HP: 18000
+	Mobile:
+		Speed: 110
+	-WithIdleOverlay@SPINNER:
+	-SpawnActorOnDeath:
+	Cloak:
+		InitialDelay: 50
+		CloakDelay: 75
+		CloakSound: appear1.aud
+		UncloakSound: appear1.aud
+		IsPlayerPalette: true
+		UncloakOn: Unload, Dock, Damage

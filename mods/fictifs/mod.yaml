@@ -97,6 +97,9 @@ Rules:
 	fictifs|ananthanie/pouvoirs.yaml
 	fictifs|ananthanie/trains.yaml
 	fictifs|ananthanie/ia.yaml
+	fictifs|fetichistan/rules.yaml
+	fictifs|fetichistan/batiments.yaml
+	fictifs|fetichistan/ia.yaml
 	# Trains de transport par pays (après tous les pays : retire des traits aux navires).
 	fictifs|common/trains-transport.yaml
 	fictifs|rubenie/trains-transport.yaml
@@ -131,6 +134,7 @@ Sequences:
 	fictifs|rubenie/sequences.yaml
 	fictifs|australouis/sequences.yaml
 	fictifs|ananthanie/sequences.yaml
+	fictifs|fetichistan/sequences.yaml
 	fictifs|common/sequences-trains-transport.yaml
 	fictifs|common/sequences-amphibie.yaml
 	fictifs|common/sequences-ponts-cpc.yaml
@@ -228,6 +232,7 @@ Weapons:
 	fictifs|rubenie/weapons.yaml
 	fictifs|australouis/weapons.yaml
 	fictifs|ananthanie/weapons.yaml
+	fictifs|fetichistan/weapons.yaml
 	fictifs|common/weapons-porte-avions.yaml
 
 Voices:

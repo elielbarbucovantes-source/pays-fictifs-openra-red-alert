@@ -1,0 +1,192 @@
+# =====================================================================
+# FÉTICHISTAN — armes (lot 1)
+# Principe : peu de coups, mais précis et à longue portée. Les armes du
+# Fétichistan sont « tarpain boostées et prisées ».
+# =====================================================================
+
+# Talonnier : fusil de précision moderne.
+TalonnierFusil:
+	Inherits: M1Carbine
+	Range: 5c768
+	Warhead@1Dam: SpreadDamage
+		Damage: 1800
+
+# Voûte : missiles guidés, antichar et antiaérien.
+VouteAT:
+	Inherits: Dragon
+	Range: 6c512
+	ReloadDelay: 50
+	Projectile: Missile
+		RangeLimit: 8c0
+	Warhead@1Dam: SpreadDamage
+		Damage: 6000
+
+VouteAA:
+	Inherits: RedEye
+	Range: 7c512
+	ReloadDelay: 50
+
+# Cheville : une balle, un fantassin.
+ChevillePrecision:
+	Inherits: SilencedPPK
+	Range: 9c0
+	ReloadDelay: 70
+	Report: silppk.aud
+	ValidTargets: Infantry
+	Warhead@1Dam: SpreadDamage
+		Damage: 15000
+		ValidTargets: Infantry
+
+# Phalange : piratage d'un véhicule ennemi, 20 s.
+PhalangePiratage:
+	ReloadDelay: 375
+	Range: 5c0
+	Report: bleep6.aud
+	ValidTargets: Vehicle
+	InvalidTargets: Structure, Husk
+	TargetActorCenter: true
+	Projectile: InstantHit
+	Warhead@1Owner: ChangeOwner
+		Duration: 500
+		Range: 0c512
+		ValidTargets: Vehicle
+		InvalidTargets: Husk
+	Warhead@2Eff: CreateEffect
+		Explosions: small_explosion
+		ValidTargets: Vehicle
+
+# ---------------------------------------------------------------------
+# Véhicules
+# ---------------------------------------------------------------------
+# Panard : mitrailleuse rapide.
+PanardMG:
+	Inherits: M60mg
+	Range: 5c512
+	ReloadDelay: 18
+
+# Grand Panard : canon de 120 mm de précision, longue portée.
+GrandPanard120:
+	Inherits: 105mm
+	Burst: 1
+	ReloadDelay: 55
+	Range: 6c512
+	Projectile: Bullet
+		Inaccuracy: 64
+	Warhead@1Dam: SpreadDamage
+		Damage: 7500
+
+# Escarpin : missiles sol-air à longue portée.
+EscarpinSAM:
+	Inherits: Nike
+	Range: 9c0
+	ReloadDelay: 30
+	Projectile: Missile
+		RangeLimit: 12c0
+	Warhead@1Dam: SpreadDamage
+		Damage: 4500
+
+# Orteil-7 : missile balistique, portée extrême, énorme zone.
+OrteilBalistique:
+	Inherits: SCUD
+	ReloadDelay: 400
+	Range: 18c0
+	MinRange: 4c0
+	Projectile: Bullet
+		Speed: 200
+		Inaccuracy: 256
+		LaunchAngle: 70
+	Warhead@1Dam: SpreadDamage
+		Spread: 512
+		Damage: 15000
+		Falloff: 100, 60, 30, 10, 0
+	Warhead@3Eff: CreateEffect
+		Explosions: large_explosion
+		ImpactSounds: kaboom15.aud
+
+# Sandale : missile de précision qui détruit n'importe quelle unité d'un coup.
+SandaleMissile:
+	ReloadDelay: 750
+	Range: 16c0
+	MinRange: 1c512
+	Report: missile1.aud
+	ValidTargets: Infantry, Vehicle, Ship, Underwater, AirborneActor
+	InvalidTargets: Structure, Husk
+	TargetActorCenter: true
+	Projectile: Missile
+		Image: MISSILE
+		Speed: 320
+		Arm: 2
+		Blockable: false
+		Inaccuracy: 0
+		HorizontalRateOfTurn: 60
+		VerticalRateOfTurn: 60
+		RangeLimit: 22c0
+		TrailImage: smokey
+		Shadow: true
+		AllowSnapping: true
+	# TargetDamage n'atteint l'acteur visé que si le projectile lui transmet
+	# l'acteur ; un Missile frappe une position : il faut un rayon, minuscule
+	# (moins d'un dixième de case) pour ne toucher que la cible.
+	Warhead@1Dam: TargetDamage
+		Spread: 96
+		Damage: 10000000
+		ValidTargets: Infantry, Vehicle, Ship, Underwater, AirborneActor
+		DamageTypes: ExplosionDeath
+	Warhead@3Eff: CreateEffect
+		Explosions: large_explosion
+		ImpactSounds: kaboom15.aud
+		ValidTargets: Ground, GroundActor, Air, AirborneActor
+	Warhead@4EffWater: CreateEffect
+		Explosions: large_splash
+		ImpactSounds: splash9.aud
+		ValidTargets: Water, Underwater
+		InvalidTargets: Ship, Structure, Bridge
+
+# ---------------------------------------------------------------------
+# Défenses
+# ---------------------------------------------------------------------
+# Durillon : salves de 2 missiles sol-air.
+DurillonSAM:
+	Inherits: Nike
+	Range: 11c0
+	ReloadDelay: 40
+	Burst: 2
+	BurstDelays: 6
+	Projectile: Missile
+		RangeLimit: 14c0
+	Warhead@1Dam: SpreadDamage
+		Damage: 5500
+
+# Batterie Hallux : canon lourd à longue portée.
+HalluxCanon:
+	Inherits: TurretGun
+	Range: 10c0
+	ReloadDelay: 80
+	Warhead@1Dam: SpreadDamage
+		Damage: 9000
+
+# Coup de Pied : écrasement de zone au contact.
+CoupDePied:
+	ReloadDelay: 50
+	Range: 2c512
+	Report: kaboom1.aud
+	ValidTargets: Ground, GroundActor
+	Projectile: InstantHit
+	Warhead@1Dam: SpreadDamage
+		Spread: 512
+		Damage: 15000
+		Falloff: 100, 70, 30, 0
+		ValidTargets: GroundActor
+		Versus:
+			None: 100
+			Wood: 60
+			Light: 100
+			Heavy: 70
+			Concrete: 40
+		DamageTypes: Prone50Percent, TriggerProne, ExplosionDeath
+	Warhead@2Eff: CreateEffect
+		Explosions: small_explosion
+		ValidTargets: Ground, GroundActor
+	Warhead@3Shake: ShakeScreen
+		Duration: 4
+		Intensity: 2

@@ -1,0 +1,183 @@
+# =====================================================================
+# FÉTICHISTAN — intelligence artificielle (lot 1)
+# Les listes de types partagées sont dans common/ia.yaml ; ici, ce qui est
+# propre au Fétichistan.
+#
+# Doctrine de l'IA : peu d'unités, chères et précises (Grand Panard,
+# Voûte, Orteil-7), escortées ; défenses antiaériennes solides.
+# Les gros bâtiments sont retardés (BuildingDelays, en ticks : 25 par
+# seconde) pour que l'IA ait d'abord une caserne et une usine.
+#
+# Volontairement laissés aux joueurs humains :
+#  - l'agent du FIRO (l'IA ne sait pas infiltrer) ;
+#  - la Chaussette (sans arme, inutile dans une escouade).
+# =====================================================================
+
+Player:
+	BaseBuilderBotModuleCA@rush:
+		BuildingDelays:
+			banque.hortielle: 4500
+			siege.firo: 7500
+			academie: 9000
+			durillon: 4500
+			hallux: 7500
+			coup.de.pied: 3000
+		BuildingLimits:
+			banque.hortielle: 1
+			siege.firo: 1
+			academie: 1
+		BuildingFractions:
+			banque.hortielle: 1
+			siege.firo: 1
+			academie: 1
+			durillon: 3
+			hallux: 1
+			coup.de.pied: 3
+	BaseBuilderBotModuleCA@normal:
+		BuildingDelays:
+			banque.hortielle: 4500
+			siege.firo: 6000
+			academie: 7500
+			durillon: 6000
+			hallux: 7500
+			coup.de.pied: 4500
+		BuildingLimits:
+			banque.hortielle: 1
+			siege.firo: 1
+			academie: 1
+		BuildingFractions:
+			banque.hortielle: 1
+			siege.firo: 1
+			academie: 1
+			durillon: 3
+			hallux: 2
+			coup.de.pied: 3
+	BaseBuilderBotModuleCA@turtle:
+		BuildingDelays:
+			banque.hortielle: 3000
+			siege.firo: 6000
+			academie: 7500
+			durillon: 1500
+			hallux: 3000
+			coup.de.pied: 1500
+		BuildingLimits:
+			banque.hortielle: 1
+			siege.firo: 1
+			academie: 1
+		BuildingFractions:
+			banque.hortielle: 1
+			siege.firo: 1
+			academie: 1
+			durillon: 5
+			hallux: 3
+			coup.de.pied: 5
+	BaseBuilderBotModuleCA@naval:
+		BuildingDelays:
+			banque.hortielle: 4500
+			siege.firo: 6000
+			academie: 7500
+			durillon: 4500
+			hallux: 4500
+			coup.de.pied: 4500
+		BuildingLimits:
+			banque.hortielle: 1
+			siege.firo: 1
+			academie: 1
+		BuildingFractions:
+			banque.hortielle: 1
+			siege.firo: 1
+			academie: 1
+			durillon: 3
+			hallux: 3
+			coup.de.pied: 2
+	BaseBuilderBotModuleCA@desperate:
+		BuildingDelays:
+			banque.hortielle: 3000
+			siege.firo: 4500
+			academie: 6000
+			durillon: 4500
+			hallux: 6000
+			coup.de.pied: 3000
+		BuildingLimits:
+			banque.hortielle: 1
+			siege.firo: 1
+			academie: 1
+		BuildingFractions:
+			banque.hortielle: 1
+			siege.firo: 1
+			academie: 1
+			durillon: 4
+			hallux: 2
+			coup.de.pied: 4
+	UnitBuilderBotModuleCA@rush:
+		UnitsToBuild:
+			talonnier: 72
+			voute: 35
+			cheville: 6
+			phalange: 6
+			panard: 40
+			tong: 15
+			escarpin: 15
+			grand.panard: 50
+			orteil7: 5
+			sandale: 3
+		UnitLimits:
+			cheville: 3
+			phalange: 3
+			orteil7: 4
+			sandale: 1
+	UnitBuilderBotModuleCA@normal:
+		UnitsToBuild:
+			talonnier: 60
+			voute: 35
+			cheville: 6
+			phalange: 6
+			panard: 25
+			tong: 15
+			escarpin: 15
+			grand.panard: 50
+			orteil7: 10
+			sandale: 3
+		UnitLimits:
+			cheville: 3
+			phalange: 3
+			orteil7: 4
+			sandale: 1
+	UnitBuilderBotModuleCA@turtle:
+		UnitsToBuild:
+			talonnier: 60
+			voute: 35
+			cheville: 6
+			phalange: 6
+			panard: 25
+			tong: 15
+			escarpin: 19
+			grand.panard: 50
+			orteil7: 15
+			sandale: 3
+		UnitLimits:
+			cheville: 3
+			phalange: 3
+			orteil7: 4
+			sandale: 1
+	UnitBuilderBotModuleCA@naval:
+		UnitsToBuild:
+			voute: 10
+			escarpin: 8
+	UnitBuilderBotModuleCA@desperate:
+		UnitsToBuild:
+			talonnier: 60
+			voute: 35
+			cheville: 6
+			phalange: 6
+			panard: 32
+			tong: 15
+			escarpin: 15
+			grand.panard: 65
+			orteil7: 10
+			sandale: 3
+		UnitLimits:
+			cheville: 3
+			phalange: 3
+			orteil7: 4
+			sandale: 1

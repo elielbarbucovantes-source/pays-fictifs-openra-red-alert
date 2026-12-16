@@ -19,13 +19,14 @@ from textes_elielistan import TEXTES as T_ELI  # noqa: E402
 from textes_rubenie import TEXTES as T_RUB  # noqa: E402
 from textes_australouis import TEXTES as T_AUS  # noqa: E402
 from textes_ananthanie import TEXTES as T_ANA  # noqa: E402
+from textes_fetichistan import TEXTES as T_FET  # noqa: E402
 from textes_pouvoirs import TEXTES as T_POW  # noqa: E402
 from textes_communs import TEXTES as T_COM  # noqa: E402
 
 SORTIE = os.path.join(regles.ROOT, "Encyclopédie ultime du mod.txt")
 LARGEUR = 92
-TEXTES = {**T_ELI, **T_RUB, **T_AUS, **T_ANA, **T_COM}
-ORDRE_PAYS = ["Elielistan", "Rubénie", "Australouis", "Ananthanie", "Tous les pays"]
+TEXTES = {**T_ELI, **T_RUB, **T_AUS, **T_ANA, **T_FET, **T_COM}
+ORDRE_PAYS = ["Elielistan", "Rubénie", "Australouis", "Ananthanie", "Fétichistan", "Tous les pays"]
 # Éléments communs décrits quand même (créés dans mods/fictifs/common/).
 COMMUNS = set(T_COM)
 
@@ -87,6 +88,17 @@ L'Ananthanie est une superpuissance technologique, démocratie parlementaire tr�
 "Anti-drone : les avions ananthaniens détruisent les drones ennemis à 1 case.",
 "Furtivité : le Lunkravyn est invisible tant qu'il ne tire pas.",
 "Avion radar : le Nayra-Ambar donne +20 % de portée aux avions ananthaniens et alliés à 10 cases.",
+]),
+"Fétichistan": ("Liberté, égalité, pied", """
+Camp : Alliés (base alliée ; banque, siège du FIRO et académie propres).
+Devise : « Liberté, égalité, pied. » Capitale : Hortielle. Langue : le podolais.
+République populaire de Fétichistan : une ville-État insulaire d'Océanie, sur un ancien volcan, fondée au XIXe siècle par les fétichs, peuple dispersé qui se dit descendu d'un ancêtre commun chaussant du 67. Paradis fiscal richissime, universités prestigieuses, services secrets (le FIRO) infiltrés partout. Le Fétichistan ne cherche pas à conquérir : il soutient ses alliés, affaiblit l'ennemi et fait tourner son économie. Ses unités sont peu nombreuses, chères, rapides et précises : il faut les protéger. Et tout ce qui peut être un pied est un pied.
+""", [
+"Paradis fiscal : tant que le Fétichistan est en jeu, ses raffineries et celles de ses alliés rapportent 10 % de plus.",
+"Secret bancaire : la Banque d'Hortielle verse 2 % de votre argent chaque minute (250 $ au plus).",
+"Infiltration : l'agent du FIRO se déguise et infiltre les bâtiments ; la Phalange prend le contrôle d'un véhicule ennemi pendant 20 s ; la Chaussette cache vos troupes dans le brouillard.",
+"Précision : la Cheville abat un fantassin d'une balle ; la Sandale détruit n'importe quelle unité d'un missile (une seule Sandale par armée).",
+"Faiblesse : le prix. Chaque perte coûte cher.",
 ]),
 }
 

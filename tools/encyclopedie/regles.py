@@ -147,7 +147,7 @@ def load_weapons():
 
 
 # Pays fictifs : dossier de mods/fictifs/ -> nom du pays.
-PAYS = {"elielistan": "Elielistan", "rubenie": "Rubénie", "australouis": "Australouis", "ananthanie": "Ananthanie"}
+PAYS = {"elielistan": "Elielistan", "rubenie": "Rubénie", "australouis": "Australouis", "ananthanie": "Ananthanie", "fetichistan": "Fétichistan"}
 
 
 def pays_des_acteurs():
