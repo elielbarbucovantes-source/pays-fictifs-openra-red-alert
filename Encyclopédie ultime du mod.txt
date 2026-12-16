@@ -43,7 +43,7 @@ SOMMAIRE
   0. LES PAYS (4)
   1. BÂTIMENTS (17)
   2. DÉFENSES (12)
-  3. INFANTERIE (16)
+  3. INFANTERIE (17)
   4. VÉHICULES (34)
   5. AVIATION (27)
   6. MARINE (19)
@@ -886,6 +886,33 @@ SOMMAIRE
 
   ▶ PAYS : TOUS LES PAYS
 
+--------------------------------------------------------------------------------------------
+■ HOBIE
+  Pays : Tous les pays
+  Lore :
+    Une maman en tablier, un rouleau à pâtisserie à la main, venue d'on ne sait où.
+    Elle n'a jamais tiré un coup de feu : elle fait des gâteaux.
+    Personne, dans aucune armée, n'a jamais su y résister.
+  Statistiques :
+    Coût 1 500 $ · PV 5 000 · Blindage aucun · Vitesse 46
+    Aucune arme · Une seule à la fois
+    Prérequis : Caserne + Biological Lab capturé
+    Gâteau : PV 20 000 · Blindage léger · 300 bouchées · attraction à 10 cases
+  Utilisation :
+    Touche de déploiement (F) : Hobie pose un gâteau sur sa case. Un seul gâteau à la fois ;
+    le suivant est prêt 2 min après la fin (mangé ou détruit) du précédent.
+    • Toutes les unités terrestres à 10 cases, de tous les joueurs (les vôtres aussi), y
+      courent et le mangent : plus aucun ordre possible, et elles ne tirent plus.
+      Hobie, les avions et les navires ne sont pas attirés.
+    • Chaque mangeur coûte 3 $ par seconde à son propriétaire, versés au vôtre.
+    • Une bouchée par mangeur et par seconde. Mangé ou détruit, le gâteau disparaît et les
+      unités redeviennent libres, à l'arrêt, avec leur attitude d'avant.
+    • Ceux qui le mangent ne peuvent pas l'abîmer.
+  Stratégie :
+    Posez le gâteau sur le chemin d'une attaque ennemie, loin de vos propres troupes : toute
+    l'armée adverse s'arrête pour goûter, et paie. Contre un gâteau ennemi, gardez vos unités
+    à distance et détruisez-le avec l'artillerie, l'aviation, la marine ou les défenses.
+    Les IA en construisent parfois et posent le gâteau quand des ennemis approchent.
 --------------------------------------------------------------------------------------------
 ■ INGÉNIEUR CPC
   Pays : Tous les pays

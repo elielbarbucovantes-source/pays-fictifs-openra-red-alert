@@ -250,6 +250,13 @@ def orbite_ojo():
     print("ojo.orbite : 32 images")
 
 
+def gateau_hobie():
+    """Gâteau de Hobie : 4 images (entier, 3/4, 1/2, 1/4), une seule orientation."""
+    from modeles import hobie as H
+    R.save([R.render(H.gateau(f), 32, facing=0.0) for f in H.PARTS], "gateau.hobie")
+    print("gateau.hobie : 4 images")
+
+
 def apercu(nom, dossier="/tmp"):
     corps, tourelle, taille, n, opts, _ = UNITES[nom]
     fr = [_frame((nom, "corps", f * 360.0 / n)) for f in range(0, n, n // 8)]
@@ -412,10 +419,12 @@ if __name__ == "__main__":
     from modeles import infanterie as I
     # l'infanterie garde ses sprites d'origine (demande du 2026-09-30) : modeles/infanterie.py n'est
     # généré que si on le demande explicitement par nom.
-    noms = args or list(UNITES) + ["ojo.orbite"] + list(_bat_jobs())
+    noms = args or list(UNITES) + ["ojo.orbite", "gateau.hobie"] + list(_bat_jobs())
     with Pool() as pool:
         generer([n for n in noms if n in UNITES], pool)
         generer_infanterie([n for n in noms if n in I.kits()], pool)
         generer_batiments([n for n in noms if n in _bat_jobs()], pool)
     if "ojo.orbite" in noms:
         orbite_ojo()
+    if "gateau.hobie" in noms:
+        gateau_hobie()

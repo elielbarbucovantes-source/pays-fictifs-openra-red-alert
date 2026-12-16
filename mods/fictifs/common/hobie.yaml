@@ -1,0 +1,141 @@
+# =====================================================================
+# HOBIE — unité troll, tous les pays
+#
+#   Caserne + Biological Lab capturé (prérequis « bio ») → Hobie (une à la fois)
+#   Déploiement (F) : pose un gâteau sur sa case. Un seul gâteau à la fois ;
+#   le suivant est prêt 2 min après la fin (mangé ou détruit) du précédent.
+#
+# - Toutes les unités terrestres à 10 cases du gâteau, de tous les joueurs
+#   (y compris celles du propriétaire de Hobie), y courent irrésistiblement
+#   et le mangent : leurs ordres sont ignorés tant que le gâteau existe.
+#   Hobie, les avions et les navires ne sont pas attirés.
+# - Chaque mangeur coûte 3 $ par seconde à son propriétaire, versés au
+#   propriétaire de Hobie (rien quand ce sont ses propres unités).
+# - Le gâteau a 300 bouchées (une par mangeur et par seconde). Mangé ou
+#   détruit, il disparaît et les unités redeviennent libres, à l'arrêt.
+# - Les mangeurs ne peuvent pas l'abîmer : il faut le détruire de loin
+#   (artillerie, avions, navires, défenses).
+#
+# IA : construite rarement (common/hobie.yaml, parts des IA) ; le gâteau est
+# posé quand au moins 3 ennemis approchent et sont plus nombreux que nos unités.
+#
+# Code : Traits/Hobie.cs (PatissiereHobie, GateauHobie), Activities/MangerGateau.cs.
+# Sprites : tools/modeles/infanterie.py (kit « hobie »), tools/modeles/hobie.py
+#   (python3 tools/sprites_hd.py hobie gateau.hobie).
+# =====================================================================
+
+HOBIE:
+	Inherits: ^Soldier
+	Inherits@selection: ^SelectableSupportUnit
+	-AttackFrontal:
+	RenderSprites:
+		Image: hobie
+	Buildable:
+		Queue: Infantry
+		BuildAtProductionType: Soldier
+		BuildPaletteOrder: 62
+		Prerequisites: ~barracks, bio
+		BuildLimit: 1
+		Description: Une maman qui fait des gâteaux. Aucune arme. Une seule à la fois.\nNécessite un Biological Lab capturé.\nDéploiement (F) : pose un gâteau sur sa case (un à la fois, 2 min de préparation).\nToutes les unités terrestres à 10 cases, de tous les joueurs, y courent\nirrésistiblement et le mangent : 3 $ par seconde et par mangeur, pris\nà leur propriétaire et versés au vôtre.\nLes mangeurs ne peuvent pas l'abîmer : détruisez-le de loin.\n  Faible contre : tout
+	Valued:
+		Cost: 1500
+	Tooltip:
+		Name: Hobie
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	Health:
+		HP: 5000
+	Mobile:
+		Speed: 46
+	WithInfantryBody:
+		RequiresCondition: !parachute
+	WithInfantryBody@PARACHUTE:
+		StandSequences: parachute
+		RequiresCondition: parachute
+		Palette: player-noshadow
+		IsPlayerPalette: true
+	Passenger:
+		CustomPipType: yellow
+	Voiced:
+		VoiceSet: CivilianFemaleVoice
+	PatissiereHobie:
+		Actor: gateau.hobie
+		ChargeDelay: 3000
+		ReadyTextNotification: Hobie : un gâteau est prêt (déploiement pour le poser).
+
+GATEAU.HOBIE:
+	Inherits: ^ExistsInWorld
+	Inherits@shape: ^1x1Shape
+	BodyOrientation:
+		QuantizedFacings: 1
+	Selectable:
+		Bounds: 1024, 1024
+	SelectionDecorations:
+	Tooltip:
+		Name: Gâteau de Hobie
+	TooltipDescription:
+		Description: Irrésistible ! Les unités à 10 cases viennent le manger (3 $/s chacune).\nDétruisez-le de loin : ceux qui le mangent ne peuvent pas l'abîmer.
+	Immobile:
+		OccupiesSpace: false
+	HiddenUnderFog:
+		Type: CenterPosition
+	RevealsShroud:
+		Range: 4c0
+		Type: CenterPosition
+	Health:
+		HP: 20000
+	Armor:
+		Type: Light
+	Targetable:
+		TargetTypes: GroundActor, Vehicle
+	RenderSprites:
+		Image: gateau.hobie
+	WithSpriteBody:
+		RequiresCondition: !gateau-entame && !gateau-moitie && !gateau-fin
+	WithSpriteBody@ENTAME:
+		Name: entame
+		Sequence: entame
+		RequiresCondition: gateau-entame
+	WithSpriteBody@MOITIE:
+		Name: moitie
+		Sequence: moitie
+		RequiresCondition: gateau-moitie
+	WithSpriteBody@FIN:
+		Name: fin
+		Sequence: fin
+		RequiresCondition: gateau-fin
+	GateauHobie:
+		AttractionRange: 10c0
+		Bites: 300
+		DrainPerSecond: 3
+		PlacedTextNotification: Hobie a posé un gâteau ! Personne ne peut y résister…
+	MapEditorData:
+		Categories: System
+
+# Parts et limite des IA (les listes se fusionnent avec common/ia.yaml).
+Player:
+	UnitBuilderBotModuleCA@rush:
+		UnitsToBuild:
+			hobie: 3
+		UnitLimits:
+			hobie: 1
+	UnitBuilderBotModuleCA@normal:
+		UnitsToBuild:
+			hobie: 3
+		UnitLimits:
+			hobie: 1
+	UnitBuilderBotModuleCA@turtle:
+		UnitsToBuild:
+			hobie: 4
+		UnitLimits:
+			hobie: 1
+	UnitBuilderBotModuleCA@naval:
+		UnitsToBuild:
+			hobie: 2
+		UnitLimits:
+			hobie: 1
+	UnitBuilderBotModuleCA@desperate:
+		UnitsToBuild:
+			hobie: 3
+		UnitLimits:
+			hobie: 1

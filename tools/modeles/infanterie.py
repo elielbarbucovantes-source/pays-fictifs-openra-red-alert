@@ -35,7 +35,7 @@ class Kit:
     """Équipement d'un fantassin (couleurs, coiffure, arme)."""
 
     def __init__(self, tenue=None, gilet=None, casque="casque", casque_mat=None, arme="fusil", sac=None,
-                 peau=PEAU, lueur=None, brassard=None, drapeau=None, cape=None):
+                 peau=PEAU, lueur=None, brassard=None, drapeau=None, cape=None, jupe=False, tablier=None):
         self.tenue = tenue or Mat((236, 214, 124), team=True, spec=0.2, tex=noise(111, 0.07, 1.0))
         self.gilet = gilet or Mat((74, 76, 58), spec=0.1)
         self.casque = casque            # "casque", "bob", "chapka", "beret", "visiere", None
@@ -47,6 +47,8 @@ class Kit:
         self.brassard = brassard
         self.drapeau = drapeau
         self.cape = cape
+        self.jupe = jupe                # robe : jupe évasée jusqu'aux genoux, mollets nus, pas de gilet
+        self.tablier = tablier          # couleur du tablier (Hobie)
 
 
 # ---------------------------------------------------------------------------
@@ -94,6 +96,11 @@ def arme_mesh(kit, flash=False):
         m.add(tube((0, 1.4, 0.1), (0, 1.6, 0.1), 0.3, mat=Mat((230, 40, 30), emit=True), seg=6))
         m.add(tube((0, -0.4, -0.45), (0, -0.4, -1.8), 0.12, mat=ARME, seg=3))          # trépied replié
         tip = 1.6
+    elif k == "rouleau":
+        m.add(tube((0, -1.8, 0.0), (0, 1.8, 0.0), 0.42, mat=Mat((214, 176, 120), spec=0.2), seg=8))     # rouleau à pâtisserie
+        m.add(tube((0, -2.6, 0.0), (0, -1.8, 0.0), 0.16, mat=BOIS, seg=5))
+        m.add(tube((0, 1.8, 0.0), (0, 2.6, 0.0), 0.16, mat=BOIS, seg=5))
+        tip = 0.0
     elif k == "pistolet":
         m.add(box(-0.15, -0.2, -0.3, 0.15, 1.2, 0.2, ARME))
         tip = 1.2
@@ -106,7 +113,7 @@ def arme_mesh(kit, flash=False):
         tip = 0.0
     if flash and k == "designateur":
         m.add(tube((0, tip, 0.1), (0, tip + 6.0, 0.1), 0.1, mat=Mat((255, 40, 30), emit=True), seg=3))
-    elif flash and k not in ("grenade", None):
+    elif flash and k not in ("grenade", "rouleau", None):
         c = Mat(kit.lueur or (255, 230, 120), emit=True)
         m.add(sphere((0, tip + 0.6, 0.0), 0.7, c, seg=6, rings=3))
         m.add(tube((0, tip, 0.0), (0, tip + 1.6, 0.0), 0.35, 0.05, mat=Mat((255, 250, 200), emit=True), seg=5))
@@ -127,7 +134,7 @@ def soldat(kit, p=None):
         hip = (s * HANCHE_X, 0.0, bz)
         knee, foot = _membre(hip, rad(g(kh)), -rad(g(kk)), CUISSE, TIBIA, rad(g("ecart", 3.0)) * s)
         m.add(tube(hip, knee, 0.95, 0.78, mat=tenue, seg=6))
-        m.add(tube(knee, foot, 0.76, 0.62, mat=tenue, seg=6))
+        m.add(tube(knee, foot, 0.76 if not kit.jupe else 0.6, 0.62 if not kit.jupe else 0.5, mat=tenue if not kit.jupe else peau, seg=6))
         m.add(box(foot[0] - 0.55, foot[1] - 0.6, foot[2] - 0.2, foot[0] + 0.55, foot[1] + 1.2, foot[2] + 0.7, BOTTES))
     # bassin
     m.add(box(-1.5, -0.9, bz - 0.5, 1.5, 0.9, bz + 0.8, tenue))
@@ -135,9 +142,18 @@ def soldat(kit, p=None):
     h = Mesh()
     top = bz + TORSE
     h.add(prism(R.rrect(-1.9, -1.05, 1.9, 1.05, 0.45), bz + 0.6, top, tenue, bevel=0.35))
-    h.add(prism(R.rrect(-1.7, -1.2, 1.7, 1.15, 0.4), bz + 1.4, top - 0.7, kit.gilet, bevel=0.25))   # gilet / sangles
-    h.add(box(-1.6, 1.1, bz + 1.6, -0.4, 1.5, bz + 2.5, kit.gilet))                               # poches
-    h.add(box(0.4, 1.1, bz + 1.6, 1.6, 1.5, bz + 2.5, kit.gilet))
+    if not kit.jupe:
+        h.add(prism(R.rrect(-1.7, -1.2, 1.7, 1.15, 0.4), bz + 1.4, top - 0.7, kit.gilet, bevel=0.25))   # gilet / sangles
+        h.add(box(-1.6, 1.1, bz + 1.6, -0.4, 1.5, bz + 2.5, kit.gilet))                               # poches
+        h.add(box(0.4, 1.1, bz + 1.6, 1.6, 1.5, bz + 2.5, kit.gilet))
+    else:
+        # robe : jupe évasée du bassin aux genoux
+        h.add(tube((0, 0, bz + 0.9), (0, 0.15, bz - CUISSE * 0.85), 1.75, 2.55, mat=tenue, seg=10))
+        if kit.tablier:
+            tb = Mat(kit.tablier, spec=0.1)
+            h.add(box(-1.15, 1.0, bz + 1.0, 1.15, 1.2, top - 0.6, tb))                                 # bavette
+            h.add(box(-1.45, -0.12, -CUISSE * 0.8, 1.45, 0.12, 0.0, tb).rot_x(-11).move(0, 1.9, bz + 0.6))  # tablier
+            h.add(box(-1.95, -1.1, bz + 0.7, 1.95, 1.15, bz + 1.1, tb))                               # ceinture
     if kit.brassard:
         h.add(tube((-1.55, 0, top - 0.9), (-1.95, 0, top - 1.8), 0.62, mat=Mat(kit.brassard, spec=0.1), seg=6))
     # sac / radio / tube de roquettes
@@ -172,6 +188,9 @@ def soldat(kit, p=None):
     elif c == "beret":
         head.add(sphere((0.3, hy - 0.2, hz + 0.75), 1.2, cm, seg=10, rings=4, sz=0.45))
         head.add(box(-0.2, hy + 0.9, hz + 0.5, 0.2, hy + 1.2, hz + 0.9, Mat((230, 190, 40), emit=True)))
+    elif c == "chignon":
+        head.add(sphere((0, hy - 0.2, hz + 0.2), 1.3, cm, seg=10, rings=5, sz=1.0).map(lambda q: (q[0], min(q[1], hy + 0.55) if q[2] < hz + 0.6 else q[1], max(q[2], hz - 1.0))))
+        head.add(sphere((0, hy - 0.9, hz + 1.25), 0.75, cm, seg=8, rings=4))                     # chignon
     elif c == "visiere":
         head.add(sphere((0, hy, hz + 0.1), 1.35, cm, seg=10, rings=6, sz=1.05))
         head.add(box(-0.9, hy + 0.9, hz - 0.2, 0.9, hy + 1.3, hz + 0.45, Mat(kit.lueur or (120, 200, 255), emit=True)))
@@ -347,7 +366,8 @@ def _kit_pour(kit, pose):
         return kit
     k = Kit(tenue=Mat((int(90 * (1 - n) + 36 * n), int(84 * (1 - n) + 30 * n), int(60 * (1 - n) + 26 * n)), spec=0.05),
             gilet=CALCINE, casque=kit.casque, casque_mat=CALCINE, arme=kit.arme, sac=kit.sac,
-            peau=Mat((int(198 * (1 - n) + 50 * n), int(148 * (1 - n) + 40 * n), int(108 * (1 - n) + 34 * n))), lueur=kit.lueur)
+            peau=Mat((int(198 * (1 - n) + 50 * n), int(148 * (1 - n) + 40 * n), int(108 * (1 - n) + 34 * n))), lueur=kit.lueur,
+            jupe=kit.jupe, tablier=(60, 52, 44) if kit.tablier else None)
     return k
 
 
@@ -573,6 +593,9 @@ def kits():
         "eclaireur": Kit(casque="beret", casque_mat=VERT_SOMBRE, arme="pistolet", sac="radio", gilet=Mat((72, 80, 56), spec=0.05)),
         "second.galactique": Kit(casque="visiere", casque_mat=Mat((170, 176, 190), spec=0.8, shine=30), arme="canon_energie",
                                  gilet=Mat((150, 156, 170), spec=0.7, shine=30), lueur=(120, 200, 255), cape=(120, 24, 30)),
+        # Tous les pays : Hobie, une maman en robe (couleur du joueur), tablier blanc, rouleau à pâtisserie
+        "hobie": Kit(casque="chignon", casque_mat=Mat((112, 66, 36), spec=0.25), arme="rouleau", jupe=True,
+                     tablier=(236, 232, 222), peau=Mat((214, 168, 130), spec=0.15)),
         # Australouis
         "revolutionnaire": Kit(casque="beret", casque_mat=Mat(ROUGE, spec=0.1), arme="pistolet", brassard=ROUGE,
                                drapeau=ROUGE, gilet=Mat((64, 60, 52), spec=0.05)),
@@ -581,5 +604,5 @@ def kits():
 
 def icone(kit):
     """Portrait en pied, arme en main."""
-    m = _habille(kit, dict(VISE) if kit.arme not in ("grenade", "designateur") else dict(DEBOUT))
+    m = _habille(kit, dict(VISE) if kit.arme not in ("grenade", "designateur", "rouleau") else dict(DEBOUT))
     return R.icon(m, zoom=2.9, facing=240, dz=12)

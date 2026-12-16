@@ -1,0 +1,22 @@
+World:
+	LuaScript:
+		Scripts: test.lua
+	-SpawnStartingUnits:
+	-CrateSpawner:
+	-IndustrialZoneSpawner:
+	# Trait temporaire (à ajouter le temps du test, voir test.lua) : ordres de déploiement de Hobie.
+	TestHobieTemp:
+Player:
+	-ConquestVictoryConditions:
+	Shroud:
+		FogCheckboxEnabled: false
+		FogCheckboxLocked: true
+		ExploredMapCheckboxEnabled: true
+		ExploredMapCheckboxLocked: true
+HOBIE:
+	PatissiereHobie:
+		StartCharged: true
+		ChargeDelay: 200
+GATEAU.HOBIE:
+	GateauHobie:
+		Bites: 120
