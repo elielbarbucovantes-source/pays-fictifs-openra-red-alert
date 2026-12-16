@@ -106,6 +106,13 @@ UNITES = {
     "orteil7": (P.orteil7, None, 48, 32, {}, dict(zoom=1.9, dz=3)),
     "sandale": (P.sandale_caisse, P.sandale_tourelle, 44, 32, {}, dict(zoom=2.1, dz=3)),
     "chaussette": (P.chaussette, None, 40, 32, {}, dict(zoom=2.2, dz=4)),
+    "plante": (P.plante, None, 48, 32, AIR, dict(zoom=1.9, air=True, facing=150, dz=-6)),
+    "talon.achille": (P.talon_achille, None, 48, 32, AIR, dict(zoom=1.9, air=True, facing=150, dz=-6)),
+    "mollet": (P.mollet, None, 32, 32, AIR, dict(zoom=2.8, air=True, facing=150, dz=-4)),
+    "semelle": (P.semelle, None, 64, 32, MER, dict(zoom=1.3, water=True, facing=215, dz=0)),
+    "ongle": (P.ongle, None, 64, 32, MER, dict(zoom=1.3, water=True, facing=215, dz=0)),
+    "bunion": (P.bunion_coque, P.bunion_tourelle, 64, 32, MER, dict(zoom=1.25, water=True, facing=215, dz=2)),
+    "pantoufle": (P.pantoufle, None, 44, 32, MER, dict(zoom=1.9, water=True, facing=215, dz=0)),
     "ambaroth": (N.ambaroth, None, 96, 32, AIR, dict(zoom=0.85, air=True, facing=150, dz=-6)),
     "pont.aerien": (N.pont_aerien, None, 56, 32, AIR, dict(zoom=1.4, air=True, facing=150, dz=-6)),
     # logistique amphibie
@@ -144,6 +151,7 @@ MONTAGE = {
     "grand.panard": (0.0, -4.0, 7.2),
     "escarpin": (0.0, -1.0, 7.0),
     "sandale": (0.0, -3.0, 7.0),
+    "bunion": (0.0, -8.5, 4.2),
 }
 # Voitures de train à l'échelle des unités (2026-10-06, modeles/convois.py) : une voiture de N cases
 # fait N × 24 − 2 px de long ; largeur et hauteur × 1,5, tourelles × 1,2 en longueur.
@@ -372,6 +380,7 @@ def _bat_jobs():
     simple("banque.hortielle", P.banque, (2, 3), (0, 20), 8, feux=[(-8, 8, 14, 1.8), (10, 20, 16, 1.6)])
     simple("siege.firo", P.siege_firo, (2, 3), (0, 34), 8, feux=[(-6, 6, 20, 2.0)])
     simple("academie", P.academie, (2, 3), (0, 22), 8, feux=[(-10, 6, 10, 1.8)])
+    simple("aeroport.hortielle", P.aeroport, (3, 2), (0, 18), 8, feux=[(26, 14, 22, 1.8)])
     for nom, tour, marge in (("durillon", P.durillon_tourelle, (8, 14)), ("hallux", P.hallux_tourelle, (10, 14)),
                              ("coup.de.pied", P.coup_de_pied_tourelle, (12, 18))):
         fr = []

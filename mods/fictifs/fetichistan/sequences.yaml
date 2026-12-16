@@ -237,3 +237,89 @@ coup.de.pied:
 		Tick: 60
 	icon:
 		Filename: fictifs|bits/coup.de.piedicon.png
+
+# ---------------------------------------------------------------------
+# Lot 2 : aviation et marine
+# ---------------------------------------------------------------------
+plante:
+	idle:
+		Filename: fictifs|bits/plante.png
+		Facings: 32
+	icon:
+		Filename: fictifs|bits/planteicon.png
+
+talon.achille:
+	idle:
+		Filename: fictifs|bits/talon.achille.png
+		Facings: 32
+	icon:
+		Filename: fictifs|bits/talon.achilleicon.png
+
+mollet:
+	idle:
+		Filename: fictifs|bits/mollet.png
+		Facings: 32
+	icon:
+		Filename: fictifs|bits/molleticon.png
+
+semelle:
+	idle:
+		Filename: fictifs|bits/semelle.png
+		Facings: 32
+	icon:
+		Filename: fictifs|bits/semelleicon.png
+
+ongle:
+	idle:
+		Filename: fictifs|bits/ongle.png
+		Facings: 32
+	icon:
+		Filename: fictifs|bits/ongleicon.png
+
+pantoufle:
+	idle:
+		Filename: fictifs|bits/pantoufle.png
+		Facings: 32
+	icon:
+		Filename: fictifs|bits/pantoufleicon.png
+
+bunion:
+	idle:
+		Filename: fictifs|bits/bunion.png
+		Facings: 32
+	turret:
+		Filename: fictifs|bits/bunion.png
+		Start: 32
+		Facings: 32
+	icon:
+		Filename: fictifs|bits/bunionicon.png
+
+aeroport.hortielle:
+	Inherits: afld
+	Defaults:
+		Filename: fictifs|bits/aeroport.hortielle.png
+	idle:
+		Filename: fictifs|bits/aeroport.hortielle.png
+		Length: 8
+		Tick: 120
+	damaged-idle:
+		Filename: fictifs|bits/aeroport.hortielle.png
+		Start: 8
+		Length: 8
+		Tick: 120
+	active:
+		Filename: fictifs|bits/aeroport.hortielle.png
+		Length: 8
+		Tick: 60
+	damaged-active:
+		Filename: fictifs|bits/aeroport.hortielle.png
+		Start: 8
+		Length: 8
+		Tick: 60
+	make:
+		Filename: fictifs|bits/aeroport.hortielle.png
+		Start: 16
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: fictifs|bits/aeroport.hortielleicon.png

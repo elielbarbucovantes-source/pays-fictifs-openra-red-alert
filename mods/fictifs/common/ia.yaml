@@ -428,17 +428,17 @@ Player:
 		HighValueTargetPriority: 30
 		IndirectRouteChance: 50
 		AirToAirPriority: 60
-		NavalUnitsTypes: ss, msub, dd, ca, lst, pt, centinela, tormenta, tiburon, escorteur, fregate, sous.marin, vasha, ambarkarn, agnikhesh, ulmar, l0u15, porte.drone, sousmarin.icbm
-		AirUnitsTypes: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, moustique
+		NavalUnitsTypes: ss, msub, dd, ca, lst, pt, centinela, tormenta, tiburon, escorteur, fregate, sous.marin, vasha, ambarkarn, agnikhesh, ulmar, l0u15, porte.drone, sousmarin.icbm, semelle, ongle, bunion
+		AirUnitsTypes: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, moustique, plante, talon.achille
 		HarasserTypes: jeep, gavilan, reco.rub, vidra, panard
-		ExcludeFromSquadsTypes: harv, mcv, dog, e6, ingenieur.cpc, hobie, agent.firo, chaussette, badr, badr.bomber, u2, essaim.drone, raid.furtif, pont.aerien, rayo.flyby, rayo.strike, drone.ambaroth, rodeuse, zancudo
+		ExcludeFromSquadsTypes: harv, mcv, dog, e6, ingenieur.cpc, hobie, agent.firo, chaussette, badr, badr.bomber, u2, essaim.drone, raid.furtif, pont.aerien, rayo.flyby, rayo.strike, drone.ambaroth, rodeuse, zancudo, mollet, pantoufle
 		ConstructionYardTypes: fact
 		NavalProductionTypes: spen, syrd, chantier.rub, chantier.ana, chantier.avance
 		StaticAntiAirTypes: agun, sam, tourelle.aa, sam.rub, batterie.ambar, ruche
 		BigAirThreats: kirov, b2.spirit
-		HighValueTargetTypes: fact, proc, harv, mcv, atek, stek, dome, raffinerie.petrole, palacio, qg.rub, haut.commandement, institut, centrale.enrichissement, banque.hortielle, academie, siege.firo
+		HighValueTargetTypes: fact, proc, harv, mcv, atek, stek, dome, raffinerie.petrole, palacio, qg.rub, haut.commandement, institut, centrale.enrichissement, banque.hortielle, academie, siege.firo, aeroport.hortielle
 		IgnoredEnemyTargetTypes: Wall
-		ProtectionTypes: harv, mcv, mslo, gap, spen, syrd, iron, pdox, tsla, agun, dome, pbox, hbox, gun, ftur, sam, atek, weap, fact, proc, silo, hpad, afld, afld.ukraine, powr, apwr, stek, barr, kenn, tent, fix, fpwr, tenf, syrf, spef, weaf, domf, fixf, fapw, atef, pdof, mslf, facf, palacio, aerodromo, antena, tranchee, trancheev, qg.rub, centre.logistique, base.aerienne, chantier.rub, bunker.rub, casemate.at, tourelle.aa, sam.rub, cotiere, tranchee.rub, trancheev.rub, haut.commandement, fabrique.drones, institut, base.ananthanie, chantier.ana, kheshkarn, batterie.ambar, ruche, base.aeronavale, chantier.avance, centrale.enrichissement, banque.hortielle, academie, siege.firo, durillon, hallux, coup.de.pied
+		ProtectionTypes: harv, mcv, mslo, gap, spen, syrd, iron, pdox, tsla, agun, dome, pbox, hbox, gun, ftur, sam, atek, weap, fact, proc, silo, hpad, afld, afld.ukraine, powr, apwr, stek, barr, kenn, tent, fix, fpwr, tenf, syrf, spef, weaf, domf, fixf, fapw, atef, pdof, mslf, facf, palacio, aerodromo, antena, tranchee, trancheev, qg.rub, centre.logistique, base.aerienne, chantier.rub, bunker.rub, casemate.at, tourelle.aa, sam.rub, cotiere, tranchee.rub, trancheev.rub, haut.commandement, fabrique.drones, institut, base.ananthanie, chantier.ana, kheshkarn, batterie.ambar, ruche, base.aeronavale, chantier.avance, centrale.enrichissement, banque.hortielle, academie, siege.firo, durillon, hallux, coup.de.pied, aeroport.hortielle
 	SquadManagerBotModuleCA@normal:
 		RequiresCondition: enable-normal-ai
 		MinimumAttackForceDelay: 25
@@ -454,17 +454,17 @@ Player:
 		HighValueTargetPriority: 20
 		IndirectRouteChance: 50
 		AirToAirPriority: 60
-		NavalUnitsTypes: ss, msub, dd, ca, lst, pt, centinela, tormenta, tiburon, escorteur, fregate, sous.marin, vasha, ambarkarn, agnikhesh, ulmar, l0u15, porte.drone, sousmarin.icbm
-		AirUnitsTypes: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, moustique
+		NavalUnitsTypes: ss, msub, dd, ca, lst, pt, centinela, tormenta, tiburon, escorteur, fregate, sous.marin, vasha, ambarkarn, agnikhesh, ulmar, l0u15, porte.drone, sousmarin.icbm, semelle, ongle, bunion
+		AirUnitsTypes: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, moustique, plante, talon.achille
 		HarasserTypes: jeep, gavilan, reco.rub, vidra, panard
-		ExcludeFromSquadsTypes: harv, mcv, dog, e6, ingenieur.cpc, hobie, agent.firo, chaussette, badr, badr.bomber, u2, essaim.drone, raid.furtif, pont.aerien, rayo.flyby, rayo.strike, drone.ambaroth, rodeuse, zancudo
+		ExcludeFromSquadsTypes: harv, mcv, dog, e6, ingenieur.cpc, hobie, agent.firo, chaussette, badr, badr.bomber, u2, essaim.drone, raid.furtif, pont.aerien, rayo.flyby, rayo.strike, drone.ambaroth, rodeuse, zancudo, mollet, pantoufle
 		ConstructionYardTypes: fact
 		NavalProductionTypes: spen, syrd, chantier.rub, chantier.ana, chantier.avance
 		StaticAntiAirTypes: agun, sam, tourelle.aa, sam.rub, batterie.ambar, ruche
 		BigAirThreats: kirov, b2.spirit
-		HighValueTargetTypes: fact, proc, harv, mcv, atek, stek, dome, raffinerie.petrole, palacio, qg.rub, haut.commandement, institut, centrale.enrichissement, banque.hortielle, academie, siege.firo
+		HighValueTargetTypes: fact, proc, harv, mcv, atek, stek, dome, raffinerie.petrole, palacio, qg.rub, haut.commandement, institut, centrale.enrichissement, banque.hortielle, academie, siege.firo, aeroport.hortielle
 		IgnoredEnemyTargetTypes: Wall
-		ProtectionTypes: harv, mcv, mslo, gap, spen, syrd, iron, pdox, tsla, agun, dome, pbox, hbox, gun, ftur, sam, atek, weap, fact, proc, silo, hpad, afld, afld.ukraine, powr, apwr, stek, barr, kenn, tent, fix, fpwr, tenf, syrf, spef, weaf, domf, fixf, fapw, atef, pdof, mslf, facf, palacio, aerodromo, antena, tranchee, trancheev, qg.rub, centre.logistique, base.aerienne, chantier.rub, bunker.rub, casemate.at, tourelle.aa, sam.rub, cotiere, tranchee.rub, trancheev.rub, haut.commandement, fabrique.drones, institut, base.ananthanie, chantier.ana, kheshkarn, batterie.ambar, ruche, base.aeronavale, chantier.avance, centrale.enrichissement, banque.hortielle, academie, siege.firo, durillon, hallux, coup.de.pied
+		ProtectionTypes: harv, mcv, mslo, gap, spen, syrd, iron, pdox, tsla, agun, dome, pbox, hbox, gun, ftur, sam, atek, weap, fact, proc, silo, hpad, afld, afld.ukraine, powr, apwr, stek, barr, kenn, tent, fix, fpwr, tenf, syrf, spef, weaf, domf, fixf, fapw, atef, pdof, mslf, facf, palacio, aerodromo, antena, tranchee, trancheev, qg.rub, centre.logistique, base.aerienne, chantier.rub, bunker.rub, casemate.at, tourelle.aa, sam.rub, cotiere, tranchee.rub, trancheev.rub, haut.commandement, fabrique.drones, institut, base.ananthanie, chantier.ana, kheshkarn, batterie.ambar, ruche, base.aeronavale, chantier.avance, centrale.enrichissement, banque.hortielle, academie, siege.firo, durillon, hallux, coup.de.pied, aeroport.hortielle
 	SquadManagerBotModuleCA@turtle:
 		RequiresCondition: enable-turtle-ai
 		MinimumAttackForceDelay: 25
@@ -480,16 +480,16 @@ Player:
 		HighValueTargetPriority: 15
 		IndirectRouteChance: 30
 		AirToAirPriority: 70
-		NavalUnitsTypes: ss, msub, dd, ca, lst, pt, centinela, tormenta, tiburon, escorteur, fregate, sous.marin, vasha, ambarkarn, agnikhesh, ulmar, l0u15, porte.drone, sousmarin.icbm
-		AirUnitsTypes: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, moustique
-		ExcludeFromSquadsTypes: harv, mcv, dog, e6, ingenieur.cpc, hobie, agent.firo, chaussette, badr, badr.bomber, u2, essaim.drone, raid.furtif, pont.aerien, rayo.flyby, rayo.strike, drone.ambaroth, rodeuse, zancudo
+		NavalUnitsTypes: ss, msub, dd, ca, lst, pt, centinela, tormenta, tiburon, escorteur, fregate, sous.marin, vasha, ambarkarn, agnikhesh, ulmar, l0u15, porte.drone, sousmarin.icbm, semelle, ongle, bunion
+		AirUnitsTypes: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, moustique, plante, talon.achille
+		ExcludeFromSquadsTypes: harv, mcv, dog, e6, ingenieur.cpc, hobie, agent.firo, chaussette, badr, badr.bomber, u2, essaim.drone, raid.furtif, pont.aerien, rayo.flyby, rayo.strike, drone.ambaroth, rodeuse, zancudo, mollet, pantoufle
 		ConstructionYardTypes: fact
 		NavalProductionTypes: spen, syrd, chantier.rub, chantier.ana, chantier.avance
 		StaticAntiAirTypes: agun, sam, tourelle.aa, sam.rub, batterie.ambar, ruche
 		BigAirThreats: kirov, b2.spirit
-		HighValueTargetTypes: fact, proc, harv, mcv, atek, stek, dome, raffinerie.petrole, palacio, qg.rub, haut.commandement, institut, centrale.enrichissement, banque.hortielle, academie, siege.firo
+		HighValueTargetTypes: fact, proc, harv, mcv, atek, stek, dome, raffinerie.petrole, palacio, qg.rub, haut.commandement, institut, centrale.enrichissement, banque.hortielle, academie, siege.firo, aeroport.hortielle
 		IgnoredEnemyTargetTypes: Wall
-		ProtectionTypes: harv, mcv, mslo, gap, spen, syrd, iron, pdox, tsla, agun, dome, pbox, hbox, gun, ftur, sam, atek, weap, fact, proc, silo, hpad, afld, afld.ukraine, powr, apwr, stek, barr, kenn, tent, fix, fpwr, tenf, syrf, spef, weaf, domf, fixf, fapw, atef, pdof, mslf, facf, palacio, aerodromo, antena, tranchee, trancheev, qg.rub, centre.logistique, base.aerienne, chantier.rub, bunker.rub, casemate.at, tourelle.aa, sam.rub, cotiere, tranchee.rub, trancheev.rub, haut.commandement, fabrique.drones, institut, base.ananthanie, chantier.ana, kheshkarn, batterie.ambar, ruche, base.aeronavale, chantier.avance, centrale.enrichissement, banque.hortielle, academie, siege.firo, durillon, hallux, coup.de.pied
+		ProtectionTypes: harv, mcv, mslo, gap, spen, syrd, iron, pdox, tsla, agun, dome, pbox, hbox, gun, ftur, sam, atek, weap, fact, proc, silo, hpad, afld, afld.ukraine, powr, apwr, stek, barr, kenn, tent, fix, fpwr, tenf, syrf, spef, weaf, domf, fixf, fapw, atef, pdof, mslf, facf, palacio, aerodromo, antena, tranchee, trancheev, qg.rub, centre.logistique, base.aerienne, chantier.rub, bunker.rub, casemate.at, tourelle.aa, sam.rub, cotiere, tranchee.rub, trancheev.rub, haut.commandement, fabrique.drones, institut, base.ananthanie, chantier.ana, kheshkarn, batterie.ambar, ruche, base.aeronavale, chantier.avance, centrale.enrichissement, banque.hortielle, academie, siege.firo, durillon, hallux, coup.de.pied, aeroport.hortielle
 	SquadManagerBotModuleCA@naval:
 		RequiresCondition: enable-naval-ai
 		MinimumAttackForceDelay: 25
@@ -505,17 +505,16 @@ Player:
 		HighValueTargetPriority: 20
 		IndirectRouteChance: 40
 		AirToAirPriority: 60
-		NavalUnitsTypes: ss, msub, dd, ca, lst, pt, centinela, tormenta, tiburon, escorteur, fregate, sous.marin, vasha, ambarkarn, agnikhesh, ulmar, l0u15, porte.drone, sousmarin.icbm
-		AirUnitsTypes: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, moustique
-		ExcludeFromSquadsTypes: harv, mcv, dog, e6, ingenieur.cpc, hobie, agent.firo, chaussette, badr, badr.bomber, u2, essaim.drone, raid.furtif, pont.aerien, rayo.flyby, rayo.strike, drone.ambaroth, rodeuse, zancudo
+		NavalUnitsTypes: ss, msub, dd, ca, lst, pt, centinela, tormenta, tiburon, escorteur, fregate, sous.marin, vasha, ambarkarn, agnikhesh, ulmar, l0u15, porte.drone, sousmarin.icbm, semelle, ongle, bunion
+		AirUnitsTypes: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, moustique, plante, talon.achille
+		ExcludeFromSquadsTypes: harv, mcv, dog, e6, ingenieur.cpc, hobie, agent.firo, chaussette, badr, badr.bomber, u2, essaim.drone, raid.furtif, pont.aerien, rayo.flyby, rayo.strike, drone.ambaroth, rodeuse, zancudo, mollet, pantoufle
 		ConstructionYardTypes: fact
 		NavalProductionTypes: spen, syrd, chantier.rub, chantier.ana, chantier.avance
 		StaticAntiAirTypes: agun, sam, tourelle.aa, sam.rub, batterie.ambar, ruche
 		BigAirThreats: kirov, b2.spirit
-		HighValueTargetTypes: fact, proc, harv, mcv, atek, stek, dome, raffinerie.petrole, palacio, qg.rub, haut.commandement, institut, centrale.enrichissement, banque.hortielle, academie, siege.firo, spen, syrd, chantier.rub, chantier.ana, chantier.avance
+		HighValueTargetTypes: fact, proc, harv, mcv, atek, stek, dome, raffinerie.petrole, palacio, qg.rub, haut.commandement, institut, centrale.enrichissement, banque.hortielle, academie, siege.firo, spen, syrd, chantier.rub, chantier.ana, chantier.avance, aeroport.hortielle
 		IgnoredEnemyTargetTypes: Wall
-		ProtectionTypes: harv, mcv, mslo, gap, spen, syrd, iron, pdox, tsla, agun, dome, pbox, hbox, gun, ftur, sam, atek, weap, fact, proc, silo, hpad, afld, afld.ukraine, powr, apwr, stek, barr, kenn, tent, fix, fpwr, tenf, syrf, spef, weaf, domf, fixf, fapw, atef, pdof, mslf, facf, palacio, aerodromo, antena, tranchee, trancheev, qg.rub, centre.logistique, base.aerienne, chantier.rub, bunker.rub, casemate.at, tourelle.aa, sam.rub, cotiere, tranchee.rub, trancheev.rub, haut.commandement, fabrique.drones, institut, base.ananthanie, chantier.ana, kheshkarn, batterie.ambar, ruche, base.aeronavale, chantier.avance, centrale.enrichissement, banque.hortielle, academie, siege.firo, durillon, hallux, coup.de.pied
-
+		ProtectionTypes: harv, mcv, mslo, gap, spen, syrd, iron, pdox, tsla, agun, dome, pbox, hbox, gun, ftur, sam, atek, weap, fact, proc, silo, hpad, afld, afld.ukraine, powr, apwr, stek, barr, kenn, tent, fix, fpwr, tenf, syrf, spef, weaf, domf, fixf, fapw, atef, pdof, mslf, facf, palacio, aerodromo, antena, tranchee, trancheev, qg.rub, centre.logistique, base.aerienne, chantier.rub, bunker.rub, casemate.at, tourelle.aa, sam.rub, cotiere, tranchee.rub, trancheev.rub, haut.commandement, fabrique.drones, institut, base.ananthanie, chantier.ana, kheshkarn, batterie.ambar, ruche, base.aeronavale, chantier.avance, centrale.enrichissement, banque.hortielle, academie, siege.firo, durillon, hallux, coup.de.pied, aeroport.hortielle
 	# --- Production d'unités ----------------------------------------------
 	# Les parts (UnitsToBuild) des unités de Red Alert sont ici ; chaque pays
 	# ajoute les siennes dans <pays>/ia.yaml (les listes se fusionnent).
@@ -532,8 +531,8 @@ Player:
 		MaxAircraft: 6
 		MaintainAirSuperiority: true
 		MaxAirSuperiority: 8
-		AirToAirUnits: chasseur.poly, intercepteur, albatros, vidravyn, ambaroth
-		AirThreatUnits: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta
+		AirToAirUnits: chasseur.poly, intercepteur, albatros, vidravyn, ambaroth, plante
+		AirThreatUnits: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, plante, talon.achille
 		UnitIntervals:
 			harv: 1500
 			mcv: 3000
@@ -573,8 +572,8 @@ Player:
 		MaxAircraft: 8
 		MaintainAirSuperiority: true
 		MaxAirSuperiority: 10
-		AirToAirUnits: chasseur.poly, intercepteur, albatros, vidravyn, ambaroth
-		AirThreatUnits: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta
+		AirToAirUnits: chasseur.poly, intercepteur, albatros, vidravyn, ambaroth, plante
+		AirThreatUnits: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, plante, talon.achille
 		UnitIntervals:
 			harv: 1500
 			mcv: 3000
@@ -623,8 +622,8 @@ Player:
 		MaxAircraft: 6
 		MaintainAirSuperiority: true
 		MaxAirSuperiority: 10
-		AirToAirUnits: chasseur.poly, intercepteur, albatros, vidravyn, ambaroth
-		AirThreatUnits: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta
+		AirToAirUnits: chasseur.poly, intercepteur, albatros, vidravyn, ambaroth, plante
+		AirThreatUnits: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, plante, talon.achille
 		UnitIntervals:
 			harv: 1500
 			mcv: 3000
@@ -671,8 +670,8 @@ Player:
 		MaxAircraft: 12
 		MaintainAirSuperiority: true
 		MaxAirSuperiority: 12
-		AirToAirUnits: chasseur.poly, intercepteur, albatros, vidravyn, ambaroth
-		AirThreatUnits: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta
+		AirToAirUnits: chasseur.poly, intercepteur, albatros, vidravyn, ambaroth, plante
+		AirThreatUnits: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, plante, talon.achille
 		UnitIntervals:
 			harv: 1500
 			mcv: 3000
@@ -726,7 +725,7 @@ Player:
 		ValeurMinimale: 4000
 	OffensiveCoordonneeBotModule@desperate:
 		RequiresCondition: enable-desperate-ai
-		ChasseursExclus: chasseur.poly, intercepteur, albatros, vidravyn, ambaroth
+		ChasseursExclus: chasseur.poly, intercepteur, albatros, vidravyn, ambaroth, plante
 	BaseBuilderBotModuleCA@desperate:
 		RequiresCondition: enable-desperate-ai
 		MinimumExcessPower: 60
@@ -831,17 +830,17 @@ Player:
 		HighValueTargetPriority: 40
 		IndirectRouteChance: 60
 		AirToAirPriority: 50
-		NavalUnitsTypes: ss, msub, dd, ca, lst, pt, centinela, tormenta, tiburon, escorteur, fregate, sous.marin, vasha, ambarkarn, agnikhesh, ulmar, l0u15, porte.drone, sousmarin.icbm
-		AirUnitsTypes: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, moustique
+		NavalUnitsTypes: ss, msub, dd, ca, lst, pt, centinela, tormenta, tiburon, escorteur, fregate, sous.marin, vasha, ambarkarn, agnikhesh, ulmar, l0u15, porte.drone, sousmarin.icbm, semelle, ongle, bunion
+		AirUnitsTypes: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, moustique, plante, talon.achille
 		HarasserTypes: jeep, gavilan, reco.rub, vidra, panard
-		ExcludeFromSquadsTypes: harv, mcv, dog, e6, ingenieur.cpc, hobie, agent.firo, chaussette, badr, badr.bomber, u2, essaim.drone, raid.furtif, pont.aerien, rayo.flyby, rayo.strike, drone.ambaroth, rodeuse, zancudo
+		ExcludeFromSquadsTypes: harv, mcv, dog, e6, ingenieur.cpc, hobie, agent.firo, chaussette, badr, badr.bomber, u2, essaim.drone, raid.furtif, pont.aerien, rayo.flyby, rayo.strike, drone.ambaroth, rodeuse, zancudo, mollet, pantoufle
 		ConstructionYardTypes: fact
 		NavalProductionTypes: spen, syrd, chantier.rub, chantier.ana, chantier.avance
 		StaticAntiAirTypes: agun, sam, tourelle.aa, sam.rub, batterie.ambar, ruche
 		BigAirThreats: kirov, b2.spirit
-		HighValueTargetTypes: fact, proc, harv, mcv, atek, stek, dome, raffinerie.petrole, palacio, qg.rub, haut.commandement, institut, centrale.enrichissement, banque.hortielle, academie, siege.firo, spen, syrd, chantier.rub, chantier.ana, chantier.avance, afld, hpad, aerodromo, base.aerienne, base.ananthanie, base.aeronavale, weap, banque.hortielle, academie, siege.firo
+		HighValueTargetTypes: fact, proc, harv, mcv, atek, stek, dome, raffinerie.petrole, palacio, qg.rub, haut.commandement, institut, centrale.enrichissement, banque.hortielle, academie, siege.firo, spen, syrd, chantier.rub, chantier.ana, chantier.avance, afld, hpad, aerodromo, base.aerienne, base.ananthanie, base.aeronavale, weap, banque.hortielle, academie, siege.firo, aeroport.hortielle
 		IgnoredEnemyTargetTypes: Wall
-		ProtectionTypes: harv, mcv, mslo, gap, spen, syrd, iron, pdox, tsla, agun, dome, pbox, hbox, gun, ftur, sam, atek, weap, fact, proc, silo, hpad, afld, afld.ukraine, powr, apwr, stek, barr, kenn, tent, fix, fpwr, tenf, syrf, spef, weaf, domf, fixf, fapw, atef, pdof, mslf, facf, palacio, aerodromo, antena, tranchee, trancheev, qg.rub, centre.logistique, base.aerienne, chantier.rub, bunker.rub, casemate.at, tourelle.aa, sam.rub, cotiere, tranchee.rub, trancheev.rub, haut.commandement, fabrique.drones, institut, base.ananthanie, chantier.ana, kheshkarn, batterie.ambar, ruche, base.aeronavale, chantier.avance, centrale.enrichissement, banque.hortielle, academie, siege.firo, durillon, hallux, coup.de.pied
+		ProtectionTypes: harv, mcv, mslo, gap, spen, syrd, iron, pdox, tsla, agun, dome, pbox, hbox, gun, ftur, sam, atek, weap, fact, proc, silo, hpad, afld, afld.ukraine, powr, apwr, stek, barr, kenn, tent, fix, fpwr, tenf, syrf, spef, weaf, domf, fixf, fapw, atef, pdof, mslf, facf, palacio, aerodromo, antena, tranchee, trancheev, qg.rub, centre.logistique, base.aerienne, chantier.rub, bunker.rub, casemate.at, tourelle.aa, sam.rub, cotiere, tranchee.rub, trancheev.rub, haut.commandement, fabrique.drones, institut, base.ananthanie, chantier.ana, kheshkarn, batterie.ambar, ruche, base.aeronavale, chantier.avance, centrale.enrichissement, banque.hortielle, academie, siege.firo, durillon, hallux, coup.de.pied, aeroport.hortielle
 	UnitBuilderBotModuleCA@desperate:
 		RequiresCondition: enable-desperate-ai
 		UnitQueues: Vehicle, Infantry, Aircraft, Ship
@@ -851,8 +850,8 @@ Player:
 		MaxAircraft: 16
 		MaintainAirSuperiority: true
 		MaxAirSuperiority: 14
-		AirToAirUnits: chasseur.poly, intercepteur, albatros, vidravyn, ambaroth
-		AirThreatUnits: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta
+		AirToAirUnits: chasseur.poly, intercepteur, albatros, vidravyn, ambaroth, plante
+		AirThreatUnits: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, plante, talon.achille
 		UnitIntervals:
 			harv: 1000
 			mcv: 2000

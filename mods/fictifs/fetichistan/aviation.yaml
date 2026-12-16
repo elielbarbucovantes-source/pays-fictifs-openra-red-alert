@@ -1,0 +1,179 @@
+# =====================================================================
+# FÉTICHISTAN — aviation (lot 2)
+# « De vrais avions de chasse » : peu nombreux, chers, rapides.
+# Avions à l'aéroport d'Hortielle ; le drone Mollet à l'héliport.
+# =====================================================================
+
+HPAD:
+	ProvidesPrerequisite@fetichistan:
+		Factions: fetichistan
+		Prerequisite: aircraft.fetichistan
+
+# Aéroport d'Hortielle : aérodrome, sans les pouvoirs soviétiques.
+AEROPORT.HORTIELLE:
+	Inherits: AFLD
+	RenderSprites:
+		Image: aeroport.hortielle
+	Buildable:
+		BuildPaletteOrder: 131
+		Prerequisites: dome, ~structures.fetichistan, ~techlevel.medium
+		Description: Produit, répare et réarme les avions fétichistanais :\nPlante et Talon d'Achille.
+	Tooltip:
+		Name: Aéroport d'Hortielle
+	Valued:
+		Cost: 1200
+	ProvidesPrerequisite@buildingname:
+		Prerequisite: aeroport.hortielle
+	-AirstrikePower@spyplane:
+	-ParatroopersPower@paratroopers:
+	-AirstrikePower@parabombs:
+	-InfiltrateForSupportPower:
+
+# ---------------------------------------------------------------------
+# PLANTE — chasseur de supériorité aérienne. Voilure en plante de pied.
+# Ne tire que sur les aéronefs, mais très vite et de loin.
+# ---------------------------------------------------------------------
+PLANTE:
+	Inherits: MIG
+	RenderSprites:
+		Image: plante
+	Buildable:
+		BuildPaletteOrder: 10
+		Prerequisites: ~aeroport.hortielle, ~techlevel.medium
+		Description: Chasseur de supériorité aérienne, le plus rapide du ciel.\nMissiles air-air à longue portée.\n  Fort contre : aviation\n  Faible contre : tout au sol (ne l'attaque pas)
+	Selectable:
+		Class: plante
+	Valued:
+		Cost: 1800
+	Tooltip:
+		Name: Plante
+	Health:
+		HP: 8000
+	Aircraft:
+		Speed: 300
+		TurnSpeed: 24
+	Armament:
+		Weapon: PlanteAA
+		LocalOffset: 0,-640,0, 0,640,0
+		PauseOnCondition: !ammo
+	AmmoPool:
+		Ammo: 6
+	AutoTarget:
+		InitialStance: Defend
+		InitialStanceAI: AttackAnything
+	AutoTargetPriority@DEFAULT:
+		ValidTargets: AirborneActor
+	AutoTargetPriority@ATTACKANYTHING:
+		ValidTargets: AirborneActor
+	Rearmable:
+		RearmActors: aeroport.hortielle, porta.aguila, porte.avions.rub, porte.avions.ana, porte.avions.aus
+	SpawnActorOnDeath:
+		Actor: PLANTE.Husk
+
+PLANTE.Husk:
+	Inherits: MIG.Husk
+	Tooltip:
+		Name: Plante
+	RenderSprites:
+		Image: plante
+
+# ---------------------------------------------------------------------
+# TALON D'ACHILLE — avion furtif d'attaque de précision : invisible tant
+# qu'il ne tire pas ; deux salves de missiles guidés très puissants. Fragile :
+# c'est son talon d'Achille.
+# ---------------------------------------------------------------------
+TALON.ACHILLE:
+	Inherits: MIG
+	RenderSprites:
+		Image: talon.achille
+	Buildable:
+		BuildPaletteOrder: 20
+		BuildLimit: 4
+		Prerequisites: ~aeroport.hortielle, academie, ~techlevel.high
+		Description: Avion furtif d'attaque : invisible tant qu'il ne tire pas.\nDeux salves de missiles de précision, terribles contre chars,\nnavires et bâtiments. Fragile. 4 au maximum.\n  Fort contre : chars, navires, bâtiments\n  Faible contre : aviation, défense antiaérienne
+	Selectable:
+		Class: talon.achille
+	Valued:
+		Cost: 2600
+	Tooltip:
+		Name: Talon d'Achille
+	Health:
+		HP: 6000
+	Aircraft:
+		Speed: 260
+	Armament:
+		Weapon: TalonMissile
+		LocalOffset: 0,-427,0, 0,427,0
+		PauseOnCondition: !ammo
+	AmmoPool:
+		Ammo: 2
+	AutoTargetPriority@DEFAULT:
+		ValidTargets: Vehicle, Ship, Underwater, Defense
+	AutoTargetPriority@ATTACKANYTHING:
+		ValidTargets: Vehicle, Ship, Underwater, Structure, Defense
+	Rearmable:
+		RearmActors: aeroport.hortielle, porta.aguila, porte.avions.rub, porte.avions.ana, porte.avions.aus
+	Cloak:
+		InitialDelay: 0
+		CloakDelay: 100
+		CloakSound: appear1.aud
+		UncloakSound: appear1.aud
+		IsPlayerPalette: true
+		UncloakOn: Attack, Dock
+	-Contrail@1:
+	-Contrail@2:
+	SpawnActorOnDeath:
+		Actor: TALON.ACHILLE.Husk
+
+TALON.ACHILLE.Husk:
+	Inherits: MIG.Husk
+	Tooltip:
+		Name: Talon d'Achille
+	RenderSprites:
+		Image: talon.achille
+
+# ---------------------------------------------------------------------
+# MOLLET — drone de reconnaissance à rotors : il reste en vol stationnaire
+# où on l'envoie, voit très loin et repère les unités camouflées.
+# Sans arme. Cible des systèmes anti-drone ennemis.
+# ---------------------------------------------------------------------
+MOLLET:
+	Inherits: ^Helicopter
+	Drone:
+	RenderSprites:
+		Image: mollet
+	Buildable:
+		Queue: Aircraft
+		BuildAtProductionType: Helicopter
+		BuildPaletteOrder: 30
+		Prerequisites: ~aircraft.fetichistan, ~techlevel.medium
+		Description: Drone de reconnaissance : vol stationnaire, vision\nde 12 cases, repère les unités camouflées.\nSans arme.
+	Valued:
+		Cost: 600
+	Tooltip:
+		Name: Mollet
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	-EjectOnDeath:
+	-SpawnActorOnDeath:
+	Explodes@AIR:
+		Weapon: UnitExplodeHeli
+		EmptyWeapon: UnitExplodeHeli
+		RequiresCondition: airborne
+	Selectable:
+		Class: mollet
+		Bounds: 1024, 1024
+		DecorationBounds: 1024, 1024
+	Health:
+		HP: 2500
+	Armor:
+		Type: Light
+	RevealsShroud:
+		Range: 12c0
+		Type: GroundPosition
+	DetectCloaked:
+		Range: 7c0
+	Aircraft:
+		CruiseAltitude: 1536
+		TurnSpeed: 40
+		Speed: 210

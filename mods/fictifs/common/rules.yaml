@@ -437,7 +437,7 @@ SYRD:
 ^Plane:
 	DestroysNearbyDrones:
 		Range: 1c0
-		Factions: australouis, rubenie, ananthanie
+		Factions: australouis, rubenie, ananthanie, fetichistan
 		Sound: gun13.aud
 
 # Le MH60 allié est remplacé chez l'Elielistan par son Black Hawk

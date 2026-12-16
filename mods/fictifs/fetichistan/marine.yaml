@@ -1,0 +1,132 @@
+# =====================================================================
+# FÉTICHISTAN — marine (lot 2)
+# « Beaucoup de sous-marins » : le chantier naval allié produit la
+# Semelle, l'Ongle, la Pantoufle et la frégate Bunion ; la vedette et le
+# destroyer alliés sont remplacés (Semelle, Bunion).
+# =====================================================================
+
+SYRD:
+	ProvidesPrerequisite@fetichistan:
+		Factions: fetichistan
+		Prerequisite: ships.fetichistan
+
+PT:
+	Buildable:
+		Prerequisites: ~syrd, ~techlevel.low, ~!ships.elielistan, ~!ships.fetichistan
+DD:
+	Buildable:
+		Prerequisites: ~syrd, dome, ~techlevel.medium, ~!ships.elielistan, ~!ships.fetichistan
+
+# ---------------------------------------------------------------------
+# SEMELLE — sous-marin d'attaque : une grosse semelle crantée.
+# Plus rapide et mieux armé que le sous-marin soviétique.
+# ---------------------------------------------------------------------
+SEMELLE:
+	Inherits: SS
+	RenderSprites:
+		Image: semelle
+	Buildable:
+		BuildAtProductionType: Boat
+		BuildPaletteOrder: 20
+		Prerequisites: ~ships.fetichistan, ~techlevel.low
+		Description: Sous-marin d'attaque, rapide et discret.\nTorpilles à longue portée.\n  Fort contre : navires, sous-marins\n  Faible contre : aviation, terre ferme
+	Selectable:
+		Class: semelle
+	Valued:
+		Cost: 1100
+	Tooltip:
+		Name: Semelle
+	Health:
+		HP: 30000
+	Mobile:
+		Speed: 90
+	Armament:
+		Weapon: SemelleTorpille
+
+# ---------------------------------------------------------------------
+# ONGLE — sous-marin lanceur de missiles ; sur le dos, un ongle géant
+# percé de silos. Frappe la terre de très loin.
+# ---------------------------------------------------------------------
+ONGLE:
+	Inherits: MSUB
+	RenderSprites:
+		Image: ongle
+	Buildable:
+		BuildAtProductionType: Boat
+		BuildPaletteOrder: 40
+		Prerequisites: ~ships.fetichistan, academie, ~techlevel.high
+		Description: Sous-marin lanceur de missiles : frappe la terre\nde très loin, se défend contre l'aviation.\n  Fort contre : bâtiments, unités terrestres\n  Faible contre : navires, sous-marins
+	Selectable:
+		Class: ongle
+	Valued:
+		Cost: 2400
+	Tooltip:
+		Name: Ongle
+	Armament@PRIMARY:
+		Weapon: OngleMissile
+
+# ---------------------------------------------------------------------
+# BUNION — frégate antiaérienne. Un énorme oignon à la proue (le radar).
+# Missiles sol-air à longue portée, grenades anti-sous-marines.
+# ---------------------------------------------------------------------
+BUNION:
+	Inherits: DD
+	RenderSprites:
+		Image: bunion
+	Buildable:
+		BuildPaletteOrder: 30
+		Prerequisites: ~ships.fetichistan, dome, ~techlevel.medium
+		Description: Frégate antiaérienne : salves de missiles sol-air\nà longue portée, grenades anti-sous-marines.\nDétecte les sous-marins.\n  Fort contre : aviation, sous-marins\n  Faible contre : navires, terre ferme
+	Selectable:
+		Class: bunion
+	Valued:
+		Cost: 1300
+	Tooltip:
+		Name: Bunion
+	Turreted:
+		Offset: -362,0,179
+	Armament@PRIMARY:
+		Weapon: BunionSAM
+		LocalOffset: 0,-100,128, 0,100,128
+		-LocalYaw:
+	-Armament@TERTIARY:
+	DetectCloaked:
+		Range: 6c0
+
+# ---------------------------------------------------------------------
+# PANTOUFLE — mini-sous-marin des agents du FIRO : trois fantassins à bord,
+# invisible en plongée ; il les débarque sur la côte.
+# ---------------------------------------------------------------------
+PANTOUFLE:
+	Inherits: SS
+	RenderSprites:
+		Image: pantoufle
+	Buildable:
+		BuildAtProductionType: Boat
+		BuildPaletteOrder: 50
+		Prerequisites: ~ships.fetichistan, siege.firo, ~techlevel.medium
+		Description: Mini-sous-marin de transport, invisible en plongée.\nEmporte 3 fantassins (agents du FIRO, Phalanges…)\net les débarque sur la côte ennemie. Sans arme.
+	Selectable:
+		Class: pantoufle
+	Valued:
+		Cost: 700
+	Tooltip:
+		Name: Pantoufle
+	Health:
+		HP: 15000
+	Mobile:
+		Speed: 110
+		PauseOnCondition: notmobile
+	-Armament:
+	-AttackFrontal:
+	-AutoTarget:
+	-AutoTargetPriority@DEFAULT:
+	-AutoTargetPriority@ATTACKANYTHING:
+	-AttackMove:
+	Cargo:
+		Types: Infantry
+		MaxWeight: 3
+		PassengerFacing: 0
+		LoadingCondition: notmobile
+	WithCargoPipsDecoration:
+		RequiresSelection: true

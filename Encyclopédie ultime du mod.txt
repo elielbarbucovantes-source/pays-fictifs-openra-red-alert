@@ -41,12 +41,12 @@ triche pas. Elo fixe : 1400.
 
 SOMMAIRE
   0. LES PAYS (5)
-  1. BÂTIMENTS (20)
+  1. BÂTIMENTS (21)
   2. DÉFENSES (15)
   3. INFANTERIE (22)
   4. VÉHICULES (41)
-  5. AVIATION (27)
-  6. MARINE (19)
+  5. AVIATION (30)
+  6. MARINE (23)
   7. TRAINS (23)
   8. POUVOIRS DE SOUTIEN (20)
 
@@ -136,7 +136,7 @@ SOMMAIRE
     10 cases.
 --------------------------------------------------------------------------------------------
 ■ FÉTICHISTAN — « Liberté, égalité, pied »
-  Camp : Alliés (base alliée ; banque, siège du FIRO et académie propres).
+  Camp : Alliés (base alliée ; banque, siège du FIRO, académie et aéroport propres).
   Devise : « Liberté, égalité, pied. » Capitale : Hortielle. Langue : le podolais.
   République populaire de Fétichistan : une ville-État insulaire d'Océanie, sur un ancien
   volcan, fondée au XIXe siècle par les fétichs, peuple dispersé qui se dit descendu d'un
@@ -155,6 +155,9 @@ SOMMAIRE
     brouillard.
   • Précision : la Cheville abat un fantassin d'une balle ; la Sandale détruit n'importe
     quelle unité d'un missile (une seule Sandale par armée).
+  • Sous-marins : le chantier naval allié produit la Semelle, l'Ongle et la Pantoufle (à la
+    place de la vedette et du destroyer) ; la frégate Bunion couvre la flotte contre
+    l'aviation.
   • Faiblesse : le prix. Chaque perte coûte cher.
 --------------------------------------------------------------------------------------------
 ■ RÈGLES COMMUNES À TOUS LES PAYS
@@ -435,6 +438,20 @@ SOMMAIRE
     Prérequis : Usine d'armement, Radar Dome · Niveau technologique : moyen
   Stratégie :
     Débloque l'Orteil-7 et la Sandale, les deux armes à longue portée du Fétichistan.
+--------------------------------------------------------------------------------------------
+■ AÉROPORT D'HORTIELLE
+  Pays : Fétichistan
+  Lore :
+    L'aéroport de la capitale, l'un des plus fréquentés d'Océanie.
+    La tour de contrôle porte un pied d'or qui tourne comme un radar.
+    Les jets privés des clients de la banque y côtoient les chasseurs de l'armée.
+  Statistiques :
+    Coût 1 200 $ · PV 100 000 · Blindage léger de bâtiment (bois) · Vision 5 cases
+    Énergie -20
+    Prérequis : Radar Dome · Niveau technologique : moyen
+  Stratégie :
+    Indispensable pour la Plante et le Talon d'Achille, qui viennent s'y réarmer.
+    Construisez-le loin du front.
 --------------------------------------------------------------------------------------------
 ■ BANQUE D'HORTIELLE
   Pays : Fétichistan
@@ -2218,6 +2235,53 @@ SOMMAIRE
     Laissez-les en position défensive au-dessus de la base ou de l'offensive : ils engagent
     seuls les avions et drones ennemis.
 
+  ▶ PAYS : FÉTICHISTAN
+
+--------------------------------------------------------------------------------------------
+■ MOLLET
+  Pays : Fétichistan
+  Lore :
+    Drone de reconnaissance à quatre rotors : un mollet couché, le pied en guise de dérive.
+    Il reste en vol stationnaire là où on l'envoie.
+    Ses caméras voient très loin, même les unités camouflées.
+  Statistiques :
+    Coût 600 $ · PV 2 500 · Blindage léger · Vitesse 210 · Vision 12 cases
+    Arme : aucune
+    Détecte les furtifs (7 cases)
+    Prérequis : aucun · Niveau technologique : moyen
+  Stratégie :
+    Placez-le au-dessus d'un passage ou d'une base ennemie : il sert d'yeux à l'Orteil-7, à
+    la Sandale et à l'Ongle. Il n'a pas d'arme et les systèmes anti-drone l'abattent.
+--------------------------------------------------------------------------------------------
+■ PLANTE
+  Pays : Fétichistan
+  Lore :
+    Chasseur de supériorité aérienne : sa voilure a la forme d'une plante de pied, orteils à l'avant.
+    Le plus rapide du ciel.
+    Il ne tire que sur ce qui vole, mais il ne le rate pas.
+  Statistiques :
+    Coût 1 800 $ · PV 8 000 · Blindage léger · Vitesse 300 · Vision 13 cases
+    Arme : PlanteAA : 4 500 dégâts, rafale de 2, portée 8 cases, recharge 1 s
+    Prérequis : Aéroport d'Hortielle · Niveau technologique : moyen
+  Stratégie :
+    Gardez quelques Plantes au-dessus de la base et de la flotte : elles abattent
+    hélicoptères et bombardiers avant qu'ils ne frappent. Inutiles contre les cibles au sol.
+--------------------------------------------------------------------------------------------
+■ TALON D'ACHILLE
+  Pays : Fétichistan
+  Lore :
+    Avion furtif d'attaque : invisible tant qu'il ne tire pas.
+    Une flèche dorée est plantée dans son talon : c'est son point faible, et tout le monde le sait.
+    Deux salves de missiles de précision, puis retour à l'aéroport.
+  Statistiques :
+    Coût 2 600 $ · PV 6 000 · Blindage léger · Vitesse 260 · Vision 13 cases
+    Arme : TalonMissile : 16 000 dégâts, rafale de 2, portée 9 cases, recharge 1,6 s
+    Furtif · Limite 4 exemplaires
+    Prérequis : Aéroport d'Hortielle, Académie · Niveau technologique : élevé
+  Stratégie :
+    Visez ce qui coûte cher : chars lourds, navires, défenses. Il redevient visible en
+    tirant : ne le laissez pas traîner au-dessus de la DCA ennemie. 4 au maximum.
+
 ============================================================================================
                                          6. MARINE                                          
 ============================================================================================
@@ -2572,6 +2636,70 @@ SOMMAIRE
   Stratégie :
     Chassez les navires légers et harcelez la côte. Restez loin des destroyers et de
     l'aviation.
+
+  ▶ PAYS : FÉTICHISTAN
+
+--------------------------------------------------------------------------------------------
+■ BUNION
+  Pays : Fétichistan
+  Lore :
+    Frégate antiaérienne. À la proue, un énorme oignon couleur chair : c'est le radar.
+    Salves de missiles sol-air, grenades anti-sous-marines.
+    Elle repère les sous-marins ennemis.
+  Statistiques :
+    Coût 1 300 $ · PV 40 000 · Blindage lourd · Vitesse 92 · Vision 5 cases
+    Arme : BunionSAM : 4 500 dégâts, rafale de 2, portée 10 cases, recharge 1,6 s
+    Arme : DepthCharge : 6 000 dégâts, portée 5 cases, recharge 2,4 s
+    Détecte les furtifs (6 cases)
+    Prérequis : Radar Dome · Niveau technologique : moyen
+  Stratégie :
+    La couverture aérienne de la flotte : un Bunion accompagne chaque groupe de sous-marins.
+--------------------------------------------------------------------------------------------
+■ ONGLE
+  Pays : Fétichistan
+  Lore :
+    Sous-marin lanceur de missiles : sur son dos, un ongle géant percé de silos dorés.
+    Il frappe la terre de très loin, puis replonge.
+    Ses missiles se défendent aussi contre l'aviation.
+  Statistiques :
+    Coût 2 400 $ · PV 40 000 · Blindage léger · Vitesse 44 · Vision 8 cases
+    Arme : OngleMissile : 3 200 dégâts, rafale de 2, portée 22 cases, recharge 12 s
+    Arme : SubMissileAA : 450 dégâts, rafale de 2, portée 8 cases, recharge 12 s
+    Furtif · Détecte les furtifs (4 cases)
+    Prérequis : Académie · Niveau technologique : élevé
+  Stratégie :
+    Restez au large et bombardez les défenses côtières et les bâtiments ; il lui faut des
+    yeux (Mollet, Panard). Escortez-le de Semelles contre les navires.
+--------------------------------------------------------------------------------------------
+■ PANTOUFLE
+  Pays : Fétichistan
+  Lore :
+    Mini-sous-marin des agents du FIRO : une pantoufle à pompon, invisible en plongée.
+    Trois fantassins à bord.
+    Il s'approche des côtes ennemies sans bruit, en chaussons.
+  Statistiques :
+    Coût 700 $ · PV 15 000 · Blindage léger · Vitesse 110 · Vision 8 cases
+    Arme : aucune
+    Transport 3 places · Furtif · Détecte les furtifs (5 cases)
+    Prérequis : Siège du FIRO · Niveau technologique : moyen
+  Stratégie :
+    Embarquez des agents du FIRO ou des Phalanges, longez la côte jusqu'à une plage près de
+    la base ennemie et débarquez-les là où personne ne regarde.
+--------------------------------------------------------------------------------------------
+■ SEMELLE
+  Pays : Fétichistan
+  Lore :
+    Sous-marin d'attaque : une grosse semelle crantée, le pied noir par-dessus.
+    Plus rapide et mieux armé que le sous-marin soviétique.
+    Le Fétichistan a beaucoup de sous-marins.
+  Statistiques :
+    Coût 1 100 $ · PV 30 000 · Blindage léger · Vitesse 90 · Vision 8 cases
+    Arme : SemelleTorpille : 21 000 dégâts, rafale de 2, portée 10 cases, recharge 4 s
+    Furtif · Détecte les furtifs (5 cases)
+    Prérequis : aucun · Niveau technologique : bas
+  Stratégie :
+    Chassez en meute : trois ou quatre Semelles coulent n'importe quel navire. Méfiez-vous
+    des destroyers et des frégates, qui les détectent.
 
 ============================================================================================
                                          7. TRAINS                                          

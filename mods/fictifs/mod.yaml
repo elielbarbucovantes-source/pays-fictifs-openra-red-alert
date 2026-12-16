@@ -99,6 +99,8 @@ Rules:
 	fictifs|ananthanie/ia.yaml
 	fictifs|fetichistan/rules.yaml
 	fictifs|fetichistan/batiments.yaml
+	fictifs|fetichistan/aviation.yaml
+	fictifs|fetichistan/marine.yaml
 	fictifs|fetichistan/ia.yaml
 	# Trains de transport par pays (après tous les pays : retire des traits aux navires).
 	fictifs|common/trains-transport.yaml

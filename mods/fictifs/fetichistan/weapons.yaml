@@ -190,3 +190,51 @@ CoupDePied:
 	Warhead@3Shake: ShakeScreen
 		Duration: 4
 		Intensity: 2
+
+# ---------------------------------------------------------------------
+# Aviation et marine (lot 2)
+# ---------------------------------------------------------------------
+# Plante : missiles air-air à longue portée.
+PlanteAA:
+	Inherits: HellfireAA
+	ReloadDelay: 25
+	Range: 8c0
+	Projectile: Missile
+		Speed: 400
+		RangeLimit: 10c0
+	Warhead@1Dam: SpreadDamage
+		Damage: 4500
+
+# Talon d'Achille : missile de précision, terrible contre blindés, navires et bâtiments.
+TalonMissile:
+	Inherits: Maverick
+	ReloadDelay: 40
+	Range: 9c0
+	Projectile: Missile
+		Inaccuracy: 0
+	Warhead@1Dam: SpreadDamage
+		Damage: 16000
+
+# Semelle : torpilles plus longues et plus lourdes que le TorpTube soviétique.
+SemelleTorpille:
+	Inherits: TorpTube
+	Range: 10c0
+	Projectile: Missile
+		RangeLimit: 12c0
+	Warhead@1Dam: SpreadDamage
+		Damage: 21000
+
+# Ongle : missile de croisière lancé depuis un silo.
+OngleMissile:
+	Inherits: SubMissile
+	Range: 22c0
+	Warhead@1Dam: SpreadDamage
+		Damage: 3200
+
+# Bunion : salves de missiles sol-air.
+BunionSAM:
+	Inherits: Nike
+	Range: 10c0
+	ReloadDelay: 40
+	Burst: 2
+	BurstDelays: 6

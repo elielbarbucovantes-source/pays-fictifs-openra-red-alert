@@ -76,4 +76,39 @@ Longue portée contre les navires et les blindés.""",
 Le pied tombe, la terre tremble.
 La défense la plus littérale du Fétichistan.""",
 "Au contact seulement (2,5 cases), mais elle écrase infanterie et véhicules par groupes : placez-la devant les entrées de la base, derrière un Talonnier qui attire l'ennemi."),
+# --- bâtiment de l'aviation ---
+"AEROPORT.HORTIELLE": ("Aéroport d'Hortielle", """L'aéroport de la capitale, l'un des plus fréquentés d'Océanie.
+La tour de contrôle porte un pied d'or qui tourne comme un radar.
+Les jets privés des clients de la banque y côtoient les chasseurs de l'armée.""",
+"Indispensable pour la Plante et le Talon d'Achille, qui viennent s'y réarmer. Construisez-le loin du front."),
+# --- aviation ---
+"PLANTE": ("Plante", """Chasseur de supériorité aérienne : sa voilure a la forme d'une plante de pied, orteils à l'avant.
+Le plus rapide du ciel.
+Il ne tire que sur ce qui vole, mais il ne le rate pas.""",
+"Gardez quelques Plantes au-dessus de la base et de la flotte : elles abattent hélicoptères et bombardiers avant qu'ils ne frappent. Inutiles contre les cibles au sol."),
+"TALON.ACHILLE": ("Talon d'Achille", """Avion furtif d'attaque : invisible tant qu'il ne tire pas.
+Une flèche dorée est plantée dans son talon : c'est son point faible, et tout le monde le sait.
+Deux salves de missiles de précision, puis retour à l'aéroport.""",
+"Visez ce qui coûte cher : chars lourds, navires, défenses. Il redevient visible en tirant : ne le laissez pas traîner au-dessus de la DCA ennemie. 4 au maximum."),
+"MOLLET": ("Mollet", """Drone de reconnaissance à quatre rotors : un mollet couché, le pied en guise de dérive.
+Il reste en vol stationnaire là où on l'envoie.
+Ses caméras voient très loin, même les unités camouflées.""",
+"Placez-le au-dessus d'un passage ou d'une base ennemie : il sert d'yeux à l'Orteil-7, à la Sandale et à l'Ongle. Il n'a pas d'arme et les systèmes anti-drone l'abattent."),
+# --- marine ---
+"SEMELLE": ("Semelle", """Sous-marin d'attaque : une grosse semelle crantée, le pied noir par-dessus.
+Plus rapide et mieux armé que le sous-marin soviétique.
+Le Fétichistan a beaucoup de sous-marins.""",
+"Chassez en meute : trois ou quatre Semelles coulent n'importe quel navire. Méfiez-vous des destroyers et des frégates, qui les détectent."),
+"ONGLE": ("Ongle", """Sous-marin lanceur de missiles : sur son dos, un ongle géant percé de silos dorés.
+Il frappe la terre de très loin, puis replonge.
+Ses missiles se défendent aussi contre l'aviation.""",
+"Restez au large et bombardez les défenses côtières et les bâtiments ; il lui faut des yeux (Mollet, Panard). Escortez-le de Semelles contre les navires."),
+"BUNION": ("Bunion", """Frégate antiaérienne. À la proue, un énorme oignon couleur chair : c'est le radar.
+Salves de missiles sol-air, grenades anti-sous-marines.
+Elle repère les sous-marins ennemis.""",
+"La couverture aérienne de la flotte : un Bunion accompagne chaque groupe de sous-marins."),
+"PANTOUFLE": ("Pantoufle", """Mini-sous-marin des agents du FIRO : une pantoufle à pompon, invisible en plongée.
+Trois fantassins à bord.
+Il s'approche des côtes ennemies sans bruit, en chaussons.""",
+"Embarquez des agents du FIRO ou des Phalanges, longez la côte jusqu'à une plage près de la base ennemie et débarquez-les là où personne ne regarde."),
 }

@@ -391,3 +391,202 @@ def coup_de_pied_tourelle(recul=0.0):
             a = 2 * math.pi * k / 6
             m.add(sphere((7.0 * math.cos(a), 14.0 + 8.0 * math.sin(a), 0.8), 1.6, Mat((180, 160, 120), spec=0.05), seg=6, rings=3))
     return m
+
+
+# ---------------------------------------------------------------------------
+# Aviation (lot 2)
+# ---------------------------------------------------------------------------
+from modeles.communs import fuselage, verriere, sillage  # noqa: E402
+
+TUYERE_F = Mat((58, 56, 54), spec=0.5, shine=30)
+REACTEUR = Mat((250, 170, 80), emit=True)
+NOIR_FURTIF = Mat((48, 50, 56), spec=0.6, shine=30, tex=panels(3.0, 0.25, 0.9))
+COQUE_NOIRE = Mat((46, 50, 54), spec=0.35, shine=22, tex=combine(panels(4.0, 0.2, 0.9, axis="y"), noise(431, 0.05)))
+
+
+def _orteils_plats(L, W, z, mat=None, ongles=True, ecrase=0.45):
+    """Les cinq orteils, posés à plat au bout d'une plante de pied (voilure, coque)."""
+    m = Mesh()
+    for x, av, r in _ORTEILS:
+        x, r = x * W, r * W
+        y = 0.31 * L + av * L * 0.75
+        m.add(sphere((x, y, z), r, mat or CHAIR, seg=8, rings=4, sz=ecrase))
+        if ongles:
+            m.add(sphere((x, y + r * 0.35, z + r * ecrase * 0.75), r * 0.45, ONGLE, seg=8, rings=3, sz=0.3))
+    return m
+
+
+def _derive(pts, mat, dx=0.0, ep=0.25):
+    return R.loft([[(dx + e, y, z) for y, z in pts] for e in (-ep, ep)], mat)
+
+
+# Plante : chasseur de supériorité aérienne, voilure en plante de pied, orteils à l'avant
+def plante():
+    m = Mesh()
+    L, W = 24.0, 15.0
+    p = peau_equipe(441, 3.0)
+    m.add(prism(contour_pied(L, W), -0.3, 0.3, p, bevel=0.15))                                # voilure : la plante
+    m.add(_orteils_plats(L, W, 0.3, ecrase=0.6))                                               # orteils couleur chair
+    gris = Mat((150, 156, 160), spec=0.45, shine=26, tex=panels(3.0, 0.3, 0.86))
+    m.add(fuselage([(-13.0, 0.8, 0.8, 0.3), (-11.0, 1.6, 1.3, 0.4), (-4.0, 2.0, 1.5, 0.5), (4.0, 1.8, 1.4, 0.5),
+                    (9.0, 1.1, 1.0, 0.5), (12.5, 0.5, 0.5, 0.4), (14.0, 0.1, 0.1, 0.3)], gris, seg=12))
+    m.add(verriere(3.5, 9.5, 0.9, 1.1, 1.6))
+    for s in (1, -1):
+        m.add(_derive([(-12.6, 1.0), (-7.4, 1.0), (-10.2, 5.4), (-12.4, 5.6)], p, dx=s * 2.0))
+        m.add(tube((s * 0.9, -11.6, 0.4), (s * 0.9, -13.4, 0.4), 0.8, 0.9, mat=TUYERE_F, seg=8))
+        m.add(tube((s * 0.9, -13.4, 0.4), (s * 0.9, -13.45, 0.4), 0.65, mat=REACTEUR, seg=8))
+        m.add(missile(s * 5.0, -4.0, 1.5, -0.7, 0.35))
+    return m
+
+
+# Talon d'Achille : avion furtif d'attaque de précision ; une flèche dorée plantée dans le talon
+def talon_achille():
+    m = Mesh()
+    poly = [(0.0, 14.0), (-13.0, -5.0), (-9.0, -8.0), (-4.0, -5.5), (0.0, -8.5), (4.0, -5.5), (9.0, -8.0), (13.0, -5.0)]
+    m.add(prism(R.ccw(poly), -0.3, 0.3, NOIR_FURTIF))
+    m.add(fuselage([(-8.0, 1.6, 0.9, 0.3), (-2.0, 2.4, 1.5, 0.5), (6.0, 1.6, 1.1, 0.4), (12.0, 0.6, 0.4, 0.2),
+                    (13.6, 0.1, 0.1, 0.1)], NOIR_FURTIF, seg=4))
+    m.add(verriere(4.0, 9.5, 0.8, 0.9, 1.2, mat=Mat((190, 150, 60), spec=1.4, shine=60)))
+    p = peau_equipe(442, 3.0)
+    for s in (1, -1):
+        m.add(_derive([(-8.0, 0.6), (-3.6, 0.6), (-6.4, 4.4), (-8.2, 4.4)], p).rot_y(s * 32).move(dx=s * 2.0))
+        m.add(box(s * 9.0 - 1.6, -7.6, -0.32, s * 9.0 + 1.6, -6.8, 0.32, p))                    # bords de fuite
+    m.add(sphere((0, -7.8, 0.6), 2.0, CHAIR, seg=10, rings=5, sz=0.7))                         # le talon
+    m.add(tube((0.6, -8.6, 1.0), (2.8, -13.0, 4.6), 0.14, mat=DORE, seg=5))                    # la flèche
+    for dx, dz in ((0.6, 0), (-0.6, 0), (0, 0.6)):
+        m.add(box(2.6 + dx * 0.5 - 0.1, -13.2, 4.4 + dz * 0.5 - 0.1, 2.6 + dx + 0.1, -12.4, 4.4 + dz + 0.1, Mat((236, 236, 230))))
+    m.add(tube((0, -8.4, 0.2), (0, -8.8, 0.2), 0.9, mat=REACTEUR, seg=8))
+    return m
+
+
+# Mollet : drone de reconnaissance à quatre rotors carénés, un mollet couché ; le pied sert de dérive
+def mollet():
+    m = Mesh()
+    m.add(fuselage([(-6.0, 0.8, 0.8, 1.0), (-4.0, 1.4, 1.4, 1.0), (0.0, 2.1, 2.0, 1.0), (3.0, 1.9, 1.8, 1.0),
+                    (5.6, 1.4, 1.4, 1.0), (6.6, 0.6, 0.6, 1.0)], CHAIR, seg=12))
+    m.add(sphere((0, 6.2, 1.2), 1.4, CHAIR, seg=10, rings=5))                                   # genou
+    m.add(sphere((0, 6.4, 0.0), 0.7, Mat((30, 34, 40), spec=1.4, shine=60), seg=8, rings=4))    # caméra
+    f = pied(5.6, 2.4, 1.6, ongles=True).rot_x(90)
+    m.add(f.move(0, -6.6, 0.4))
+    p = peau_equipe(443, 2.0)
+    for sx in (1, -1):
+        for sy in (1, -1):
+            c = (sx * 4.2, sy * 3.0 + 0.5, 1.6)
+            m.add(box(min(0, c[0]), c[1] - 0.25, 1.4, max(0, c[0]), c[1] + 0.25, 1.8, ACIER_SOMBRE))
+            m.add(tube((c[0], c[1], 1.2), (c[0], c[1], 2.2), 1.8, mat=p, seg=12))
+            m.add(tube((c[0], c[1], 1.5), (c[0], c[1], 1.6), 1.6, mat=Mat((90, 90, 92), spec=0.2), seg=12))
+    return m.scale(1.35)
+
+
+# ---------------------------------------------------------------------------
+# Marine (lot 2)
+# ---------------------------------------------------------------------------
+# Semelle : sous-marin d'attaque ; une grosse semelle crantée, le pied par-dessus
+def semelle():
+    m = Mesh()
+    L, W = 40.0, 13.0
+    poly = contour_pied(L, W, marge=0.6)
+    m.add(prism(poly, -0.6, 1.0, Mat((52, 48, 44), spec=0.08, tex=stripes(1.4, 0.5, axis=1))))
+    m.add(pied(L, W, 3.4, mat=COQUE_NOIRE, z0=1.0, ongles=False))
+    p = peau_equipe(451, 2.5)
+    m.add(R.prism([(-0.9, -2.0), (0.9, -2.0), (1.0, 2.0), (0.6, 3.6), (-0.6, 3.6), (-1.0, 2.0)], 3.4, 7.0, p, bevel=0.3))
+    m.add(box(-3.0, 1.6, 5.4, 3.0, 2.6, 5.7, p))
+    m.add(tube((0.2, 0.0, 7.0), (0.2, 0.0, 8.6), 0.14, mat=ACIER, seg=4))
+    m.add(sillage(poly, largeur=0.8))
+    return m
+
+
+# Ongle : sous-marin lanceur de missiles ; sur le dos, un ongle géant percé de silos
+def ongle():
+    m = Mesh()
+    m.add(fuselage([(-24.0, 0.3, 0.3, 0.6), (-20.0, 2.0, 1.4, 0.9), (-10.0, 3.4, 2.2, 1.1), (10.0, 3.4, 2.2, 1.1),
+                    (18.0, 2.8, 1.9, 1.0), (23.0, 1.4, 1.1, 0.8), (24.5, 0.3, 0.3, 0.6)], COQUE_NOIRE, seg=16))
+    m.add(sphere((0, -2.0, 2.4), 6.0, ONGLE, seg=14, rings=6, sz=0.22).scale(0.62, 1.55, 1.0))   # l'ongle
+    m.add(tube((0, 6.6, 2.4), (0, 7.4, 2.5), 0.6, mat=Mat((248, 236, 230), spec=0.6), seg=8).scale(4.0, 1.0, 1.0))  # lunule
+    for k in range(6):
+        y = -9.0 + (k // 2) * 4.0
+        x = -1.1 if k % 2 == 0 else 1.1
+        m.add(tube((x, y, 3.4), (x, y, 3.65), 0.75, mat=DORE, seg=10))
+    p = peau_equipe(452, 2.5)
+    m.add(R.prism([(-0.9, 9.0), (0.9, 9.0), (1.0, 12.5), (0.6, 14.2), (-0.6, 14.2), (-1.0, 12.5)], 2.0, 6.4, p, bevel=0.4))
+    m.add(box(-3.2, 11.4, 5.0, 3.2, 12.6, 5.25, p))
+    m.add(box(-4.0, -22.0, 0.3, 4.0, -20.6, 0.55, COQUE_NOIRE))
+    m.add(box(-0.15, -22.0, -1.0, 0.15, -20.6, 2.8, COQUE_NOIRE))
+    m.add(sillage([(3.0, -12), (3.0, 10), (2.2, 18), (0.4, 23.5), (-0.4, 23.5), (-2.2, 18), (-3.0, 10), (-3.0, -12), (-1.6, -20), (1.6, -20)], largeur=0.8))
+    return m.move(dz=0.6)
+
+
+# Bunion : frégate antiaérienne ; un énorme oignon (dôme radar couleur chair) à la proue
+def bunion_coque():
+    from modeles.australouis import coque
+    m, poly = coque(46.0, 11.0, 3.0, proue=0.3, deck_mat=Mat((150, 152, 146), spec=0.15),
+                    side_mat=Mat((214, 216, 210), spec=0.25, tex=panels(4.0, 0.3, 0.9)))
+    p = peau_equipe(453, 3.0)
+    m.add(prism(rrect(-4.0, -4.0, 4.0, 8.0, 1.0), 3.0, 8.0, p, bevel=0.5))                      # superstructure
+    m.add(prism(rrect(-3.0, -2.0, 3.0, 6.0, 0.8), 8.0, 10.5, LAGON_M, bevel=0.3))
+    m.add(tube((0, 2.0, 10.5), (0, 2.0, 15.0), 0.3, mat=ACIER_SOMBRE, seg=5))
+    m.add(box(-2.2, 1.8, 13.6, 2.2, 2.2, 14.0, ACIER_SOMBRE))
+    m.add(sphere((0, 12.5, 4.4), 4.6, CHAIR, seg=14, rings=6, sz=0.9))                         # l'oignon
+    m.add(prism(rrect(-2.0, -11.0, 2.0, -6.0, 0.6), 3.0, 4.2, ACIER_SOMBRE))                   # socle de la tourelle
+    return m
+
+
+def bunion_tourelle():
+    p = peau_equipe(454, 2.0)
+    m = Mesh()
+    m.add(tube((0, 0, 0.0), (0, 0, 1.2), 2.2, mat=ACIER_SOMBRE, seg=10))
+    caisson = box(-2.4, -1.8, 1.2, 2.4, 2.2, 3.6, p, bevel=0.3)
+    m.add(caisson.rot_x(-20, cy=0, cz=1.2))
+    for x in (-1.2, 1.2):
+        for z in (1.8, 3.0):
+            m.add(tube((x, 2.2, z), (x, 2.4, z + 0.1), 0.45, mat=DORE, seg=6).rot_x(-20, cy=0, cz=1.2))
+    return m.scale(1.8)
+
+
+# Pantoufle : mini-sous-marin des agents du FIRO, une pantoufle à pompon
+def pantoufle():
+    m = Mesh()
+    L, W = 22.0, 9.0
+    poly = contour_pied(L, W, marge=0.5)
+    m.add(prism(poly, -0.5, 0.8, Mat((60, 56, 52), spec=0.08)))
+    duvet = R.team(spec=0.05, tex=noise(461, 0.12, 0.8))
+    m.add(pied(L, W, 3.4, mat=duvet, z0=0.8, ongles=False))
+    m.add(prism(R.ccw([(-2.6, -10.0), (2.4, -10.0), (2.8, -6.0), (-2.6, -6.0)]), 2.0, 2.9, Mat((30, 28, 28))))  # l'ouverture
+    m.add(sphere((0.2, 4.6, 4.0), 2.4, Mat((240, 238, 234), spec=0.05, tex=noise(462, 0.15, 0.6)), seg=10, rings=5))  # pompon
+    m.add(tube((0.6, -3.0, 3.6), (0.6, -3.0, 6.0), 0.14, mat=ACIER, seg=4))
+    m.add(box(0.3, -3.0, 5.8, 0.9, -2.2, 6.1, ACIER))
+    m.add(sillage(poly, largeur=0.7))
+    return m
+
+
+# ---------------------------------------------------------------------------
+# Aéroport d'Hortielle (3×2) : piste, hangar lagon, tour de contrôle surmontée d'un pied d'or tournant
+# ---------------------------------------------------------------------------
+def aeroport(t=0.0):
+    t = t or 0.0
+    p = peau_equipe(471, 4.0)
+    m = Mesh()
+    def piste(q, n):
+        if abs(q[1] + 8.0) < 0.35 and int(q[0] / 4) % 2 == 0:
+            return (236, 236, 226)
+        if abs(q[1] + 16.0) < 0.3 or abs(q[1] + 0.2) < 0.3:
+            return OR
+        return 1.0
+    m.add(prism(rrect(-36, -24, 36, 24, 2.0), 0.0, 1.0, Mat((88, 90, 88), spec=0.1, tex=combine(piste, noise(472, 0.06)))))
+    for x in (-24.0, -6.0, 12.0):                                                              # empreintes peintes
+        m.add(emblème(x, -13.0, 1.0, 5.0, mat=Mat(OR, spec=0.2)).rot_z(-90, cx=x, cy=-13.0))
+    rings = []
+    for x in (-34.0, -10.0):                                                                   # hangar
+        rings.append([(x, 10.0 * math.cos(math.pi * i / 12) + 12.0, 1.0 + 11.0 * math.sin(math.pi * i / 12)) for i in range(13)])
+    m.add(R.loft(rings, LAGON_M))
+    m.add(box(-10.2, 3.0, 1.0, -9.8, 21.0, 9.0, Mat((50, 52, 50), tex=stripes(0.9, 0.8, axis=2))))
+    m.add(box(-34.2, 6.0, 1.0, -9.8, 7.0, 3.0, p))
+    m.add(prism(rrect(22, 8, 30, 20, 1.0), 1.0, 18.0, BETON, bevel=0.6))                    # tour de contrôle
+    m.add(prism(rrect(20.5, 6.5, 31.5, 21.5, 1.4), 18.0, 22.0, VERRE_F))
+    m.add(box(20.5, 6.5, 22.0, 31.5, 21.5, 22.8, p))
+    m.add(tube((26, 14, 22.8), (26, 14, 24.4), 0.5, mat=ACIER_SOMBRE, seg=5))
+    m.add(emblème(0, 0, 0, 7.0).rot_z(t * 360).move(26, 14, 24.4))
+    m.add(drapeau(4.0, 20.0, 1.0, 10.0))
+    for x in range(-32, 36, 8):
+        m.add(sphere((x, -21.5, 1.3), 0.5, LAMPE if (int(t * 8) + x // 8) % 4 == 0 else Mat((120, 110, 70)), seg=5, rings=3))
+    return m
