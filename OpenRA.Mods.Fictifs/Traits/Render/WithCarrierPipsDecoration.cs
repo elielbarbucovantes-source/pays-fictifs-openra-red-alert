@@ -66,7 +66,7 @@ namespace OpenRA.Mods.Fictifs.Traits.Render
 			var readiness = carrier.Readiness.ToArray();
 
 			screenPos -= pipSize / 2;
-			for (var i = 0; i < carrier.Info.MaxAircraft; i++)
+			for (var i = 0; i < carrier.MaxAircraft; i++)
 			{
 				var sequence = i < readiness.Length ? (readiness[i] ? Info.ReadySequence : Info.RearmingSequence) : Info.EmptySequence;
 				pips.PlayRepeating(sequence);

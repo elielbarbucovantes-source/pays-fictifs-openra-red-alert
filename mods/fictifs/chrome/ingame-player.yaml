@@ -463,6 +463,222 @@ Container@PLAYER_WIDGETS:
 					TooltipDesc: Escale de chargement, puis escale de déchargement : clic sur une Base\nlogistique amphibie, ou rectangle glissé sur une plage.\nLe transport se remplit (stock de la base, ou vos unités sur la plage), part\nquand il est plein ou après 30 s sans nouvelle unité, décharge (dans le stock\nde la base, ou débarquement sur la plage), puis revient. En boucle.\nTout ordre manuel arrête la navette ; ce bouton la relance.
 					TooltipContainer: TOOLTIP_CONTAINER
 					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
+		Container@ARCHE_PANEL:
+			Logic: ArchePanelLogic
+			X: 5
+			Y: WINDOW_BOTTOM - 44 - 5 - 26 - 4 - 30 - 4 - HEIGHT
+			Width: 420
+			Height: 348
+			Children:
+				Background@BG:
+					Width: PARENT_RIGHT
+					Height: PARENT_BOTTOM
+					Background: dialog4
+				Label@TITRE:
+					X: 10
+					Y: 6
+					Width: 400
+					Height: 20
+					Font: Bold
+				Label@SOUTE:
+					X: 10
+					Y: 26
+					Width: 400
+					Height: 18
+					Font: Regular
+				Label@CONTENU:
+					X: 10
+					Y: 46
+					Width: 400
+					Height: 66
+					Font: Small
+					VAlign: Top
+					WordWrap: true
+				Label@ETAT1:
+					X: 10
+					Y: 116
+					Width: 250
+					Height: 26
+					Font: Small
+				Button@VISER1:
+					X: 262
+					Y: 116
+					Width: 72
+					Height: 24
+					Font: Bold
+					Text: Viser
+					TooltipText: Viser avec le canon 1
+					TooltipDesc: Cliquez sur une unité ou un point dans le grand cercle (26 cases).\nLe canon la vise jusqu'à ce qu'elle disparaisse (un seul tir sur un point).\nMaj : désigner plusieurs cibles de suite. Clic droit : annuler.
+					TooltipContainer: TOOLTIP_CONTAINER
+					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
+				Button@AUTO1:
+					X: 338
+					Y: 116
+					Width: 72
+					Height: 24
+					Font: Bold
+					Text: Auto
+					TooltipText: Canon 1 en automatique
+					TooltipDesc: Oublie la cible désignée : le canon tire seul sur\nl'ennemi le plus proche à 12 cases.
+					TooltipContainer: TOOLTIP_CONTAINER
+					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
+				Label@ETAT2:
+					X: 10
+					Y: 144
+					Width: 250
+					Height: 26
+					Font: Small
+				Button@VISER2:
+					X: 262
+					Y: 144
+					Width: 72
+					Height: 24
+					Font: Bold
+					Text: Viser
+					TooltipText: Viser avec le canon 2
+					TooltipDesc: Cliquez sur une unité ou un point dans le grand cercle (26 cases).\nLe canon la vise jusqu'à ce qu'elle disparaisse (un seul tir sur un point).\nMaj : désigner plusieurs cibles de suite. Clic droit : annuler.
+					TooltipContainer: TOOLTIP_CONTAINER
+					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
+				Button@AUTO2:
+					X: 338
+					Y: 144
+					Width: 72
+					Height: 24
+					Font: Bold
+					Text: Auto
+					TooltipText: Canon 2 en automatique
+					TooltipDesc: Oublie la cible désignée : le canon tire seul sur\nl'ennemi le plus proche à 12 cases.
+					TooltipContainer: TOOLTIP_CONTAINER
+					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
+				Label@ETAT3:
+					X: 10
+					Y: 172
+					Width: 250
+					Height: 26
+					Font: Small
+				Button@VISER3:
+					X: 262
+					Y: 172
+					Width: 72
+					Height: 24
+					Font: Bold
+					Text: Viser
+					TooltipText: Viser avec le canon 3
+					TooltipDesc: Cliquez sur une unité ou un point dans le grand cercle (26 cases).\nLe canon la vise jusqu'à ce qu'elle disparaisse (un seul tir sur un point).\nMaj : désigner plusieurs cibles de suite. Clic droit : annuler.
+					TooltipContainer: TOOLTIP_CONTAINER
+					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
+				Button@AUTO3:
+					X: 338
+					Y: 172
+					Width: 72
+					Height: 24
+					Font: Bold
+					Text: Auto
+					TooltipText: Canon 3 en automatique
+					TooltipDesc: Oublie la cible désignée : le canon tire seul sur\nl'ennemi le plus proche à 12 cases.
+					TooltipContainer: TOOLTIP_CONTAINER
+					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
+				Label@ETAT4:
+					X: 10
+					Y: 200
+					Width: 250
+					Height: 26
+					Font: Small
+				Button@VISER4:
+					X: 262
+					Y: 200
+					Width: 72
+					Height: 24
+					Font: Bold
+					Text: Viser
+					TooltipText: Viser avec le canon 4
+					TooltipDesc: Cliquez sur une unité ou un point dans le grand cercle (26 cases).\nLe canon la vise jusqu'à ce qu'elle disparaisse (un seul tir sur un point).\nMaj : désigner plusieurs cibles de suite. Clic droit : annuler.
+					TooltipContainer: TOOLTIP_CONTAINER
+					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
+				Button@AUTO4:
+					X: 338
+					Y: 200
+					Width: 72
+					Height: 24
+					Font: Bold
+					Text: Auto
+					TooltipText: Canon 4 en automatique
+					TooltipDesc: Oublie la cible désignée : le canon tire seul sur\nl'ennemi le plus proche à 12 cases.
+					TooltipContainer: TOOLTIP_CONTAINER
+					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
+				Button@VISER_TOUS:
+					X: 10
+					Y: 228
+					Width: 198
+					Height: 24
+					Font: Bold
+					Text: Les 4 canons : viser
+					TooltipText: Salve des 4 railguns
+					TooltipDesc: Les quatre canons visent la même cible.
+					TooltipContainer: TOOLTIP_CONTAINER
+					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
+				Button@AUTO_TOUS:
+					X: 212
+					Y: 228
+					Width: 198
+					Height: 24
+					Font: Bold
+					Text: Tous en automatique
+				Button@PARACHUTAGE:
+					X: 10
+					Y: 258
+					Width: 130
+					Height: 24
+					Font: Bold
+					Text: Parachutage
+					TooltipText: Parachuter la soute
+					TooltipDesc: En vol : clic sur la zone, glisser pour l'axe. Toute la soute saute,\nchars compris (pas au-dessus de l'eau). Rechargement : 30 s.\nAussi : Ctrl + clic avec la Semelle sélectionnée.
+					TooltipContainer: TOOLTIP_CONTAINER
+					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
+				Button@AVIONS:
+					X: 145
+					Y: 258
+					Width: 130
+					Height: 24
+					Font: Bold
+					Text: Décollage avions
+				Button@DEBARQUER:
+					X: 280
+					Y: 258
+					Width: 130
+					Height: 24
+					Font: Bold
+					Text: Débarquer
+					TooltipText: Débarquer la soute
+					TooltipDesc: Posée, les unités sortent autour d'elle.\nEn vol, elle se pose d'abord sur une case libre.
+					TooltipContainer: TOOLTIP_CONTAINER
+					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
+				Button@MODULE1:
+					X: 10
+					Y: 288
+					Width: 198
+					Height: 24
+					Font: Bold
+					TooltipText: Hangar agrandi
+					TooltipDesc: +8 avions sur le pont (12 → 20). Installation : 30 s, posée.
+					TooltipContainer: TOOLTIP_CONTAINER
+					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
+				Button@MODULE2:
+					X: 212
+					Y: 288
+					Width: 198
+					Height: 24
+					Font: Bold
+					TooltipText: Bouclier d'énergie
+					TooltipDesc: Absorbe 150 000 points de dégâts avant la coque ;\nse recharge après 10 s sans être touché. Installation : 40 s, posée.
+					TooltipContainer: TOOLTIP_CONTAINER
+					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
+				Button@POSER:
+					X: 10
+					Y: 318
+					Width: 400
+					Height: 24
+					Font: Bold
 		Container@MUTE_INDICATOR:
 			Logic: MuteIndicatorLogic
 			X: WINDOW_RIGHT - WIDTH - 260

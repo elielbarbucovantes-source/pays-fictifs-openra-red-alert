@@ -1,0 +1,525 @@
+# =====================================================================
+# FÉTICHISTAN — la SEMELLE CÉLESTE, objectif de toute une partie.
+# Méga-structure volante en forme de semelle : porte-avions, transport
+# géant et base mobile. Code : Traits/Arche/ (ChantierArche, CanonsArche,
+# TransfertArche, ModulesSemelle) et Widgets/Logic/ArchePanelLogic.cs.
+#
+#   Construction : une CALE (4×4), puis des ATELIERS de soutien autour
+#     (12 cases au plus de la cale, 5 cases au moins entre deux ateliers).
+#     Chaque atelier alimenté verse 20 $/s et fait avancer d'autant les
+#     30 000 $ de la Semelle (6 ateliers au plus) : ~8 min avec 3 ateliers,
+#     ~4 min avec 6. Les ALLIÉS peuvent bâtir des ateliers (onglet
+#     Bâtiments, quel que soit leur pays) : ils paient avec leur argent.
+#     Cale détruite : tout est perdu. Une seule Semelle à la fois.
+#   En vol : soute de 60 unités (infanterie et véhicules), 12 avions sur le
+#     pont (tous les avions, alliés compris : réarmés et réparés), parachutage
+#     de toute la soute, 4 railguns + tourelles DCA et anti-infanterie auto.
+#   Posée (F, sur une zone plate et dégagée de 5×5) : chantier de construction,
+#     produit infanterie, véhicules et aéronefs, répare les unités alliées
+#     autour, débarque sa soute, achète ses modules (hangar, bouclier).
+#   Panneau (en bas à gauche quand elle est sélectionnée) : contenu, canons.
+# =====================================================================
+
+Player:
+	PrerequisiteChantierAllie:
+		Prerequisite: chantier.semelle.allie
+
+# Tous les avions peuvent apponter (CarrierAircraft) ; la Semelle s'ajoute
+# elle-même à leurs RearmActors (RavitailleTousAvions).
+^Plane:
+	CarrierAircraft:
+
+# Réparation autour de la Semelle posée : 2 % des PV par seconde.
+^Vehicle:
+	ExternalCondition@SEMELLE:
+		Condition: semelle-repare
+	ChangesHealth@SEMELLE:
+		RequiresCondition: semelle-repare
+		PercentageStep: 2
+		Delay: 25
+		StartIfBelow: 100
+		DamageCooldown: 75
+
+^Infantry:
+	ExternalCondition@SEMELLE:
+		Condition: semelle-repare
+	ChangesHealth@SEMELLE:
+		RequiresCondition: semelle-repare
+		PercentageStep: 2
+		Delay: 25
+		StartIfBelow: 100
+		DamageCooldown: 75
+
+^Ship:
+	ExternalCondition@SEMELLE:
+		Condition: semelle-repare
+	ChangesHealth@SEMELLE:
+		RequiresCondition: semelle-repare
+		PercentageStep: 2
+		Delay: 25
+		StartIfBelow: 100
+		DamageCooldown: 75
+
+# ---------------------------------------------------------------------
+# Ce que les deux formes ont en commun : soute, pont, canons, modules.
+# ---------------------------------------------------------------------
+^SemelleCeleste:
+	CargoArche:
+		Types: Infantry, Vehicle
+		MaxWeight: 60
+		LoadRange: 6c0
+		PassengerFacing: 512
+	AircraftCarrier:
+		AcceptAll: true
+		AcceptAllies: true
+		Excluded: semelle.celeste
+		MaxAircraft: 12
+		RearmDelay: 100
+		PassengerRepairInterval: 10
+		DeployLaunches: false
+		StowRange: 2c512
+		StowAltitude: 4c0
+		LaunchDistance: 5c0
+	Reservable:
+	WithCarrierPipsDecoration:
+		Position: BottomRight
+		Margin: 4, 3
+		RequiresSelection: true
+	TransfertArche:
+	# --- 4 railguns : automatiques à 12 cases, cible désignée jusqu'à 26 cases ---
+	Turreted@1:
+		Turret: t1
+		Offset: 1109,-640,384
+		TurnSpeed: 20
+		InitialFacing: 0
+	Turreted@2:
+		Turret: t2
+		Offset: 1109,640,384
+		TurnSpeed: 20
+		InitialFacing: 0
+	Turreted@3:
+		Turret: t3
+		Offset: -853,-640,384
+		TurnSpeed: 20
+		InitialFacing: 512
+	Turreted@4:
+		Turret: t4
+		Offset: -853,640,384
+		TurnSpeed: 20
+		InitialFacing: 512
+	Armament@CANON1:
+		Name: canon1
+		Turret: t1
+		Weapon: SemelleRailgun
+		LocalOffset: 640,0,141
+	Armament@CANON2:
+		Name: canon2
+		Turret: t2
+		Weapon: SemelleRailgun
+		LocalOffset: 640,0,141
+	Armament@CANON3:
+		Name: canon3
+		Turret: t3
+		Weapon: SemelleRailgun
+		LocalOffset: 640,0,141
+	Armament@CANON4:
+		Name: canon4
+		Turret: t4
+		Weapon: SemelleRailgun
+		LocalOffset: 640,0,141
+	# Oriente les tourelles des railguns ; sans arme : aucun ordre d'attaque (CanonsArche les pilote).
+	AttackTurreted@RAILGUNS:
+		Turrets: t1, t2, t3, t4
+		Armaments: aucune
+	CanonsArche:
+		Voice: Action
+		Armaments: canon1, canon2, canon3, canon4
+		AutoRange: 12c0
+	WithSpriteTurret@1:
+		Turret: t1
+	WithSpriteTurret@2:
+		Turret: t2
+	WithSpriteTurret@3:
+		Turret: t3
+	WithSpriteTurret@4:
+		Turret: t4
+	# --- Tourelles automatiques (non pilotables) : DCA et anti-infanterie ---
+	Turreted@DEFENSE:
+		Turret: defense
+		TurnSpeed: 512
+	Armament@AA:
+		Name: primary
+		Turret: defense
+		Weapon: SemelleDCA
+		LocalOffset: 0,-1100,300, 0,1100,300
+	Armament@MG:
+		Name: secondary
+		Turret: defense
+		Weapon: SemelleMitrailleuse
+		LocalOffset: 1500,0,200, -1500,0,200
+	AttackTurreted@DEFENSE:
+		Turrets: defense
+		Armaments: primary, secondary
+		TargetFrozenActors: false
+	AutoTarget:
+		InitialStance: Defend
+		InitialStanceAI: Defend
+	AutoTargetPriority@DEFAULT:
+		ValidTargets: AirborneActor, Infantry, Vehicle, Ship
+	AutoTargetPriority@ATTACKANYTHING:
+		ValidTargets: AirborneActor, Infantry, Vehicle, Ship
+	# --- Modules (achetés depuis le panneau, installés quand elle est posée) ---
+	ModulesSemelle:
+		Names: Hangar agrandi, Bouclier d'énergie
+		Costs: 3000, 4000
+		InstallTimes: 750, 1000
+		Conditions: module-hangar, module-bouclier
+		ExtraAircraft: 8, 0
+	BouclierEnergie:
+		RequiresCondition: module-bouclier
+		Capacite: 150000
+		RechargeDelay: 250
+		RechargeRate: 300
+	WithDecoration@BOUCLIER:
+		Image: pips
+		Sequence: pip-blue
+		Position: TopLeft
+		Margin: 4, 3
+		RequiresCondition: module-bouclier
+	WithDecoration@HANGAR:
+		Image: pips
+		Sequence: pip-green
+		Position: TopLeft
+		Margin: 14, 3
+		RequiresCondition: module-hangar
+	Valued:
+		Cost: 30000
+	Health:
+		HP: 500000
+	Armor:
+		Type: Heavy
+	ShakeOnDeath:
+		Duration: 30
+		Intensity: 8
+
+# ---------------------------------------------------------------------
+# En vol
+# ---------------------------------------------------------------------
+SEMELLE.CELESTE:
+	Inherits: KIROV
+	Inherits@SEMELLE: ^SemelleCeleste
+	-Armament@PRIMARY:
+	-AmmoPool:
+	-ReloadAmmoPool:
+	-AttackAircraft:
+	-Rearmable:
+	-WithAmmoPipsDecoration:
+	-CarrierAircraft:
+	-EjectOnDeath:
+	-SpawnActorOnDeath:
+	-Repairable:
+	-Capturable:
+	-CaptureManager:
+	-CaptureNotification:
+	-WithIdleOverlay@ROTOR1AIR:
+	-WithIdleOverlay@ROTOR1GROUND:
+	-WithIdleOverlay@ROTOR2AIR:
+	-WithIdleOverlay@ROTOR2GROUND:
+	RenderSprites:
+		Image: semelle.celeste
+	Tooltip:
+		Name: Semelle céleste
+	Buildable:
+		Queue: Aircraft
+		BuildPaletteOrder: 999
+		Prerequisites: ~disabled
+		Description: Méga-structure volante : porte-avions, transport géant et base mobile.\nSe construit dans la cale de la Semelle, financée par les ateliers.\n60 unités en soute, 12 avions sur le pont (alliés compris), parachutage.\n4 railguns pilotables (panneau en bas à gauche), DCA et mitrailleuses.\nF : se poser (zone plate et dégagée de 5×5) pour devenir une base.\n  Fort contre : tout ce qui est au sol\n  Faible contre : aviation en nombre ; ne doit pas combattre seule
+	Selectable:
+		Class: semelle.celeste
+		Bounds: 5632, 5632
+		DecorationBounds: 6144, 6144
+	HitShape:
+		Type: Circle
+			Radius: 2560
+	# Sprite agrandi ×1,4 en vol : pivots et bouches des railguns aussi.
+	Turreted@1:
+		Offset: 1553,-896,538
+	Turreted@2:
+		Offset: 1553,896,538
+	Turreted@3:
+		Offset: -1194,-896,538
+	Turreted@4:
+		Offset: -1194,896,538
+	Armament@CANON1:
+		LocalOffset: 896,0,197
+	Armament@CANON2:
+		LocalOffset: 896,0,197
+	Armament@CANON3:
+		LocalOffset: 896,0,197
+	Armament@CANON4:
+		LocalOffset: 896,0,197
+	Aircraft:
+		Speed: 40
+		TurnSpeed: 4
+		CruiseAltitude: 2c512
+		InitialFacing: 0
+		LandableTerrainTypes: Clear, Road
+		Crushes: crate, mine, infantry
+	RevealsShroud:
+		Range: 12c0
+		MinRange: 0c0
+	RevealsShroud@GAPGEN:
+		Range: 0c0
+	ParaDropOnOrder:
+		DropLength: 10c0
+		CorridorWidth: 3c0
+		ApproachDistance: 4c0
+		MinDropInterval: 3
+		Cooldown: 750
+		ChuteSound: chute1.aud
+	RavitailleTousAvions:
+		AutresFormes: semelle.celeste.posee
+	Transforms:
+		IntoActor: semelle.celeste.posee
+		Offset: -2,-2
+		Facing: 0
+		TransformSounds: placbldg.aud
+		NoTransformNotification: BuildingCannotPlaceAudio
+		NoTransformTextNotification: La Semelle ne peut se poser ici : il faut une zone plate et dégagée de 5×5.
+	Explodes:
+		Weapon: SemelleExplosion
+		EmptyWeapon: SemelleExplosion
+
+# ---------------------------------------------------------------------
+# Posée : base mobile (chantier, usines, réparation), modules
+# ---------------------------------------------------------------------
+SEMELLE.CELESTE.POSEE:
+	Inherits: FACT
+	Inherits@SEMELLE: ^SemelleCeleste
+	-Transforms:
+	-TransformsIntoMobile:
+	-TransformsIntoPassenger:
+	-TransformsIntoRepairable:
+	-TransformsIntoTransforms:
+	-GrantConditionOnPrerequisite@GLOBALFACTUNDEPLOY:
+	-ConyardChronoReturn:
+	-WithMakeAnimation:
+	-WithBuildingPlacedAnimation:
+	-WithBuildingBib:
+	-WithDeathAnimation:
+	-Sellable:
+	-SpawnActorsOnSell:
+	-Capturable:
+	-CaptureManager:
+	-CapturableProgressBar:
+	-CapturableProgressBlink:
+	-CaptureNotification:
+	-RequiresBuildableArea:
+	-Demolishable:
+	RenderSprites:
+		Image: semelle.celeste.posee
+		-FactionImages:
+	ExternalCondition@CAPTURE:
+		Condition: being-captured
+	WithDecoration@primary:
+		RequiresCondition: primary
+		Position: Top
+		Margin: 0, 4
+		RequiresSelection: true
+		Image: pips
+		Sequence: tag-primary
+	Tooltip:
+		Name: Semelle céleste (posée)
+	Buildable:
+		Queue: Building
+		BuildPaletteOrder: 999
+		Prerequisites: ~disabled
+		Description: La Semelle céleste posée : chantier de construction, produit\ninfanterie, véhicules et aéronefs, répare les unités alliées à 8 cases.\nModules à acheter dans son panneau. F : redécoller.
+	Building:
+		Dimensions: 5,5
+		Footprint: xxxxx xxxxx xxxxx xxxxx xxxxx
+		TerrainTypes: Clear, Road
+		LocalCenterOffset: 0,0,0
+		RequiresBaseProvider: false
+	HitShape:
+		Type: Rectangle
+			TopLeft: -2560, -2560
+			BottomRight: 2560, 2560
+	Selectable:
+		Bounds: 5120, 5120
+	Turreted@1:
+		Offset: 1109,-640,640
+	Turreted@2:
+		Offset: 1109,640,640
+	Turreted@3:
+		Offset: -853,-640,640
+	Turreted@4:
+		Offset: -853,640,640
+	Power:
+		Amount: 0
+	RevealsShroud:
+		Range: 10c0
+		MinRange: 0c0
+	RevealsShroud@GAPGEN:
+		Range: 0c0
+	Production:
+		Produces: Building, Defense, Infantry, Vehicle, Aircraft, Helicopter
+	Exit@SUD:
+		SpawnOffset: 0,2048,0
+		ExitCell: 2,5
+	Exit@EST:
+		SpawnOffset: 2048,0,0
+		ExitCell: 5,2
+	Exit@OUEST:
+		SpawnOffset: -2048,0,0
+		ExitCell: -1,2
+	Exit@NORD:
+		SpawnOffset: 0,-2048,0
+		ExitCell: 2,-1
+	RallyPoint:
+		Path: 2,7
+	PrimaryBuilding:
+		PrimaryCondition: primary
+	ProvidesPrerequisite@INFANTERIE:
+		Prerequisite: infantry.fetichistan
+	ProvidesPrerequisite@VEHICULES:
+		Prerequisite: vehicles.fetichistan
+	ProvidesPrerequisite@AVIONS:
+		Prerequisite: aircraft.fetichistan
+	ProvidesPrerequisite@AEROPORT:
+		Prerequisite: aeroport.hortielle
+	ProximityExternalCondition@REPARATION:
+		Condition: semelle-repare
+		Range: 8c0
+		ValidRelationships: Ally
+	WithRangeCircle@REPARATION:
+		Type: ReparationSemelle
+		Range: 8c0
+		Color: 50A0FF60
+		Visible: WhenSelected
+	ModulesSemelle:
+		CanInstall: true
+	Transforms@SEMELLE:
+		IntoActor: semelle.celeste
+		Offset: 2,2
+		Facing: 0
+		TransformSounds: cashturn.aud
+	Explodes:
+		Weapon: SemelleExplosion
+		EmptyWeapon: SemelleExplosion
+
+# ---------------------------------------------------------------------
+# Cale de la Semelle céleste (4×4)
+# ---------------------------------------------------------------------
+CALE.SEMELLE:
+	Inherits: ^Building
+	Inherits@IDISABLE: ^DisableOnLowPower
+	RenderSprites:
+		Image: cale.semelle
+	Selectable:
+		Bounds: 4096, 4096
+	Buildable:
+		Queue: Building
+		BuildPaletteOrder: 160
+		BuildLimit: 1
+		Prerequisites: academie, siege.firo, ~structures.fetichistan, ~techlevel.high
+		Description: Cale de construction de la Semelle céleste (30 000 $).\nBâtissez des ateliers de soutien autour : chacun verse 20 $/s,\njusqu'à 6 ateliers (~8 min avec 3, ~4 min avec 6).\nVos alliés peuvent aussi construire des ateliers et payer.\nSi la cale est détruite, la construction est perdue.
+	Valued:
+		Cost: 3000
+	Tooltip:
+		Name: Cale de la Semelle céleste
+	Building:
+		Footprint: xxxx xxxx xxxx xxxx
+		Dimensions: 4,4
+	HitShape:
+		Type: Rectangle
+			TopLeft: -2048, -2048
+			BottomRight: 2048, 2048
+	Health:
+		HP: 120000
+	Armor:
+		Type: Concrete
+	RevealsShroud:
+		MinRange: 4c0
+		Range: 7c0
+		RevealGeneratedShroud: False
+	RevealsShroud@GAPGEN:
+		Range: 4c0
+	Power:
+		Amount: -150
+	ChantierArche:
+		RequiresCondition: !build-incomplete
+		Arche: semelle.celeste
+		ArcheTypes: semelle.celeste, semelle.celeste.posee
+		Total: 30000
+		Interval: 25
+		ParAtelier: 20
+		MaxAteliers: 6
+		Portee: 13c0
+		ProgressCondition: semelle-progres
+		ProgressSteps: 4
+		SpawnOffset: 2,2
+		CompleteNotification: UnitReady
+		CompleteTextNotification: La Semelle céleste est prête !
+		AllyTextNotification: {joueur} construit la Semelle céleste : vos ateliers de soutien (onglet Bâtiments) accélèrent la construction.
+	# Étapes de l'assemblage : images complètes de la cale par-dessus le corps (WithMakeAnimation
+	# exige un corps sans condition, sinon la construction ne se termine jamais).
+	WithIdleOverlay@ETAPE1:
+		Sequence: idle-1
+		RequiresCondition: semelle-progres == 1
+	WithIdleOverlay@ETAPE2:
+		Sequence: idle-2
+		RequiresCondition: semelle-progres == 2
+	WithIdleOverlay@ETAPE3:
+		Sequence: idle-3
+		RequiresCondition: semelle-progres >= 3
+	WithRangeCircle@ATELIERS:
+		Type: AteliersSemelle
+		Range: 12c0
+		Color: FFD70060
+		Visible: WhenSelected
+	ProvidesPrerequisite@buildingname:
+
+# ---------------------------------------------------------------------
+# Atelier de soutien (2×2) : tous les pays, près d'une cale alliée
+# ---------------------------------------------------------------------
+ATELIER.SEMELLE:
+	Inherits: ^Building
+	Inherits@IDISABLE: ^DisableOnLowPower
+	Inherits@shape: ^2x2Shape
+	-Building:
+	-RequiresBuildableArea:
+	AtelierArcheBuilding:
+		Footprint: xx xx
+		Dimensions: 2,2
+		PorteeChantier: 12c0
+		EspacementMin: 5c0
+	RenderSprites:
+		Image: atelier.semelle
+	Selectable:
+		Bounds: 2048, 2048
+	Buildable:
+		Queue: Building
+		BuildPaletteOrder: 161
+		Prerequisites: ~chantier.semelle.allie, ~techlevel.medium
+		Description: Atelier de soutien de la Semelle céleste (alliée ou à vous).\nÀ 12 cases au plus de la cale, 5 cases au moins d'un autre atelier.\nAlimenté, il verse 20 $/s de VOTRE argent à la construction.
+	Valued:
+		Cost: 800
+	Tooltip:
+		Name: Atelier de la Semelle
+	Health:
+		HP: 40000
+	Armor:
+		Type: Wood
+	RevealsShroud:
+		MinRange: 3c0
+		Range: 5c0
+		RevealGeneratedShroud: False
+	RevealsShroud@GAPGEN:
+		Range: 3c0
+	Power:
+		Amount: -100
+	AtelierArche:
+		RequiresCondition: !build-incomplete
+		PauseOnCondition: lowpower
+	ProvidesPrerequisite@buildingname:

@@ -384,3 +384,78 @@ fetichistan-powers:
 		Filename: fictifs|bits/reseau.firoicon.png
 	grandpied:
 		Filename: fictifs|bits/grand.piedicon.png
+
+# Semelle céleste (en vol : 32 orientations, puis le railgun sur 32)
+semelle.celeste:
+	idle:
+		Filename: fictifs|bits/semelle.celeste.png
+		Facings: 32
+	turret:
+		Filename: fictifs|bits/semelle.celeste.png
+		Start: 32
+		Facings: 32
+	icon:
+		Filename: fictifs|bits/semelle.celesteicon.png
+
+semelle.celeste.posee:
+	Defaults:
+		Filename: fictifs|bits/semelle.celeste.posee.png
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	turret:
+		Filename: fictifs|bits/semelle.celeste.png
+		Start: 32
+		Facings: 32
+	icon:
+		Filename: fictifs|bits/semelle.celeste.poseeicon.png
+
+# Cale : 5 étapes de 4 images (rien, semelle, coque, pont, rotors) intactes puis endommagées, make
+cale.semelle:
+	Defaults:
+		Filename: fictifs|bits/cale.semelle.png
+		Length: 4
+		Tick: 200
+	idle:
+	idle-1:
+		Start: 8
+	idle-2:
+		Start: 12
+	idle-3:
+		Start: 16
+	damaged-idle:
+		Start: 20
+	damaged-idle-1:
+		Start: 28
+	damaged-idle-2:
+		Start: 32
+	damaged-idle-3:
+		Start: 36
+	make:
+		Start: 40
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: fictifs|bits/cale.semelleicon.png
+		Length: 1
+
+atelier.semelle:
+	Defaults:
+		Filename: fictifs|bits/atelier.semelle.png
+	idle:
+		Length: 4
+		Tick: 200
+	damaged-idle:
+		Start: 4
+		Length: 4
+		Tick: 200
+	make:
+		Start: 8
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: fictifs|bits/atelier.semelleicon.png

@@ -27,11 +27,17 @@ Players:
 		Playable: True
 		LockFaction: True
 		Faction: fetichistan
+		Allies: Allie
+		Enemies: Ennemi
+	PlayerReference@Allie:
+		Name: Allie
+		Faction: rubenie
+		Allies: Multi0
 		Enemies: Ennemi
 	PlayerReference@Ennemi:
 		Name: Ennemi
 		Faction: soviet
-		Enemies: Multi0
+		Enemies: Multi0, Allie
 
 Actors:
 	Actor103: mpspawn

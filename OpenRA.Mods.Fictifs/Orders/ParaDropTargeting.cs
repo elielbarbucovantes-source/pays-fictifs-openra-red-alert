@@ -45,9 +45,13 @@ namespace OpenRA.Mods.Fictifs.Orders
 		bool dragStarted;
 		WAngle currentDirection;
 
-		public ParaDropTargeting(World world, ParaDropOnOrderInfo info)
+		// Ouvert par un bouton (panneau de la Semelle céleste) : reste actif sans Ctrl.
+		readonly bool viaBouton;
+
+		public ParaDropTargeting(World world, ParaDropOnOrderInfo info, bool viaBouton = false)
 		{
 			this.info = info;
+			this.viaBouton = viaBouton;
 			var part = 360 / ArrowNames.Length;
 			arrows = new (Sprite, double, WAngle)[ArrowNames.Length];
 			for (var i = 0; i < ArrowNames.Length; i++)
@@ -130,7 +134,7 @@ namespace OpenRA.Mods.Fictifs.Orders
 
 		void IOrderGenerator.Tick(World world)
 		{
-			if (!Avions(world).Any() || (!activated && !Game.GetModifierKeys().HasModifier(Modifiers.Ctrl)))
+			if (!Avions(world).Any() || (!activated && !viaBouton && !Game.GetModifierKeys().HasModifier(Modifiers.Ctrl)))
 				world.CancelInputMode();
 		}
 

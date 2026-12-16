@@ -41,7 +41,7 @@ triche pas. Elo fixe : 1400.
 
 SOMMAIRE
   0. LES PAYS (5)
-  1. BÂTIMENTS (21)
+  1. BÂTIMENTS (23)
   2. DÉFENSES (16)
   3. INFANTERIE (22)
   4. VÉHICULES (42)
@@ -161,6 +161,9 @@ SOMMAIRE
   • Pouvoirs : Secret bancaire et Réseau FIRO (siège du FIRO), Frappe balistique (académie),
     Le Grand Pied (temple, super-arme).
   • Maxi Panard : marche sur les véhicules ennemis et les écrase (un seul par armée).
+  • Semelle céleste : méga-structure volante (porte-avions, transport de 60 unités, base
+    mobile) construite dans sa cale et financée par des ateliers que les alliés peuvent
+    bâtir et payer. Panneau en bas à gauche : contenu, 4 railguns pilotables, modules.
   • Faiblesse : le prix. Chaque perte coûte cher.
 --------------------------------------------------------------------------------------------
 ■ RÈGLES COMMUNES À TOUS LES PAYS
@@ -443,6 +446,22 @@ SOMMAIRE
   Stratégie :
     Débloque l'Orteil-7 et la Sandale, les deux armes à longue portée du Fétichistan.
 --------------------------------------------------------------------------------------------
+■ ATELIER DE LA SEMELLE
+  Pays : Fétichistan
+  Lore :
+    Halles à sheds, cheminées, rouleaux de gomme : les ateliers fabriquent les pièces de la Semelle céleste.
+    Tous les pays peuvent en bâtir autour d'une cale alliée.
+    Chaque atelier alimenté verse 20 $ par seconde de l'argent de son propriétaire.
+  Statistiques :
+    Coût 800 $ · PV 40 000 · Blindage léger de bâtiment (bois) · Vision 5 cases
+    Énergie -100
+    Prérequis : Cale de la Semelle céleste (à vous ou alliée) · Niveau technologique : moyen
+  Stratégie :
+    Placez-les à 5 cases au moins les uns des autres, à 12 cases au plus de la cale : une
+    base étalée, plus longue à défendre. Coupez le courant d'un atelier et il s'arrête ;
+    s'il tombe, la construction ralentit. Allié du Fétichistan : bâtissez-en un ou deux,
+    c'est votre argent qui accélère la Semelle.
+--------------------------------------------------------------------------------------------
 ■ AÉROPORT D'HORTIELLE
   Pays : Fétichistan
   Lore :
@@ -470,6 +489,28 @@ SOMMAIRE
   Stratégie :
     Construisez-la tôt et gardez de l'argent en réserve : elle verse 2 % de vos fonds chaque
     minute (250 $ au plus). Protégez-la : c'est une cible de choix.
+--------------------------------------------------------------------------------------------
+■ CALE DE LA SEMELLE CÉLESTE
+  Pays : Fétichistan
+  Lore :
+    Dans une cale sèche d'Hortielle, on assemble la Semelle céleste : une semelle géante qui vole sur seize rotors.
+    La coque, le pont d'envol et l'île de commandement montent à mesure que l'argent arrive.
+    Porte-avions : 12 avions de tous les pays (20 avec le hangar agrandi), réarmés et réparés.
+    Transport géant : 60 unités, chars compris, débarquées ou parachutées.
+    Base mobile : posée sur 5×5 cases plates (touche F), elle construit, produit et répare à 8 cases.
+    4 railguns (auto à 12 cases, cible désignée à 26), DCA, mitrailleuses ; 500 000 PV.
+    Modules, posée : hangar agrandi (3 000 $), bouclier d'énergie de 150 000 points (4 000 $).
+  Statistiques :
+    Coût 3 000 $ · PV 120 000 · Blindage béton · Vision 7 cases
+    Énergie -150 · Limite 1 exemplaire
+    Prérequis : Académie, Siège du FIRO · Niveau technologique : élevé
+  Stratégie :
+    C'est l'objectif d'une partie : posez la cale au cœur de la base, entourez-la d'ateliers
+    alimentés (6 au plus) et de défenses, et demandez à vos alliés d'en bâtir aussi. Une
+    fois sortie, la Semelle ne combat pas seule : elle reste derrière l'offensive,
+    ravitaille l'aviation alliée, débarque ou parachute une armée entière et frappe les
+    blindés de loin avec ses railguns. Escortez-la contre l'aviation ennemie. Une seule
+    Semelle à la fois.
 --------------------------------------------------------------------------------------------
 ■ SIÈGE DU FIRO
   Pays : Fétichistan

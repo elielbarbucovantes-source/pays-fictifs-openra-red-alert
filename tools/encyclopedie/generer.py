@@ -101,6 +101,7 @@ République populaire de Fétichistan : une ville-État insulaire d'Océanie, su
 "Sous-marins : le chantier naval allié produit la Semelle, l'Ongle et la Pantoufle (à la place de la vedette et du destroyer) ; la frégate Bunion couvre la flotte contre l'aviation.",
 "Pouvoirs : Secret bancaire et Réseau FIRO (siège du FIRO), Frappe balistique (académie), Le Grand Pied (temple, super-arme).",
 "Maxi Panard : marche sur les véhicules ennemis et les écrase (un seul par armée).",
+"Semelle céleste : méga-structure volante (porte-avions, transport de 60 unités, base mobile) construite dans sa cale et financée par des ateliers que les alliés peuvent bâtir et payer. Panneau en bas à gauche : contenu, 4 railguns pilotables, modules.",
 "Faiblesse : le prix. Chaque perte coûte cher.",
 ]),
 }

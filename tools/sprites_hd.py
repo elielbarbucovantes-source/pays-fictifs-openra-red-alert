@@ -114,6 +114,8 @@ UNITES = {
     "bunion": (P.bunion_coque, P.bunion_tourelle, 64, 32, MER, dict(zoom=1.25, water=True, facing=215, dz=2)),
     "pantoufle": (P.pantoufle, None, 44, 32, MER, dict(zoom=1.9, water=True, facing=215, dz=0)),
     "maxi.panard": (P.maxi_panard, None, 64, 32, {}, dict(zoom=1.3, dz=10)),
+    # Semelle céleste : un railgun rendu à part (les 3 autres utilisent le même sprite)
+    "semelle.celeste": (P.semelle_celeste, P.railgun_semelle, 144, 32, AIR, dict(zoom=0.5, air=True, facing=150, dz=-4)),
     "ambaroth": (N.ambaroth, None, 96, 32, AIR, dict(zoom=0.85, air=True, facing=150, dz=-6)),
     "pont.aerien": (N.pont_aerien, None, 56, 32, AIR, dict(zoom=1.4, air=True, facing=150, dz=-6)),
     # logistique amphibie
@@ -153,6 +155,7 @@ MONTAGE = {
     "escarpin": (0.0, -1.0, 7.0),
     "sandale": (0.0, -3.0, 7.0),
     "bunion": (0.0, -8.5, 4.2),
+    "semelle.celeste": (P.SEMELLE_TOURELLES[0][0], P.SEMELLE_TOURELLES[0][1], P.SEMELLE_Z),
 }
 # Voitures de train à l'échelle des unités (2026-10-06, modeles/convois.py) : une voiture de N cases
 # fait N × 24 − 2 px de long ; largeur et hauteur × 1,5, tourelles × 1,2 en longueur.
@@ -179,6 +182,8 @@ for _n in V.VOITURES:
 # Ombres et icônes : tourelles supplémentaires qui partagent un sprite (Bastion : tourelle bâbord).
 EN_PLUS = {
     "bastion": [(U.bastion_tourelle, (-7.0, 5.15, 0.0))],
+    "semelle.celeste": [(lambda: P.railgun_semelle().scale(1.4), (x * 1.4, y * 1.4, P.SEMELLE_Z * 1.4))
+                        for x, y in P.SEMELLE_TOURELLES[1:]],
 }
 
 
@@ -221,6 +226,7 @@ for _n in ("jaguar", "trueno", "lancemissile", "lancemissile.vide", "halcon", "g
 ECHELLE["cormoran"] = 1.5      # au moins la taille d'un bombardier
 ECHELLE["caiman"] = 1.35       # porte-essaim : plus massif qu'un Jaguar (2026-12-16)
 ECHELLE["maxi.panard"] = 1.6   # marcheur géant : nettement plus grand qu'un char (2026-12-16)
+ECHELLE["semelle.celeste"] = 1.4  # méga-structure : plus grande en vol que son emprise posée (2026-12-16)
 ECHELLE["cheaper"] = 1.2       # silhouette d'un char moyen de Red Alert (2026-09-30)
 # Ananthanie : mêmes proportions que les unités agrandies des autres pays
 ECHELLE["vidra"] = 1.2
@@ -401,6 +407,19 @@ def _bat_jobs():
     simple("academie", P.academie, (2, 3), (0, 22), 8, feux=[(-10, 6, 10, 1.8)])
     simple("aeroport.hortielle", P.aeroport, (3, 2), (0, 18), 8, feux=[(26, 14, 22, 1.8)])
     simple("temple.pied", P.temple, (2, 2), (0, 24), 8, feux=[(-10, 6, 10, 1.8)])
+    # Semelle céleste posée (5×5), son atelier de soutien (2×2) et sa cale (4×4)
+    simple("semelle.celeste.posee", P.semelle_posee, (5, 5), (0, 30), 1, feux=[(-10, 10, 20, 2.4), (16, -20, 16, 2.0)])
+    simple("atelier.semelle", P.atelier_semelle, (2, 2), (0, 30), 4, feux=[(-8, 4, 12, 1.8)])
+    # cale : idle-0..4 (4 images chacune), damaged-idle-0..4, make (12)
+    fr = []
+    for dmg in (False, True):
+        for e in range(5):
+            f = (lambda phase=0.0, e=e: P.cale_semelle(phase, e))
+            fr += [(f, dict(degats=True, feux=[(-20, 20, 14, 2.0), (20, -10, 10, 1.8)]) if dmg else dict(t=None), dict(phase=k / 4))
+                   for k in range(4)]
+    f0 = (lambda phase=0.0: P.cale_semelle(phase, 0))
+    fr += [(f0, dict(t=(k + 1) / MAKE), dict(phase=0.0)) for k in range(MAKE)]
+    j["cale.semelle"] = dict(cel=(4, 4), marge=(0, 30), eau=False, frames=fr, icone=16)
     for nom, tour, marge in (("durillon", P.durillon_tourelle, (8, 14)), ("hallux", P.hallux_tourelle, (10, 14)),
                              ("coup.de.pied", P.coup_de_pied_tourelle, (12, 18))):
         fr = []
@@ -445,11 +464,11 @@ BAT_ICONES = {}
 def _bat_icone(nom):
     from modeles import batiments as B
     J = _bat_jobs()[nom]
-    fn, ro, fo = J["frames"][0]
+    fn, ro, fo = J["frames"][J.get("icone", 0)]
     m = fn(*fo.values()) if fo else fn()
     if ro.get("pose") is not None:
         m = R.merge(m, ro["pose"].rot_z(200))
-    zoom = {1: 1.7, 2: 1.05, 3: 0.72, 4: 0.56}[max(J["cel"])]
+    zoom = {1: 1.7, 2: 1.05, 3: 0.72, 4: 0.56, 5: 0.45}[max(J["cel"])]
     return R.icon(m, zoom=zoom, facing=200, dz=6, water=J["eau"])
 
 

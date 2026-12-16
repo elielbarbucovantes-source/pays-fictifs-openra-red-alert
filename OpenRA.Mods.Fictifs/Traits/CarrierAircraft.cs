@@ -49,11 +49,11 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 		static AircraftCarrier CarrierFor(Actor self, Actor target)
 		{
-			if (target == null || target.IsDead || target.Owner != self.Owner)
+			if (target == null || target.IsDead)
 				return null;
 
 			var carrier = target.TraitOrDefault<AircraftCarrier>();
-			return carrier != null && carrier.Accepts(self) ? carrier : null;
+			return carrier != null && carrier.AcceptsOwner(self.Owner) && carrier.Accepts(self) ? carrier : null;
 		}
 
 		IEnumerable<IOrderTargeter> IIssueOrder.Orders

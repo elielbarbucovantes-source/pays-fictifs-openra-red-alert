@@ -27,9 +27,23 @@ namespace OpenRA.Mods.Fictifs.Traits
 	public class AircraftCarrierInfo : TraitInfo
 	{
 		[ActorReference]
-		[FieldLoader.Require]
-		[Desc("Aircraft actor types that can be stowed on this carrier.")]
+		[Desc("Aircraft actor types that can be stowed on this carrier (unless AcceptAll).")]
 		public readonly HashSet<string> Types = new();
+
+		[Desc("Accept every aircraft with the " + nameof(CarrierAircraft) + " trait (Types is then ignored).")]
+		public readonly bool AcceptAll = false;
+
+		[ActorReference]
+		[Desc("With AcceptAll: aircraft types that still cannot land.")]
+		public readonly HashSet<string> Excluded = new();
+
+		[Desc("The deploy order (key, cursor on the carrier) launches the aircraft. False: only by the " + LaunchOnly + " order.")]
+		public readonly bool DeployLaunches = true;
+
+		public const string LaunchOnly = "LaunchAircraftOnly";
+
+		[Desc("Aircraft of allied players can land too (they stay theirs and take off with the others).")]
+		public readonly bool AcceptAllies = false;
 
 		[Desc("Maximum number of aircraft on board.")]
 		public readonly int MaxAircraft = 5;
@@ -91,6 +105,8 @@ namespace OpenRA.Mods.Fictifs.Traits
 			public int Token = Actor.InvalidConditionToken;
 		}
 
+		public const string LaunchOnlyOrder = AircraftCarrierInfo.LaunchOnly;
+
 		public readonly AircraftCarrierInfo Info;
 		readonly Actor self;
 		readonly List<Stowed> stowed = new();
@@ -135,7 +151,10 @@ namespace OpenRA.Mods.Fictifs.Traits
 		}
 
 		public int Count => stowed.Count + stowing.Count;
-		public bool HasSpace => Count < Info.MaxAircraft;
+		// Module « hangar agrandi » de la Semelle céleste.
+		public int ExtraCapacity { get; set; }
+		public int MaxAircraft => Info.MaxAircraft + ExtraCapacity;
+		public bool HasSpace => Count < MaxAircraft;
 		public bool HasReadyAircraft => stowed.Any(IsReady);
 
 		// For the pips: true = ready, false = rearming, one entry per aircraft on board.
@@ -143,7 +162,44 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 		public bool Accepts(Actor aircraft)
 		{
+			if (Info.AcceptAll)
+				return aircraft != self && !Info.Excluded.Contains(aircraft.Info.Name)
+					&& aircraft.Info.HasTraitInfo<CarrierAircraftInfo>();
+
 			return Info.Types.Contains(aircraft.Info.Name);
+		}
+
+		/// <summary>Avions d'alliés : seulement si le porteur les accueille (Semelle céleste).</summary>
+		public bool AcceptsOwner(Player owner)
+		{
+			return owner == self.Owner || (Info.AcceptAllies && owner.IsAlliedWith(self.Owner));
+		}
+
+		// Pour le panneau de la Semelle : les appareils à bord (prêts ou non).
+		public IEnumerable<Actor> StowedActors => stowed.Select(s => s.Actor);
+
+		/// <summary>
+		/// Transformation (Semelle céleste posée / en vol) : retire tous les appareils
+		/// avec le temps de réarmement qu'il leur reste, pour les rendre à la nouvelle forme.
+		/// </summary>
+		public List<(Actor Actor, int Remaining)> TakeAllStowed()
+		{
+			var list = new List<(Actor, int)>();
+			foreach (var s in stowed)
+			{
+				if (s.Token != Actor.InvalidConditionToken)
+					self.RevokeCondition(s.Token);
+
+				list.Add((s.Actor, System.Math.Max(0, s.ReadyAt - ticks)));
+			}
+
+			stowed.Clear();
+			return list;
+		}
+
+		public void AddStowed(Actor a, int remaining)
+		{
+			stowed.Add(new Stowed { Actor = a, ReadyAt = ticks + remaining, Token = GrantStowedCondition(a) });
 		}
 
 		bool IsReady(Stowed s) { return ticks >= s.ReadyAt; }
@@ -199,7 +255,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 			foreach (var tp in self.World.ActorsWithTrait<CarrierAircraft>())
 			{
 				var a = tp.Actor;
-				if (a.IsDead || !a.IsInWorld || stowing.Contains(a) || a.Owner != self.Owner || !Accepts(a))
+				if (a.IsDead || !a.IsInWorld || stowing.Contains(a) || !AcceptsOwner(a.Owner) || !Accepts(a))
 					continue;
 
 				// Either it reserved our deck, or it is waiting to land somewhere and flies over us.
@@ -322,6 +378,9 @@ namespace OpenRA.Mods.Fictifs.Traits
 			{
 				// Priorité supérieure à l'ordre « Unload » de Cargo (10), qui sinon
 				// serait ignoré ou choisi au hasard : Deploy() gère les deux.
+				if (!Info.DeployLaunches)
+					yield break;
+
 				yield return new DeployOrderTargeter("LaunchAircraft", 11,
 					() => HasReadyAircraft || CanUnloadTroops ? Info.LaunchCursor : Info.LaunchBlockedCursor);
 			}
@@ -340,12 +399,16 @@ namespace OpenRA.Mods.Fictifs.Traits
 			return new Order("LaunchAircraft", self, queued);
 		}
 
-		bool IIssueDeployOrder.CanIssueDeployOrder(Actor self, bool queued) { return true; }
+		bool IIssueDeployOrder.CanIssueDeployOrder(Actor self, bool queued) { return Info.DeployLaunches; }
 
 		void IResolveOrder.ResolveOrder(Actor self, Order order)
 		{
 			if (order.OrderString == "LaunchAircraft")
 				Deploy(order.Queued);
+
+			// Panneau de la Semelle céleste : décollage des avions seulement (pas de débarquement).
+			else if (order.OrderString == LaunchOnlyOrder)
+				LaunchAll();
 		}
 
 		string IOrderVoice.VoicePhraseForOrder(Actor self, Order order)
@@ -372,7 +435,8 @@ namespace OpenRA.Mods.Fictifs.Traits
 		void INotifyOwnerChanged.OnOwnerChanged(Actor self, Player oldOwner, Player newOwner)
 		{
 			foreach (var s in stowed)
-				s.Actor.ChangeOwner(newOwner);
+				if (s.Actor.Owner == oldOwner)
+					s.Actor.ChangeOwner(newOwner);
 		}
 	}
 }

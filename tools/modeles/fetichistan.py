@@ -658,3 +658,155 @@ def temple(t=0.0):
         m.add(sphere((x, y, 6.6), 0.9 + 0.3 * ((i + int(t * 8)) % 2), LAMPE, seg=6, rings=3))
     m.add(drapeau(-20, 18, 3.9, 12.0))
     return m
+
+
+# ---------------------------------------------------------------------------
+# Semelle céleste : méga-structure volante (porte-avions, base mobile)
+# ---------------------------------------------------------------------------
+# Une semelle géante en forme de pied (talon à l'arrière, orteils à l'avant), pont d'envol sur le
+# dessus, île de commandement à tribord, 8 nacelles de rotors carénés sur les flancs.
+# Les 4 railguns (railgun_semelle) sont rendus à part : pivots dans SEMELLE_TOURELLES.
+SEMELLE_L, SEMELLE_W = 112.0, 50.0
+SEMELLE_Z = 9.0                                    # hauteur du pont
+SEMELLE_TOURELLES = [(-15.0, 26.0), (15.0, 26.0), (-15.0, -20.0), (15.0, -20.0)]
+GOMME = Mat((52, 48, 44), spec=0.08, tex=combine(stripes(2.0, 0.55, axis=1), noise(491, 0.05)))
+
+
+def _pont_semelle(q, n):
+    x, y = q[0], q[1]
+    if abs(x + 6.0) < 0.5 and int((y + 200) / 6) % 2 == 0 and -40 < y < 40:     # axe de piste
+        return (236, 236, 226)
+    if abs(abs(x + 6.0) - 7.0) < 0.35 and -44 < y < 44:                          # bords de piste
+        return OR
+    return 1.0
+
+
+def semelle_celeste_coque(rotors=0.0):
+    L, W, Z = SEMELLE_L, SEMELLE_W, SEMELLE_Z
+    m = Mesh()
+    poly = contour_pied(L, W)
+    m.add(prism(contour_pied(L, W, marge=1.2), 0.0, 3.0, GOMME, bevel=0.6))                 # semelle crantée
+    p = peau_equipe(492, 6.0)
+    pont = Mat((96, 100, 102), spec=0.15, tex=combine(_pont_semelle, panels(8.0, 0.25, 0.9), noise(493, 0.04)))
+    m.add(prism(poly, 3.0, Z, p, bevel=1.0, top=pont))                                      # coque et pont
+    m.add(_orteils_plats(L, W, Z - 0.2, ecrase=0.5))                                         # orteils à la proue
+    # île de commandement à tribord, couronnée d'un pied d'or
+    m.add(prism(rrect(12.0, -6.0, 22.0, 14.0, 1.5), Z, Z + 12.0, BETON, bevel=0.6))
+    m.add(prism(rrect(11.0, -7.0, 23.0, 15.0, 1.8), Z + 12.0, Z + 15.0, VERRE_F))
+    m.add(box(11.0, -7.0, Z + 15.0, 23.0, 15.0, Z + 16.0, p))
+    m.add(emblème(17.0, 4.0, Z + 16.0, 8.0))
+    m.add(antenne(14.0, -4.0, Z + 16.0, 7.0))
+    m.add(antenne(20.0, 12.0, Z + 16.0, 5.0))
+    # hangar : grande trappe à l'arrière du pont, deux ascenseurs
+    m.add(box(-16.0, -46.0, Z, 4.0, -32.0, Z + 0.3, Mat((70, 72, 72), tex=stripes(1.2, 0.6, axis=0))))
+    for y in (-14.0, 8.0):
+        m.add(box(-16.0, y, Z, -10.0, y + 8.0, Z + 0.25, Mat((80, 84, 86), spec=0.2, tex=panels(2.0, 0.3, 0.8))))
+    # nacelles de rotors sur les flancs (4 par côté), disques flous qui tournent
+    for i, y in enumerate((-34.0, -12.0, 10.0, 30.0)):
+        for s in (1, -1):
+            x = s * (W * 0.47 + (2.0 if y > 0 else 0.0) + 7.0)
+            m.add(tube((s * W * 0.36, y, Z - 3.0), (x, y, Z - 3.0), 1.4, mat=ACIER_SOMBRE, seg=6))
+            m.add(tube((x, y, Z - 6.0), (x, y, Z + 1.0), 6.5, mat=p, seg=14))
+            m.add(tube((x, y, Z - 1.0), (x, y, Z - 0.6), 5.8, mat=Mat((120, 124, 128), spec=0.1), seg=14))
+            a = math.radians(rotors * 90 + i * 25)
+            for k in range(2):
+                b = a + k * math.pi / 2
+                m.add(box(x - 5.4 * abs(math.cos(b)) - 0.4, y - 5.4 * abs(math.sin(b)) - 0.4, Z - 1.2,
+                          x + 5.4 * abs(math.cos(b)) + 0.4, y + 5.4 * abs(math.sin(b)) + 0.4, Z - 0.9, ACIER_SOMBRE))
+    # feux de pont
+    for y in range(-40, 44, 8):
+        m.add(sphere((-6.0 - 7.0, y, Z + 0.2), 0.5, LAMPE, seg=4, rings=2))
+        m.add(sphere((-6.0 + 7.0, y, Z + 0.2), 0.5, LAMPE, seg=4, rings=2))
+    return m
+
+
+def semelle_celeste():
+    return semelle_celeste_coque(0.0)
+
+
+def railgun_semelle():
+    """Railgun : tourelle plate, deux rails parallèles cerclés d'or, vers +y."""
+    m = Mesh()
+    p = peau_equipe(494, 2.0)
+    m.add(tube((0, 0, 0.0), (0, 0, 2.2), 4.0, 3.6, mat=p, seg=12))
+    m.add(box(-2.6, -3.0, 2.2, 2.6, 3.0, 4.6, p, bevel=0.4))
+    for s in (1, -1):
+        m.add(box(s * 0.9 - 0.45, 2.0, 2.8, s * 0.9 + 0.45, 15.0, 3.8, ACIER))
+    for y in (5.0, 8.5, 12.0):
+        m.add(box(-1.8, y, 2.5, 1.8, y + 0.8, 4.1, DORE))
+    m.add(box(-0.3, 14.6, 3.0, 0.3, 15.2, 3.6, Mat((150, 220, 255), emit=True)))
+    return m
+
+
+def semelle_posee(phase=0.0):
+    """Semelle céleste posée (bâtiment 5×5) : la coque sur huit béquilles, rampe de débarquement."""
+    m = Mesh()
+    lev = 6.0
+    for x in (-16.0, 16.0):
+        for y in (-36.0, -12.0, 12.0, 34.0):
+            m.add(tube((x, y, 0.0), (x * 0.8, y, lev + 1.0), 1.6, mat=ACIER_SOMBRE, seg=6))
+            m.add(prism(ngon(x, y, 3.0, 6), 0.0, 0.8, ACIER_SOMBRE))
+    m.add(semelle_celeste_coque(phase).move(0, 0, lev))
+    # rampe à l'arrière (talon), ouverte
+    m.add(R.prism([(-8.0, -58.0), (8.0, -58.0), (8.0, -50.0), (-8.0, -50.0)], 0.0, 1.0, Mat((110, 112, 108), tex=stripes(1.4, 0.5, axis=1))))
+    return m
+
+
+def cale_semelle(phase=0.0, etape=0):
+    """Cale de la Semelle céleste (4×4) : bassin de béton, portiques, la Semelle en cours d'assemblage.
+    etape 0..4 : rien, la semelle, la coque, le pont et l'île, presque finie (rotors)."""
+    m = Mesh()
+    m.add(prism(rrect(-46, -46, 46, 46, 3.0), 0.0, 2.0, BETON_SOMBRE))
+    m.add(prism(rrect(-40, -44, 40, 44, 2.0), 2.0, 2.4, BETON))
+    # la Semelle en chantier, réduite pour tenir dans la cale (orientée en diagonale de la cale)
+    if etape >= 1:
+        k = 0.72
+        L, W = SEMELLE_L * k, SEMELLE_W * k
+        poly = contour_pied(L, W)
+        m.add(prism(contour_pied(L, W, marge=1.0), 2.4, 4.6, GOMME, bevel=0.5))
+        if etape >= 2:
+            m.add(prism(poly, 4.6, 8.8, peau_equipe(495, 5.0), bevel=0.8,
+                        top=Mat((96, 100, 102), spec=0.15, tex=panels(6.0, 0.25, 0.9)) if etape >= 3 else None))
+            if etape == 2:                                                                 # membrures apparentes
+                for y in range(-34, 36, 7):
+                    m.add(box(-W * 0.4, y, 8.8, W * 0.4, y + 0.8, 10.0, ACIER_SOMBRE))
+        if etape >= 3:
+            m.add(prism(rrect(8.0, -4.0, 15.0, 10.0, 1.0), 8.8, 17.0, BETON, bevel=0.5))
+            m.add(emblème(11.5, 3.0, 17.0, 6.0))
+        if etape >= 4:
+            for y in (-24.0, 0.0, 22.0):
+                for s in (1, -1):
+                    x = s * (W * 0.47 + 5.0)
+                    m.add(tube((x, y, 4.0), (x, y, 9.0), 4.6, mat=peau_equipe(496, 4.0), seg=12))
+    # portiques roulants et grues
+    for y in (-30.0, 6.0 + 10.0 * math.sin(2 * math.pi * phase)):
+        for s in (1, -1):
+            m.add(box(s * 42 - 1.2, y - 1.2, 2.0, s * 42 + 1.2, y + 1.2, 30.0, Mat(OR, spec=0.4)))
+        m.add(box(-43.0, y - 1.6, 28.0, 43.0, y + 1.6, 31.0, Mat(OR, spec=0.4, tex=stripes(2.0, 0.5, axis=0))))
+        m.add(box(-3.0, y - 2.0, 24.0, 3.0, y + 2.0, 28.0, ACIER_SOMBRE))
+        m.add(tube((0, y, 24.0), (0, y, 14.0), 0.15, mat=ACIER_SOMBRE, seg=4))
+    for i, (x, y) in enumerate(((-36, 38), (36, -38))):                                     # lampes de chantier
+        m.add(tube((x, y, 2.0), (x, y, 16.0), 0.6, mat=ACIER_SOMBRE, seg=5))
+        on = (int(phase * 4) + i) % 2 == 0
+        m.add(sphere((x, y, 16.6), 1.2, LAMPE if on else Mat((140, 120, 70)), seg=6, rings=3))
+    m.add(drapeau(-40, -40, 2.0, 14.0))
+    return m
+
+
+def atelier_semelle(phase=0.0):
+    """Atelier de soutien (2×2) : halle à sheds, cheminée qui fume, rouleau de semelle sur le parvis."""
+    m = Mesh()
+    p = peau_equipe(497, 4.0)
+    m.add(prism(rrect(-23, -23, 23, 23, 2.0), 0.0, 1.0, BETON_SOMBRE))
+    m.add(prism(rrect(-20, -8, 20, 20, 1.0), 1.0, 12.0, BETON, bevel=0.5))
+    for k in range(4):                                                                          # toit en sheds
+        x0 = -20 + k * 10
+        m.add(R.prism([(x0, -8), (x0 + 10, -8), (x0 + 10, 20), (x0, 20)], 12.0, 13.0, p))
+        m.add(box(x0 + 7.5, -8, 13.0, x0 + 10, 20, 17.0, VERRE_FV))
+    m.add(tube((14, 14, 13.0), (14, 14, 26.0), 2.2, 1.8, mat=ACIER_SOMBRE, seg=8))
+    fum = 0.6 + 0.4 * math.sin(2 * math.pi * phase)
+    m.add(sphere((14, 14, 27.5 + 2 * fum), 2.2 * fum + 1.2, Mat((190, 190, 186), spec=0.0), seg=6, rings=3))
+    m.add(box(-12, -9.0, 1.0, 4, -8.0, 9.0, Mat((60, 62, 62), tex=stripes(1.0, 0.6, axis=2))))  # porte
+    m.add(tube((-17, -16, 3.0), (5, -16, 3.0), 2.6, mat=GOMME, seg=10))                          # rouleau de gomme
+    m.add(emblème(8.0, -16.0, 1.0, 9.0))
+    return m

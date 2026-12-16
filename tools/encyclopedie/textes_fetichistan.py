@@ -120,4 +120,17 @@ Ses coups de pied démolissent les bâtiments, ses mitrailleuses fauchent l'infa
 Quand les prêtres l'invoquent, le Grand Pied descend du ciel.
 Il remplace le silo nucléaire allié.""",
 "Porte la super-arme du Fétichistan. Construisez-le au fond de la base et protégez-le : tous les joueurs voient le compte à rebours."),
+# --- Semelle céleste ---
+"CALE.SEMELLE": ("Cale de la Semelle céleste", """Dans une cale sèche d'Hortielle, on assemble la Semelle céleste : une semelle géante qui vole sur seize rotors.
+La coque, le pont d'envol et l'île de commandement montent à mesure que l'argent arrive.
+Porte-avions : 12 avions de tous les pays (20 avec le hangar agrandi), réarmés et réparés.
+Transport géant : 60 unités, chars compris, débarquées ou parachutées.
+Base mobile : posée sur 5×5 cases plates (touche F), elle construit, produit et répare à 8 cases.
+4 railguns (auto à 12 cases, cible désignée à 26), DCA, mitrailleuses ; 500 000 PV.
+Modules, posée : hangar agrandi (3 000 $), bouclier d'énergie de 150 000 points (4 000 $).""",
+"C'est l'objectif d'une partie : posez la cale au cœur de la base, entourez-la d'ateliers alimentés (6 au plus) et de défenses, et demandez à vos alliés d'en bâtir aussi. Une fois sortie, la Semelle ne combat pas seule : elle reste derrière l'offensive, ravitaille l'aviation alliée, débarque ou parachute une armée entière et frappe les blindés de loin avec ses railguns. Escortez-la contre l'aviation ennemie. Une seule Semelle à la fois."),
+"ATELIER.SEMELLE": ("Atelier de la Semelle", """Halles à sheds, cheminées, rouleaux de gomme : les ateliers fabriquent les pièces de la Semelle céleste.
+Tous les pays peuvent en bâtir autour d'une cale alliée.
+Chaque atelier alimenté verse 20 $ par seconde de l'argent de son propriétaire.""",
+"Placez-les à 5 cases au moins les uns des autres, à 12 cases au plus de la cale : une base étalée, plus longue à défendre. Coupez le courant d'un atelier et il s'arrête ; s'il tombe, la construction ralentit. Allié du Fétichistan : bâtissez-en un ou deux, c'est votre argent qui accélère la Semelle."),
 }

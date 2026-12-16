@@ -308,3 +308,69 @@ GrandPied:
 		Duration: 30
 		Intensity: 8
 		Multiplier: 1,1
+
+# ---------------------------------------------------------------------
+# Semelle céleste
+# ---------------------------------------------------------------------
+# Railgun : rayon instantané, très fort contre les blindés, faible contre l'infanterie.
+SemelleRailgun:
+	ReloadDelay: 125
+	Range: 26c0
+	Report: tesla1.aud
+	ValidTargets: Ground, Water, GroundActor, WaterActor, Structure
+	Projectile: Railgun
+		Duration: 12
+		BeamWidth: 90
+		BeamColor: 80C8FFC0
+		HelixColor: FFD040C0
+		HelixRadius: 96
+		HelixPitch: 384
+	Warhead@1Dam: SpreadDamage
+		Spread: 256
+		Damage: 25000
+		ValidTargets: Ground, Water, GroundActor, WaterActor, Structure
+		Versus:
+			None: 30
+			Wood: 70
+			Light: 90
+			Heavy: 100
+			Concrete: 60
+		DamageTypes: Prone50Percent, TriggerProne, ExplosionDeath
+	Warhead@2Eff: CreateEffect
+		Explosions: large_explosion
+		ImpactSounds: kaboom25.aud
+		ValidTargets: Ground, Air, Ship, Trees
+
+SemelleDCA:
+	Inherits: ^AACannon
+	Burst: 3
+	BurstDelays: 3
+	ReloadDelay: 20
+	Range: 9c0
+	Warhead@1Dam: SpreadDamage
+		Damage: 1500
+
+SemelleMitrailleuse:
+	Inherits: MaxiPanardMG
+	Range: 6c0
+	ValidTargets: Ground, GroundActor
+
+SemelleExplosion:
+	Warhead@1Dam: SpreadDamage
+		Spread: 1c512
+		Damage: 30000
+		Falloff: 100, 50, 25, 0
+		Versus:
+			None: 90
+			Wood: 75
+			Light: 60
+			Heavy: 25
+			Concrete: 100
+		DamageTypes: Prone50Percent, TriggerProne, FireDeath
+	Warhead@2Eff: CreateEffect
+		Explosions: nuke
+		ImpactSounds: kaboom1.aud
+	Warhead@3Shake: ShakeScreen
+		Duration: 20
+		Intensity: 5
+		Multiplier: 1,1
