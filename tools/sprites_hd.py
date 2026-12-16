@@ -47,6 +47,8 @@ UNITES = {
     "condor": (E.condor, None, 56, 32, AIR, dict(zoom=1.35, air=True, facing=150, dz=-5)),
     "pico": (E.pico, None, 28, 32, AIR, dict(zoom=3.0, air=True, facing=150, dz=-5)),
     "garra": (E.garra, None, 36, 32, AIR, dict(zoom=2.2, air=True, facing=150, dz=-5)),
+    "caiman": (E.caiman_caisse, E.caiman_tourelle, 48, 32, {}, dict(zoom=1.9, dz=3)),
+    "zancudo": (E.zancudo, None, 20, 32, AIR, dict(zoom=4.0, air=True, facing=150, dz=-4)),
     "porta.aguila": (E.porta_aguila, None, 116, 32, MER, dict(zoom=0.62, water=True, facing=215, dz=-6)),
     # Rubénie
     "sicatient": (U.sicatient_caisse, U.sicatient_tourelle, 48, 32, {}, dict(zoom=2.0, dz=2)),
@@ -110,6 +112,7 @@ MONTAGE = {
     "jaguar": (0.0, -0.5, 4.0),
     "vigia": (0.0, -7.7, 7.0),
     "carro.aguila": (0.0, -0.5, 4.4),
+    "caiman": (0.0, 4.0, 5.5),
     "sicatient": (0.0, -0.5, 4.6),
     "contreattaque": (0.0, -0.5, 3.8),
     "forteresse": (0.0, -1.0, 5.4),
@@ -194,6 +197,7 @@ ECHELLE = {n: 1.8 for n in ("lanzador", "lanzador.route", "gavilan", "jaguar", "
 for _n in ("jaguar", "trueno", "lancemissile", "lancemissile.vide", "halcon", "gavilan"):
     ECHELLE[_n] = 1.44
 ECHELLE["cormoran"] = 1.5      # au moins la taille d'un bombardier
+ECHELLE["caiman"] = 1.35       # porte-essaim : plus massif qu'un Jaguar (2026-12-16)
 ECHELLE["cheaper"] = 1.2       # silhouette d'un char moyen de Red Alert (2026-09-30)
 # Ananthanie : mêmes proportions que les unités agrandies des autres pays
 ECHELLE["vidra"] = 1.2

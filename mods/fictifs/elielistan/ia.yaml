@@ -47,6 +47,7 @@ Player:
 			trueno: 15
 			vigia: 20
 			carro.aguila: 30
+			caiman: 10
 			aguila.nuclear: 10
 			nathan: 5
 	UnitBuilderBotModuleCA@normal:
@@ -61,6 +62,7 @@ Player:
 			trueno: 20
 			vigia: 25
 			carro.aguila: 40
+			caiman: 15
 			aguila.nuclear: 15
 			lanzador: 10
 			avispa: 10
@@ -87,6 +89,7 @@ Player:
 			trueno: 25
 			vigia: 25
 			carro.aguila: 40
+			caiman: 15
 			aguila.nuclear: 15
 			lanzador: 15
 			pico: 10
@@ -106,6 +109,7 @@ Player:
 			centinela: 30
 			tormenta: 20
 			tiburon: 20
+			caiman: 25
 	# --- Desperate AI : tout le roster, aviation et marine renforcées ----------
 	BaseBuilderBotModuleCA@desperate:
 		BuildingLimits:
@@ -126,6 +130,7 @@ Player:
 			trueno: 25
 			vigia: 25
 			carro.aguila: 50
+			caiman: 20
 			aguila.nuclear: 20
 			lanzador: 15
 			avispa: 20

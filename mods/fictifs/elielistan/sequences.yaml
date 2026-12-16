@@ -503,3 +503,26 @@ krajina.canon:
 		Filename: fictifs|bits/krajina.canon.png
 		Start: 32
 		Facings: 32
+
+# Caimán : char amphibie porte-essaim (tools/modeles/elielistan.py).
+caiman:
+	idle:
+		Filename: fictifs|bits/caiman.png
+		Facings: 32
+	turret:
+		Filename: fictifs|bits/caiman.png
+		Start: 32
+		Facings: 32
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 2
+	icon:
+		Filename: fictifs|bits/caimanicon.png
+
+# Zancudo : micro-drone FPV du Caimán (sert aussi d'image au piqué).
+zancudo:
+	idle:
+		Filename: fictifs|bits/zancudo.png
+		Facings: 32
+	icon:
+		Filename: fictifs|bits/zancudoicon.png

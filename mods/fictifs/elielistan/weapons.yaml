@@ -705,3 +705,63 @@ KrajinaCanon:
 	ReloadDelay: 30
 	Warhead@1Dam: SpreadDamage
 		Damage: 2000
+
+# ---------------------------------------------------------------------
+# Caimán (elielistan/caiman.yaml) : tourelleau de 30 mm, cadence élevée,
+# efficace contre les véhicules légers, presque inutile contre l'infanterie.
+# ---------------------------------------------------------------------
+Caiman30mm:
+	Inherits: 25mm
+	ReloadDelay: 18
+	Range: 5c0
+	Warhead@1Dam: SpreadDamage
+		Damage: 2200
+		Versus:
+			None: 12
+			Wood: 40
+			Light: 110
+			Heavy: 35
+			Concrete: 25
+
+# Zancudo : piqué du micro-drone FPV. Charge à fragmentation : tue un
+# fantassin touché de plein fouet et blesse gravement ceux d'à côté.
+# Contre un véhicule, simple éraflure.
+ZancudoPique:
+	ReloadDelay: 50
+	Range: 2c0
+	ValidTargets: Infantry, Vehicle, Ship
+	Projectile: Missile
+		Image: zancudo
+		Sequences: idle
+		Palette: player
+		IsPlayerPalette: true
+		Speed: 260
+		Arm: 0
+		Blockable: false
+		Inaccuracy: 0
+		HorizontalRateOfTurn: 140
+		VerticalRateOfTurn: 140
+		CloseEnough: 256
+		RangeLimit: 5c0
+		Shadow: true
+	Warhead@1Dam: SpreadDamage
+		Spread: 341
+		Falloff: 100, 45, 15, 0
+		Damage: 9000
+		ValidTargets: Infantry
+		DamageTypes: TriggerProne, ExplosionDeath
+	Warhead@3Veh: SpreadDamage
+		Spread: 128
+		Damage: 6000
+		ValidTargets: Vehicle, Ship
+		Versus:
+			None: 25
+			Wood: 15
+			Light: 30
+			Heavy: 12
+			Concrete: 10
+		DamageTypes: ExplosionDeath
+	Warhead@2Eff: CreateEffect
+		Explosions: small_explosion
+		ImpactSounds: kaboom12.aud
+		ValidTargets: Ground, GroundActor, Water, WaterActor

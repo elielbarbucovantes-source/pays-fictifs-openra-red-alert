@@ -107,6 +107,7 @@ Rules:
 	# Logistique amphibie (après les pays : modifie leurs transports).
 	fictifs|common/amphibie.yaml
 	fictifs|elielistan/amphibie.yaml
+	fictifs|elielistan/caiman.yaml
 	fictifs|rubenie/amphibie.yaml
 	# Porte-avions (après les pays et la logistique amphibie : complète leurs navires).
 	fictifs|common/porte-avions.yaml

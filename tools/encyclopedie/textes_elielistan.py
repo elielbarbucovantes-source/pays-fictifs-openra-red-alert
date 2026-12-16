@@ -36,6 +36,10 @@ Transportable par Cóndor, elle suit les raids jusqu'au bout.""",
 Elle voit à peine plus loin que son canon : il lui faut des yeux.
 Après chaque salve, son moteur donne tout ce qu'il a.""",
 "Associez-la à un Explorador ou à un drone. Tirez, puis changez de position avant la contre-batterie ennemie. Le Pelícano ou l'Aguila Carrier peuvent l'emmener loin derrière les lignes."),
+"CAIMAN": ("Caimán", """Char amphibie porte-essaim : il roule, puis nage sans transport grâce à ses hydrojets.
+Sa ruche arrière abrite seize micro-drones kamikazes Zancudo, qui fondent sur l'infanterie.
+Leurs batteries ne tiennent que sept secondes : ils rentrent recharger à bord, ou tombent.""",
+"Approchez par la mer, débarquez sur une plage mal gardée et laissez l'essaim nettoyer l'infanterie. Restez près de la cible : loin du Caimán, les drones n'ont pas l'autonomie pour revenir. Son canon de 30 mm ne suffit pas contre les chars, et la défense antiaérienne abat les drones : escortez-le."),
 "CARRO.AGUILA": ("Carro Aguila", """Char de bataille principal, armé d'un canon de 120 mm.
 Plus rapide qu'un char lourd, moins blindé que lui.
 Le compromis elielistanais : frapper fort sans jamais s'immobiliser.""",

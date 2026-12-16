@@ -954,6 +954,32 @@ SOMMAIRE
     Arrivez très vite, détruisez la cible, repartez. Ne le laissez jamais mourir au milieu
     de vos propres troupes : l'explosion et la zone contaminée touchent tout le monde.
 --------------------------------------------------------------------------------------------
+■ CAIMÁN
+  Pays : Elielistan
+  Lore :
+    Char amphibie porte-essaim : il roule, puis nage sans transport grâce à ses hydrojets.
+    Sa ruche arrière abrite seize micro-drones kamikazes Zancudo, qui fondent sur
+    l'infanterie. Leurs batteries ne tiennent que sept secondes : ils rentrent recharger
+    à bord, ou tombent.
+  Statistiques :
+    Coût 1 600 $ · PV 42 000 · Blindage lourd · Vitesse 105 (65 % sur l'eau) · Vision 7 cases
+    Arme : Caiman30mm : 2 200 dégâts, portée 5 cases, recharge 0,7 s
+      Infanterie : 12 % seulement ; véhicules légers : 110 %
+    Essaim : 16 Zancudo (PV 600, blindage léger, vitesse 170)
+      Piqué : 9 000 dégâts à l'infanterie (éclats autour de l'impact), 6 000 aux véhicules
+      et navires (12 % sur blindage lourd) ; le drone est détruit
+      Lancement automatique sur l'infanterie à 8 cases, 2 drones au plus par cible
+      Ordre d'attaque : salve de 4 drones (cible à 12 cases au plus)
+      Batterie : 7 s de vol, retour automatique à bord ; vide = chute
+      Recharge à bord : 7 s pour une batterie pleine, décollage à 75 %
+      Drone perdu : remplacé à bord en 10 s
+    Prérequis : Service Depot · Niveau technologique : moyen
+  Stratégie :
+    Approchez par la mer, débarquez sur une plage mal gardée et laissez l'essaim nettoyer
+    l'infanterie. Restez près de la cible : loin du Caimán, les drones n'ont pas
+    l'autonomie pour revenir. Son canon de 30 mm ne suffit pas contre les chars, et la
+    défense antiaérienne abat les drones : escortez-le.
+--------------------------------------------------------------------------------------------
 ■ CARRO AGUILA
   Pays : Elielistan
   Lore :

@@ -1,0 +1,154 @@
+# =====================================================================
+# CAIMÁN — char amphibie porte-essaim (2026-12-16)
+# Coque de bateau à hydrojets : roule, puis nage (plus lentement) sans
+# transport. Tourelleau de 30 mm, faible contre l'infanterie : c'est son
+# essaim qui s'en charge. 16 micro-drones FPV Zancudo à bord (EssaimDrones,
+# BatterieDrone) :
+#  - lancement automatique sur l'infanterie ennemie à 8 cases (sauf en
+#    « Tenir le feu » / « Riposter ») ; un ordre d'attaque donné au Caimán
+#    lance en plus une salve de 4 drones (cible à 12 cases au plus) ;
+#  - batterie de 7 secondes de vol : le drone rentre apponter quand il lui
+#    reste juste de quoi revenir ; à vide, il s'écrase ;
+#  - à bord, la batterie se recharge (pleine en 7 s ; décollage à 75 %) ;
+#  - drone perdu (écrasé sur sa cible, abattu) : remplacé à bord en 10 s,
+#    batterie vide.
+# Pips : vert = prêt, jaune = en charge, bleu = en vol, vide = perdu.
+# Sprites : tools/modeles/elielistan.py (caiman_*, zancudo).
+# =====================================================================
+
+World:
+	# Chenilles + hydrojets : terre et eau (pas les rivières RA, infranchissables).
+	Locomotor@AMPHIBIE:
+		Name: amphibie
+		Crushes: wall, infantry, mine, crate
+		TerrainSpeeds:
+			Clear: 100
+			Rough: 85
+			Road: 115
+			Bridge: 115
+			Ore: 88
+			Gems: 88
+			Beach: 90
+			Water: 65
+
+CAIMAN:
+	Inherits: 1TNK
+	Inherits@DOCTRINE: ^ElielistanDoctrine
+	RenderSprites:
+		Image: caiman
+	Buildable:
+		BuildPaletteOrder: 62
+		Prerequisites: ~vehicles.elielistan, fix, ~techlevel.medium
+		Description: Char amphibie porte-essaim. Roule et nage.\nEmporte 16 micro-drones kamikazes Zancudo, lancés\nautomatiquement sur l'infanterie proche ; un ordre d'attaque\nlance en plus une salve de 4 drones.\nBatterie de 7 secondes : les drones rentrent recharger à bord.\nDrones perdus remplacés à bord (10 s chacun).\nCanon de 30 mm peu efficace contre l'infanterie.\n  Fort contre : infanterie (drones), véhicules légers\n  Faible contre : chars, aviation, défense antiaérienne
+	Valued:
+		Cost: 1600
+	Tooltip:
+		Name: Caimán
+		GenericName: Char amphibie
+	Health:
+		HP: 42000
+	Armor:
+		Type: Heavy
+	Mobile:
+		Locomotor: amphibie
+		Speed: 105
+		TurnSpeed: 16
+	RevealsShroud:
+		MinRange: 4c0
+		Range: 7c0
+	RevealsShroud@GAPGEN:
+		Range: 4c0
+	Turreted:
+		Offset: 230,0,317
+		TurnSpeed: 32
+	Armament:
+		Weapon: Caiman30mm
+		LocalOffset: 610,64,66
+		Recoil: 40
+	EssaimDrones:
+		Drone: zancudo
+		Capacity: 16
+		RechargeRate: 1
+		LaunchThreshold: 75
+		RebuildDelay: 250
+		AutoLaunchRange: 8c0
+		DronesPerAutoTarget: 2
+		SalvoSize: 4
+		OrderLaunchRange: 12c0
+		ScanInterval: 6
+	WithEssaimPipsDecoration:
+		Position: BottomLeft
+		Margin: 4, 3
+		RequiresSelection: true
+	# À flot : sillage, et les torpilles le touchent comme un navire.
+	GrantConditionOnTerrain@AFLOT:
+		Condition: a-flot
+		TerrainTypes: Water
+	Targetable@AFLOT:
+		TargetTypes: Water, WaterActor, Ship
+		RequiresCondition: a-flot
+
+# Zancudo : micro-drone FPV kamikaze du Caimán. Non constructible : il naît
+# et se recharge à bord. Sélectionnable seul (pour voir sa batterie), mais
+# une sélection au cadre le laisse de côté au profit des autres unités.
+ZANCUDO:
+	Inherits: ^ElielistanDrone
+	RenderSprites:
+		Image: zancudo
+	Valued:
+		Cost: 25
+	Tooltip:
+		Name: Zancudo
+	UpdatesPlayerStatistics:
+		AddToArmyValue: false
+	-ActorLostNotification:
+	Selectable:
+		Priority: 1
+		Bounds: 640, 640
+		DecorationBounds: 640, 640
+	Health:
+		HP: 600
+	Armor:
+		Type: Light
+	RevealsShroud:
+		Range: 4c0
+	Explodes@AIR:
+		Weapon: UnitExplodeSmall
+		EmptyWeapon: UnitExplodeSmall
+	Armament:
+		Weapon: ZancudoPique
+	AttackAircraft:
+		FacingTolerance: 128
+		PersistentTargeting: false
+		OpportunityFire: False
+	AutoTarget:
+		InitialStance: AttackAnything
+		InitialStanceAI: AttackAnything
+		ScanRadius: 5
+	# Seul, il ne vise que l'infanterie ; véhicules sur ordre (salve du Caimán).
+	AutoTargetPriority@DEFAULT:
+		ValidTargets: Infantry
+	AutoTargetPriority@ATTACKANYTHING:
+		ValidTargets: Infantry
+	Aircraft:
+		CruiseAltitude: 900
+		TurnSpeed: 28
+		Speed: 170
+	BatterieDrone:
+		Capacity: 175
+		ReturnMargin: 25
+		RequiresCondition: !plongee
+	# Piqué : comme l'Avispa, le drone devient le projectile.
+	GrantConditionOnAttack@PLONGEE:
+		Condition: plongee
+		RevokeDelay: 1000
+	KillsSelf@PLONGEE:
+		RequiresCondition: plongee
+		Delay: 30
+		RemoveInstead: true
+	WithFacingSpriteBody:
+		RequiresCondition: !plongee
+	WithShadow:
+		RequiresCondition: !plongee
+	Targetable@AIRBORNE:
+		RequiresCondition: airborne && !plongee

@@ -531,3 +531,129 @@ def coque_aguila():
     for s in (1, -1):
         m.add(box(s * 9.9 - 0.15, -40.0, 1.6, s * 9.9 + 0.15, 30.0, 1.8, Mat((90, 94, 92), spec=0.2)))
     return m, poly
+
+
+# ---------------------------------------------------------------------------
+# Caimán : char amphibie porte-essaim (2026-12-16). Coque de bateau à proue relevée et
+# hydrojets (famille AAV / EFV), sponsons au-dessus des chenilles, tourelleau téléopéré de
+# 30 mm à l'avant, ruche de 16 alvéoles de lancement à l'arrière, éclairée en cyan.
+# ---------------------------------------------------------------------------
+CYAN = Mat((90, 226, 240), emit=True)
+CYAN_DOUX = Mat((60, 150, 170), spec=0.9, shine=40)
+ALVEOLE = Mat((26, 28, 30), spec=0.05)
+COMPOSITE = Mat((58, 62, 60), spec=0.25, tex=combine(panels(1.6, 0.3, 0.8), noise(311, 0.05)))
+LENTILLE = Mat((30, 34, 40), spec=1.4, shine=60)
+
+# Centres des alvéoles de la ruche (4 × 4), et celles où un drone est visible.
+ALVEOLES = [(x, y) for y in (-10.0, -7.7, -5.4, -3.1) for x in (-3.3, -1.1, 1.1, 3.3)]
+DRONES_VISIBLES = (0, 2, 5, 7, 8, 10, 13, 15)
+
+
+def _anneau_coque(y, wb, wm, wt, z0, zc, z1):
+    """Section de coque à bouchains vifs : fond, sponson (zc), pont."""
+    return [(wm, y, zc), (wt, y, z1), (-wt, y, z1), (-wm, y, zc), (-wb, y, z0), (wb, y, z0)]
+
+
+def micro_drone(k=1.0, mat=None):
+    """Quadricoptère FPV (Zancudo) : corps fuselé, quatre bras en X, rotors carénés."""
+    peau = mat or R.team(spec=0.4, tex=panels(1.0, 0.25, 0.85))
+    m = Mesh()
+    m.add(fuselage([(-0.9, 0.25, 0.2, 0.0), (-0.5, 0.55, 0.35, 0.05), (0.5, 0.55, 0.35, 0.05), (1.0, 0.25, 0.2, 0.0)], peau, seg=8))
+    m.add(box(-0.3, -0.4, -0.45, 0.3, 0.5, -0.15, Mat((150, 40, 30), spec=0.3)))          # charge militaire
+    m.add(sphere((0, 0.95, 0.05), 0.2, LENTILLE, seg=6, rings=3))
+    for a in (45, 135, 225, 315):
+        x, y = 1.35 * math.cos(math.radians(a)), 1.35 * math.sin(math.radians(a))
+        m.add(tube((0, 0, 0.1), (x, y, 0.15), 0.12, mat=ACIER_SOMBRE, seg=4))
+        m.add(tube((x, y, 0.05), (x, y, 0.3), 0.62, mat=peau, seg=10))               # carénage
+        m.add(tube((x, y, 0.3), (x, y, 0.33), 0.5, mat=Mat((40, 42, 44), spec=0.1), seg=10))
+    return m.scale(k)
+
+
+def zancudo():
+    return micro_drone(2.2)
+
+
+def caiman_caisse():
+    peau = blinde(3.5, 71)
+    m = Mesh()
+    # coque : poupe à tableau, flancs droits, proue relevée en pelle (planage)
+    secs = [(-11.6, 3.6, 5.6, 5.0, 1.6, 3.6, 5.4), (-10.8, 3.8, 5.8, 5.2, 1.2, 3.6, 5.6),
+            (6.0, 3.8, 5.8, 5.2, 1.2, 3.6, 5.6), (9.6, 3.6, 5.6, 5.0, 2.2, 3.8, 5.5),
+            (12.6, 3.0, 4.8, 4.4, 3.8, 4.4, 5.1)]
+    m.add(R.loft([_anneau_coque(*s) for s in secs], peau))
+    # volet d'étrave (trim vane) replié contre la proue, nervuré
+    m.add(R.loft([[(4.6, 12.7, 4.2), (4.6, 13.4, 5.2), (-4.6, 13.4, 5.2), (-4.6, 12.7, 4.2)],
+                  [(4.6, 12.4, 4.2), (4.6, 13.1, 5.3), (-4.6, 13.1, 5.3), (-4.6, 12.4, 4.2)]], COMPOSITE))
+    for x in (-3.0, 0.0, 3.0):
+        m.add(box(x - 0.2, 12.9, 4.4, x + 0.2, 13.6, 5.2, ACIER_SOMBRE))
+    # chenilles sous les sponsons, jupes de blindage composite à découpe basse
+    tr = chenilles(19.4, 2.0, 3.4, 4.7, 0.0, wheels=6)
+    m.add(tr).add(tr.mirror_x())
+    for s in (1, -1):
+        xo = s * 5.8
+        m.add(box(min(xo, xo + s * 0.45), -10.2, 1.9, max(xo, xo + s * 0.45), 8.6, 3.7, COMPOSITE, bevel=0.12))
+        for k in range(5):                                       # modules de blindage boulonnés
+            y = -9.2 + k * 3.7
+            m.add(box(min(xo + s * 0.45, xo + s * 0.6), y, 2.2, max(xo + s * 0.45, xo + s * 0.6), y + 3.1, 3.4, peau))
+        m.add(box(min(xo, xo + s * 0.62), -10.0, 3.72, max(xo, xo + s * 0.62), 8.4, 3.82, CYAN))      # liseré lumineux
+        # hydrojets de poupe et grilles d'admission
+        m.add(tube((s * 2.6, -11.4, 2.6), (s * 2.6, -12.8, 2.6), 1.0, 0.85, mat=ACIER_SOMBRE, seg=10))
+        m.add(tube((s * 2.6, -12.8, 2.6), (s * 2.6, -12.9, 2.6), 0.6, mat=ALVEOLE, seg=8))
+        m.add(box(s * 4.6 - 0.3, -11.75, 4.4, s * 4.6 + 0.3, -11.6, 4.9, FEU_ROUGE))
+        # phares encastrés et feux de position
+        m.add(box(s * 3.2 - 0.55, 12.3, 4.6, s * 3.2 + 0.55, 12.75, 4.95, PHARE))
+        # anneaux de levage, crochets de remorquage
+        m.add(tube((s * 4.4, 10.6, 5.5), (s * 4.4, 10.6, 5.9), 0.3, mat=ACIER_SOMBRE, seg=6))
+    # pont avant : poste de pilotage, épiscopes, trappe
+    m.add(prism(rrect(-4.2, 7.0, -1.0, 10.6, 0.5), 5.4, 6.1, peau, bevel=0.3))
+    for k in range(3):
+        m.add(box(-3.9 + k * 1.0, 10.45, 5.6, -3.2 + k * 1.0, 10.7, 6.0, VITRE))
+    m.add(trappe(-2.6, 8.4, 6.05, 0.7))
+    m.add(box(1.2, 8.6, 5.5, 4.4, 10.4, 5.75, GRILLE))                                  # grille moteur
+    # ruche : caisson de lancement surélevé à l'arrière, 16 alvéoles
+    m.add(prism(rrect(-4.8, -11.4, 4.8, -1.6, 0.7), 5.5, 7.0, peau, bevel=0.4))
+    for i, (x, y) in enumerate(ALVEOLES):
+        m.add(box(x - 0.95, y - 1.0, 6.82, x + 0.95, y + 1.0, 7.02, ACIER_SOMBRE))
+        m.add(box(x - 0.75, y - 0.8, 6.86, x + 0.75, y + 0.8, 7.06, ALVEOLE))
+        m.add(box(x - 0.75, y + 0.8, 7.0, x + 0.75, y + 0.95, 7.1, CYAN))               # témoin de charge
+        if i in DRONES_VISIBLES:
+            m.add(micro_drone(0.55).move(x, y - 0.05, 7.15))
+    # trappes de ruche ouvertes en volets sur les bords
+    for s in (1, -1):
+        m.add(R.loft([[(s * 4.8, -11.0, 7.0), (s * 4.8, -2.0, 7.0)], [(s * 5.6, -11.0, 7.9), (s * 5.6, -2.0, 7.9)]],
+                     COMPOSITE, cap0=False, cap1=False))
+    # mât de capteurs (radar de veille anti-drone et liaison de données) au coin arrière gauche
+    m.add(tube((-4.0, -1.2, 5.5), (-4.0, -1.2, 9.6), 0.25, mat=ACIER_SOMBRE, seg=6))
+    m.add(box(-4.9, -1.6, 9.6, -3.1, -0.8, 10.6, COMPOSITE, bevel=0.15))
+    m.add(box(-4.95, -0.82, 9.8, -3.05, -0.7, 10.4, CYAN_DOUX))
+    m.add(antenne(4.2, -1.2, 5.5, 6.0))
+    m.add(antenne(3.4, -1.0, 5.5, 4.0, 0.14))
+    # pont médian : coffres de rangement
+    m.add(box(1.6, -1.4, 5.55, 4.6, 1.4, 6.2, Mat((82, 86, 60), spec=0.1), bevel=0.2))
+    m.add(aigle(0.0, 11.2, 5.4, 0.8))
+    return m
+
+
+def caiman_tourelle():
+    """Tourelleau téléopéré : canon-mitrailleur de 30 mm, boule optronique, lance-pots."""
+    peau = blinde(2.5, 72)
+    m = Mesh()
+    m.add(prism([(-2.8, -3.0), (2.8, -3.0), (3.2, 0.4), (2.0, 3.0), (-2.0, 3.0), (-3.2, 0.4)], 0.0, 1.9, peau, bevel=0.6))
+    m.add(tube((0, -0.2, 0.0), (0, -0.2, 0.3), 3.5, mat=ACIER_SOMBRE, seg=14))                  # couronne
+    # canon de 30 mm à manchon, caisson de munitions latéral
+    m.add(box(0.6, 1.2, 0.7, 1.6, 3.4, 1.6, ACIER_SOMBRE))
+    m.add(tube((1.1, 3.0, 1.15), (1.1, 10.4, 1.15), 0.26, 0.22, mat=ACIER, seg=8))
+    m.add(tube((1.1, 3.0, 1.15), (1.1, 5.6, 1.15), 0.42, mat=ACIER_SOMBRE, seg=8))
+    m.add(tube((1.1, 9.6, 1.15), (1.1, 10.6, 1.15), 0.34, mat=ACIER_SOMBRE, seg=8))
+    m.add(box(2.4, -1.6, 0.4, 3.4, 1.0, 1.6, COMPOSITE, bevel=0.15))
+    # boule optronique jour/nuit et télémètre laser
+    m.add(tube((-1.4, 0.6, 1.9), (-1.4, 0.6, 2.6), 0.35, mat=ACIER_SOMBRE, seg=6))
+    m.add(sphere((-1.4, 0.8, 3.1), 0.85, COMPOSITE, seg=10, rings=6))
+    m.add(box(-1.95, 1.55, 2.8, -0.85, 1.75, 3.4, LENTILLE))
+    m.add(box(-1.95, 1.58, 2.65, -0.85, 1.78, 2.75, CYAN))
+    # lance-pots fumigènes, antenne de liaison
+    for s in (1, -1):
+        for k in range(3):
+            m.add(tube((s * 2.7, -1.8 + k * 0.7, 1.3), (s * 3.4, -1.6 + k * 0.7, 1.8), 0.22, mat=ACIER_SOMBRE, seg=5))
+    m.add(antenne(-2.0, -2.4, 1.9, 3.2, 0.14))
+    return m
