@@ -17,6 +17,7 @@
 Player:
 	BaseBuilderBotModuleCA@rush:
 		BuildingDelays:
+			temple.pied: 15000
 			aeroport.hortielle: 7500
 			banque.hortielle: 4500
 			siege.firo: 7500
@@ -25,11 +26,13 @@ Player:
 			hallux: 7500
 			coup.de.pied: 3000
 		BuildingLimits:
+			temple.pied: 1
 			aeroport.hortielle: 1
 			banque.hortielle: 1
 			siege.firo: 1
 			academie: 1
 		BuildingFractions:
+			temple.pied: 1
 			aeroport.hortielle: 1
 			banque.hortielle: 1
 			siege.firo: 1
@@ -39,6 +42,7 @@ Player:
 			coup.de.pied: 3
 	BaseBuilderBotModuleCA@normal:
 		BuildingDelays:
+			temple.pied: 15000
 			aeroport.hortielle: 7500
 			banque.hortielle: 4500
 			siege.firo: 6000
@@ -47,11 +51,13 @@ Player:
 			hallux: 7500
 			coup.de.pied: 4500
 		BuildingLimits:
+			temple.pied: 1
 			aeroport.hortielle: 1
 			banque.hortielle: 1
 			siege.firo: 1
 			academie: 1
 		BuildingFractions:
+			temple.pied: 1
 			aeroport.hortielle: 1
 			banque.hortielle: 1
 			siege.firo: 1
@@ -61,6 +67,7 @@ Player:
 			coup.de.pied: 3
 	BaseBuilderBotModuleCA@turtle:
 		BuildingDelays:
+			temple.pied: 15000
 			aeroport.hortielle: 7500
 			banque.hortielle: 3000
 			siege.firo: 6000
@@ -69,11 +76,13 @@ Player:
 			hallux: 3000
 			coup.de.pied: 1500
 		BuildingLimits:
+			temple.pied: 1
 			aeroport.hortielle: 1
 			banque.hortielle: 1
 			siege.firo: 1
 			academie: 1
 		BuildingFractions:
+			temple.pied: 1
 			aeroport.hortielle: 1
 			banque.hortielle: 1
 			siege.firo: 1
@@ -83,6 +92,7 @@ Player:
 			coup.de.pied: 5
 	BaseBuilderBotModuleCA@naval:
 		BuildingDelays:
+			temple.pied: 15000
 			aeroport.hortielle: 7500
 			banque.hortielle: 4500
 			siege.firo: 6000
@@ -91,11 +101,13 @@ Player:
 			hallux: 4500
 			coup.de.pied: 4500
 		BuildingLimits:
+			temple.pied: 1
 			aeroport.hortielle: 1
 			banque.hortielle: 1
 			siege.firo: 1
 			academie: 1
 		BuildingFractions:
+			temple.pied: 1
 			aeroport.hortielle: 1
 			banque.hortielle: 1
 			siege.firo: 1
@@ -105,6 +117,7 @@ Player:
 			coup.de.pied: 2
 	BaseBuilderBotModuleCA@desperate:
 		BuildingDelays:
+			temple.pied: 15000
 			aeroport.hortielle: 7500
 			banque.hortielle: 3000
 			siege.firo: 4500
@@ -113,11 +126,13 @@ Player:
 			hallux: 6000
 			coup.de.pied: 3000
 		BuildingLimits:
+			temple.pied: 1
 			aeroport.hortielle: 1
 			banque.hortielle: 1
 			siege.firo: 1
 			academie: 1
 		BuildingFractions:
+			temple.pied: 1
 			aeroport.hortielle: 1
 			banque.hortielle: 1
 			siege.firo: 1
@@ -127,6 +142,7 @@ Player:
 			coup.de.pied: 4
 	UnitBuilderBotModuleCA@rush:
 		UnitsToBuild:
+			maxi.panard: 6
 			plante: 10
 			talon.achille: 6
 			mollet: 4
@@ -144,6 +160,7 @@ Player:
 			orteil7: 5
 			sandale: 3
 		UnitLimits:
+			maxi.panard: 1
 			talon.achille: 2
 			mollet: 1
 			cheville: 3
@@ -152,6 +169,7 @@ Player:
 			sandale: 1
 	UnitBuilderBotModuleCA@normal:
 		UnitsToBuild:
+			maxi.panard: 6
 			plante: 10
 			talon.achille: 6
 			mollet: 4
@@ -169,6 +187,7 @@ Player:
 			orteil7: 10
 			sandale: 3
 		UnitLimits:
+			maxi.panard: 1
 			talon.achille: 2
 			mollet: 1
 			cheville: 3
@@ -177,6 +196,7 @@ Player:
 			sandale: 1
 	UnitBuilderBotModuleCA@turtle:
 		UnitsToBuild:
+			maxi.panard: 6
 			plante: 10
 			talon.achille: 6
 			mollet: 4
@@ -194,6 +214,7 @@ Player:
 			orteil7: 15
 			sandale: 3
 		UnitLimits:
+			maxi.panard: 1
 			talon.achille: 2
 			mollet: 1
 			cheville: 3
@@ -211,10 +232,12 @@ Player:
 			voute: 10
 			escarpin: 8
 		UnitLimits:
+			maxi.panard: 1
 			talon.achille: 2
 			mollet: 1
 	UnitBuilderBotModuleCA@desperate:
 		UnitsToBuild:
+			maxi.panard: 6
 			plante: 10
 			talon.achille: 6
 			mollet: 4
@@ -232,9 +255,63 @@ Player:
 			orteil7: 10
 			sandale: 3
 		UnitLimits:
+			maxi.panard: 1
 			talon.achille: 2
 			mollet: 1
 			cheville: 3
 			phalange: 3
 			orteil7: 4
 			sandale: 1
+	# Pouvoirs : Secret bancaire et Réseau FIRO dès qu'ils sont prêts (l'IA vise
+	# n'importe quel bâtiment ennemi, la cible est ignorée) ; Frappe balistique
+	# et Grand Pied sur les grosses concentrations de bâtiments.
+	SupportPowerBotModule:
+		Decisions:
+			fetichistansecret:
+				OrderName: FetichistanSecretBancaire
+				MinimumAttractiveness: 1
+				Consideration@1:
+					Against: Enemy
+					Types: Structure
+					Attractiveness: 1
+					TargetMetric: None
+					CheckRadius: 5c0
+			fetichistanreseau:
+				OrderName: FetichistanReseauFiro
+				MinimumAttractiveness: 1
+				Consideration@1:
+					Against: Enemy
+					Types: Structure
+					Attractiveness: 1
+					TargetMetric: None
+					CheckRadius: 5c0
+			fetichistanfrappe:
+				OrderName: FetichistanFrappeBalistique
+				MinimumAttractiveness: 2500
+				Consideration@1:
+					Against: Enemy
+					Types: Structure
+					Attractiveness: 1
+					TargetMetric: Value
+					CheckRadius: 2c512
+				Consideration@2:
+					Against: Ally
+					Types: GroundActor, WaterActor, Structure
+					Attractiveness: -10
+					TargetMetric: Value
+					CheckRadius: 3c0
+			fetichistangrandpied:
+				OrderName: FetichistanGrandPied
+				MinimumAttractiveness: 3000
+				Consideration@1:
+					Against: Enemy
+					Types: Structure, GroundActor
+					Attractiveness: 1
+					TargetMetric: Value
+					CheckRadius: 3c0
+				Consideration@2:
+					Against: Ally
+					Types: GroundActor, Structure
+					Attractiveness: -2
+					TargetMetric: Value
+					CheckRadius: 4c0

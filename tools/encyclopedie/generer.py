@@ -99,6 +99,8 @@ République populaire de Fétichistan : une ville-État insulaire d'Océanie, su
 "Infiltration : l'agent du FIRO se déguise et infiltre les bâtiments ; la Phalange prend le contrôle d'un véhicule ennemi pendant 20 s ; la Chaussette cache vos troupes dans le brouillard.",
 "Précision : la Cheville abat un fantassin d'une balle ; la Sandale détruit n'importe quelle unité d'un missile (une seule Sandale par armée).",
 "Sous-marins : le chantier naval allié produit la Semelle, l'Ongle et la Pantoufle (à la place de la vedette et du destroyer) ; la frégate Bunion couvre la flotte contre l'aviation.",
+"Pouvoirs : Secret bancaire et Réseau FIRO (siège du FIRO), Frappe balistique (académie), Le Grand Pied (temple, super-arme).",
+"Maxi Panard : marche sur les véhicules ennemis et les écrase (un seul par armée).",
 "Faiblesse : le prix. Chaque perte coûte cher.",
 ]),
 }

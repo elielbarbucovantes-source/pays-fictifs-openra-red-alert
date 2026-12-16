@@ -238,3 +238,73 @@ BunionSAM:
 	ReloadDelay: 40
 	Burst: 2
 	BurstDelays: 6
+
+# ---------------------------------------------------------------------
+# Lot 3 : Maxi Panard, pouvoirs
+# ---------------------------------------------------------------------
+# Maxi Panard : coup de pied (bâtiments, défenses, véhicules au contact).
+MaxiPanardCoupDePied:
+	Inherits: CoupDePied
+	ReloadDelay: 50
+	Range: 1c768
+	ValidTargets: Ground, GroundActor, Structure, Vehicle, Defense
+	Warhead@1Dam: SpreadDamage
+		Spread: 768
+		Damage: 25000
+		Versus:
+			None: 100
+			Wood: 100
+			Light: 100
+			Heavy: 100
+			Concrete: 80
+
+MaxiPanardMG:
+	Inherits: M60mg
+	Range: 5c0
+	Burst: 6
+	ValidTargets: Infantry
+	Warhead@1Dam: SpreadDamage
+		ValidTargets: Infantry
+
+# Chute du Maxi Panard quand il est détruit.
+MaxiPanardChute:
+	Inherits: UnitExplodeSmall
+	Warhead@1Dam: SpreadDamage
+		Spread: 1c0
+		Damage: 8000
+	Warhead@Shake: ShakeScreen
+		Duration: 10
+		Intensity: 4
+		Multiplier: 1,1
+
+# Frappe balistique : 4 missiles depuis l'académie.
+FrappeBalistique:
+	Inherits: OrteilBalistique
+	Range: 200c0
+	MinRange: 0c0
+
+# Le Grand Pied : écrase tout sur 3 cases, presque tout sur 1 case.
+GrandPied:
+	ValidTargets: Ground, Water, GroundActor, WaterActor, Underwater, AirborneActor, Trees
+	Warhead@1Dam: SpreadDamage
+		Spread: 1c512
+		Damage: 100000
+		Falloff: 100, 100, 50, 20, 0
+		ValidTargets: GroundActor, WaterActor, Underwater, Trees
+		Versus:
+			Wood: 60
+			Concrete: 45
+		DamageTypes: Prone50Percent, TriggerProne, ExplosionDeath
+	Warhead@2Smu: LeaveSmudge
+		SmudgeType: Crater
+		ValidTargets: Ground
+		Size: 2
+	Warhead@3Eff: CreateEffect
+		Explosions: large_explosion
+		ImpactSounds: kaboom22.aud, kaboom1.aud
+		ImpactActors: false
+		ValidTargets: Ground, Water, Air
+	Warhead@4Shake: ShakeScreen
+		Duration: 30
+		Intensity: 8
+		Multiplier: 1,1

@@ -42,13 +42,13 @@ triche pas. Elo fixe : 1400.
 SOMMAIRE
   0. LES PAYS (5)
   1. BÂTIMENTS (21)
-  2. DÉFENSES (15)
+  2. DÉFENSES (16)
   3. INFANTERIE (22)
-  4. VÉHICULES (41)
+  4. VÉHICULES (42)
   5. AVIATION (30)
   6. MARINE (23)
   7. TRAINS (23)
-  8. POUVOIRS DE SOUTIEN (20)
+  8. POUVOIRS DE SOUTIEN (24)
 
 ============================================================================================
                                         0. LES PAYS                                         
@@ -158,6 +158,9 @@ SOMMAIRE
   • Sous-marins : le chantier naval allié produit la Semelle, l'Ongle et la Pantoufle (à la
     place de la vedette et du destroyer) ; la frégate Bunion couvre la flotte contre
     l'aviation.
+  • Pouvoirs : Secret bancaire et Réseau FIRO (siège du FIRO), Frappe balistique (académie),
+    Le Grand Pied (temple, super-arme).
+  • Maxi Panard : marche sur les véhicules ennemis et les écrase (un seul par armée).
   • Faiblesse : le prix. Chaque perte coûte cher.
 --------------------------------------------------------------------------------------------
 ■ RÈGLES COMMUNES À TOUS LES PAYS
@@ -436,6 +439,7 @@ SOMMAIRE
     Coût 2 000 $ · PV 70 000 · Blindage léger de bâtiment (bois) · Vision 6 cases
     Énergie -150 · Limite 1 exemplaire
     Prérequis : Usine d'armement, Radar Dome · Niveau technologique : moyen
+    Pouvoir de soutien : Frappe balistique (recharge 4 min)
   Stratégie :
     Débloque l'Orteil-7 et la Sandale, les deux armes à longue portée du Fétichistan.
 --------------------------------------------------------------------------------------------
@@ -477,6 +481,8 @@ SOMMAIRE
     Coût 1 500 $ · PV 70 000 · Blindage léger de bâtiment (bois) · Vision 12 cases
     Énergie -100 · Détecte les furtifs (8 cases) · Limite 1 exemplaire
     Prérequis : Radar Dome · Niveau technologique : moyen
+    Pouvoir de soutien : Secret bancaire (recharge 4 min)
+    Pouvoir de soutien : Réseau FIRO (recharge 3 min)
   Stratégie :
     Indispensable à la doctrine du Fétichistan : il voit à 12 cases et repère les unités
     camouflées.
@@ -752,6 +758,21 @@ SOMMAIRE
     Prérequis : Caserne alliée · Niveau technologique : bas
   Stratégie :
     Deux ou trois Durillons suffisent à fermer le ciel au-dessus d'une base.
+--------------------------------------------------------------------------------------------
+■ TEMPLE DU GRAND PIED
+  Pays : Fétichistan
+  Lore :
+    Le cœur religieux d'Hortielle : un pied d'or géant flotte au-dessus de l'autel.
+    Quand les prêtres l'invoquent, le Grand Pied descend du ciel.
+    Il remplace le silo nucléaire allié.
+  Statistiques :
+    Coût 2 500 $ · PV 100 000 · Blindage léger de bâtiment (bois) · Vision 6 cases
+    Énergie -150 · Limite 1 exemplaire
+    Prérequis : Académie · Niveau technologique : illimité (superarmes)
+    Pouvoir de soutien : Le Grand Pied (recharge 9 min)
+  Stratégie :
+    Porte la super-arme du Fétichistan. Construisez-le au fond de la base et protégez-le :
+    tous les joueurs voient le compte à rebours.
 
 
 ============================================================================================
@@ -1741,6 +1762,23 @@ SOMMAIRE
   Stratégie :
     Tenez la distance : à 6,5 cases, il frappe les chars ennemis avant qu'ils ne répondent.
     Ne le laissez pas sans infanterie contre les lance-roquettes.
+--------------------------------------------------------------------------------------------
+■ MAXI PANARD
+  Pays : Fétichistan
+  Lore :
+    « Les unités, elles ont des maxi panards. » Celui-ci les a plus grands que tout le monde.
+    Un marcheur géant sur deux pieds énormes, qui marche sur les véhicules ennemis et les écrase.
+    Ses coups de pied démolissent les bâtiments, ses mitrailleuses fauchent l'infanterie.
+  Statistiques :
+    Coût 5 000 $ · PV 160 000 · Blindage lourd · Vitesse 60 · Vision 8 cases
+    Arme : MaxiPanardCoupDePied : 25 000 dégâts, portée 1,75 case, recharge 2 s
+    Arme : MaxiPanardMG : 1 000 dégâts, rafale de 6, portée 5 cases, recharge 1,2 s
+    Limite 1 exemplaire
+    Prérequis : Académie, Siège du FIRO · Niveau technologique : élevé
+  Stratégie :
+    Un seul par armée : envoyez-le à travers les colonnes de chars ennemis, qu'il écrase en
+    marchant, puis sur la base. Il ne voit pas venir l'aviation : escortez-le d'Escarpins.
+    Vos propres véhicules ne sont pas écrasés, mais ils lui barrent le passage.
 --------------------------------------------------------------------------------------------
 ■ ORTEIL-7
   Pays : Fétichistan
@@ -3247,6 +3285,53 @@ SOMMAIRE
     Porté par : Haut Commandement, recharge 3 min
   Stratégie :
     Utilisez-le pour guider l'Agnar, l'Agnikhesh ou la Salve Agni sur une cible lointaine.
+
+  ▶ PAYS : FÉTICHISTAN
+
+--------------------------------------------------------------------------------------------
+■ FRAPPE BALISTIQUE
+  Lore :
+    L'Académie tire quatre missiles balistiques, n'importe où sur la carte.
+    Dispersion de deux cases autour du point visé.
+    La précision fétichistanaise, version grand public.
+  Statistiques :
+    Porté par : Académie, recharge 4 min
+  Stratégie :
+    Visez un groupe de bâtiments ou de défenses : sur des unités mobiles, une partie des
+    missiles tombera à côté.
+--------------------------------------------------------------------------------------------
+■ LE GRAND PIED
+  Lore :
+    Un pied géant tombe du ciel et écrase tout sur trois cases.
+    Tout le monde le voit venir : un compte à rebours s'affiche pour tous les joueurs.
+    « Liberté, égalité, pied. »
+  Statistiques :
+    Porté par : Temple du Grand Pied, recharge 9 min
+  Stratégie :
+    La super-arme du Fétichistan : visez le cœur d'une base ou une grosse concentration de
+    chars. Le Temple du Grand Pied est une cible prioritaire pour l'ennemi : défendez-le.
+--------------------------------------------------------------------------------------------
+■ RÉSEAU FIRO
+  Lore :
+    Les agents infiltrés partout signalent les unités ennemies.
+    Pendant 30 secondes, vous voyez autour de chaque unité ennemie de la carte, où qu'elle soit.
+    Seules les unités camouflées y échappent.
+  Statistiques :
+    Porté par : Siège du FIRO, recharge 3 min
+  Stratégie :
+    Lancez-le avant une frappe balistique ou le Grand Pied pour trouver la cible, ou pour
+    repérer l'armée ennemie qui se prépare.
+--------------------------------------------------------------------------------------------
+■ SECRET BANCAIRE
+  Lore :
+    Le FIRO pirate les comptes de l'ennemi le plus riche encore en jeu.
+    10 % de son argent (3 000 $ au plus) disparaissent dans un paradis fiscal… le vôtre.
+    Personne ne sait jamais où est passé l'argent.
+  Statistiques :
+    Porté par : Siège du FIRO, recharge 4 min
+  Stratégie :
+    Plus l'ennemi est riche, plus le coup rapporte : lancez-le quand il vient d'encaisser,
+    avant qu'il ne dépense.
 
 ============================================================================================
                                    Fin de l'encyclopédie.                                   

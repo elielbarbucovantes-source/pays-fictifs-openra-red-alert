@@ -14,6 +14,7 @@ panard:
 	muzzle:
 		Filename: minigun.shp
 		Length: 6
+		Facings: 8
 	icon:
 		Filename: fictifs|bits/panardicon.png
 
@@ -38,6 +39,7 @@ tong:
 	muzzle:
 		Filename: minigun.shp
 		Length: 6
+		Facings: 8
 	icon:
 		Filename: fictifs|bits/tongicon.png
 
@@ -323,3 +325,62 @@ aeroport.hortielle:
 		Tick: 60
 	icon:
 		Filename: fictifs|bits/aeroport.hortielleicon.png
+
+# ---------------------------------------------------------------------
+# Lot 3 : Maxi Panard, Grand Pied, Temple, icônes des pouvoirs
+# ---------------------------------------------------------------------
+maxi.panard:
+	idle:
+		Filename: fictifs|bits/maxi.panard.png
+		Facings: 32
+	move:
+		Filename: fictifs|bits/maxi.panard.marche.png
+		Facings: 32
+		Length: 4
+		Tick: 160
+	muzzle:
+		Filename: minigun.shp
+		Length: 6
+		Facings: 8
+	icon:
+		Filename: fictifs|bits/maxi.panardicon.png
+
+grand.pied:
+	up:
+		Filename: fictifs|bits/grand.pied.png
+	down:
+		Filename: fictifs|bits/grand.pied.png
+
+temple.pied:
+	Defaults:
+		Filename: fictifs|bits/temple.pied.png
+	idle:
+		Length: 8
+		Tick: 120
+	damaged-idle:
+		Start: 8
+		Length: 8
+		Tick: 120
+	active:
+		Length: 8
+		Tick: 60
+	damaged-active:
+		Start: 8
+		Length: 8
+		Tick: 60
+	make:
+		Start: 16
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: fictifs|bits/temple.piedicon.png
+
+fetichistan-powers:
+	frappe:
+		Filename: fictifs|bits/frappe.balistiqueicon.png
+	secret:
+		Filename: fictifs|bits/secret.bancaireicon.png
+	reseau:
+		Filename: fictifs|bits/reseau.firoicon.png
+	grandpied:
+		Filename: fictifs|bits/grand.piedicon.png

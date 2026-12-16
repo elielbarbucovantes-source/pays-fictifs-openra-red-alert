@@ -215,7 +215,8 @@ POWER_TRAITS = ("NukePower", "GrantExternalConditionPower", "ChronoshiftPower", 
                 # Pouvoirs propres aux pays fictifs (OpenRA.Mods.Fictifs)
                 "PriorityOrderPower", "AguilaBridgePower", "AguilaGatePower", "AirPatrolPower",
                 "GrantConditionToOwnedActorsPower", "SubmarineVisionPower", "TsunamiPower", "HostileChronoshiftPower",
-                "BlitzGaugePower", "DroneSwarmPower", "ProjectileSalvoPower", "FraternitePower", "RevealAreaPower")
+                "BlitzGaugePower", "DroneSwarmPower", "ProjectileSalvoPower", "FraternitePower", "RevealAreaPower",
+                "SecretBancairePower", "ReseauFiroPower")
 
 
 def support_powers(n):

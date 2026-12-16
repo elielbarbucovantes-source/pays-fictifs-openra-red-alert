@@ -590,3 +590,71 @@ def aeroport(t=0.0):
     for x in range(-32, 36, 8):
         m.add(sphere((x, -21.5, 1.3), 0.5, LAMPE if (int(t * 8) + x // 8) % 4 == 0 else Mat((120, 110, 70)), seg=5, rings=3))
     return m
+
+
+# ---------------------------------------------------------------------------
+# Lot 3 : Maxi Panard, Grand Pied, Temple du Grand Pied
+# ---------------------------------------------------------------------------
+# Maxi Panard : marcheur géant sur deux pieds énormes ; phase de marche 0..1 (0 = à l'arrêt)
+def maxi_panard(phase=None):
+    p = peau_equipe(481, 3.0)
+    m = Mesh()
+    L, W, H = 25.0, 10.5, 5.4
+    for cote in (1, -1):
+        if phase is None:
+            dy, lev = 0.0, 0.0
+        else:
+            a = 2 * math.pi * (phase + (0.0 if cote > 0 else 0.5))
+            dy, lev = 4.5 * math.sin(a), max(0.0, math.cos(a)) * 2.6
+        x = cote * 6.4
+        m.add(pied(L, W, H, droit=cote > 0).move(x, dy, lev))
+        cheville_ = (x, dy - 0.28 * L, lev + H * 0.8)
+        genou = (x * 1.05, dy * 0.5 + 1.5, 11.0 + lev * 0.5)
+        hanche = (cote * 4.0, -1.0, 17.0)
+        m.add(tube(cheville_, genou, 1.7, 1.9, mat=CHAIR, seg=10))                              # mollet
+        m.add(sphere(genou, 2.2, p, seg=10, rings=5))                                           # genouillère
+        m.add(tube(genou, hanche, 1.6, mat=ACIER, seg=8))                                       # cuisse (vérin)
+    # cabine blindée, verrière, pied d'or sur le toit, deux mitrailleuses
+    m.add(prism(rrect(-6.0, -6.0, 6.0, 4.5, 2.0), 15.5, 21.0, p, bevel=0.9))
+    m.add(box(-4.8, 4.1, 17.8, 4.8, 4.8, 19.8, VERRE_F))
+    m.add(emblème(0, -1.0, 21.0, 6.0))
+    for s in (1, -1):
+        m.add(tube((s * 5.2, 2.0, 17.0), (s * 5.2, 7.6, 17.0), 0.4, mat=ACIER_SOMBRE, seg=6))
+    m.add(antenne(-4.2, -4.8, 21.0, 4.0))
+    return m
+
+
+# Grand Pied : le pied géant qui tombe du ciel (vu de dessus, plante en bas, jambe vers le haut)
+def grand_pied():
+    m = Mesh()
+    m.add(pied(40.0, 17.0, 9.0))
+    m.add(cheville(0, -0.28 * 40.0, 6.0, 5.6, 30.0))
+    return m.scale(1.9)
+
+
+# Temple du Grand Pied (2×2) : temple de marbre ; au centre, un pied d'or géant sur un autel, nimbé de lumière
+def temple(t=0.0):
+    t = t or 0.0
+    m = Mesh()
+    m.add(prism(rrect(-23, -23, 23, 23, 2.0), 0.0, 1.2, BETON_SOMBRE))
+    for k in range(3):                                                                          # degrés
+        m.add(prism(rrect(-21 + k * 1.5, -21 + k * 1.5, 21 - k * 1.5, 21 - k * 1.5, 1.5), 1.2 + k * 0.9, 2.1 + k * 0.9, MARBRE))
+    for i in range(8):                                                                          # colonnade circulaire
+        a = 2 * math.pi * i / 8 + math.pi / 8
+        m.add(tube((15 * math.cos(a), 15 * math.sin(a), 3.9), (15 * math.cos(a), 15 * math.sin(a), 16.0), 1.2, mat=MARBRE, seg=8))
+    anneau = []
+    for k in range(25):
+        a = 2 * math.pi * k / 24
+        anneau.append((17.0 * math.cos(a), 17.0 * math.sin(a)))
+    m.add(prism(R.ccw(anneau[:-1]), 16.0, 18.0, MARBRE_SOMBRE))
+    m.add(prism(rrect(-5, -5, 5, 5, 1.0), 3.9, 7.0, MARBRE_SOMBRE))                            # autel
+    lev = 2.0 * math.sin(2 * math.pi * t)                                                       # le pied flotte
+    m.add(pied(12.0, 5.2, 3.2, mat=DORE).move(0, 0.5, 8.5 + lev))
+    m.add(cheville(0, 0.5 - 0.28 * 12.0, 10.5 + lev, 1.7, 5.0, mat=DORE))
+    for i in range(4):                                                                          # braseros
+        a = 2 * math.pi * i / 4 + math.pi / 4
+        x, y = 19 * math.cos(a), 19 * math.sin(a)
+        m.add(tube((x, y, 3.9), (x, y, 6.0), 0.9, mat=ACIER_SOMBRE, seg=6))
+        m.add(sphere((x, y, 6.6), 0.9 + 0.3 * ((i + int(t * 8)) % 2), LAMPE, seg=6, rings=3))
+    m.add(drapeau(-20, 18, 3.9, 12.0))
+    return m

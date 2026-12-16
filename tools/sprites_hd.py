@@ -113,6 +113,7 @@ UNITES = {
     "ongle": (P.ongle, None, 64, 32, MER, dict(zoom=1.3, water=True, facing=215, dz=0)),
     "bunion": (P.bunion_coque, P.bunion_tourelle, 64, 32, MER, dict(zoom=1.25, water=True, facing=215, dz=2)),
     "pantoufle": (P.pantoufle, None, 44, 32, MER, dict(zoom=1.9, water=True, facing=215, dz=0)),
+    "maxi.panard": (P.maxi_panard, None, 64, 32, {}, dict(zoom=1.3, dz=10)),
     "ambaroth": (N.ambaroth, None, 96, 32, AIR, dict(zoom=0.85, air=True, facing=150, dz=-6)),
     "pont.aerien": (N.pont_aerien, None, 56, 32, AIR, dict(zoom=1.4, air=True, facing=150, dz=-6)),
     # logistique amphibie
@@ -219,6 +220,7 @@ for _n in ("jaguar", "trueno", "lancemissile", "lancemissile.vide", "halcon", "g
     ECHELLE[_n] = 1.44
 ECHELLE["cormoran"] = 1.5      # au moins la taille d'un bombardier
 ECHELLE["caiman"] = 1.35       # porte-essaim : plus massif qu'un Jaguar (2026-12-16)
+ECHELLE["maxi.panard"] = 1.6   # marcheur géant : nettement plus grand qu'un char (2026-12-16)
 ECHELLE["cheaper"] = 1.2       # silhouette d'un char moyen de Red Alert (2026-09-30)
 # Ananthanie : mêmes proportions que les unités agrandies des autres pays
 ECHELLE["vidra"] = 1.2
@@ -269,6 +271,23 @@ def generer(noms, pool):
 def orbite_ojo():
     R.save(E.ojo_orbite(), "ojo.orbite")
     print("ojo.orbite : 32 images")
+
+
+def _marche_maxi(args):
+    phase, facing = args
+    return R.render(P.maxi_panard(phase).scale(ECHELLE["maxi.panard"]), UNITES["maxi.panard"][2], facing=facing)
+
+
+def marche_maxi_panard(pool):
+    """Maxi Panard : 4 phases de marche par orientation (ordre OpenRA : orientation puis image)."""
+    jobs = [(k / 4, f * 360.0 / 32) for f in range(32) for k in range(4)]
+    R.save(pool.map(_marche_maxi, jobs), "maxi.panard.marche")
+    print("maxi.panard.marche : 128 images")
+
+
+def grand_pied():
+    R.save([R.render(P.grand_pied(), 96, facing=0.0, shadow=False)], "grand.pied")
+    print("grand.pied : 1 image")
 
 
 def gateau_hobie():
@@ -381,6 +400,7 @@ def _bat_jobs():
     simple("siege.firo", P.siege_firo, (2, 3), (0, 34), 8, feux=[(-6, 6, 20, 2.0)])
     simple("academie", P.academie, (2, 3), (0, 22), 8, feux=[(-10, 6, 10, 1.8)])
     simple("aeroport.hortielle", P.aeroport, (3, 2), (0, 18), 8, feux=[(26, 14, 22, 1.8)])
+    simple("temple.pied", P.temple, (2, 2), (0, 24), 8, feux=[(-10, 6, 10, 1.8)])
     for nom, tour, marge in (("durillon", P.durillon_tourelle, (8, 14)), ("hallux", P.hallux_tourelle, (10, 14)),
                              ("coup.de.pied", P.coup_de_pied_tourelle, (12, 18))):
         fr = []
@@ -454,12 +474,16 @@ if __name__ == "__main__":
     from modeles import infanterie as I
     # l'infanterie garde ses sprites d'origine (demande du 2026-09-30) : modeles/infanterie.py n'est
     # généré que si on le demande explicitement par nom.
-    noms = args or list(UNITES) + ["ojo.orbite", "gateau.hobie"] + list(_bat_jobs())
+    noms = args or list(UNITES) + ["ojo.orbite", "gateau.hobie", "maxi.panard.marche", "grand.pied"] + list(_bat_jobs())
     with Pool() as pool:
         generer([n for n in noms if n in UNITES], pool)
+        if "maxi.panard.marche" in noms:
+            marche_maxi_panard(pool)
         generer_infanterie([n for n in noms if n in I.kits()], pool)
         generer_batiments([n for n in noms if n in _bat_jobs()], pool)
     if "ojo.orbite" in noms:
         orbite_ojo()
     if "gateau.hobie" in noms:
         gateau_hobie()
+    if "grand.pied" in noms:
+        grand_pied()

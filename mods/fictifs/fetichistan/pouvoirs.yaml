@@ -1,0 +1,127 @@
+# =====================================================================
+# FÉTICHISTAN — pouvoirs de soutien (lot 3)
+#  - Siège du FIRO : Secret bancaire, Réseau FIRO.
+#  - Académie : Frappe balistique.
+#  - Temple du Grand Pied : Le Grand Pied (super-arme, remplace le silo
+#    nucléaire allié).
+# =====================================================================
+
+SIEGE.FIRO:
+	SupportPowerChargeBar:
+	SecretBancairePower@SECRET:
+		OrderName: FetichistanSecretBancaire
+		PauseOnCondition: disabled
+		IconImage: fetichistan-powers
+		Icon: secret
+		ChargeInterval: 6000
+		Name: Secret bancaire
+		Description: Le FIRO pirate les comptes de l'ennemi le plus riche :\n10 % de son argent (3 000 $ au plus) passent\ndans vos caisses.
+		Percent: 10
+		Maximum: 3000
+		EndChargeTextNotification: Secret bancaire prêt.
+		SupportPowerPaletteOrder: 10
+	ReseauFiroPower@RESEAU:
+		OrderName: FetichistanReseauFiro
+		PauseOnCondition: disabled
+		IconImage: fetichistan-powers
+		Icon: reseau
+		ChargeInterval: 4500
+		Name: Réseau FIRO
+		Description: Les agents infiltrés partout signalent les unités\nennemies : pendant 30 s, vous voyez autour de chaque\nunité ennemie de la carte (sauf les unités camouflées).
+		Duration: 750
+		Range: 2c0
+		EndChargeTextNotification: Réseau FIRO prêt.
+		SupportPowerPaletteOrder: 20
+
+ACADEMIE:
+	SupportPowerChargeBar:
+	ProjectileSalvoPower@FRAPPE:
+		OrderName: FetichistanFrappeBalistique
+		PauseOnCondition: disabled
+		IconImage: fetichistan-powers
+		Icon: frappe
+		ChargeInterval: 6000
+		Name: Frappe balistique
+		Description: L'académie tire 4 missiles balistiques sur la zone\nchoisie, n'importe où sur la carte (dispersion de 2 cases).
+		Weapon: FrappeBalistique
+		Count: 4
+		Interval: 12
+		Cursor: nuke
+		DisplayRadarPing: True
+		DisplayBeacon: True
+		BeaconPoster: atomicon
+		ArrowSequence: arrow
+		ClockSequence: clock
+		CircleSequence: circles
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: Choisissez la cible de la frappe.
+		EndChargeTextNotification: Frappe balistique prête.
+		SupportPowerPaletteOrder: 30
+
+# Le silo nucléaire allié est remplacé par le Temple du Grand Pied.
+MSLO:
+	Buildable:
+		Prerequisites: techcenter, ~techlevel.unrestricted, ~!structures.fetichistan
+
+# ---------------------------------------------------------------------
+# TEMPLE DU GRAND PIED — super-arme. Un pied géant tombe du ciel.
+# ---------------------------------------------------------------------
+TEMPLE.PIED:
+	Inherits: MSLO
+	RenderSprites:
+		Image: temple.pied
+	Buildable:
+		BuildPaletteOrder: 140
+		BuildLimit: 1
+		Prerequisites: academie, ~structures.fetichistan, ~techlevel.unrestricted
+		Description: Temple du Grand Pied. Un seul exemplaire.\nPouvoir : Le Grand Pied, un pied géant qui tombe\ndu ciel et écrase tout sur 3 cases.
+	Tooltip:
+		Name: Temple du Grand Pied
+	Valued:
+		Cost: 2500
+	Building:
+		Dimensions: 2,2
+		Footprint: xx xx
+	HitShape:
+		Type: Rectangle
+			TopLeft: -1024, -1024
+			BottomRight: 1024, 1024
+	Selectable:
+		Bounds: 2048, 2048
+	# Hérite du pouvoir nucléaire du silo, entièrement redéfini (le retirer
+	# avec « -NukePower » échoue : MSLO est aussi complété plus haut).
+	NukePower:
+		OrderName: FetichistanGrandPied
+		PauseOnCondition: disabled
+		Cursor: nuke
+		IconImage: fetichistan-powers
+		Icon: grandpied
+		ChargeInterval: 13500
+		Name: Le Grand Pied
+		Description: Un pied géant tombe du ciel sur la zone choisie\net écrase tout sur 3 cases. Tout le monde le voit venir.
+		BeginChargeSpeechNotification:
+		EndChargeSpeechNotification:
+		BeginChargeTextNotification: Le Grand Pied se prépare.
+		EndChargeTextNotification: Le Grand Pied est prêt.
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: Choisissez où le Grand Pied doit tomber.
+		InsufficientPowerSpeechNotification: InsufficientPower
+		InsufficientPowerTextNotification: Énergie insuffisante.
+		IncomingTextNotification: Alerte : le Grand Pied arrive !
+		IncomingSpeechNotification: AbombLaunchDetected
+		MissileWeapon: GrandPied
+		MissileImage: grand.pied
+		MissilePalette: player
+		IsPlayerPalette: true
+		SkipAscent: true
+		FlightDelay: 250
+		FlightVelocity: 0c256
+		DisplayTimerRelationships: Ally, Neutral, Enemy
+		DisplayBeacon: True
+		DisplayRadarPing: True
+		BeaconPoster: atomicon
+		CameraRange: 8c0
+		ArrowSequence: arrow
+		ClockSequence: clock
+		CircleSequence: circles
+		SupportPowerPaletteOrder: 70

@@ -111,4 +111,13 @@ Elle repère les sous-marins ennemis.""",
 Trois fantassins à bord.
 Il s'approche des côtes ennemies sans bruit, en chaussons.""",
 "Embarquez des agents du FIRO ou des Phalanges, longez la côte jusqu'à une plage près de la base ennemie et débarquez-les là où personne ne regarde."),
+# --- lot 3 ---
+"MAXI.PANARD": ("Maxi Panard", """« Les unités, elles ont des maxi panards. » Celui-ci les a plus grands que tout le monde.
+Un marcheur géant sur deux pieds énormes, qui marche sur les véhicules ennemis et les écrase.
+Ses coups de pied démolissent les bâtiments, ses mitrailleuses fauchent l'infanterie.""",
+"Un seul par armée : envoyez-le à travers les colonnes de chars ennemis, qu'il écrase en marchant, puis sur la base. Il ne voit pas venir l'aviation : escortez-le d'Escarpins. Vos propres véhicules ne sont pas écrasés, mais ils lui barrent le passage."),
+"TEMPLE.PIED": ("Temple du Grand Pied", """Le cœur religieux d'Hortielle : un pied d'or géant flotte au-dessus de l'autel.
+Quand les prêtres l'invoquent, le Grand Pied descend du ciel.
+Il remplace le silo nucléaire allié.""",
+"Porte la super-arme du Fétichistan. Construisez-le au fond de la base et protégez-le : tous les joueurs voient le compte à rebours."),
 }

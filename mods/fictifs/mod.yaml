@@ -101,6 +101,8 @@ Rules:
 	fictifs|fetichistan/batiments.yaml
 	fictifs|fetichistan/aviation.yaml
 	fictifs|fetichistan/marine.yaml
+	fictifs|fetichistan/maxi-panard.yaml
+	fictifs|fetichistan/pouvoirs.yaml
 	fictifs|fetichistan/ia.yaml
 	# Trains de transport par pays (après tous les pays : retire des traits aux navires).
 	fictifs|common/trains-transport.yaml

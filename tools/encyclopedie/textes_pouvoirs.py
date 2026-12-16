@@ -86,4 +86,20 @@ La guerre de mouvement, par les airs.""",
 Pendant 45 s, dans la zone, vos unités ET celles de vos alliés gagnent +15 % de dégâts et se réparent, et la zone est révélée.
 Plus il reste d'alliés en jeu, plus vite il se recharge.""",
 "En partie à plusieurs, lancez-le sur l'offensive commune : l'Ananthanie est encore plus dangereuse avec ses alliés."),
+"Secret bancaire": ("Secret bancaire", """Le FIRO pirate les comptes de l'ennemi le plus riche encore en jeu.
+10 % de son argent (3 000 $ au plus) disparaissent dans un paradis fiscal… le vôtre.
+Personne ne sait jamais où est passé l'argent.""",
+"Plus l'ennemi est riche, plus le coup rapporte : lancez-le quand il vient d'encaisser, avant qu'il ne dépense."),
+"Réseau FIRO": ("Réseau FIRO", """Les agents infiltrés partout signalent les unités ennemies.
+Pendant 30 secondes, vous voyez autour de chaque unité ennemie de la carte, où qu'elle soit.
+Seules les unités camouflées y échappent.""",
+"Lancez-le avant une frappe balistique ou le Grand Pied pour trouver la cible, ou pour repérer l'armée ennemie qui se prépare."),
+"Frappe balistique": ("Frappe balistique", """L'Académie tire quatre missiles balistiques, n'importe où sur la carte.
+Dispersion de deux cases autour du point visé.
+La précision fétichistanaise, version grand public.""",
+"Visez un groupe de bâtiments ou de défenses : sur des unités mobiles, une partie des missiles tombera à côté."),
+"Le Grand Pied": ("Le Grand Pied", """Un pied géant tombe du ciel et écrase tout sur trois cases.
+Tout le monde le voit venir : un compte à rebours s'affiche pour tous les joueurs.
+« Liberté, égalité, pied. »""",
+"La super-arme du Fétichistan : visez le cœur d'une base ou une grosse concentration de chars. Le Temple du Grand Pied est une cible prioritaire pour l'ennemi : défendez-le."),
 }

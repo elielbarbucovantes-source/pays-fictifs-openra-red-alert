@@ -1,0 +1,88 @@
+# =====================================================================
+# FÉTICHISTAN — Maxi Panard (lot 3)
+# « Les unités, elles ont des maxi panards » : un marcheur géant sur deux
+# pieds énormes. Il marche sur les véhicules ennemis et les écrase.
+#
+# Écrasement : tout véhicule terrestre est « écrasable » par la classe
+# maxipanard (Crushable@MAXIPANARD sur ^Vehicle), et seul le locomoteur
+# du Maxi Panard écrase cette classe. Les véhicules amis ne sont jamais
+# écrasés (CrushedByFriendlies: false) : ils le bloquent.
+# =====================================================================
+
+World:
+	Locomotor@MAXIPANARD:
+		Name: maxipanard
+		Crushes: wall, infantry, mine, crate, heavywall, maxipanard
+		TerrainSpeeds:
+			Clear: 100
+			Rough: 88
+			Road: 125
+			Bridge: 125
+			Ore: 88
+			Gems: 88
+			Beach: 88
+
+^Vehicle:
+	Crushable@MAXIPANARD:
+		CrushClasses: maxipanard
+		WarnProbability: 0
+		CrushSound: kaboom25.aud
+
+MAXI.PANARD:
+	Inherits: ^TrackedVehicle
+	Inherits@GAINSEXPERIENCE: ^GainsExperience
+	Inherits@AUTOTARGET: ^AutoTargetGround
+	RenderSprites:
+		Image: maxi.panard
+	Buildable:
+		Queue: Vehicle
+		BuildPaletteOrder: 90
+		BuildLimit: 1
+		Prerequisites: ~vehicles.fetichistan, academie, siege.firo, ~techlevel.high
+		Description: Marcheur géant sur deux maxi panards. Un seul par armée.\nMarche sur les véhicules ennemis et les écrase ;\nses coups de pied démolissent bâtiments et défenses,\nses mitrailleuses fauchent l'infanterie.\n  Fort contre : véhicules, bâtiments, infanterie\n  Faible contre : aviation, artillerie à distance
+	Selectable:
+		Class: maxi.panard
+		Bounds: 2560, 2560, 0, -768
+		DecorationBounds: 2560, 3072, 0, -1024
+	Valued:
+		Cost: 5000
+	Tooltip:
+		Name: Maxi Panard
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	Health:
+		HP: 160000
+	Armor:
+		Type: Heavy
+	Mobile:
+		Locomotor: maxipanard
+		TurnSpeed: 16
+		Speed: 60
+	RevealsShroud:
+		MinRange: 4c0
+		Range: 8c0
+		RevealGeneratedShroud: False
+	RevealsShroud@GAPGEN:
+		Range: 4c0
+	Armament@PRIMARY:
+		Weapon: MaxiPanardCoupDePied
+		LocalOffset: 1536,0,0
+	Armament@SECONDARY:
+		Name: secondary
+		Weapon: MaxiPanardMG
+		LocalOffset: 480,-350,1150, 480,350,1150
+		MuzzleSequence: muzzle
+	AttackFrontal:
+		FacingTolerance: 48
+	WithMuzzleOverlay:
+	WithMoveAnimation:
+		MoveSequence: move
+	-Crushable@MAXIPANARD:
+	ChangesHealth:
+		Step: 500
+		Delay: 50
+		StartIfBelow: 100
+		DamageCooldown: 250
+	Explodes:
+		Weapon: MaxiPanardChute
+		EmptyWeapon: MaxiPanardChute

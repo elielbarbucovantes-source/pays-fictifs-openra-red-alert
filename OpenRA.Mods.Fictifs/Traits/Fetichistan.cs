@@ -10,6 +10,7 @@
 #endregion
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using OpenRA.Mods.Common.Effects;
 using OpenRA.Mods.Common.Traits;
@@ -102,6 +103,164 @@ namespace OpenRA.Mods.Fictifs.Traits
 			if (Info.ShowTicks && self.Owner.IsAlliedWith(self.World.RenderPlayer))
 				self.World.AddFrameEndTask(w => w.Add(new FloatingText(self.CenterPosition, self.Owner.Color,
 					FloatingText.FormatCashTick(montant), 30)));
+		}
+	}
+
+	[Desc("Pouvoir instantané « Secret bancaire » (Fétichistan) : le FIRO vide une partie des comptes",
+		"de l'ennemi le plus riche encore en jeu et verse la somme au propriétaire.")]
+	public class SecretBancairePowerInfo : SupportPowerInfo
+	{
+		[Desc("Part de l'argent de la victime (argent + minerai stocké) volée, en pour cent.")]
+		public readonly int Percent = 10;
+
+		[Desc("Somme volée au plus.")]
+		public readonly int Maximum = 3000;
+
+		[Desc("Message pour le voleur ; {0} = somme, {1} = nom de la victime.")]
+		public readonly string StolenTextNotification = "Secret bancaire : le FIRO a détourné {0} $ des comptes de {1}.";
+
+		[Desc("Message pour la victime ; {0} = somme.")]
+		public readonly string VictimTextNotification = "Vos comptes ont été piratés : {0} $ ont disparu dans un paradis fiscal.";
+
+		public override object Create(ActorInitializer init) { return new SecretBancairePower(init.Self, this); }
+	}
+
+	public class SecretBancairePower : SupportPower
+	{
+		readonly SecretBancairePowerInfo info;
+
+		public SecretBancairePower(Actor self, SecretBancairePowerInfo info)
+			: base(self, info)
+		{
+			this.info = info;
+		}
+
+		public override void SelectTarget(Actor self, string order, SupportPowerManager manager)
+		{
+			self.World.IssueOrder(new Order(order, manager.Self, false));
+		}
+
+		public override void Activate(Actor self, Order order, SupportPowerManager manager)
+		{
+			base.Activate(self, order, manager);
+			PlayLaunchSounds();
+
+			var victime = self.World.Players
+				.Where(p => !p.NonCombatant && p.WinState == WinState.Undefined && self.Owner.RelationshipWith(p) == PlayerRelationship.Enemy)
+				.Select(p => (Joueur: p, Res: p.PlayerActor.TraitOrDefault<PlayerResources>()))
+				.Where(v => v.Res != null)
+				.OrderByDescending(v => v.Res.Cash + v.Res.Resources)
+				.ThenBy(v => v.Joueur.ClientIndex)
+				.FirstOrDefault();
+
+			if (victime.Res == null)
+				return;
+
+			var somme = Math.Min(info.Maximum, (victime.Res.Cash + victime.Res.Resources) * info.Percent / 100);
+			var pris = -victime.Res.ChangeCash(-somme);
+			if (pris <= 0)
+				return;
+
+			self.Owner.PlayerActor.Trait<PlayerResources>().GiveCash(pris);
+			if (self.Owner.IsAlliedWith(self.World.RenderPlayer))
+				self.World.AddFrameEndTask(w => w.Add(new FloatingText(self.CenterPosition, self.Owner.Color,
+					FloatingText.FormatCashTick(pris), 30)));
+
+			TextNotificationsManager.AddTransientLine(string.Format(info.StolenTextNotification, pris, victime.Joueur.PlayerName), self.Owner);
+			TextNotificationsManager.AddTransientLine(string.Format(info.VictimTextNotification, pris), victime.Joueur);
+		}
+	}
+
+	[Desc("Pouvoir instantané « Réseau FIRO » (Fétichistan) : pendant Duration, le propriétaire voit autour",
+		"de chaque unité ennemie (bâtiments exclus), où qu'elle soit sur la carte.")]
+	public class ReseauFiroPowerInfo : SupportPowerInfo
+	{
+		[Desc("Durée, en ticks.")]
+		public readonly int Duration = 750;
+
+		[Desc("Rayon de vision autour de chaque unité ennemie.")]
+		public readonly WDist Range = WDist.FromCells(2);
+
+		public override object Create(ActorInitializer init) { return new ReseauFiroPower(init.Self, this); }
+	}
+
+	public class ReseauFiroPower : SupportPower, ITick, INotifyRemovedFromWorld
+	{
+		// Une clé par unité : Shroud indexe ses sources par objet, et l'acteur lui-même sert déjà
+		// de clé à sa propre vision (RevealsShroud) chez son propriétaire.
+		sealed class Source { }
+
+		readonly ReseauFiroPowerInfo info;
+		readonly Dictionary<Actor, Source> sources = new();
+		int remaining;
+
+		public ReseauFiroPower(Actor self, ReseauFiroPowerInfo info)
+			: base(self, info)
+		{
+			this.info = info;
+		}
+
+		public override void SelectTarget(Actor self, string order, SupportPowerManager manager)
+		{
+			self.World.IssueOrder(new Order(order, manager.Self, false));
+		}
+
+		public override void Activate(Actor self, Order order, SupportPowerManager manager)
+		{
+			base.Activate(self, order, manager);
+			PlayLaunchSounds();
+			remaining = info.Duration;
+			UpdateVision(self);
+		}
+
+		public static bool UniteEnnemie(Actor self, Actor a)
+		{
+			return a.IsInWorld && !a.IsDead && a.OccupiesSpace != null && !a.Info.HasTraitInfo<BuildingInfo>()
+				&& (a.Info.HasTraitInfo<MobileInfo>() || a.Info.HasTraitInfo<AircraftInfo>())
+				&& self.Owner.RelationshipWith(a.Owner) == PlayerRelationship.Enemy;
+		}
+
+		void UpdateVision(Actor self)
+		{
+			ClearVision(self);
+			var shroud = self.Owner.Shroud;
+			foreach (var a in self.World.Actors.Where(a => UniteEnnemie(self, a)))
+			{
+				var cells = Shroud.ProjectedCellsInRange(self.World.Map, a.CenterPosition, WDist.Zero, info.Range).ToArray();
+				var cle = new Source();
+				shroud.AddSource(cle, Shroud.SourceType.Visibility, cells);
+				sources[a] = cle;
+			}
+		}
+
+		void ClearVision(Actor self)
+		{
+			var shroud = self.Owner.Shroud;
+			foreach (var cle in sources.Values)
+				shroud.RemoveSource(cle);
+
+			sources.Clear();
+		}
+
+		void ITick.Tick(Actor self)
+		{
+			if (remaining <= 0)
+				return;
+
+			if (--remaining == 0)
+			{
+				ClearVision(self);
+				return;
+			}
+
+			if (remaining % 5 == 0)
+				UpdateVision(self);
+		}
+
+		void INotifyRemovedFromWorld.RemovedFromWorld(Actor self)
+		{
+			remaining = 0;
+			ClearVision(self);
 		}
 	}
 }
