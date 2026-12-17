@@ -10,13 +10,12 @@
 #endregion
 
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
 using System.Linq;
 using OpenRA.Graphics;
 using OpenRA.Mods.Common.LoadScreens;
 using OpenRA.Primitives;
 using OpenRA.Mods.Common.Widgets;
+using OpenRA.Mods.Fictifs.Widgets;
 
 namespace OpenRA.Mods.Fictifs.Widgets.Logic
 {
@@ -39,8 +38,7 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 		Size lastResolution;
 
 		readonly List<(string Citation, string Auteur)> chroniques = new();
-		readonly Stopwatch chrono = new();
-		int courante = -1;
+		TirageChroniques tirage;
 
 		public override void Init(ModData modData, Dictionary<string, string> info)
 		{
@@ -48,29 +46,7 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 			base.Init(modData, info);
 
 			if (info.TryGetValue("Chroniques", out var fichier))
-			{
-				try
-				{
-					using (var flux = modData.DefaultFileSystem.Open(fichier))
-					using (var lecteur = new StreamReader(flux))
-					{
-						string ligne;
-						while ((ligne = lecteur.ReadLine()) != null)
-						{
-							ligne = ligne.Trim();
-							if (ligne.Length == 0 || ligne.StartsWith(";"))
-								continue;
-
-							var parties = ligne.Split('|');
-							chroniques.Add((parties[0].Trim(), parties.Length > 1 ? parties[1].Trim() : ""));
-						}
-					}
-				}
-				catch (System.Exception e)
-				{
-					Log.Write("debug", $"Chroniques illisibles ({fichier}) : {e.Message}");
-				}
-			}
+				chroniques.AddRange(Chroniques.Charger(modData.DefaultFileSystem, fichier));
 
 			if (chroniques.Count == 0 && info.TryGetValue("Text", out var texte))
 				chroniques.AddRange(texte.Split(',').Select(t => (t.Trim(), "")));
@@ -105,22 +81,11 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 			if (r.Fonts == null || !r.Fonts.TryGetValue("Bold", out var gras) || !r.Fonts.TryGetValue("Regular", out var normal))
 				return;
 
-			if (courante < 0 || chrono.Elapsed.TotalSeconds >= DureeCitation)
-			{
-				var suivante = Game.CosmeticRandom.Next(chroniques.Count);
-				if (chroniques.Count > 1 && suivante == courante)
-					suivante = (suivante + 1) % chroniques.Count;
-
-				courante = suivante;
-				chrono.Restart();
-			}
+			tirage ??= new TirageChroniques(chroniques, DureeCitation);
 
 			// Citation en gras, attribution en dessous, centrées sous la bande.
-			var (citation, auteur) = chroniques[courante];
 			var largeur = System.Math.Min(900, r.Resolution.Width - 80);
-			var lignes = Couper(citation, gras, largeur).Select(l => (Texte: l, Police: gras, Couleur: Color.White))
-				.Concat(Couper(auteur, normal, largeur).Select(l => (Texte: l, Police: normal, Couleur: Color.FromArgb(200, 200, 200))))
-				.ToList();
+			var lignes = Chroniques.Lignes(tirage.Courante(), gras, normal, largeur);
 
 			var hauteur = 20;
 			var y = r.Resolution.Height - 24 - lignes.Count * hauteur;
@@ -130,28 +95,6 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 				police.DrawText(texte, new float2((r.Resolution.Width - taille.X) / 2, y), couleur);
 				y += hauteur;
 			}
-		}
-
-		static IEnumerable<string> Couper(string texte, SpriteFont police, int largeur)
-		{
-			if (string.IsNullOrEmpty(texte))
-				yield break;
-
-			var ligne = "";
-			foreach (var mot in texte.Split(' '))
-			{
-				var essai = ligne.Length == 0 ? mot : ligne + " " + mot;
-				if (ligne.Length > 0 && police.Measure(essai).X > largeur)
-				{
-					yield return ligne;
-					ligne = mot;
-				}
-				else
-					ligne = essai;
-			}
-
-			if (ligne.Length > 0)
-				yield return ligne;
 		}
 	}
 }

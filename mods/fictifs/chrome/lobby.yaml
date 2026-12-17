@@ -219,5 +219,7 @@ Background@SERVER_LOBBY:
 			Height: 25
 			Text: Leave Game
 			Font: Bold
+		Chroniques@CHRONIQUES:
+			Fichier: fictifs|chroniques.txt
 		Container@FACTION_DROPDOWN_PANEL_ROOT:
 		TooltipContainer@TOOLTIP_CONTAINER:
