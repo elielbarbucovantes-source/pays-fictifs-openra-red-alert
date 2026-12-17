@@ -54,6 +54,9 @@ namespace OpenRA.Mods.Fictifs.Traits
 		SquadManagerBotModuleCA squads;
 		DebarquementBotModule debarquement;
 		Actor objectif;
+
+		/// <summary>Objectif commun en cours (partagé avec les IA alliées par CooperationBotModule).</summary>
+		public Actor Objectif => Valide(objectif) && world.WorldTick < finObjectif ? objectif : null;
 		int finObjectif, ticks;
 
 		public OffensiveCoordonneeBotModule(Actor self, OffensiveCoordonneeBotModuleInfo info)
@@ -139,7 +142,8 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 		bool Valide(Actor a)
 		{
-			return a != null && !a.IsDead && a.IsInWorld && player.RelationshipWith(a.Owner) == PlayerRelationship.Enemy;
+			return a != null && !a.IsDead && a.IsInWorld && player.RelationshipWith(a.Owner) == PlayerRelationship.Enemy
+				&& AIUtilsCA.Connu(player, a);
 		}
 
 		// Vise la cible si l'escouade peut l'atteindre (à portée de tir), sinon ne change rien.

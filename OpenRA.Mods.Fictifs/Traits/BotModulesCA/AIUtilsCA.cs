@@ -14,6 +14,7 @@ using System.Linq;
 using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Pathfinder;
 using OpenRA.Mods.Common.Traits;
+using OpenRA.Mods.Fictifs.Traits;
 using OpenRA.Traits;
 
 namespace OpenRA.Mods.Fictifs
@@ -94,7 +95,17 @@ namespace OpenRA.Mods.Fictifs
 		public static List<Actor> FindEnemiesByCommonName(HashSet<string> commonNames, Player player)
 		{
 			return player.World.Actors.Where(a => !a.IsDead && player.RelationshipWith(a.Owner) == PlayerRelationship.Enemy &&
-				commonNames.Contains(a.Info.Name)).ToList();
+				commonNames.Contains(a.Info.Name) && Connu(player, a)).ToList();
+		}
+
+		/// <summary>
+		/// Fictifs : l'IA connaît-elle cet acteur ? Avec un RenseignementBotModule actif (Desperate AI),
+		/// seulement ce qu'elle voit et les bâtiments déjà vus ; sinon tout, comme les IA d'origine.
+		/// </summary>
+		public static bool Connu(Player player, Actor a)
+		{
+			var r = RenseignementBotModule.Pour(player);
+			return r == null || r.Connu(a);
 		}
 
 		public static ActorInfo GetInfoByCommonName(HashSet<string> names, Player owner)

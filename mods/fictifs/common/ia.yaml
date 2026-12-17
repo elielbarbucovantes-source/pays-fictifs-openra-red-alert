@@ -723,6 +723,52 @@ Player:
 		WaitingFactor: 2
 		IntervalleOffensif: 3000
 		ValeurMinimale: 4000
+	# Renseignement honnête : la Desperate AI ne voit pas à travers le brouillard ; elle se souvient des
+	# bâtiments vus et envoie un éclaireur (unité rapide) aux points de départ puis aux zones inexplorées.
+	RenseignementBotModule@desperate:
+		RequiresCondition: enable-desperate-ai
+		ScoutTypes: jeep, reco.rub, gavilan, vidra, panard, dog
+		JamaisEclaireurs: e6, ingenieur.cpc, hobie, agent.firo, chaussette, medi, mech, spy, thf, maxi.panard
+		ScoutAirTypes: mollet
+	# Adaptation : contre-mesures selon les forces ennemies vues, DCA contre l'aviation, assauts plus
+	# gros et zones évitées après des échecs.
+	AdaptationBotModule@desperate:
+		RequiresCondition: enable-desperate-ai
+	# Formations interarmes (front, soutien, artillerie en retrait, fragiles protégés), relève des
+	# escouades affaiblies, fusion des escouades proches, réserve mobile de 15 % à la base.
+	FormationBotModule@desperate:
+		RequiresCondition: enable-desperate-ai
+	# Doctrine aérienne et navale : chasseurs en supériorité aérienne et couverture des forces en marche,
+	# bombardement des cibles les plus rentables loin de la DCA connue, escorte navale des transports.
+	DoctrineBotModule@desperate:
+		RequiresCondition: enable-desperate-ai
+		PrioritesBombardement:
+			harv: 250
+			proc: 200
+			fact: 220
+			weap: 160
+			dome: 150
+			powr: 140
+			apwr: 160
+			atek: 180
+			stek: 180
+			afld: 140
+			hpad: 140
+			banque.hortielle: 200
+			raffinerie.petrole: 200
+	# Logistique : protection des récolteurs, transports chargés, trains, VCM et Semelle céleste ; réponse
+	# au sol (protection), en mer (escadre) et dans les airs (chacun dans son rôle).
+	LogistiqueBotModule@desperate:
+		RequiresCondition: enable-desperate-ai
+		ConvoiTypes: semelle.celeste
+	# Coopération entre IA alliées : renseignement partagé, ennemi prioritaire par IA, offensives
+	# conjointes, renforts aux alliés menacés. Chaque IA garde ses forces et ses décisions.
+	CooperationBotModule@desperate:
+		RequiresCondition: enable-desperate-ai
+	# Le Maxi Panard (Fétichistan) marche exprès sur les unités ennemies écrasables proches.
+	EcrasementBotModule@desperate:
+		RequiresCondition: enable-desperate-ai
+		Types: maxi.panard
 	OffensiveCoordonneeBotModule@desperate:
 		RequiresCondition: enable-desperate-ai
 		ChasseursExclus: chasseur.poly, intercepteur, albatros, vidravyn, ambaroth, plante

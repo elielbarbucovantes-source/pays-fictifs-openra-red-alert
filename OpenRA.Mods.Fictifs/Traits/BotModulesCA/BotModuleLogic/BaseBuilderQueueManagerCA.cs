@@ -350,6 +350,26 @@ namespace OpenRA.Mods.Fictifs.Traits
 				}
 			}
 
+			// Fictifs : Desperate AI : DCA en priorité quand l'aviation ennemie vue pèse lourd (AdaptationBotModule).
+			var adaptation = AdaptationBotModule.Pour(player);
+			if (adaptation != null && adaptation.BesoinDCA > 0)
+			{
+				var dca = playerBuildings.Count(a => baseBuilder.Info.AntiAirTypes.Contains(a.Info.Name))
+					+ (baseBuilder.BuildingsBeingProduced?.Where(kv => baseBuilder.Info.AntiAirTypes.Contains(kv.Key)).Sum(kv => kv.Value) ?? 0);
+				if (dca < adaptation.BesoinDCA)
+				{
+					var aa = buildableThings.Where(b => baseBuilder.Info.AntiAirTypes.Contains(b.Name)).RandomOrDefault(world.LocalRandom);
+					if (aa != null && HasSufficientPowerForActor(aa))
+					{
+						AIUtilsCA.BotDebug("{0} decided to build {1}: Priority override (enemy air threat)", queue.Actor.Owner, aa.Name);
+						return aa;
+					}
+
+					if (aa != null && power != null)
+						return power;
+				}
+			}
+
 			// Fictifs : bâtiments-clés (radar qui débloque l'aviation…) construits une fois, sans tirage au sort.
 			foreach (var name in baseBuilder.Info.PriorityTypes)
 			{
@@ -559,7 +579,8 @@ namespace OpenRA.Mods.Fictifs.Traits
 				case BuildingType.Defense:
 
 					// Build near the closest enemy structure
-					var closestEnemy = world.ActorsHavingTrait<Building>().Where(a => !a.Disposed && player.RelationshipWith(a.Owner) == PlayerRelationship.Enemy)
+					var closestEnemy = world.ActorsHavingTrait<Building>().Where(a => !a.Disposed && player.RelationshipWith(a.Owner) == PlayerRelationship.Enemy
+							&& AIUtilsCA.Connu(player, a))
 						.ClosestTo(world.Map.CenterOfCell(baseBuilder.DefenseCenter));
 
 					var targetCell = closestEnemy != null ? closestEnemy.Location : baseCenter;

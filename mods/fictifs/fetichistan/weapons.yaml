@@ -266,6 +266,28 @@ MaxiPanardMG:
 	Warhead@1Dam: SpreadDamage
 		ValidTargets: Infantry
 
+# Piétinement du Maxi Panard (trait Pietinement) : en marchant, un coup de pied sur chaque ennemi
+# au sol trop gros pour être écrasé (bâtiments, défenses, navires à quai…), toutes les 15 images.
+MaxiPanardPietinement:
+	ValidTargets: GroundActor, WaterActor, Structure
+	Warhead@1Dam: TargetDamage
+		Damage: 6000
+		ValidTargets: GroundActor, WaterActor, Structure
+		Versus:
+			None: 100
+			Wood: 100
+			Light: 100
+			Heavy: 80
+			Concrete: 60
+		DamageTypes: ExplosionDeath
+	Warhead@2Eff: CreateEffect
+		Explosions: small_explosion
+		ImpactSounds: kaboom1.aud
+		ValidTargets: GroundActor, WaterActor, Structure
+	Warhead@3Shake: ShakeScreen
+		Duration: 3
+		Intensity: 1
+
 # Chute du Maxi Panard quand il est détruit.
 MaxiPanardChute:
 	Inherits: UnitExplodeSmall

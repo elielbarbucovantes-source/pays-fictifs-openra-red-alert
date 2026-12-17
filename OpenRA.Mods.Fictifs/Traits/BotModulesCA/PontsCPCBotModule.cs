@@ -248,7 +248,8 @@ namespace OpenRA.Mods.Fictifs.Traits
 		{
 			return world.ActorsHavingTrait<Building>()
 				.Where(a => !a.IsDead && a.IsInWorld && player.RelationshipWith(a.Owner) == PlayerRelationship.Enemy
-					&& !a.Owner.NonCombatant && !a.Info.HasTraitInfo<LineBuildInfo>() && !a.Info.HasTraitInfo<TraveePontCPCInfo>())
+					&& !a.Owner.NonCombatant && !a.Info.HasTraitInfo<LineBuildInfo>() && !a.Info.HasTraitInfo<TraveePontCPCInfo>()
+					&& AIUtilsCA.Connu(player, a))
 				.ToList();
 		}
 
@@ -422,7 +423,8 @@ namespace OpenRA.Mods.Fictifs.Traits
 			var r2 = Info.RayonDefenses * Info.RayonDefenses;
 			return world.ActorsHavingTrait<Armament>()
 				.Count(a => !a.IsDead && a.IsInWorld && a.Info.HasTraitInfo<BuildingInfo>()
-					&& player.RelationshipWith(a.Owner) == PlayerRelationship.Enemy && (a.Location - c).LengthSquared <= r2);
+					&& player.RelationshipWith(a.Owner) == PlayerRelationship.Enemy && (a.Location - c).LengthSquared <= r2
+					&& AIUtilsCA.Connu(player, a));
 		}
 
 		// --- Béton --------------------------------------------------------

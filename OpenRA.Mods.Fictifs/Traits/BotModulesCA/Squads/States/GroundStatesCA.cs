@@ -12,6 +12,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using OpenRA.Mods.Common.Traits;
+using OpenRA.Mods.Fictifs.Traits;
 using OpenRA.Traits;
 
 namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
@@ -268,16 +269,25 @@ namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
 
 				var waypoint = currentRoute[currentWaypointIndex];
 
-				owner.Bot.QueueOrder(new Order("AttackMove", null, Target.FromCell(owner.World, waypoint), false,
-					groupedActors: owner.Units.ToArray()));
+				// Fictifs : Desperate AI : marche en formation interarmes.
+				var formation = FormationBotModule.Pour(owner.Bot.Player);
+				if (formation != null)
+					formation.Ordonner(owner, Target.FromCell(owner.World, waypoint), owner.TargetActor, false);
+				else
+					owner.Bot.QueueOrder(new Order("AttackMove", null, Target.FromCell(owner.World, waypoint), false,
+						groupedActors: owner.Units.ToArray()));
 			}
 			else
 			{
 				currentRoute = null;
 
 				// No route available or route too short, use direct attack move
-				owner.Bot.QueueOrder(new Order("AttackMove", null, owner.AttackMoveTarget, false,
-					groupedActors: owner.Units.ToArray()));
+				var formation = FormationBotModule.Pour(owner.Bot.Player);
+				if (formation != null)
+					formation.Ordonner(owner, owner.AttackMoveTarget, owner.TargetActor, false);
+				else
+					owner.Bot.QueueOrder(new Order("AttackMove", null, owner.AttackMoveTarget, false,
+						groupedActors: owner.Units.ToArray()));
 			}
 
 			if (ShouldFlee(owner))
@@ -335,9 +345,14 @@ namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
 				return;
 			}
 
-			foreach (var a in owner.Units)
-				if (!BusyAttack(a))
-					owner.Bot.QueueOrder(new Order("AttackMove", a, owner.AttackMoveTarget, false));
+			// Fictifs : Desperate AI : au contact en formation (artillerie au bout de sa portée, fragiles derrière).
+			var formation = FormationBotModule.Pour(owner.Bot.Player);
+			if (formation != null)
+				formation.Ordonner(owner, owner.AttackMoveTarget, owner.TargetActor, true, BusyAttack);
+			else
+				foreach (var a in owner.Units)
+					if (!BusyAttack(a))
+						owner.Bot.QueueOrder(new Order("AttackMove", a, owner.AttackMoveTarget, false));
 
 			if (ShouldFlee(owner))
 				owner.FuzzyStateMachine.ChangeState(owner, new GroundUnitsFleeStateCA(), true);

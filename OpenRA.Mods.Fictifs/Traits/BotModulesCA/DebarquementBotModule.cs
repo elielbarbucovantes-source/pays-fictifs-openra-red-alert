@@ -155,7 +155,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 			var maison = Maison();
 			var ennemis = world.ActorsHavingTrait<Building>()
 				.Where(a => !a.IsDead && a.IsInWorld && player.RelationshipWith(a.Owner) == PlayerRelationship.Enemy
-					&& !a.Owner.NonCombatant && !a.Info.HasTraitInfo<LineBuildInfo>())
+					&& !a.Owner.NonCombatant && !a.Info.HasTraitInfo<LineBuildInfo>() && AIUtilsCA.Connu(player, a))
 				.ToList();
 
 			if (maison == null || ennemis.Count == 0)
@@ -365,7 +365,8 @@ namespace OpenRA.Mods.Fictifs.Traits
 		List<CPos> DefensesEnnemies()
 		{
 			return world.ActorsHavingTrait<AttackBase>()
-				.Where(d => !d.IsDead && d.IsInWorld && d.Info.HasTraitInfo<BuildingInfo>() && player.RelationshipWith(d.Owner) == PlayerRelationship.Enemy)
+				.Where(d => !d.IsDead && d.IsInWorld && d.Info.HasTraitInfo<BuildingInfo>() && player.RelationshipWith(d.Owner) == PlayerRelationship.Enemy
+					&& AIUtilsCA.Connu(player, d))
 				.Select(d => d.Location)
 				.ToList();
 		}
@@ -652,7 +653,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 			var loco = a.Trait<Mobile>().Locomotor;
 			var proie = world.ActorsHavingTrait<Building>()
 				.Where(e => !e.IsDead && e.IsInWorld && player.RelationshipWith(e.Owner) == PlayerRelationship.Enemy
-					&& !e.Owner.NonCombatant && !e.Info.HasTraitInfo<LineBuildInfo>())
+					&& !e.Owner.NonCombatant && !e.Info.HasTraitInfo<LineBuildInfo>() && AIUtilsCA.Connu(player, e))
 				.OrderBy(e => (e.Location - a.Location).LengthSquared)
 				.Take(10)
 				.FirstOrDefault(e => pathFinder.PathExistsForLocomotor(loco, a.Location, e.Location));

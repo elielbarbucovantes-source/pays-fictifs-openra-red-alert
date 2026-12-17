@@ -164,7 +164,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 			var ennemi = world.ActorsHavingTrait<Building>()
 				.Where(a => !a.IsDead && a.IsInWorld && player.RelationshipWith(a.Owner) == PlayerRelationship.Enemy
-					&& !a.Info.HasTraitInfo<LineBuildInfo>())
+					&& !a.Info.HasTraitInfo<LineBuildInfo>() && AIUtilsCA.Connu(player, a))
 				.ClosestTo(world.Map.CenterOfCell(depart));
 
 			// Chaque échec rapproche la place visée de la base.

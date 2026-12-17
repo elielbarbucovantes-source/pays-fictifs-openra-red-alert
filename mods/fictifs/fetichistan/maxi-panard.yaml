@@ -7,6 +7,9 @@
 # maxipanard (Crushable@MAXIPANARD sur ^Vehicle), et seul le locomoteur
 # du Maxi Panard écrase cette classe. Les véhicules amis ne sont jamais
 # écrasés (CrushedByFriendlies: false) : ils le bloquent.
+# Piétinement : en marchant, il frappe du pied (6 000 dégâts toutes les
+# 15 images) les ennemis au sol trop gros pour être écrasés qui touchent
+# son chemin : bâtiments, défenses, navires à quai. Jamais les alliés.
 # =====================================================================
 
 World:
@@ -25,6 +28,7 @@ World:
 ^Vehicle:
 	Crushable@MAXIPANARD:
 		CrushClasses: maxipanard
+		CrushedByFriendlies: false
 		WarnProbability: 0
 		CrushSound: kaboom25.aud
 
@@ -78,6 +82,8 @@ MAXI.PANARD:
 	WithMoveAnimation:
 		MoveSequence: move
 	-Crushable@MAXIPANARD:
+	Pietinement:
+		Weapon: MaxiPanardPietinement
 	ChangesHealth:
 		Step: 500
 		Delay: 50

@@ -15,6 +15,7 @@ using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Activities;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Primitives;
+using OpenRA.Mods.Fictifs.Traits;
 using OpenRA.Traits;
 
 namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
@@ -88,8 +89,56 @@ namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
 			return target;
 		}
 
+		// Fictifs : Desperate AI (DoctrineBotModule) : bombardement de la cible la plus rentable connue
+		// (valeur × priorité ÷ DCA connue autour), atteignable sans danger.
+		protected static Actor CibleBombardement(SquadCA owner, DoctrineBotModule doctrine)
+		{
+			var leader = owner.Units.FirstOrDefault();
+			if (leader == null)
+				return null;
+
+			var candidats = owner.World.Actors
+				.Where(a => !a.Info.HasTraitInfo<AircraftInfo>() && owner.SquadManager.IsPreferredEnemyUnit(a)
+					&& owner.SquadManager.IsAirSquadTargetArmorType(a, owner) && a.IsTargetableBy(leader))
+				.OrderByDescending(a => a.Info.TraitInfoOrDefault<ValuedInfo>()?.Cost ?? 0)
+				.Take(25)
+				.Select(a => (Actor: a, Note: doctrine.NoteBombardement(a, owner.SquadManager.Info.StaticAntiAirTypes)))
+				.Where(x => x.Note > 0)
+				.OrderByDescending(x => x.Note)
+				.Take(6);
+
+			foreach (var (a, _) in candidats)
+				if (NearToPosSafely(owner, a.CenterPosition))
+				{
+					doctrine.NoterBombardement();
+					return a;
+				}
+
+			return null;
+		}
+
+		// Fictifs : chasseurs de la Desperate AI : toujours la chasse si une proie est vue.
+		protected static Actor ProieAerienne(SquadCA owner)
+		{
+			var leader = owner.Units.FirstOrDefault();
+			if (leader == null)
+				return null;
+
+			return owner.World.Actors.Where(a => owner.SquadManager.IsPreferredEnemyAircraft(a)
+					&& owner.SquadManager.IsNotHiddenUnit(a) && a.IsTargetableBy(leader) && NearToPosSafely(owner, a.CenterPosition))
+				.ClosestTo(leader.CenterPosition);
+		}
+
 		protected static Actor FindDefenselessTarget(SquadCA owner)
 		{
+			var doctrine = DoctrineBotModule.Pour(owner.Bot.Player);
+			if (doctrine != null && !doctrine.EstChasse(owner))
+			{
+				var proie = FindAirTarget(owner) ?? CibleBombardement(owner, doctrine);
+				if (proie != null)
+					return proie;
+			}
+
 			var target = FindAirTarget(owner);
 			if (target != null)
 				return target;
@@ -172,6 +221,22 @@ namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
 			if (ShouldFlee(owner))
 			{
 				owner.FuzzyStateMachine.ChangeState(owner, new AirFleeStateCA(), true);
+				return;
+			}
+
+			// Fictifs : chasseurs de la Desperate AI : chasse, sinon couverture des forces amies.
+			var doctrine = DoctrineBotModule.Pour(owner.Bot.Player);
+			if (doctrine != null && doctrine.EstChasse(owner))
+			{
+				var proie = ProieAerienne(owner);
+				if (proie == null)
+				{
+					doctrine.Couvrir(owner, owner.SquadManager);
+					return;
+				}
+
+				owner.TargetActor = proie;
+				owner.FuzzyStateMachine.ChangeState(owner, new AirAttackStateCA(), true);
 				return;
 			}
 

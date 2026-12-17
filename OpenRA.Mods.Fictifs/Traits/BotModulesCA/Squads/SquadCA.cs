@@ -151,6 +151,10 @@ namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
 
 		public void Update()
 		{
+			// Fictifs : IA honnête : une cible perdue de vue est oubliée, quel que soit l'état de l'escouade.
+			if (TargetActor != null && !TargetActor.IsDead && !AIUtilsCA.Connu(Bot.Player, TargetActor))
+				TargetActor = null;
+
 			if (IsValid)
 				FuzzyStateMachine.Update(this);
 		}
@@ -182,7 +186,8 @@ namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
 				TargetActor.IsInWorld &&
 				!TargetActor.IsDead &&
 				Units.Any(Target.IsValidFor) &&
-				!TargetActor.Info.HasTraitInfo<HuskInfo>();
+				!TargetActor.Info.HasTraitInfo<HuskInfo>() &&
+				AIUtilsCA.Connu(Bot.Player, TargetActor); // Fictifs : IA honnête : une cible perdue de vue n'est plus suivie.
 			if (!valid)
 				return false;
 

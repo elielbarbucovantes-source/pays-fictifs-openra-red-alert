@@ -250,8 +250,11 @@ namespace OpenRA.Mods.Fictifs.Traits
 			AIUtilsCA.Securise(bot, "Escouades", () => BotTickProtege(bot));
 		}
 
+		RenseignementBotModule renseignement;
+
 		void BotTickProtege(IBot bot)
 		{
+			renseignement = RenseignementBotModule.Pour(Player);
 			AssignRolesToIdleUnits(bot);
 		}
 
@@ -336,6 +339,25 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 		internal (Actor Actor, WVec Offset) FindClosestEnemy(Actor sourceActor, bool highValueCheck = false)
 		{
+			// Fictifs : Desperate AI : d'abord l'ennemi prioritaire de l'IA dans son équipe (CooperationBotModule),
+			// hors des zones où ses assauts ont échoué à répétition ; puis hors de ces zones ; puis tout.
+			var adaptation = AdaptationBotModule.Pour(Player);
+			var cooperation = CooperationBotModule.Pour(Player);
+			if (cooperation?.EnnemiPrioritaire != null)
+			{
+				var prioritaire = FindClosestEnemy(World.Actors.Where(a => a.Owner == cooperation.EnnemiPrioritaire && a.OccupiesSpace != null
+					&& (adaptation == null || !adaptation.ZoneEvitee(a.Location))), sourceActor, highValueCheck);
+				if (prioritaire.Actor != null)
+					return prioritaire;
+			}
+
+			if (adaptation != null)
+			{
+				var ailleurs = FindClosestEnemy(World.Actors.Where(a => a.OccupiesSpace != null && !adaptation.ZoneEvitee(a.Location)), sourceActor, highValueCheck);
+				if (ailleurs.Actor != null)
+					return ailleurs;
+			}
+
 			return FindClosestEnemy(World.Actors, sourceActor, highValueCheck);
 		}
 
@@ -398,6 +420,53 @@ namespace OpenRA.Mods.Fictifs.Traits
 			var ret = new SquadCA(bot, this, type, target);
 			Squads.Add(ret);
 			return ret;
+		}
+
+		/// <summary>Fictifs : valeur des unités au repos à la base, et seuil du prochain assaut.</summary>
+		internal int ValeurAuRepos => unitsHangingAroundTheBase.Where(a => !a.IsDead && a.IsInWorld)
+			.Sum(a => a.Info.TraitInfoOrDefault<ValuedInfo>()?.Cost ?? 0);
+
+		internal int SeuilAssaut => desiredAttackForceValue;
+
+		/// <summary>
+		/// Fictifs : lance un assaut sur cette cible avec les unités au repos (moins la réserve mobile), au plus
+		/// PartMax % de leur valeur (offensive conjointe, renfort d'un allié). Null si personne n'est disponible.
+		/// </summary>
+		internal SquadCA LancerAssaut(IBot bot, Actor cible, int partMax)
+		{
+			var dispo = unitsHangingAroundTheBase.Where(a => !a.IsDead && a.IsInWorld && !reserved.Contains(a)).ToList();
+			if (dispo.Count == 0 || cible == null || cible.IsDead)
+				return null;
+
+			var reserve = FormationBotModule.Pour(Player)?.Reserve(dispo) ?? new HashSet<Actor>();
+			var total = dispo.Sum(a => a.Info.TraitInfoOrDefault<ValuedInfo>()?.Cost ?? 0);
+			var max = total * partMax / 100;
+			var pris = new List<Actor>();
+			var cumul = 0;
+			foreach (var a in dispo.Where(a => !reserve.Contains(a)).OrderByDescending(a => a.Info.TraitInfoOrDefault<ValuedInfo>()?.Cost ?? 0))
+			{
+				var v = a.Info.TraitInfoOrDefault<ValuedInfo>()?.Cost ?? 0;
+				if (cumul + v > max && pris.Count > 0)
+					continue;
+
+				pris.Add(a);
+				cumul += v;
+			}
+
+			if (pris.Count == 0)
+				return null;
+
+			var squad = RegisterNewSquad(bot, SquadCAType.Assault, (cible, WVec.Zero));
+			foreach (var a in pris)
+			{
+				squad.Units.Add(a);
+				unitsHangingAroundTheBase.Remove(a);
+			}
+
+			foreach (var n in notifyIdleBaseUnits)
+				n.UpdatedIdleBaseUnits(unitsHangingAroundTheBase);
+
+			return squad;
 		}
 
 		internal void UnregisterSquad(SquadCA squad)
@@ -580,14 +649,19 @@ namespace OpenRA.Mods.Fictifs.Traits
 				}
 			}
 
-			if (idleUnitsValue >= desiredAttackForceValue)
+			// Fictifs : Desperate AI : pas d'assaut d'une unité isolée (formation interarmes minimale).
+			var effectifMin = FormationBotModule.Pour(Player)?.Info.EffectifMin ?? 0;
+			if (idleUnitsValue >= desiredAttackForceValue && unitsHangingAroundTheBase.Count >= effectifMin)
 			{
 				var attackForce = RegisterNewSquad(bot, SquadCAType.Assault);
 
+				// Fictifs : Desperate AI : une réserve mobile (unités rapides) reste à la base.
+				var reserve = FormationBotModule.Pour(Player)?.Reserve(unitsHangingAroundTheBase) ?? new HashSet<Actor>();
 				foreach (var a in unitsHangingAroundTheBase)
-					attackForce.Units.Add(a);
+					if (!reserve.Contains(a))
+						attackForce.Units.Add(a);
 
-				unitsHangingAroundTheBase.Clear();
+				unitsHangingAroundTheBase.RemoveAll(a => !reserve.Contains(a));
 				foreach (var n in notifyIdleBaseUnits)
 					n.UpdatedIdleBaseUnits(unitsHangingAroundTheBase);
 
@@ -598,6 +672,9 @@ namespace OpenRA.Mods.Fictifs.Traits
 		void SetNextDesiredAttackForce()
 		{
 			desiredAttackForceValue = Info.SquadValue;
+
+			// Fictifs : Desperate AI : assauts plus gros après des échecs (AdaptationBotModule).
+			desiredAttackForceValue += AdaptationBotModule.Pour(Player)?.BonusEscouade ?? 0;
 
 			// Add a random bonus between a min and max that scale over the first 20 minutes.
 			// Min scales from 0 to SquadValueMinLateBonus; max scales from SquadValueMaxEarlyBonus to SquadValueMaxLateBonus.
@@ -611,7 +688,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 				desiredAttackForceValue += World.LocalRandom.Next(minBonus, maxBonus);
 		}
 
-		void ProtectOwn(IBot bot, Actor attacker)
+		internal void ProtectOwn(IBot bot, Actor attacker)
 		{
 			protectOwnFrom = null;
 			protectOwnTicks = Info.ProtectInterval;
@@ -648,6 +725,10 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 		void RespondToAttackProtege(IBot bot, Actor self, AttackInfo e)
 		{
+			// Fictifs : un joueur sait d'où on lui tire dessus, même depuis le brouillard.
+			if (e.Attacker != null && !e.Attacker.IsDead && Player.RelationshipWith(e.Attacker.Owner) == PlayerRelationship.Enemy)
+				renseignement?.Signaler(e.Attacker);
+
 			if (!IsPreferredEnemyUnit(e.Attacker))
 				return;
 
@@ -750,6 +831,10 @@ namespace OpenRA.Mods.Fictifs.Traits
 			if (targetTypes.IsEmpty || targetTypes.Overlaps(Info.IgnoredEnemyTargetTypes))
 				return false;
 
+			// Fictifs : IA honnête (RenseignementBotModule) : seulement ce qu'elle voit ou a vu.
+			if (renseignement != null && !renseignement.Connu(a))
+				return false;
+
 			return IsNotHiddenUnit(a);
 		}
 
@@ -785,7 +870,8 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 		internal Actor FindHighValueTarget(Actor sourceActor) // CA: High-value target prioritization system
 		{
-			var highValueActors = World.Actors.Where(IsHighValueTarget);
+			var adaptation = AdaptationBotModule.Pour(Player);
+			var highValueActors = World.Actors.Where(a => IsHighValueTarget(a) && (adaptation == null || a.OccupiesSpace == null || !adaptation.ZoneEvitee(a.Location)));
 			var reachableHighValueTargets = FindEnemies(highValueActors, sourceActor).ToList();
 			return reachableHighValueTargets.Count > 0
 				? reachableHighValueTargets.RandomOrDefault(World.LocalRandom).Actor

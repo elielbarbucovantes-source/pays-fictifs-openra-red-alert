@@ -11,6 +11,7 @@
 using System.Linq;
 using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Traits;
+using OpenRA.Mods.Fictifs.Traits;
 using OpenRA.Traits;
 
 namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
@@ -34,7 +35,7 @@ namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
 			var navalProductions = owner.World.ActorsHavingTrait<Building>().Where(a
 				=> owner.SquadManager.Info.NavalProductionTypes.Contains(a.Info.Name)
 				&& mobile.PathFinder.PathExistsForLocomotor(mobile.Locomotor, first.Location, a.Location)
-				&& a.AppearsHostileTo(first));
+				&& a.AppearsHostileTo(first) && AIUtilsCA.Connu(owner.Bot.Player, a));
 
 			if (navalProductions.Any())
 			{
@@ -60,6 +61,14 @@ namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
 		{
 			if (!owner.IsValid)
 				return;
+
+			// Fictifs : Desperate AI : une escadre au repos escorte les transports navals chargés.
+			var escorte = DoctrineBotModule.Pour(owner.Bot.Player)?.PointEscorte(owner);
+			if (escorte != null)
+			{
+				owner.Bot.QueueOrder(new Order("AttackMove", null, Target.FromCell(owner.World, escorte.Value), false, groupedActors: owner.Units.ToArray()));
+				return;
+			}
 
 			var leader = owner.CenterUnit();
 			if (!owner.IsTargetValid(leader))

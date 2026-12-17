@@ -1,0 +1,9 @@
+World:
+	LuaScript:
+		Scripts: bilan.lua
+	-SpawnStartingUnits:
+	-CrateSpawner:
+	MapOptions:
+		GameSpeed: fastest
+Player:
+	-ConquestVictoryConditions:

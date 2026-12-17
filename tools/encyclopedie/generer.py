@@ -100,7 +100,7 @@ République populaire de Fétichistan : une ville-État insulaire d'Océanie, su
 "Précision : la Cheville abat un fantassin d'une balle ; la Sandale détruit n'importe quelle unité d'un missile (une seule Sandale par armée).",
 "Sous-marins : le chantier naval allié produit la Semelle, l'Ongle et la Pantoufle (à la place de la vedette et du destroyer) ; la frégate Bunion couvre la flotte contre l'aviation.",
 "Pouvoirs : Secret bancaire et Réseau FIRO (siège du FIRO), Frappe balistique (académie), Le Grand Pied (temple, super-arme).",
-"Maxi Panard : marche sur les véhicules ennemis et les écrase (un seul par armée).",
+"Maxi Panard : marche sur les véhicules ennemis et les écrase, et piétine tout ennemi au sol autour de lui (un seul par armée).",
 "Semelle céleste : méga-structure volante (porte-avions, transport de 60 unités, base mobile) construite dans sa cale et financée par des ateliers que les alliés peuvent bâtir et payer. Panneau en bas à gauche : contenu, 4 railguns pilotables, modules.",
 "Faiblesse : le prix. Chaque perte coûte cher.",
 ]),
@@ -238,12 +238,34 @@ def main():
            "",
            para("Desperate AI : la 5e IA, hyper-agressive et expansionniste. Jusqu'à 4 chantiers de "
                 "construction posés sur les champs de minerai libres, 3 récolteurs par raffinerie, 5 usines, "
-                "6 aérodromes et 3 chantiers navals ; elle attaque dès que son armée au repos vaut 3000 $. "
-                "Elle débarque aussi quand l'ennemi est joignable par la terre : toutes les 2 minutes, si "
-                "assez de troupes attendent, elle vise sa cible prioritaire la moins défendue (chantier, "
-                "raffinerie, technologie…), sur ses arrières. Ses attaques sont coordonnées : aviation, "
-                "marine et autres escouades convergent sur la cible de l'assaut ou du débarquement. Elle ne "
-                "triche pas. Elo fixe : 1400.", ""),
+                "6 aérodromes et 3 chantiers navals ; elle attaque dès que son armée au repos vaut 3000 $ (au"
+                " moins 4 unités). Elle débarque aussi quand l'ennemi est joignable par la terre : toutes les"
+                " 2 minutes, si assez de troupes attendent, elle vise sa cible prioritaire la moins défendue "
+                "(chantier, raffinerie, technologie…), sur ses arrières. Ses attaques sont coordonnées : "
+                "aviation, marine et autres escouades convergent sur la cible de l'assaut ou du débarquement."
+                " Elo fixe : 1400.", ""),
+           "",
+           para("Elle ne triche pas : elle ne connaît que ce qu'elle voit, ce qu'elle a déjà vu (bâtiments) "
+                "et ce qui vient de lui tirer dessus. Elle envoie des éclaireurs (une unité rapide et bon "
+                "marché, un Mollet dans les airs) vérifier les points de départ puis la carte.", ""),
+           "",
+           para("Elle s'adapte : elle produit ce qui contre les unités ennemies qu'elle a vues, construit de "
+                "la DCA contre l'aviation repérée, grossit son prochain assaut après un échec et évite un "
+                "moment les zones où elle a échoué deux fois. Ses assauts marchent en formation : chars "
+                "devant, infanterie en soutien, artillerie derrière à portée, unités fragiles protégées, "
+                "réserve mobile à la base ; une escouade trop affaiblie se replie, deux escouades proches "
+                "fusionnent.", ""),
+           "",
+           para("Air, mer et logistique : ses bombardiers visent les cibles de valeur les moins couvertes par"
+                " la DCA connue, ses chasseurs couvrent les assauts, son escadre escorte les transports "
+                "chargés. Elle protège ses récolteurs, transports, trains, VCM et Semelle céleste avec la "
+                "bonne force (au sol, en mer ou par les airs) ; un récolteur abîmé rentre à la raffinerie. Le"
+                " Maxi Panard du Fétichistan va exprès écraser les ennemis proches.", ""),
+           "",
+           para("Entre IA Desperate alliées : renseignement partagé, un ennemi prioritaire différent pour "
+                "chacune, offensives conjointes (une alliée qui attaque entraîne les autres) et renforts vers"
+                " l'alliée dont la base est attaquée. Chacune garde ses forces et ses décisions ; un ex-allié"
+                " n'est plus aidé.", ""),
            ""]
     sommaire = [f"  0. LES PAYS ({len(PAYS)})"]
     corps = ["", "=" * LARGEUR, "0. LES PAYS".center(LARGEUR), "=" * LARGEUR]

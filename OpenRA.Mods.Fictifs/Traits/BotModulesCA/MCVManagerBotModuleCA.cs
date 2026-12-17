@@ -240,7 +240,8 @@ namespace OpenRA.Mods.Fictifs.Traits
 			var newBaseRadius = new WDist(Info.EnemyScanRadius * 1024);
 
 			var enemies = world.FindActorsInCircle(wPos, newBaseRadius)
-				.Where(a => !a.Disposed && player.RelationshipWith(a.Owner) == PlayerRelationship.Enemy && a.Info.HasTraitInfo<BuildingInfo>());
+				.Where(a => !a.Disposed && player.RelationshipWith(a.Owner) == PlayerRelationship.Enemy && a.Info.HasTraitInfo<BuildingInfo>()
+					&& AIUtilsCA.Connu(player, a));
 
 			if (enemies.Count() > 0)
 				return null;

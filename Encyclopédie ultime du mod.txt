@@ -32,12 +32,34 @@ moins défendue près de la base adverse. Sur une carte toute terrestre, elle ne
 
 Desperate AI : la 5e IA, hyper-agressive et expansionniste. Jusqu'à 4 chantiers de
 construction posés sur les champs de minerai libres, 3 récolteurs par raffinerie, 5 usines,
-6 aérodromes et 3 chantiers navals ; elle attaque dès que son armée au repos vaut 3000 $.
-Elle débarque aussi quand l'ennemi est joignable par la terre : toutes les 2 minutes, si
-assez de troupes attendent, elle vise sa cible prioritaire la moins défendue (chantier,
-raffinerie, technologie…), sur ses arrières. Ses attaques sont coordonnées : aviation,
-marine et autres escouades convergent sur la cible de l'assaut ou du débarquement. Elle ne
-triche pas. Elo fixe : 1400.
+6 aérodromes et 3 chantiers navals ; elle attaque dès que son armée au repos vaut 3000 $ (au
+moins 4 unités). Elle débarque aussi quand l'ennemi est joignable par la terre : toutes les
+2 minutes, si assez de troupes attendent, elle vise sa cible prioritaire la moins défendue
+(chantier, raffinerie, technologie…), sur ses arrières. Ses attaques sont coordonnées :
+aviation, marine et autres escouades convergent sur la cible de l'assaut ou du débarquement.
+Elo fixe : 1400.
+
+Elle ne triche pas : elle ne connaît que ce qu'elle voit, ce qu'elle a déjà vu (bâtiments)
+et ce qui vient de lui tirer dessus. Elle envoie des éclaireurs (une unité rapide et bon
+marché, un Mollet dans les airs) vérifier les points de départ puis la carte.
+
+Elle s'adapte : elle produit ce qui contre les unités ennemies qu'elle a vues, construit de
+la DCA contre l'aviation repérée, grossit son prochain assaut après un échec et évite un
+moment les zones où elle a échoué deux fois. Ses assauts marchent en formation : chars
+devant, infanterie en soutien, artillerie derrière à portée, unités fragiles protégées,
+réserve mobile à la base ; une escouade trop affaiblie se replie, deux escouades proches
+fusionnent.
+
+Air, mer et logistique : ses bombardiers visent les cibles de valeur les moins couvertes par
+la DCA connue, ses chasseurs couvrent les assauts, son escadre escorte les transports
+chargés. Elle protège ses récolteurs, transports, trains, VCM et Semelle céleste avec la
+bonne force (au sol, en mer ou par les airs) ; un récolteur abîmé rentre à la raffinerie. Le
+Maxi Panard du Fétichistan va exprès écraser les ennemis proches.
+
+Entre IA Desperate alliées : renseignement partagé, un ennemi prioritaire différent pour
+chacune, offensives conjointes (une alliée qui attaque entraîne les autres) et renforts vers
+l'alliée dont la base est attaquée. Chacune garde ses forces et ses décisions ; un ex-allié
+n'est plus aidé.
 
 SOMMAIRE
   0. LES PAYS (5)
@@ -160,7 +182,8 @@ SOMMAIRE
     l'aviation.
   • Pouvoirs : Secret bancaire et Réseau FIRO (siège du FIRO), Frappe balistique (académie),
     Le Grand Pied (temple, super-arme).
-  • Maxi Panard : marche sur les véhicules ennemis et les écrase (un seul par armée).
+  • Maxi Panard : marche sur les véhicules ennemis et les écrase, et piétine tout ennemi au
+    sol autour de lui (un seul par armée).
   • Semelle céleste : méga-structure volante (porte-avions, transport de 60 unités, base
     mobile) construite dans sa cale et financée par des ateliers que les alliés peuvent
     bâtir et payer. Panneau en bas à gauche : contenu, 4 railguns pilotables, modules.
@@ -1810,16 +1833,19 @@ SOMMAIRE
     « Les unités, elles ont des maxi panards. » Celui-ci les a plus grands que tout le monde.
     Un marcheur géant sur deux pieds énormes, qui marche sur les véhicules ennemis et les écrase.
     Ses coups de pied démolissent les bâtiments, ses mitrailleuses fauchent l'infanterie.
+    Quand il marche, le sol tremble : tout ennemi au sol trop près de ses pieds est piétiné.
   Statistiques :
     Coût 5 000 $ · PV 160 000 · Blindage lourd · Vitesse 60 · Vision 8 cases
     Arme : MaxiPanardCoupDePied : 25 000 dégâts, portée 1,75 case, recharge 2 s
     Arme : MaxiPanardMG : 1 000 dégâts, rafale de 6, portée 5 cases, recharge 1,2 s
+    Piétinement (en marchant) : 6 000 dégâts toutes les 0,6 s aux ennemis à moins de 1,5 case
     Limite 1 exemplaire
     Prérequis : Académie, Siège du FIRO · Niveau technologique : élevé
   Stratégie :
     Un seul par armée : envoyez-le à travers les colonnes de chars ennemis, qu'il écrase en
     marchant, puis sur la base. Il ne voit pas venir l'aviation : escortez-le d'Escarpins.
-    Vos propres véhicules ne sont pas écrasés, mais ils lui barrent le passage.
+    Vos propres véhicules ne sont pas écrasés, mais ils lui barrent le passage. Le
+    piétinement épargne les alliés : faites-le marcher au milieu des défenses ennemies.
 --------------------------------------------------------------------------------------------
 ■ ORTEIL-7
   Pays : Fétichistan

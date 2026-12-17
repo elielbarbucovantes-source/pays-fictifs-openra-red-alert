@@ -317,11 +317,16 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 			ActorInfo desiredUnit = null;
 			var desiredError = int.MaxValue;
+			var adaptation = AdaptationBotModule.Pour(player);
 			foreach (var unit in buildableThings)
 			{
 				if (!unitsToBuildShares.TryGetValue(unit.Name, out var share) ||
 					(Info.UnitDelays != null && Info.UnitDelays.TryGetValue(unit.Name, out var delay) && delay > world.WorldTick))
 					continue;
+
+				// Fictifs : Desperate AI : parts pondérées par les contre-mesures (AdaptationBotModule).
+				if (adaptation != null)
+					share = share * adaptation.Poids(unit.Name) / 100;
 
 				if (Info.UnitIntervals != null &&
 					Info.UnitIntervals.ContainsKey(unit.Name) &&
@@ -564,8 +569,11 @@ namespace OpenRA.Mods.Fictifs.Traits
 				var friendlyAirToAirCount = player.World.Actors.Count(a => a.Owner.RelationshipWith(player) == PlayerRelationship.Ally
 					&& Info.AirToAirUnits.Contains(a.Info.Name));
 
-				var enemyAirThreatCount = player.World.Actors.Count(a => a.Owner.RelationshipWith(player) == PlayerRelationship.Enemy
-					&& Info.AirThreatUnits.Contains(a.Info.Name));
+				// Fictifs : IA honnête : les menaces aériennes vues récemment, pas celles cachées par le brouillard.
+				var renseignement = RenseignementBotModule.Pour(player);
+				var enemyAirThreatCount = renseignement != null ? renseignement.CompteVus(Info.AirThreatUnits)
+					: player.World.Actors.Count(a => a.Owner.RelationshipWith(player) == PlayerRelationship.Enemy
+						&& Info.AirThreatUnits.Contains(a.Info.Name));
 
 				currentCount = friendlyAirToAirCount + queuedAirToAirCount;
 				limit = Math.Max(enemyAirThreatCount + 1, limit);
