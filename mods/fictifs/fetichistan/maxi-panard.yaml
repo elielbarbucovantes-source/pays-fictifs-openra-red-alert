@@ -43,7 +43,7 @@ MAXI.PANARD:
 		BuildPaletteOrder: 90
 		BuildLimit: 1
 		Prerequisites: ~vehicles.fetichistan, academie, siege.firo, ~techlevel.high
-		Description: Marcheur géant sur deux maxi panards. Un seul par armée.\nMarche sur les véhicules ennemis et les écrase ;\nses coups de pied démolissent bâtiments et défenses,\nses mitrailleuses fauchent l'infanterie.\n  Fort contre : véhicules, bâtiments, infanterie\n  Faible contre : aviation, artillerie à distance
+		Description: Marcheur géant sur deux maxi panards. Un seul par armée.\nMarche sur les véhicules ennemis et les écrase ;\nses coups de pied démolissent bâtiments et défenses,\nses mitrailleuses fauchent l'infanterie.\n  Fort contre : véhicules, bâtiments, infanterie\n  Faible contre : aviation, artillerie à distance\n\nLe prototype a traversé Hortielle en ligne droite, de\nl'Académie jusqu'au port. La ville a reconstruit trois\nquartiers et donné son nom à l'avenue ainsi tracée.
 	Selectable:
 		Class: maxi.panard
 		Bounds: 2560, 2560, 0, -768

@@ -90,7 +90,7 @@ TALON.ACHILLE:
 		BuildPaletteOrder: 20
 		BuildLimit: 4
 		Prerequisites: ~aeroport.hortielle, academie, ~techlevel.high
-		Description: Avion furtif d'attaque : invisible tant qu'il ne tire pas.\nDeux salves de missiles de précision, terribles contre chars,\nnavires et bâtiments. Fragile. 4 au maximum.\n  Fort contre : chars, navires, bâtiments\n  Faible contre : aviation, défense antiaérienne
+		Description: Avion furtif d'attaque : invisible tant qu'il ne tire pas.\nDeux salves de missiles de précision, terribles contre chars,\nnavires et bâtiments. Fragile. 4 au maximum.\n  Fort contre : chars, navires, bâtiments\n  Faible contre : aviation, défense antiaérienne\n\nLes pilotes ennemis visent toujours la flèche dorée\nplantée dans son talon. Ils la touchent rarement : il\nfaut d'abord le voir.
 	Selectable:
 		Class: talon.achille
 	Valued:

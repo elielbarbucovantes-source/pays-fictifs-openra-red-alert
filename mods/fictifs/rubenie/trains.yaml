@@ -15,7 +15,7 @@ BP42:
 	Buildable:
 		BuildPaletteOrder: 310
 		Prerequisites: chantier.ferroviaire, ~vehicles.rubenie, ~techlevel.low
-		Description: Train blindé polyvalent (4 voitures) : locomotive blindée PR-35,\n2 wagons d'artillerie PL-37 (76 mm), 1 plate-forme antiaérienne.\nEscorte les trains logistiques, soutient les troupes, défend les lignes.\n5 fantassins à bord, peut tirer 2 wagons de plus.
+		Description: Train blindé polyvalent (4 voitures) : locomotive blindée PR-35,\n2 wagons d'artillerie PL-37 (76 mm), 1 plate-forme antiaérienne.\nEscorte les trains logistiques, soutient les troupes, défend les lignes.\n5 fantassins à bord, peut tirer 2 wagons de plus.\n\nLe BP-42 a ravitaillé Kardova pendant tout le siège du\n4e Reich. Son équipage affirme qu'il roulait si\nlentement que la voie avait le temps d'être réparée\ndevant lui.
 	Valued:
 		Cost: 2400
 	Tooltip:

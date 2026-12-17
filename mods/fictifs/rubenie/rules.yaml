@@ -167,7 +167,7 @@ SECOND.GALACTIQUE:
 		BuildPaletteOrder: 50
 		BuildLimit: 1
 		Prerequisites: ~infantry.rubenie, qg.rub, ~techlevel.high
-		Description: Officier d'élite. 1 exemplaire maximum.\nAura (5 cases) : unités rubéniennes +15 % de dégâts,\n−15 % de dégâts reçus.\nDécharge Tesla, pose des charges de démolition.\n  Fort contre : infanterie, bâtiments\n  Faible contre : véhicules, aviation\n  Requiert : QG rubénien
+		Description: Officier d'élite. 1 exemplaire maximum.\nAura (5 cases) : unités rubéniennes +15 % de dégâts,\n−15 % de dégâts reçus.\nDécharge Tesla, pose des charges de démolition.\n  Fort contre : infanterie, bâtiments\n  Faible contre : véhicules, aviation\n  Requiert : QG rubénien\n\nLe grade de Premier Galactique a été supprimé après la\nguerre contre le 4e Reich. Personne ne sait pourquoi, et\naucun Second Galactique n'accepte d'en parler.
 	Selectable:
 		Class: second.galactique
 	Valued:
@@ -209,7 +209,7 @@ SICATIENT:
 	Buildable:
 		BuildPaletteOrder: 30
 		Prerequisites: ~vehicles.rubenie, fix, ~techlevel.medium
-		Description: Char de bataille principal. Canon de 115 mm, gros blindage.\nSe répare seul hors combat (jusqu'à 75 %).\n  Fort contre : blindés, véhicules\n  Faible contre : infanterie, aviation
+		Description: Char de bataille principal. Canon de 115 mm, gros blindage.\nSe répare seul hors combat (jusqu'à 75 %).\n  Fort contre : blindés, véhicules\n  Faible contre : infanterie, aviation\n\nSon nom vient de la phrase du maréchal Leonid Brula,\ndevenue la devise nationale au lendemain de la\nlibération. Les équipages n'en changent jamais les\nréglages, ni la peinture.
 	Selectable:
 		Class: sicatient
 	Valued:
@@ -270,7 +270,7 @@ FORTERESSE:
 	Buildable:
 		BuildPaletteOrder: 60
 		Prerequisites: ~vehicles.rubenie, fix, stek, ~techlevel.high
-		Description: Char lourd défensif. Blindage extrême, canon de 140 mm\net missiles antichars/antiaériens. Très lent.\nSe répare seul hors combat (jusqu'à 50 %).\n  Fort contre : blindés, infanterie, aviation\n  Faible contre : artillerie
+		Description: Char lourd défensif. Blindage extrême, canon de 140 mm\net missiles antichars/antiaériens. Très lent.\nSe répare seul hors combat (jusqu'à 50 %).\n  Fort contre : blindés, infanterie, aviation\n  Faible contre : artillerie\n\nConçu après l'occupation par le 4e Reich, avec un cahier\ndes charges d'une seule ligne : « ne plus jamais reculer\n». Il n'avance guère non plus.
 	Selectable:
 		Class: forteresse
 	Valued:
@@ -417,7 +417,7 @@ ARTILLERIE.LOURDE:
 	Buildable:
 		BuildPaletteOrder: 80
 		Prerequisites: ~vehicles.rubenie, stek, ~techlevel.high
-		Description: Artillerie lourde tractée. Portée extrême (18 cases), dégâts énormes,\nobus perforants qui détruisent une défense en 3 coups. Cadence très lente.\nPresque immobile et très vulnérable : à protéger.\n  Fort contre : défenses, bâtiments, concentrations\n  Faible contre : tout au contact, aviation
+		Description: Artillerie lourde tractée. Portée extrême (18 cases), dégâts énormes,\nobus perforants qui détruisent une défense en 3 coups. Cadence très lente.\nPresque immobile et très vulnérable : à protéger.\n  Fort contre : défenses, bâtiments, concentrations\n  Faible contre : tout au contact, aviation\n\nLa « Vieille Tante » de Kardova a tiré sans interruption\npendant toute la guerre contre le 4e Reich. On ne l'a\ndéplacée qu'une fois : de deux mètres, pour passer le\nbalai.
 	Selectable:
 		Class: artillerie.lourde
 	Valued:

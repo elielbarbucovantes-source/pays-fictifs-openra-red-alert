@@ -16,7 +16,7 @@ NATHAN:
 		BuildPaletteOrder: 60
 		BuildLimit: 2
 		Prerequisites: ~infantry.elielistan, dome, ~techlevel.medium
-		Description: Infiltré d'élite. Invisible à l'arrêt (après 3 secondes).\nFrappe aérienne : désigne un bâtiment à 8 cases au plus,\nun avion le rase d'un seul coup. Recharge : 90 secondes.\nBouger ou tirer le rend visible. 2 au maximum.\n  Fort contre : bâtiments\n  Faible contre : infanterie, véhicules, chiens
+		Description: Infiltré d'élite. Invisible à l'arrêt (après 3 secondes).\nFrappe aérienne : désigne un bâtiment à 8 cases au plus,\nun avion le rase d'un seul coup. Recharge : 90 secondes.\nBouger ou tirer le rend visible. 2 au maximum.\n  Fort contre : bâtiments\n  Faible contre : infanterie, véhicules, chiens\n\nOfficiellement, il n'a jamais existé. Officieusement, il\na marqué au laser le quartier général du 4e Reich, puis\nsa cantine, « par erreur ».
 	Valued:
 		Cost: 1500
 	Tooltip:
@@ -126,7 +126,7 @@ B2.SPIRIT:
 		BuildPaletteOrder: 90
 		BuildLimit: 2
 		Prerequisites: ~aerodromo, atek, ~techlevel.high
-		Description: Bombardier furtif lourd. Invisible au radar ennemi.\n2 passages de 6 bombes incendiaires lourdes,\n+ 1 missile sismique par sortie (tremblement de terre).\nDéfense automatique en vol : roquettes antiaériennes\net mini-canons (aviation, infanterie au sol).\n2 au maximum.\n  Fort contre : bâtiments, infanterie, véhicules légers\n  Faible contre : défense antiaérienne, chasseurs en nombre
+		Description: Bombardier furtif lourd. Invisible au radar ennemi.\n2 passages de 6 bombes incendiaires lourdes,\n+ 1 missile sismique par sortie (tremblement de terre).\nDéfense automatique en vol : roquettes antiaériennes\net mini-canons (aviation, infanterie au sol).\n2 au maximum.\n  Fort contre : bâtiments, infanterie, véhicules légers\n  Faible contre : défense antiaérienne, chasseurs en nombre\n\nDeux exemplaires seulement. Un troisième a existé : il\nest si furtif que l'armée elielistanaise le cherche\ntoujours.
 	Valued:
 		Cost: 2800
 	Tooltip:

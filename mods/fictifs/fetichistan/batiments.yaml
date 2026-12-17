@@ -34,7 +34,7 @@ BANQUE.HORTIELLE:
 		BuildPaletteOrder: 110
 		BuildLimit: 1
 		Prerequisites: proc, ~structures.fetichistan, ~techlevel.low
-		Description: Banque d'Hortielle. 1 exemplaire maximum.\nSecret bancaire : verse 2 % de votre argent\ntoutes les minutes (250 $ au plus).
+		Description: Banque d'Hortielle. 1 exemplaire maximum.\nSecret bancaire : verse 2 % de votre argent\ntoutes les minutes (250 $ au plus).\n\nPendant la guerre contre le 4e Reich, la banque a\nfinancé les deux camps. Les deux camps lui doivent\nencore des intérêts.
 	Valued:
 		Cost: 2000
 	Tooltip:
@@ -203,7 +203,7 @@ COUP.DE.PIED:
 	Buildable:
 		BuildPaletteOrder: 20
 		Prerequisites: tent, ~structures.fetichistan, ~techlevel.low
-		Description: Le Coup de Pied : un pied géant mécanique qui écrase\ntout ce qui s'approche à moins de 2,5 cases (zone).\n  Fort contre : infanterie, véhicules au contact\n  Faible contre : tout à distance, aviation
+		Description: Le Coup de Pied : un pied géant mécanique qui écrase\ntout ce qui s'approche à moins de 2,5 cases (zone).\n  Fort contre : infanterie, véhicules au contact\n  Faible contre : tout à distance, aviation\n\nIl y en a un à chaque coin de rue d'Hortielle, « pour\ngarder la neutralité ». Les touristes le prennent en\nphoto ; les armées ennemies, rarement deux fois.
 	Valued:
 		Cost: 700
 	Tooltip:

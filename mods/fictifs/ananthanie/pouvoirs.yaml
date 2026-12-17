@@ -10,7 +10,7 @@
 HAUT.COMMANDEMENT:
 	SupportPowerChargeBar:
 	Buildable:
-		Description: Haut Commandement ananthanien. 1 exemplaire maximum.\nDébloque le Nayrath. Porte la jauge d'offensive Blitz 7\net les pouvoirs : Essaim, Salve Agni, Raid furtif,\nŒil d'Ambar, Pont aérien, Pacte de Fraternité.
+		Description: Haut Commandement ananthanien. 1 exemplaire maximum.\nDébloque le Nayrath. Porte la jauge d'offensive Blitz 7\net les pouvoirs : Essaim, Salve Agni, Raid furtif,\nŒil d'Ambar, Pont aérien, Pacte de Fraternité.\n\nDans la tour de verre, une horloge ne compte que jusqu'à\nsept minutes. Elle a été offerte par les vétérans de la\nlibération de l'Ananthanie.
 	# Blitz 7 : jauge d'offensive.
 	BlitzGaugePower@BLITZ:
 		OrderName: AnanthanieBlitz

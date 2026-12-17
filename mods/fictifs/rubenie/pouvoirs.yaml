@@ -14,7 +14,7 @@ QG.RUB:
 		Range: 10c0
 	SupportPowerChargeBar:
 	Buildable:
-		Description: Quartier général rubénien. 1 exemplaire maximum.\nRavitaille les unités proches, détecte le Tunnelier (10 cases).\nDébloque le Second Galactique et le Tunnelier.\nPouvoirs : Contre-attaque éclair, Mobilisation défensive,\nFrappe de précision, Opération Taupe (avec le centre technique),\nSupériorité aérienne (avec la base aérienne).
+		Description: Quartier général rubénien. 1 exemplaire maximum.\nRavitaille les unités proches, détecte le Tunnelier (10 cases).\nDébloque le Second Galactique et le Tunnelier.\nPouvoirs : Contre-attaque éclair, Mobilisation défensive,\nFrappe de précision, Opération Taupe (avec le centre technique),\nSupériorité aérienne (avec la base aérienne).\n\nLe QG du maréchal Brula n'a jamais été repeint. Un\ningénieur a essayé, une fois ; on a construit un bunker\nexprès pour lui.
 	# Pendant la Mobilisation défensive, donne au joueur le prérequis qui
 	# accélère la construction (voir ^Building plus bas).
 	ProvidesPrerequisite@MOBILISATION:

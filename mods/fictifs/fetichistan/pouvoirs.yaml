@@ -74,7 +74,7 @@ TEMPLE.PIED:
 		BuildPaletteOrder: 140
 		BuildLimit: 1
 		Prerequisites: academie, ~structures.fetichistan, ~techlevel.unrestricted
-		Description: Temple du Grand Pied. Un seul exemplaire.\nPouvoir : Le Grand Pied, un pied géant qui tombe\ndu ciel et écrase tout sur 3 cases.
+		Description: Temple du Grand Pied. Un seul exemplaire.\nPouvoir : Le Grand Pied, un pied géant qui tombe\ndu ciel et écrase tout sur 3 cases.\n\nLes fétichs descendent d'un ancêtre qui chaussait du 67.\nSon empreinte est sous l'autel : les pèlerins y mesurent\nleur pied et repartent humbles.
 	Tooltip:
 		Name: Temple du Grand Pied
 	Valued:

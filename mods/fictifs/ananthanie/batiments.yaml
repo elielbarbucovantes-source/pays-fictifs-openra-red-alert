@@ -22,7 +22,7 @@ HAUT.COMMANDEMENT:
 		BuildPaletteOrder: 145
 		BuildLimit: 1
 		Prerequisites: dome, ~structures.ananthanie, ~techlevel.medium
-		Description: Haut Commandement ananthanien. 1 exemplaire maximum.\nDébloque le Nayrath (poste de commandement mobile).
+		Description: Haut Commandement ananthanien. 1 exemplaire maximum.\nDébloque le Nayrath (poste de commandement mobile).\n\nDans la tour de verre, une horloge ne compte que jusqu'à\nsept minutes. Elle a été offerte par les vétérans de la\nlibération de l'Ananthanie.
 	Valued:
 		Cost: 1500
 	Tooltip:
@@ -116,7 +116,7 @@ INSTITUT:
 		BuildPaletteOrder: 150
 		BuildLimit: 1
 		Prerequisites: weap, dome, ~structures.ananthanie, ~techlevel.medium
-		Description: Institut d'innovation. 1 exemplaire maximum.\nDébloque le Karnvasha, l'Agnar et le Lunkar.
+		Description: Institut d'innovation. 1 exemplaire maximum.\nDébloque le Karnvasha, l'Agnar et le Lunkar.\n\nFondé au lendemain de la libération avec une seule\nconsigne : ne plus jamais être en retard d'une\ninvention. Depuis : le Vidrakarn, l'Ananta et la machine\nà café sans fil.
 	Valued:
 		Cost: 2000
 	Tooltip:

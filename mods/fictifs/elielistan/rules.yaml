@@ -89,7 +89,7 @@ CAZADOR:
 	Buildable:
 		BuildPaletteOrder: 30
 		Prerequisites: ~infantry.elielistan, ~techlevel.infonly
-		Description: Chasseur de chars d'embuscade.\nDevient invisible après 5 secondes immobile ;\nse dévoile en tirant ou en bougeant.\n  Fort contre : véhicules, aviation\n  Faible contre : infanterie
+		Description: Chasseur de chars d'embuscade.\nDevient invisible après 5 secondes immobile ;\nse dévoile en tirant ou en bougeant.\n  Fort contre : véhicules, aviation\n  Faible contre : infanterie\n\nUn Cazador n'a jamais reçu l'ordre de fin de la guerre\ncontre le 4e Reich. On dit qu'il attend toujours,\nimmobile, quelque part dans les rochers.
 	Selectable:
 		Class: cazador
 	Valued:
@@ -161,7 +161,7 @@ GAVILAN:
 	Buildable:
 		BuildPaletteOrder: 10
 		Prerequisites: ~vehicles.elielistan, ~techlevel.low
-		Description: Véhicule de reconnaissance très rapide.\nGrande vision, transporte 3 fantassins.\nTransportable par Cóndor.\n  Fort contre : infanterie\n  Faible contre : blindés
+		Description: Véhicule de reconnaissance très rapide.\nGrande vision, transporte 3 fantassins.\nTransportable par Cóndor.\n  Fort contre : infanterie\n  Faible contre : blindés\n\nVéhicule clé de la Grande Invasion de la Rubénie et de\nla libération de l'Ananthanie, pendant la guerre contre\nle 4e Reich. Les vétérans jurent qu'il franchissait la\nfrontière avant que la guerre soit déclarée.
 	Valued:
 		Cost: 450
 	Tooltip:
@@ -230,7 +230,7 @@ JAGUAR:
 	Buildable:
 		BuildPaletteOrder: 30
 		Prerequisites: ~vehicles.elielistan, ~techlevel.low
-		Description: Char moyen rapide. Canon de 90 mm à cadence élevée.\nTransportable par Cóndor.\n  Fort contre : blindés, véhicules\n  Faible contre : infanterie, aviation
+		Description: Char moyen rapide. Canon de 90 mm à cadence élevée.\nTransportable par Cóndor.\n  Fort contre : blindés, véhicules\n  Faible contre : infanterie, aviation\n\nPremier char entré dans Kardova, la capitale rubénienne\noccupée, lors de la Grande Invasion. Il en est ressorti\nquatre secondes plus tard : doctrine oblige.
 	Valued:
 		Cost: 800
 	Tooltip:
@@ -288,7 +288,7 @@ TRUENO:
 	Buildable:
 		BuildPaletteOrder: 50
 		Prerequisites: ~vehicles.elielistan, dome, ~techlevel.medium
-		Description: Artillerie « tirer puis déménager ».\nSalve de 3 obus à 14 cases, mais vision très courte :\nil lui faut des éclaireurs ou des drones.\nAprès chaque salve : +60 % de vitesse pendant 4 secondes.\nTransportable par Cóndor.\n  Fort contre : infanterie, bâtiments\n  Faible contre : blindés rapides, aviation
+		Description: Artillerie « tirer puis déménager ».\nSalve de 3 obus à 14 cases, mais vision très courte :\nil lui faut des éclaireurs ou des drones.\nAprès chaque salve : +60 % de vitesse pendant 4 secondes.\nTransportable par Cóndor.\n  Fort contre : infanterie, bâtiments\n  Faible contre : blindés rapides, aviation\n\nPendant la Grande Invasion, une batterie de Trueno a\nchangé 214 fois de position en une journée. Elle n'a\njamais été touchée, ni retrouvée par son ravitaillement.
 	Valued:
 		Cost: 950
 	Tooltip:
@@ -366,7 +366,7 @@ CONDOR:
 	Buildable:
 		BuildPaletteOrder: 20
 		Prerequisites: ~aircraft.elielistan, ~techlevel.medium
-		Description: Hélicoptère de transport lourd.\nClic droit sur un véhicule allié léger ou moyen pour l'accrocher,\npuis clic droit sur la zone de largage.\nLe véhicule largué reste vulnérable 4 secondes.\nLent quand il est chargé, sans armes : à escorter.\n  Transporte : Gavilán, Halcón, Jaguar, Vigía, Trueno
+		Description: Hélicoptère de transport lourd.\nClic droit sur un véhicule allié léger ou moyen pour l'accrocher,\npuis clic droit sur la zone de largage.\nLe véhicule largué reste vulnérable 4 secondes.\nLent quand il est chargé, sans armes : à escorter.\n  Transporte : Gavilán, Halcón, Jaguar, Vigía, Trueno\n\nPendant la libération de l'Ananthanie, les Cóndor ont\ndéposé 312 Jaguar derrière les lignes du 4e Reich. Ils\nen ont repris 311 ; le dernier est devenu un monument.
 	Valued:
 		Cost: 1400
 	Tooltip:

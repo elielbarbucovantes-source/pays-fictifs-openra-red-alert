@@ -9,27 +9,27 @@
 		Name: Elielistan
 		InternalName: elielistan
 		Side: Allies
-		Description: Elielistan : frapper puis disparaître\nUnités rapides, reconnaissance, drones, hélicoptère Cóndor.\nPouvoirs : Ojo del Aguila, Aguila Gate, Aguila Bridge,\nFrappe Aguila, ordres prioritaires du président.
+		Description: Elielistan : frapper puis disparaître\nUnités rapides, reconnaissance, drones, hélicoptère Cóndor.\nPouvoirs : Ojo del Aguila, Aguila Gate, Aguila Bridge,\nFrappe Aguila, ordres prioritaires du président.\n\nRépublique présidentielle des hauts plateaux. Pendant la\nguerre contre le 4e Reich, ses raids ont mené la Grande\nInvasion de la Rubénie et la libération de l'Ananthanie.\n« Tu ne combats pas l'armée elielistanaise. Tu combats\nl'endroit où elle était il y a dix secondes. »\n— Général Esteban Cuervo-Llabi
 	Faction@rubenie:
 		Name: Rubénie
 		InternalName: rubenie
 		Side: Soviet
-		Description: Rubénie : si ça tient, touche à rien\nDéfense, contre-attaques, artillerie lourde.\nTranchées, bunkers garnis, casemates antichars.\nUnités solides et lentes, qui gagnent les combats qui durent.
+		Description: Rubénie : si ça tient, touche à rien\nDéfense, contre-attaques, artillerie lourde.\nTranchées, bunkers garnis, casemates antichars.\nUnités solides et lentes, qui gagnent les combats qui durent.\n\nOccupée par le 4e Reich, libérée au prix fort, la Rubénie\na juré de ne plus jamais céder un mètre. Depuis, elle\nbétonne : elle compte plus de bunkers que d'habitants.\n« Si ça tient, touche à rien. »\n— Maréchal Leonid Brula, à l'ingénieur qui voulait\nrepeindre son bunker
 	Faction@australouis:
 		Name: Australouis
 		InternalName: australouis
 		Side: Allies
-		Description: Australouis : le peuple des îles\nPuissance aérienne et navale.\nChasseur Albatros, Warthog, bombardier Manta,\ndrones kamikazes Moustique, hydravion Cormoran.
+		Description: Australouis : le peuple des îles\nPuissance aérienne et navale.\nChasseur Albatros, Warthog, bombardier Manta,\ndrones kamikazes Moustique, hydravion Cormoran.\n\nArchipel dont la carte change toutes les 2 minutes 50 :\nle Mothership y fait naître des îles. Sa flotte a tenu\nla mer pendant toute la guerre contre le 4e Reich.\n« Il n'y avait pas d'île ici hier ? Maintenant, il y en a\nune. Vous êtes chez nous. »\n— Amiral Sol Guilliot, à l'ambassadeur rubénien
 	Faction@ananthanie:
 		Name: Ananthanie
 		InternalName: ananthanie
 		Side: Soviet
-		Description: Ananthanie : « Je contrôle le champ de bataille. »\nSuperpuissance technologique : blindés modernes, drones\nexplosifs, missiles, aviation. Quantité et qualité.\nPréparer, puis gagner la bataille en 7 minutes.
+		Description: Ananthanie : « Je contrôle le champ de bataille. »\nSuperpuissance technologique : blindés modernes, drones\nexplosifs, missiles, aviation. Quantité et qualité.\nPréparer, puis gagner la bataille en 7 minutes.\n\nDémocratie parlementaire très stable, libérée du 4e Reich\nen sept minutes. Depuis, toutes ses batailles durent\nsept minutes, par tradition.\n« Une bataille, c'est sept minutes. Les six premières,\non prend le thé. »\n— Zarathen Fendann, chef d'état-major
 	Faction@fetichistan:
 		Name: Fétichistan
 		InternalName: fetichistan
 		Side: Allies
-		Description: Fétichistan : « Liberté, égalité, pied »\nVille-État richissime, paradis fiscal, services secrets.\nPeu d'unités, chères, rapides et précises : du soutien.\nDes pieds partout : Panard, Tong, Escarpin, Sandale.
+		Description: Fétichistan : « Liberté, égalité, pied »\nVille-État richissime, paradis fiscal, services secrets.\nPeu d'unités, chères, rapides et précises : du soutien.\nDes pieds partout : Panard, Tong, Escarpin, Sandale.\n\nVille-État d'Océanie, sur un ancien volcan, fondée par\nles fétichs, qui chaussaient du 67. Neutre pendant la\nguerre contre le 4e Reich : elle a financé les deux camps.\n« Le FIRO n'existe pas, et il vous remercie de votre\nvisite. »\n— Arthur Tempiteau, chef du FIRO
 	Faction@random:
 		RandomFactionMembers: RandomAllies, RandomSoviet, elielistan, rubenie, australouis, ananthanie, fetichistan
 

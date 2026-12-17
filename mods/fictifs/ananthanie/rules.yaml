@@ -50,7 +50,7 @@ THAL:
 		BuildPaletteOrder: 10
 		BuildDurationModifier: 40
 		Prerequisites: ~infantry.ananthanie, ~techlevel.infonly
-		Description: Fusilier ananthanien. Bon marché et formé très vite :\nl'armée ananthanienne compte sur le nombre.\n  Fort contre : infanterie\n  Faible contre : véhicules, aviation
+		Description: Fusilier ananthanien. Bon marché et formé très vite :\nl'armée ananthanienne compte sur le nombre.\n  Fort contre : infanterie\n  Faible contre : véhicules, aviation\n\nLes Thal de la libération ont repris la capitale au 4e\nReich en sept minutes. Le chronomètre est exposé au Haut\nCommandement.
 	Selectable:
 		Class: thal
 	Valued:
@@ -101,7 +101,7 @@ NAYRAK:
 	Buildable:
 		BuildPaletteOrder: 30
 		Prerequisites: ~infantry.ananthanie, fabrique.drones, ~techlevel.low
-		Description: Opérateur de drones. Lance un drone explosif FPV\nà 7 cases, puis en prépare un autre (7 s).\n  Fort contre : véhicules, blindés légers\n  Faible contre : infanterie au contact, aviation\n  Requiert : fabrique de drones
+		Description: Opérateur de drones. Lance un drone explosif FPV\nà 7 cases, puis en prépare un autre (7 s).\n  Fort contre : véhicules, blindés légers\n  Faible contre : infanterie au contact, aviation\n  Requiert : fabrique de drones\n\nLe premier Nayrak était champion national de course de\ndrones. Il a remporté la finale en passant par la trappe\nd'un char ennemi.
 	Selectable:
 		Class: nayrak
 	Valued:
@@ -205,7 +205,7 @@ VIDRA:
 	Buildable:
 		BuildPaletteOrder: 10
 		Prerequisites: ~vehicles.ananthanie, ~techlevel.low
-		Description: Char léger de percée, très rapide.\nCanon-mitrailleur de 40 mm à cadence élevée.\n  Fort contre : véhicules légers, infanterie\n  Faible contre : blindés lourds, aviation
+		Description: Char léger de percée, très rapide.\nCanon-mitrailleur de 40 mm à cadence élevée.\n  Fort contre : véhicules légers, infanterie\n  Faible contre : blindés lourds, aviation\n\nPendant la libération, un Vidra a percé les lignes du 4e\nReich si vite qu'il a atteint la frontière avant\nl'annonce de la victoire.
 	Selectable:
 		Class: vidra
 	Valued:
@@ -232,7 +232,7 @@ LUNKRA:
 	Buildable:
 		BuildPaletteOrder: 20
 		Prerequisites: ~vehicles.ananthanie, ~techlevel.medium
-		Description: Char de combat principal. Canon de 120 mm à chargement\nautomatique, tourelle rapide, bonne mobilité.\n  Fort contre : blindés, véhicules\n  Faible contre : infanterie en masse, aviation
+		Description: Char de combat principal. Canon de 120 mm à chargement\nautomatique, tourelle rapide, bonne mobilité.\n  Fort contre : blindés, véhicules\n  Faible contre : infanterie en masse, aviation\n\nLe Lunkra orne le billet de 100 ananths. À Hortielle, ce\nbillet paie tout juste un café.
 	Selectable:
 		Class: lunkra
 	Valued:
@@ -261,7 +261,7 @@ KARNVASHA:
 	Buildable:
 		BuildPaletteOrder: 30
 		Prerequisites: ~vehicles.ananthanie, fix, institut, ~techlevel.high
-		Description: Char lourd de rupture. Canon de 130 mm,\nmitrailleuse téléopérée contre l'infanterie.\nProtection active : −35 % de dégâts des missiles et roquettes.\n  Fort contre : blindés, défenses\n  Faible contre : artillerie, aviation\n  Requiert : institut d'innovation
+		Description: Char lourd de rupture. Canon de 130 mm,\nmitrailleuse téléopérée contre l'infanterie.\nProtection active : −35 % de dégâts des missiles et roquettes.\n  Fort contre : blindés, défenses\n  Faible contre : artillerie, aviation\n  Requiert : institut d'innovation\n\nSa tourelle est inhabitée : l'équipage a refusé d'y\nentrer après avoir lu le rapport des essais de tir. Il\nconduit depuis la caisse et s'en porte beaucoup mieux.
 	Selectable:
 		Class: karnvasha
 	Valued:
@@ -429,7 +429,7 @@ AGNAR:
 	Buildable:
 		BuildPaletteOrder: 70
 		Prerequisites: ~vehicles.ananthanie, institut, ~techlevel.high
-		Description: Lance-missiles de croisière. Portée extrême (16 cases),\nmissile guidé très précis, gros dégâts. Cadence lente.\nIl lui faut des yeux : Lunkar, drones, Nayrath.\n  Fort contre : bâtiments, défenses, concentrations\n  Faible contre : tout au contact, aviation\n  Requiert : institut d'innovation
+		Description: Lance-missiles de croisière. Portée extrême (16 cases),\nmissile guidé très précis, gros dégâts. Cadence lente.\nIl lui faut des yeux : Lunkar, drones, Nayrath.\n  Fort contre : bâtiments, défenses, concentrations\n  Faible contre : tout au contact, aviation\n  Requiert : institut d'innovation\n\nSon premier missile de croisière a manqué sa cible\nd'essai de trois centimètres. L'Institut d'innovation a\nprésenté ses excuses officielles au Parlement.
 	Selectable:
 		Class: agnar
 	Valued:

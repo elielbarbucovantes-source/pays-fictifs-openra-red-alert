@@ -50,7 +50,7 @@ LUNKRAVYN:
 	Buildable:
 		BuildPaletteOrder: 10
 		Prerequisites: ~base.ananthanie, ~techlevel.medium
-		Description: Chasseur furtif multirôle, emblème de l'Ananthanie.\nInvisible tant qu'il ne tire pas (détecté par les unités anti-furtives).\nMissiles air-air et bombes guidées (aussi contre les navires).\n  Fort contre : aviation, blindés, navires, défenses\n  Faible contre : chasseurs ennemis une fois repéré
+		Description: Chasseur furtif multirôle, emblème de l'Ananthanie.\nInvisible tant qu'il ne tire pas (détecté par les unités anti-furtives).\nMissiles air-air et bombes guidées (aussi contre les navires).\n  Fort contre : aviation, blindés, navires, défenses\n  Faible contre : chasseurs ennemis une fois repéré\n\nSi furtif que son premier défilé militaire s'est tenu\ndevant des tribunes perplexes : personne ne l'a vu\npasser.
 	Selectable:
 		Class: lunkravyn
 	Valued:

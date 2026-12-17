@@ -17,7 +17,7 @@ GUSTAV:
 		BuildPaletteOrder: 314
 		BuildLimit: 1
 		Prerequisites: chantier.ferroviaire, techcenter, ~vehicles.ananthanie, ~techlevel.high
-		Description: Canon ferroviaire géant : détruit bâtiments et\nconcentrations de véhicules à 40 cases.\nDéployer : mise en batterie (10 s, immobile), puis un tir\ntoutes les 60 s. Redéployer pour repartir.\nTrès lent, cible prioritaire. Un seul à la fois.
+		Description: Canon ferroviaire géant : détruit bâtiments et\nconcentrations de véhicules à 40 cases.\nDéployer : mise en batterie (10 s, immobile), puis un tir\ntoutes les 60 s. Redéployer pour repartir.\nTrès lent, cible prioritaire. Un seul à la fois.\n\nPris dans les arsenaux du 4e Reich à la libération.\nL'Ananthanie a gardé le canon, et le nom : il fait plus\npeur en allemand.
 	Valued:
 		Cost: 7500
 	Tooltip:

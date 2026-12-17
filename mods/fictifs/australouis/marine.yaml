@@ -89,7 +89,7 @@ L0U15:
 	Buildable:
 		BuildPaletteOrder: 15
 		Prerequisites: ~ships.australouis, dome, ~techlevel.medium
-		Description: Destroyer léger au sonar à très longue portée :\ndétecte tous les sous-marins à 18 cases autour de lui.\nArmement et blindage faibles : à protéger.\n  Fort contre : sous-marins (en les révélant à la flotte)\n  Faible contre : navires, aviation
+		Description: Destroyer léger au sonar à très longue portée :\ndétecte tous les sous-marins à 18 cases autour de lui.\nArmement et blindage faibles : à protéger.\n  Fort contre : sous-marins (en les révélant à la flotte)\n  Faible contre : navires, aviation\n\nSon nom vient d'une faute de frappe sur le bon de\ncommande. L'amirauté a jugé que la corriger coûterait\nplus cher qu'un destroyer.
 	Selectable:
 		Class: l0u15
 	Valued:
@@ -189,7 +189,7 @@ MOTHERSHIP:
 		BuildPaletteOrder: 70
 		BuildLimit: 2
 		Prerequisites: ~chantier.avance, ~techlevel.high
-		Description: Navire-mère géant, très blindé, presque sans armes.\nDéploiement (F) : fait sortir de l'océan une île de 8×8 cases\nà côté de lui (2 min 50, sans bouger). Un chantier de\nconstruction (MCV), débarqué par un transport, peut\nensuite y bâtir une base. 2 au maximum.\n  Faible contre : sous-marins, navires, aviation
+		Description: Navire-mère géant, très blindé, presque sans armes.\nDéploiement (F) : fait sortir de l'océan une île de 8×8 cases\nà côté de lui (2 min 50, sans bouger). Un chantier de\nconstruction (MCV), débarqué par un transport, peut\nensuite y bâtir une base. 2 au maximum.\n  Faible contre : sous-marins, navires, aviation\n\nLes cartographes de l'archipel ont renoncé à publier un\natlas : depuis la mise en service du Mothership, il est\npérimé avant l'impression.
 	Selectable:
 		Class: mothership
 		Bounds: 3072, 3072
@@ -360,7 +360,7 @@ PORTE.AVIONS.AUS:
 		BuildAtProductionType: Boat
 		BuildPaletteOrder: 50
 		Prerequisites: ~ships.australouis, atek, ~techlevel.high
-		Description: Porte-avions et base mobile. 5 avions à bord\n(Albatros, Warthog et avions alliés ;\nclic droit d'un avion dessus pour l'apponter).\nSoute de 15 places (fantassin ou véhicule : 1 place).\nDéploiement (F) : décollage des avions prêts,\net débarquement des troupes s'il touche la côte.\nArmement : défense antiaérienne, missiles mer-mer, canons mer-sol\net nuées de 16 missiles à tête chercheuse contre les unités, à 26 cases.\nChantier de construction mobile (rayon de 12 cases).\nRemplace le centre technique ou le dôme radar détruit.\nRépare et réarme en 4 s toute unité à bord.\n  Faible contre : sous-marins\n  Requiert : centre technique
+		Description: Porte-avions et base mobile. 5 avions à bord\n(Albatros, Warthog et avions alliés ;\nclic droit d'un avion dessus pour l'apponter).\nSoute de 15 places (fantassin ou véhicule : 1 place).\nDéploiement (F) : décollage des avions prêts,\net débarquement des troupes s'il touche la côte.\nArmement : défense antiaérienne, missiles mer-mer, canons mer-sol\net nuées de 16 missiles à tête chercheuse contre les unités, à 26 cases.\nChantier de construction mobile (rayon de 12 cases).\nRemplace le centre technique ou le dôme radar détruit.\nRépare et réarme en 4 s toute unité à bord.\n  Faible contre : sous-marins\n  Requiert : centre technique\n\nLe Southern Cross a tenu la mer pendant toute la guerre\ncontre le 4e Reich. Son équipage n'a jamais revu le même\nport : à chaque escale, le Mothership avait ajouté une\nîle.
 	Selectable:
 		Class: porte.avions.aus
 		Bounds: 2560, 2560

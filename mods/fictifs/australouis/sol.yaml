@@ -18,7 +18,7 @@ REVOLUTIONNAIRE:
 		BuildPaletteOrder: 90
 		BuildLimit: 1
 		Prerequisites: ~infantry.australouis, atek, ~techlevel.high
-		Description: Meneur révolutionnaire. 1 au maximum.\nQuand la révolution est prête (barre violette, 5 minutes),\ntouche de déploiement (F) : unités et bâtiments ennemis\nà 5 cases passent sous votre contrôle.\nPistolet, fragile : à protéger jusqu'au bon moment.
+		Description: Meneur révolutionnaire. 1 au maximum.\nQuand la révolution est prête (barre violette, 5 minutes),\ntouche de déploiement (F) : unités et bâtiments ennemis\nà 5 cases passent sous votre contrôle.\nPistolet, fragile : à protéger jusqu'au bon moment.\n\nGil Louistol, le premier Révolutionnaire, a fait changer\nde camp une division entière du 4e Reich en lui\npromettant des vacances à la plage.
 	Valued:
 		Cost: 1500
 	Tooltip:
@@ -58,7 +58,7 @@ CHEAPER:
 		BuildPaletteOrder: 5
 		BuildDurationModifier: 50
 		Prerequisites: ~vehicles.australouis, ~techlevel.low
-		Description: Char produit en masse. Pas cher et construit\ndeux fois plus vite, mais faible : blindage léger,\npetit canon. À envoyer en nombre.\n  Fort contre : infanterie, véhicules légers\n  Faible contre : chars, défenses
+		Description: Char produit en masse. Pas cher et construit\ndeux fois plus vite, mais faible : blindage léger,\npetit canon. À envoyer en nombre.\n  Fort contre : infanterie, véhicules légers\n  Faible contre : chars, défenses\n\nProduit à 41 000 exemplaires pendant la guerre contre le\n4e Reich. Aucun n'a jamais gagné un duel. Tous ensemble,\nils ont gagné la guerre.
 	Valued:
 		Cost: 350
 	Tooltip:

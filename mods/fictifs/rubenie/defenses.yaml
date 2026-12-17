@@ -22,7 +22,7 @@ QG.RUB:
 		BuildPaletteOrder: 145
 		BuildLimit: 1
 		Prerequisites: dome, ~structures.rubenie, ~techlevel.medium
-		Description: Quartier général rubénien. 1 exemplaire maximum.\nDébloque le Second Galactique.
+		Description: Quartier général rubénien. 1 exemplaire maximum.\nDébloque le Second Galactique.\n\nLe QG du maréchal Brula n'a jamais été repeint. Un\ningénieur a essayé, une fois ; on a construit un bunker\nexprès pour lui.
 	Valued:
 		Cost: 1500
 	Tooltip:
@@ -80,7 +80,7 @@ BUNKER.RUB:
 	Buildable:
 		BuildPaletteOrder: 10
 		Prerequisites: barr, ~structures.rubenie, ~techlevel.low
-		Description: Bunker très résistant. Abrite 5 fantassins\nqui tirent par les meurtrières. Livré avec un fusilier.\nDétecte les unités furtives.\n  Fort contre : infanterie, véhicules légers (selon garnison)\n  Faible contre : artillerie
+		Description: Bunker très résistant. Abrite 5 fantassins\nqui tirent par les meurtrières. Livré avec un fusilier.\nDétecte les unités furtives.\n  Fort contre : infanterie, véhicules légers (selon garnison)\n  Faible contre : artillerie\n\nLa Rubénie compte plus de bunkers que d'habitants. Le\nrecensement continue : on cherche encore qui vit dans le\n4 812e.
 	Valued:
 		Cost: 700
 	Tooltip:

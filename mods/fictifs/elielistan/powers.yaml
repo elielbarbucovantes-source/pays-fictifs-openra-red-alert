@@ -17,7 +17,7 @@ PALACIO:
 		BuildPaletteOrder: 145
 		BuildLimit: 1
 		Prerequisites: dome, ~structures.elielistan, ~techlevel.medium
-		Description: Siège du pouvoir elielistanais. 1 exemplaire maximum.\nPouvoirs : Ojo del Aguila, Aguila Bridge, ordres prioritaires,\nAguila Gate (avec le centre technique).
+		Description: Siège du pouvoir elielistanais. 1 exemplaire maximum.\nPouvoirs : Ojo del Aguila, Aguila Bridge, ordres prioritaires,\nAguila Gate (avec le centre technique).\n\nReconstruit trois fois depuis la guerre contre le 4e\nReich. Selon la tradition, le premier ordre prioritaire\nde chaque quinquennat sert à commander le café.
 	Valued:
 		Cost: 1500
 	Tooltip:

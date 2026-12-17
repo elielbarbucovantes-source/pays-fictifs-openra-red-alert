@@ -22,7 +22,7 @@ TUNNELIER:
 		BuildPaletteOrder: 90
 		BuildLimit: 2
 		Prerequisites: ~vehicles.rubenie, qg.rub, stek, ~techlevel.high
-		Description: Engin de sape. 2 exemplaires maximum.\nLivré avec 10 chasseurs antichars à bord.\nSe déplace sous terre (mi-vitesse) : invisible et intouchable,\nsauf pour les détecteurs sismiques.\nÉmerge à l'arrêt : 3 s immobile et vulnérable (+50 % de dégâts).\nDéploiement (F) : débarquer les troupes. Aucune arme.\n  Requiert : QG rubénien
+		Description: Engin de sape. 2 exemplaires maximum.\nLivré avec 10 chasseurs antichars à bord.\nSe déplace sous terre (mi-vitesse) : invisible et intouchable,\nsauf pour les détecteurs sismiques.\nÉmerge à l'arrêt : 3 s immobile et vulnérable (+50 % de dégâts).\nDéploiement (F) : débarquer les troupes. Aucune arme.\n  Requiert : QG rubénien\n\nPendant la libération, un Tunnelier a émergé au milieu\nd'un état-major du 4e Reich. Les dix chasseurs antichars\nsont sortis en s'excusant d'être en avance.
 	Selectable:
 		Class: tunnelier
 	Valued:
@@ -113,7 +113,7 @@ TUNNELIER.AVANCE:
 		BuildPaletteOrder: 95
 		BuildLimit: 2
 		Prerequisites: ~vehicles.canaux, fix, ~techlevel.medium
-		Description: Trancheuse de génie, sans arme. 2 exemplaires maximum.\nDéploiement (F) puis tracer une ligne (glisser, ou deux clics) :\ncreuse chaque case de la ligne, environ 8 s par case.\nUne tranchée reliée à la mer est engloutie : elle devient un canal\nnavigable, et les unités terrestres qui s'y trouvent se noient.\nImpossible sous un bâtiment, un arbre ou un pont.\n  Requiert : centre de réparation
+		Description: Trancheuse de génie, sans arme. 2 exemplaires maximum.\nDéploiement (F) puis tracer une ligne (glisser, ou deux clics) :\ncreuse chaque case de la ligne, environ 8 s par case.\nUne tranchée reliée à la mer est engloutie : elle devient un canal\nnavigable, et les unités terrestres qui s'y trouvent se noient.\nImpossible sous un bâtiment, un arbre ou un pont.\n  Requiert : centre de réparation\n\nBaptisé d'après le grand ingénieur des canaux. Le\ngénéral Danilo Bruel en fit construire un en sacrifiant\ntoute son économie, juste avant qu'une bombe atomique ne\ntombe dessus.
 	Valued:
 		Cost: 1200
 	Tooltip:

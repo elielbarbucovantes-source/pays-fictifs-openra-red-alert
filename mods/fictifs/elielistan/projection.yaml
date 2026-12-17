@@ -83,7 +83,7 @@ AGUILA.NUCLEAR:
 		Queue: Vehicle
 		BuildPaletteOrder: 65
 		Prerequisites: ~vehicles.elielistan, fix, atek, ~techlevel.high
-		Description: Char lourd à réacteur nucléaire compact.\nBlindage de char lourd, canon de 125 mm, vitesse de char léger.\nDétruit : petite détonation nucléaire, puis zone contaminée\npendant 10 secondes (touche aussi vos unités !).\nTrop lourd pour le Cóndor.\n  Fort contre : blindés, bâtiments\n  Faible contre : infanterie, aviation
+		Description: Char lourd à réacteur nucléaire compact.\nBlindage de char lourd, canon de 125 mm, vitesse de char léger.\nDétruit : petite détonation nucléaire, puis zone contaminée\npendant 10 secondes (touche aussi vos unités !).\nTrop lourd pour le Cóndor.\n  Fort contre : blindés, bâtiments\n  Faible contre : infanterie, aviation\n\nNé d'un pari de l'ingénieur Abel Cortés Bulvaine : « un\nchar lourd aussi rapide qu'un char léger ». Il a gagné\nle pari, mais personne n'ose s'approcher pour le payer.
 	Valued:
 		Cost: 2600
 	Tooltip:
@@ -260,7 +260,7 @@ PELICANO:
 		BuildAtProductionType: Plane
 		BuildPaletteOrder: 70
 		Prerequisites: ~aerodromo, atek, ~techlevel.high
-		Description: Avion de transport stratégique. Aucune arme.\nPosé (piste ou terrain dégagé) : 15 fantassins OU 5 chars / pièces d'artillerie montent à bord.\nClic droit : déplacement. Ctrl enfoncé : clic gauche sur la zone\nde largage, glisser pour la direction. 60 s avant le largage suivant.\nVéhicules vulnérables 4 s après l'atterrissage. Abattu = chargement perdu.\n  Faible contre : chasseurs, défense antiaérienne
+		Description: Avion de transport stratégique. Aucune arme.\nPosé (piste ou terrain dégagé) : 15 fantassins OU 5 chars / pièces d'artillerie montent à bord.\nClic droit : déplacement. Ctrl enfoncé : clic gauche sur la zone\nde largage, glisser pour la direction. 60 s avant le largage suivant.\nVéhicules vulnérables 4 s après l'atterrissage. Abattu = chargement perdu.\n  Faible contre : chasseurs, défense antiaérienne\n\nLe Pelícano a largué la 3e brigade aéroportée sur la\nRubénie occupée. Elle a touché le sol avant d'avoir reçu\nson ordre de mission.
 	Valued:
 		Cost: 2500
 	Tooltip:

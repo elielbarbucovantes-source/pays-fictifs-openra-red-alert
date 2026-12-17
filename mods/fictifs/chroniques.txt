@@ -1,0 +1,102 @@
+; Chroniques des pays fictifs : citations affichées sur l'écran de chargement (FictifsLoadScreen).
+; Une par ligne : « citation »|— auteur, contexte. Les lignes qui commencent par ; sont ignorées.
+; Les grands personnages sont tous des anagrammes :
+;   Elielistan  (eliel barbu covantes) : Esteban Cuervo-Llabi, Isabel Cuervo Blante, Abel Cortés Bulvaine,
+;               Octavia Bersel-Lubén, Lucas Belabert-Vineo, Benito Vela Cubarles, Vicente Barbal Lusoé
+;   Rubénie     (ruben diallo)         : Leonid Brula, Danilo Bruel, Ilona Brudel, Branilo Dulé, Radul Belino, Odilla Brune
+;   Fétichistan (matthieu perraut)     : Pierre Tutu-Matha, Arthur Tempiteau, Maïté Ruth-Prateu, Ruth Ampère-Tatui, Théa Murat-Puiter
+;   Australouis (louis gillot)         : Sol Guilliot, Guillo Tilos, Tullio Gilos, Gil Louistol, Lili Gostoul
+;   Ananthanie  (nathan fernandez)     : Nazendra Fanthen, Zarathen Fendann, Dhanzé Fernantan, Fazendra Nathenn,
+;               Thanzen Fernanda, Nandrea Fenthanz, Zennath Fandrane
+; Histoire commune : la guerre contre le 4e Reich, qui occupa la Rubénie et l'Ananthanie ; la Grande
+; Invasion de la Rubénie et la libération de l'Ananthanie par les armées alliées ; le Fétichistan neutre.
+
+; --- Elielistan ---
+« Si tu vois un Gavilán, c'est qu'il est déjà reparti. »|— Général Esteban Cuervo-Llabi, discours aux cadets de l'école des hauts plateaux
+« Je ne me replie pas. J'avance dans une autre direction, à +35 % de vitesse. »|— Général Esteban Cuervo-Llabi, à un journaliste rubénien qui l'accusait de fuir
+« Tu ne combats pas l'armée elielistanaise. Tu combats l'endroit où elle était il y a dix secondes. »|— Général Esteban Cuervo-Llabi, préface du manuel de doctrine
+« On m'a élue pour un quinquennat de quinze minutes. J'ai passé les huit premières à chercher le bouton de la Frappe Aguila. »|— Présidente Isabel Cuervo Blante, mémoires, tome II
+« Dix ordres prioritaires par quinquennat. J'en ai utilisé neuf pour réclamer du café au Palacio. »|— Présidente Isabel Cuervo Blante, bilan de fin de mandat
+« Nous n'avons pas perdu le B-2 Spirit. Il est furtif. Même pour nous. »|— Présidente Isabel Cuervo Blante, conférence de presse après un exercice aérien
+« Un réacteur nucléaire dans un char ? Évidemment que c'est dangereux. Pour l'ennemi. »|— Abel Cortés Bulvaine, ingénieur en chef de l'Aguila Nuclear, devant la commission de sûreté
+« La commission m'a demandé où était le bouton d'arrêt d'urgence. Je lui ai montré le Cóndor. »|— Abel Cortés Bulvaine, même audition, dix minutes plus tard
+« Nathan n'existe pas. D'ailleurs, ce bâtiment non plus, dans dix secondes. »|— Octavia Bersel-Lubén, cheffe des opérations spéciales
+« Un Cazador immobile n'est pas paresseux. Il est en embuscade. Depuis trois semaines. »|— Octavia Bersel-Lubén, réponse à un rapport d'inspection
+« Le Cóndor m'a déposé avec mon Jaguar au milieu de la base ennemie, puis il est reparti. Il a dit qu'il revenait. »|— Lucas Belabert-Vineo, fusilier Aguila, carnet de guerre, dernière page
+« Le Pelícano largue quinze fantassins. Les parachutes, en général, quatorze. »|— Lucas Belabert-Vineo, fusilier Aguila, à la cantine de l'Aeródromo
+« J'ai franchi la frontière rubénienne trois fois avant le petit-déjeuner. La troisième, c'était pour rendre la tranchée. »|— Benito Vela Cubarles, pilote de Gavilán, médaillé de la Grande Invasion
+« Le Trueno tire trois obus, puis il déménage. Comme mon beau-frère. »|— Benito Vela Cubarles, pilote de Gavilán
+« Les Rubéniens creusent. Nous, on passe au-dessus. »|— Vicente Barbal Lusoé, pilote de Harpía, au-dessus de la troisième ligne de tranchées
+« Le porte-avions Aguila emporte cinq appareils. Six, si le sixième se tient bien. »|— Vicente Barbal Lusoé, pilote de Harpía, avant son appontage le plus contesté
+
+; --- Rubénie ---
+« Ah, shit. »|— Général Danilo Bruel, voyant une bombe atomique tomber sur son Ferdinand de Lesseps fraîchement construit, pour lequel il avait sacrifié toute son économie
+« Le Tunnelier est bien arrivé sous la base ennemie. Malheureusement, c'était la nôtre. »|— Général Danilo Bruel, rapport de fin de campagne
+« On s'est battus trois heures pour ce champ de minerai. Le Fétichistan l'avait déjà acheté. »|— Général Danilo Bruel, mémoires, chapitre « Pourquoi je n'aime pas Hortielle »
+« Si ça tient, touche à rien. »|— Maréchal Leonid Brula, à l'ingénieur qui voulait repeindre son bunker (la phrase devint la devise nationale)
+« Si ça ne tient pas, construis un deuxième bunker devant le premier. »|— Maréchal Leonid Brula, corollaire, enseigné en deuxième année à l'école de guerre
+« Plus jamais occupés. À partir d'aujourd'hui, on bétonne. »|— Maréchal Leonid Brula, au lendemain de la libération de la Rubénie
+« Ils ont des drones. Nous avons du béton. Le béton ne tombe jamais en panne de batterie. »|— Maréchal Leonid Brula, à l'attaché militaire ananthanien
+« Un soldat isolé perd 25 % d'efficacité. Un soldat isolé sans soupe, 100 %. »|— Ilona Brudel, intendante générale de la logistique rubénienne
+« Le BP-42 a quatre voitures, le BP-43 en a sept. Je propose le BP-44 : la voie ferrée entière. »|— Ilona Brudel, devant l'état-major, budget ferroviaire
+« L'armée rubénienne marche sur son ventre. Et sur trois wagons logistiques. »|— Ilona Brudel, inauguration du Centre logistique de Kardova
+« L'ennemi est à 18 cases ? Parfait. Revenez dans trois rechargements. »|— Radul Belino, commandant de l'artillerie lourde
+« L'artillerie lourde se déplace à peine. Nous préférons dire qu'elle a des convictions. »|— Radul Belino, réponse au ministre qui voulait « plus de mobilité »
+« Mon aura donne +15 % de dégâts à mes hommes. Mon sourire, −15 % de moral à l'ennemi. »|— Branilo Dulé, Second Galactique
+« Un Second Galactique ? Et où est le Premier ? — On n'en parle pas. »|— Branilo Dulé, Second Galactique, interrogé par un journaliste australouisien
+« La tranchée est finie. Maintenant, creusez-en une pour aller à la cantine. »|— Odilla Brune, ingénieure en chef du génie rubénien
+« Le Ferdinand de Lesseps a creusé quarante cases de tranchée en une nuit. À travers la raffinerie, mais quarante quand même. »|— Odilla Brune, rapport au maréchal Brula
+
+; --- Fétichistan ---
+« Liberté, égalité, pied. »|— Pierre Tutu-Matha, maire d'Hortielle, premier discours (le texte original faisait quarante pages ; il n'en reste que la fin)
+« Je ne gouverne que la ville. Pour le reste, demandez au FIRO. Non, finalement, ne demandez pas au FIRO. »|— Pierre Tutu-Matha, maire d'Hortielle, conférence de presse
+« On dit qu'il existe six autres Orteils. Je confirme : j'en ai compté onze. »|— Pierre Tutu-Matha, maire d'Hortielle, conférence de presse écourtée par le FIRO
+« Le FIRO n'existe pas, et il vous remercie de votre visite. »|— Arthur Tempiteau, chef du FIRO (titre officiel : « personne »)
+« Nos agents se déguisent en soldats ennemis. Le plus difficile, c'est de cacher le 67. »|— Arthur Tempiteau, chef du FIRO, cours inaugural de l'école des agents
+« La Chaussette est invisible. Si vous en voyez une, elle n'est pas à nous. »|— Arthur Tempiteau, chef du FIRO, démenti officiel
+« Votre argent travaille ici : 2 % par minute. Ne demandez pas sur quoi. »|— Maïté Ruth-Prateu, gouverneure de la Banque d'Hortielle
+« Le secret bancaire, c'est simple : même moi, je ne sais pas combien j'ai. »|— Maïté Ruth-Prateu, gouverneure de la Banque d'Hortielle
+« Pendant la guerre contre le 4e Reich, nous étions neutres. Nous avons financé les deux camps, puis gardé la monnaie. »|— Maïté Ruth-Prateu, gouverneure de la Banque d'Hortielle, discours du centenaire
+« Un Talonnier coûte cher. Un Talonnier mort coûte encore plus cher. Faites le calcul, puis faites un virement. »|— Maïté Ruth-Prateu, au ministre de la Défense
+« Les Elielistanais frappent puis disparaissent. On les retrouve toujours : à la Banque d'Hortielle. »|— Maïté Ruth-Prateu, gouverneure de la Banque d'Hortielle
+« Les unités, elles ont des maxi panards. »|— Ruth Ampère-Tatui, directrice de l'Académie, présentant le premier Maxi Panard au conseil
+« Le Maxi Panard n'a pas de marche arrière. Le Fétichistan non plus. »|— Ruth Ampère-Tatui, directrice de l'Académie
+« La flèche dorée plantée dans le Talon d'Achille ? Un choix esthétique. »|— Ruth Ampère-Tatui, directrice de l'Académie, audition sur le budget de l'aviation
+« Le Grand Pied ne pardonne pas. Il écrase, puis il pardonne. »|— Théa Murat-Puiter, grande prêtresse du Temple du Grand Pied
+« Nos ancêtres chaussaient du 67. Nos missiles aussi. »|— Théa Murat-Puiter, grande prêtresse, bénédiction du premier Orteil-7
+
+; --- Australouis ---
+« Il n'y avait pas d'île ici hier ? Maintenant, il y en a une. Vous êtes chez nous. »|— Amiral Sol Guilliot, à l'ambassadeur rubénien, après le passage du Mothership
+« Le L-0U15 entend un sous-marin à 18 cases. Il entend aussi son équipage se plaindre de ses canons. »|— Amiral Sol Guilliot, revue navale
+« Nous ne sommes pas une puissance maritime. Nous sommes la mer, avec quelques îles dedans. »|— Amiral Sol Guilliot, sommet d'Hortielle
+« Notre carte change toutes les 2 minutes 50. Nos ennemis n'ont jamais la bonne. »|— Guillo Tilos, cartographe royal de l'archipel
+« Le Cormoran écope la mer et efface la mémoire de l'ennemi. J'aimerais le même pour ma déclaration d'impôts. »|— Guillo Tilos, cartographe royal, en vacances à Hortielle
+« Un Cheaper ne vaut presque rien. Trente Cheaper non plus, mais ils sont devant votre base. »|— Tullio Gilos, directeur des usines de l'archipel
+« Nos chars ne sont pas bon marché. Ils sont accessibles. »|— Tullio Gilos, campagne publicitaire des usines de l'archipel
+« Le 4e Reich avait des chars lourds. Nous avions des Cheaper. Ils n'avaient pas assez d'obus. »|— Tullio Gilos, commémoration de la victoire
+« Camarades soldats ennemis ! Rejoignez-nous ! Nous avons des plages ! »|— Gil Louistol, le Révolutionnaire, cinq cases avant la victoire
+« La révolution est prête. Prochaine révolution dans cinq minutes. »|— Gil Louistol, le Révolutionnaire, entre deux révolutions
+« Un Moustique pique. Trois Moustiques, et le char devient un barbecue. »|— Lili Gostoul, as de l'aéronavale
+« Abattue deux fois au-dessus de la mer. Les deux fois, un Cormoran m'a écopée avec l'eau. »|— Lili Gostoul, pilote d'Albatros, à la commission des pensions
+
+; --- Ananthanie ---
+« Une bataille, c'est sept minutes. Les six premières, on prend le thé. »|— Zarathen Fendann, chef d'état-major
+« Le 4e Reich est tombé en sept minutes. Depuis, toutes nos batailles durent sept minutes. Par tradition. »|— Zarathen Fendann, chef d'état-major, cours à l'école de guerre
+« Je voulais attaquer l'Australouis. Le temps d'arriver, il y avait trois îles de plus. »|— Zarathen Fendann, chef d'état-major, rapport annuel
+« Je contrôle le champ de bataille. — Et la météo ? — Le Nayra-Ambar s'en occupe. »|— Zarathen Fendann, chef d'état-major, interview télévisée
+« Nous sommes une démocratie parlementaire très stable : le Parlement a voté 412 fois pour plus de drones. »|— Nazendra Fanthen, Premier ministre
+« Prospérité, innovation, puissance, fraternité. Et un Karnvasha pour les sceptiques. »|— Nazendra Fanthen, Premier ministre, vœux du Nouvel An
+« Le Vidrakarn traverse tout ce qui se trouve sur sa trajectoire. Y compris, une fois, mon bureau. »|— Dhanzé Fernantan, directrice de l'Institut d'innovation
+« L'Ananta abat les missiles en vol. Nous testons maintenant s'il abat les mauvaises idées. »|— Dhanzé Fernantan, directrice de l'Institut d'innovation
+« Je ne pilote pas le drone. Le drone me laisse croire que je le pilote. »|— Fazendra Nathenn, opérateur Nayrak décoré
+« Un Thal coûte moins cher qu'un café à Hortielle. Ça en dit plus sur Hortielle que sur le Thal. »|— Fazendra Nathenn, opérateur Nayrak, permission à Hortielle
+« Nous n'avons pas un porte-avions. Nous avons une piste d'atterrissage qui menace vos côtes à 26 cases. »|— Thanzen Fernanda, amirale de la flotte Ambarnath
+« Le Lunkravyn est invisible tant qu'il ne tire pas. Son budget aussi. »|— Nandrea Fenthanz, ministre des Finances
+« Le Schwerer Gustav tire un obus par minute. Le reste du temps, il inspire le respect. »|— Zennath Fandrane, chef du génie ferroviaire
+
+; --- Entre pays ---
+« Le Fétichistan est neutre. Neutre, avec un Coup de Pied à chaque coin de rue. »|— Présidente Isabel Cuervo Blante, sommet d'Hortielle
+« Sans le Gavilán, la Grande Invasion de la Rubénie aurait duré dix ans. Avec, elle en a duré neuf, mais beaucoup plus vite. »|— Benito Vela Cubarles, pilote de Gavilán, commémoration de la Grande Invasion
+« Nous avons libéré l'Ananthanie. Elle nous a remerciés, puis elle a inventé un char qui traverse les murs. Nous sommes un peu inquiets. »|— Général Esteban Cuervo-Llabi, sommet d'Hortielle
+« Les Rubéniens nous ont accueillis en libérateurs. Ensuite, ils ont construit un bunker entre nous et eux, par précaution. »|— Lucas Belabert-Vineo, fusilier Aguila, souvenirs de la Grande Invasion
+« Toutes les armées du monde ont signé le traité d'Hortielle. Personne ne l'a lu : il est protégé par le secret bancaire. »|— Pierre Tutu-Matha, maire d'Hortielle

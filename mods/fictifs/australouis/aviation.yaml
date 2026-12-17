@@ -32,7 +32,7 @@ ALBATROS:
 	Buildable:
 		BuildPaletteOrder: 10
 		Prerequisites: ~base.aeronavale, ~techlevel.medium
-		Description: Chasseur multirôle, fierté de l'aéronavale.\nMissiles air-air et air-sol (aussi contre les navires).\nÀ court de munitions, rentre se réarmer.\n  Fort contre : aviation, véhicules, navires\n  Faible contre : infanterie
+		Description: Chasseur multirôle, fierté de l'aéronavale.\nMissiles air-air et air-sol (aussi contre les navires).\nÀ court de munitions, rentre se réarmer.\n  Fort contre : aviation, véhicules, navires\n  Faible contre : infanterie\n\nLili Gostoul a abattu 23 bombardiers du 4e Reich avec un\nAlbatros, puis elle a apponté sur le mauvais porte-\navions. Il était ennemi ; il ne l'est pas resté\nlongtemps.
 	Selectable:
 		Class: albatros
 	Valued:
@@ -91,7 +91,7 @@ WARTHOG:
 		BuildPaletteOrder: 20
 		BuildLimit: 5
 		Prerequisites: ~base.aeronavale, atek, ~techlevel.high
-		Description: Chasseur de chars blindé, canon de 30 mm\n(gris) et missiles antichars (verts). 5 au maximum.\n  Fort contre : chars, véhicules, navires\n  Faible contre : infanterie, aviation
+		Description: Chasseur de chars blindé, canon de 30 mm\n(gris) et missiles antichars (verts). 5 au maximum.\n  Fort contre : chars, véhicules, navires\n  Faible contre : infanterie, aviation\n\nLe bruit de son canon est classé au patrimoine sonore de\nl'archipel. Les tankistes ennemis le classent autrement.
 	Selectable:
 		Class: warthog
 		Bounds: 1536, 1194, 0, 85
@@ -237,7 +237,7 @@ CORMORAN:
 		BuildPaletteOrder: 40
 		BuildLimit: 2
 		Prerequisites: ~base.aeronavale, ~techlevel.medium
-		Description: Hydravion bombardier d'eau. Sort vide :\nle faire survoler l'eau 2 secondes pour écoper.\nCtrl + clic sur une zone : il la survole et y pulvérise\nun brouillard. Les ennemis y perdent tout ce qu'ils avaient\ndécouvert (retour au noir, rayon 6 cases), sauf ce que\nleurs unités voient encore. Aucune arme. 2 au maximum.\n  Faible contre : chasseurs, défense antiaérienne
+		Description: Hydravion bombardier d'eau. Sort vide :\nle faire survoler l'eau 2 secondes pour écoper.\nCtrl + clic sur une zone : il la survole et y pulvérise\nun brouillard. Les ennemis y perdent tout ce qu'ils avaient\ndécouvert (retour au noir, rayon 6 cases), sauf ce que\nleurs unités voient encore. Aucune arme. 2 au maximum.\n  Faible contre : chasseurs, défense antiaérienne\n\nInventé par un pompier de l'archipel qui trouvait\ndommage d'écoper la mer pour rien. Ceux qui le croisent\noublient tout ce qu'ils savaient, parfois même leur mot\nde passe.
 	Selectable:
 		Class: cormoran
 		Bounds: 1536, 1194, 0, 85
@@ -339,7 +339,7 @@ BALEINE:
 	Buildable:
 		BuildPaletteOrder: 10
 		Prerequisites: ~aircraft.australouis, ~techlevel.medium
-		Description: Hélicoptère de transport lourd. 10 fantassins.\nPlus solide et plus rapide que le Chinook. Aucune arme.
+		Description: Hélicoptère de transport lourd. 10 fantassins.\nPlus solide et plus rapide que le Chinook. Aucune arme.\n\nLa Baleine a évacué onze mille civils des îles\nbombardées par le 4e Reich. Elle n'a toujours aucune\narme : l'archipel dit qu'elle n'en a jamais eu besoin.
 	Valued:
 		Cost: 1000
 	Tooltip:
@@ -388,7 +388,7 @@ MOUSTIQUE:
 		BuildAtProductionType: Helicopter
 		BuildPaletteOrder: 20
 		Prerequisites: ~aircraft.australouis, ~techlevel.medium
-		Description: Drone kamikaze. Plonge sur un véhicule ou un navire.\nUsage unique : détruit dans l'attaque.\nTrois suffisent à détruire un char léger.\nTrès fragile.\n  Fort contre : véhicules, navires\n  Faible contre : infanterie, défense antiaérienne, aviation
+		Description: Drone kamikaze. Plonge sur un véhicule ou un navire.\nUsage unique : détruit dans l'attaque.\nTrois suffisent à détruire un char léger.\nTrès fragile.\n  Fort contre : véhicules, navires\n  Faible contre : infanterie, défense antiaérienne, aviation\n\nNé d'un essai raté de drone de livraison de pizzas. Les\nclients ne recevaient rien ; les chars, si.
 	Valued:
 		Cost: 250
 	Tooltip:

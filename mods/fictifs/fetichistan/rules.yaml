@@ -23,7 +23,7 @@ TALONNIER:
 	Buildable:
 		BuildPaletteOrder: 10
 		Prerequisites: ~infantry.fetichistan, ~techlevel.infonly
-		Description: Fantassin podolais. Fusil de précision moderne :\nplus de portée et de dégâts qu'un fusilier.\n  Fort contre : infanterie\n  Faible contre : véhicules, aviation
+		Description: Fantassin podolais. Fusil de précision moderne :\nplus de portée et de dégâts qu'un fusilier.\n  Fort contre : infanterie\n  Faible contre : véhicules, aviation\n\nChaque Talonnier signe un contrat de confidentialité\navant son engagement, et un autre avant de lire le\npremier.
 	Selectable:
 		Class: talonnier
 	Valued:
@@ -108,7 +108,7 @@ AGENT.FIRO:
 	Buildable:
 		BuildPaletteOrder: 40
 		Prerequisites: ~infantry.fetichistan, siege.firo, ~techlevel.medium
-		Description: Agent de la Fetich International Relationship Organization.\nSe déguise en soldat ennemi et infiltre les bâtiments :\nvol d'argent, coupure de courant, carte révélée, etc.\nPerd son déguisement en tirant. Repère les espions.\n  Requiert : siège du FIRO
+		Description: Agent de la Fetich International Relationship Organization.\nSe déguise en soldat ennemi et infiltre les bâtiments :\nvol d'argent, coupure de courant, carte révélée, etc.\nPerd son déguisement en tirant. Repère les espions.\n  Requiert : siège du FIRO\n\nPendant la guerre contre le 4e Reich, un agent du FIRO a\nété deux ans cuisinier à l'état-major ennemi. Le Reich a\nperdu la guerre ; le cuisinier a gagné une étoile au\nguide.
 	Valued:
 		Cost: 600
 	DisguiseTooltip:
@@ -130,7 +130,7 @@ PHALANGE:
 	Buildable:
 		BuildPaletteOrder: 50
 		Prerequisites: ~infantry.fetichistan, siege.firo, ~techlevel.medium
-		Description: Pirate informatique : prend le contrôle d'un véhicule\nennemi pendant 20 s (5 cases, recharge 15 s).\n  Fort contre : véhicules\n  Faible contre : infanterie, aviation\n  Requiert : siège du FIRO
+		Description: Pirate informatique : prend le contrôle d'un véhicule\nennemi pendant 20 s (5 cases, recharge 15 s).\n  Fort contre : véhicules\n  Faible contre : infanterie, aviation\n  Requiert : siège du FIRO\n\nUne Phalange a un jour piraté un char du 4e Reich pour\nlui faire jouer l'hymne podolais. Le char a été décoré à\ntitre posthume.
 	Selectable:
 		Class: phalange
 	Valued:
@@ -189,7 +189,7 @@ TONG:
 	Buildable:
 		BuildPaletteOrder: 20
 		Prerequisites: ~vehicles.fetichistan, ~techlevel.low
-		Description: Transport de troupes : un pied en tong géante.\nRapide, transporte 5 fantassins, mitrailleuse.\n  Fort contre : infanterie\n  Faible contre : blindés, aviation
+		Description: Transport de troupes : un pied en tong géante.\nRapide, transporte 5 fantassins, mitrailleuse.\n  Fort contre : infanterie\n  Faible contre : blindés, aviation\n\nL'été est éternel à Hortielle : la Tong est le seul\ntransport de troupes au monde homologué pour la plage.
 	Selectable:
 		Class: tong
 	Valued:
@@ -278,7 +278,7 @@ ORTEIL7:
 	Buildable:
 		BuildPaletteOrder: 60
 		Prerequisites: ~vehicles.fetichistan, academie, ~techlevel.medium
-		Description: Lanceur de missiles balistiques. Portée extrême (18 cases),\nénormes dégâts de zone. Cadence très lente.\nIl lui faut des yeux : Panard, Cheville, Agent du FIRO.\n  Fort contre : bâtiments, défenses, concentrations\n  Faible contre : tout au contact, aviation\n  Requiert : académie
+		Description: Lanceur de missiles balistiques. Portée extrême (18 cases),\nénormes dégâts de zone. Cadence très lente.\nIl lui faut des yeux : Panard, Cheville, Agent du FIRO.\n  Fort contre : bâtiments, défenses, concentrations\n  Faible contre : tout au contact, aviation\n  Requiert : académie\n\nLe premier Orteil-7 a été tiré pour fêter la fin de la\nguerre contre le 4e Reich. Personne ne sait où il est\ntombé ; le Reich ne s'est jamais relevé.
 	Selectable:
 		Class: orteil7
 	Valued:
@@ -305,7 +305,7 @@ SANDALE:
 		BuildPaletteOrder: 70
 		BuildLimit: 1
 		Prerequisites: ~vehicles.fetichistan, academie, ~techlevel.high
-		Description: Lanceur de missile de précision, 1 au maximum.\nDétruit n'importe quelle unité d'un seul missile\n(sol, mer ou air ; pas les bâtiments), à 16 cases.\nUne cible à la fois, rechargement de 30 s.\n  Fort contre : toutes les unités\n  Faible contre : tout au contact\n  Requiert : académie
+		Description: Lanceur de missile de précision, 1 au maximum.\nDétruit n'importe quelle unité d'un seul missile\n(sol, mer ou air ; pas les bâtiments), à 16 cases.\nUne cible à la fois, rechargement de 30 s.\n  Fort contre : toutes les unités\n  Faible contre : tout au contact\n  Requiert : académie\n\nUne seule par armée : la seconde Sandale de la paire est\ngardée au Temple du Grand Pied, pour le jour où il\nfaudra vraiment courir.
 	Selectable:
 		Class: sandale
 	Valued:
@@ -341,7 +341,7 @@ CHAUSSETTE:
 	Buildable:
 		BuildPaletteOrder: 50
 		Prerequisites: ~vehicles.fetichistan, siege.firo, ~techlevel.medium
-		Description: Brouilleur furtif : une chaussette rayée, invisible.\nRecouvre de brouillard la zone autour d'elle (6 cases) :\nl'ennemi n'y voit plus vos unités.\n  Sans arme\n  Requiert : siège du FIRO
+		Description: Brouilleur furtif : une chaussette rayée, invisible.\nRecouvre de brouillard la zone autour d'elle (6 cases) :\nl'ennemi n'y voit plus vos unités.\n  Sans arme\n  Requiert : siège du FIRO\n\nLe FIRO a perdu sa jumelle en 1931. Les recherches\ncontinuent, dans le plus grand secret.
 	Selectable:
 		Class: chaussette
 	Valued:
