@@ -71,6 +71,7 @@ SOMMAIRE
   6. MARINE (23)
   7. TRAINS (23)
   8. POUVOIRS DE SOUTIEN (24)
+  9. CHRONIQUES (78 citations)
 
 ============================================================================================
                                         0. LES PAYS                                         
@@ -83,6 +84,9 @@ SOMMAIRE
   L'Elielistan mise sur la vitesse, la reconnaissance et la projection : raids rapides,
   drones, frappes aériennes, puis retraite. Ses unités sont moins blindées que leurs
   équivalents étrangers, et il perd les combats qui durent.
+  Histoire : République présidentielle des hauts plateaux. Pendant la guerre contre le 4e
+  Reich, ses raids ont mené la Grande Invasion de la Rubénie et la libération de
+  l'Ananthanie. La doctrine citée plus haut est du général Esteban Cuervo-Llabi.
   Règles propres :
   • Décrochage : après avoir tiré, une unité elielistanaise gagne +35 % de vitesse pendant 4
     secondes (+60 % pour l'artillerie Trueno et Lanzador).
@@ -105,6 +109,10 @@ SOMMAIRE
   et artillerie lourde. Ses unités sont plus solides, plus lentes et un peu plus chères que
   celles de l'Elielistan ; ses armes frappent moins fort par coup mais avec des cadences
   soutenues et de la portée.
+  Histoire : Occupée par le 4e Reich, libérée au prix fort, la Rubénie a juré de ne plus
+  jamais céder un mètre. Depuis, elle bétonne : elle compte plus de bunkers que d'habitants.
+  « Si ça tient, touche à rien. » — Maréchal Leonid Brula, à l'ingénieur qui voulait
+  repeindre son bunker
   Règles propres :
   • Logistique : le chantier de construction, le QG, les centres logistiques et le véhicule
     logistique ravitaillent les unités terrestres rubéniennes autour d'eux (efficacité
@@ -123,6 +131,10 @@ SOMMAIRE
   Il construit la base alliée, plus un chantier naval avancé et une centrale
   d'enrichissement. Sa caserne forme l'infanterie soviétique et le Révolutionnaire ; son
   usine produit les chars de base alliés et le Cheaper.
+  Histoire : Archipel dont la carte change toutes les 2 minutes 50 : le Mothership y fait
+  naître des îles. Sa flotte a tenu la mer pendant toute la guerre contre le 4e Reich. « Il
+  n'y avait pas d'île ici hier ? Maintenant, il y en a une. Vous êtes chez nous. » — Amiral
+  Sol Guilliot, à l'ambassadeur rubénien
   Règles propres :
   • Écopage : le Cormoran se remplit en survolant l'eau (2 secondes au total) ; un plein =
     un brouillard.
@@ -143,6 +155,9 @@ SOMMAIRE
   L'Ananthanie est une superpuissance technologique, démocratie parlementaire très stable.
   Sa doctrine : blitzkrieg en attaque, usure en défense, quantité ET qualité. Blindés
   modernes, drones explosifs et missiles : « L'Ananthanie gagne une bataille en 7 minutes. »
+  Histoire : Démocratie parlementaire très stable, libérée du 4e Reich en sept minutes.
+  Depuis, toutes ses batailles durent sept minutes, par tradition. « Une bataille, c'est
+  sept minutes. Les six premières, on prend le thé. » — Zarathen Fendann, chef d'état-major
   Règles propres :
   • Masse : le Thal est formé très vite ; l'armée ananthanienne compte sur le nombre autant
     que sur la technologie.
@@ -167,6 +182,10 @@ SOMMAIRE
   il soutient ses alliés, affaiblit l'ennemi et fait tourner son économie. Ses unités sont
   peu nombreuses, chères, rapides et précises : il faut les protéger. Et tout ce qui peut
   être un pied est un pied.
+  Histoire : Ville-État d'Océanie, sur un ancien volcan, fondée par les fétichs, qui
+  chaussaient du 67. Neutre pendant la guerre contre le 4e Reich : elle a financé les deux
+  camps. « Le FIRO n'existe pas, et il vous remercie de votre visite. » — Arthur Tempiteau,
+  chef du FIRO
   Règles propres :
   • Paradis fiscal : tant que le Fétichistan est en jeu, ses raffineries et celles de ses
     alliés rapportent 10 % de plus.
@@ -240,6 +259,9 @@ SOMMAIRE
     Siège du pouvoir elielistanais, d'où le président commande les opérations.
     Il porte les pouvoirs de l'Elielistan : Ojo del Aguila, Aguila Bridge, Aguila Gate, ordres prioritaires.
     Un seul exemplaire : le perdre, c'est perdre la voix du président.
+  Histoire :
+    Reconstruit trois fois depuis la guerre contre le 4e Reich. Selon la tradition, le
+    premier ordre prioritaire de chaque quinquennat sert à commander le café.
   Statistiques :
     Coût 1 500 $ · PV 80 000 · Blindage léger de bâtiment (bois) · Vision 6 cases
     Énergie -150 · Limite 1 exemplaire
@@ -302,6 +324,9 @@ SOMMAIRE
     Quartier général et siège du commandement rubénien.
     Il ravitaille les unités proches, détecte le Tunnelier et porte les cinq pouvoirs de soutien.
     Un seul exemplaire : le cœur de la forteresse.
+  Histoire :
+    Le QG du maréchal Brula n'a jamais été repeint. Un ingénieur a essayé, une fois ; on a
+    construit un bunker exprès pour lui.
   Statistiques :
     Coût 1 500 $ · PV 100 000 · Blindage béton · Vision 7 cases
     Énergie -100 · Limite 1 exemplaire
@@ -424,6 +449,9 @@ SOMMAIRE
     Siège de l'état-major ananthanien.
     Un seul exemplaire : tour de verre en coin, héliport, radars.
     C'est ici que se prépare la bataille de sept minutes.
+  Histoire :
+    Dans la tour de verre, une horloge ne compte que jusqu'à sept minutes. Elle a été
+    offerte par les vétérans de la libération de l'Ananthanie.
   Statistiques :
     Coût 1 500 $ · PV 100 000 · Blindage béton · Vision 8 cases
     Énergie -100 · Limite 1 exemplaire
@@ -445,6 +473,9 @@ SOMMAIRE
     Le centre de recherche ananthanien, sous son dôme d'observation.
     L'innovation est la valeur fondamentale du pays.
     Débloque le Karnvasha, l'Agnar et le Lunkar.
+  Histoire :
+    Fondé au lendemain de la libération avec une seule consigne : ne plus jamais être en
+    retard d'une invention. Depuis : le Vidrakarn, l'Ananta et la machine à café sans fil.
   Statistiques :
     Coût 2 000 $ · PV 70 000 · Blindage léger de bâtiment (bois) · Vision 6 cases
     Énergie -150 · Limite 1 exemplaire
@@ -505,6 +536,9 @@ SOMMAIRE
     Le secret bancaire d'Hortielle, l'un des plus grands paradis fiscaux du monde.
     Un temple de marbre surmonté d'un pied d'or.
     L'argent y travaille tout seul.
+  Histoire :
+    Pendant la guerre contre le 4e Reich, la banque a financé les deux camps. Les deux camps
+    lui doivent encore des intérêts.
   Statistiques :
     Coût 2 000 $ · PV 80 000 · Blindage béton · Vision 5 cases
     Énergie -50 · Limite 1 exemplaire
@@ -654,6 +688,9 @@ SOMMAIRE
     Casemate d'infanterie très résistante, livrée avec un fusilier.
     Cinq occupants tirent par les meurtrières ; elle détecte les unités furtives.
     Sa puissance dépend de sa garnison.
+  Histoire :
+    La Rubénie compte plus de bunkers que d'habitants. Le recensement continue : on cherche
+    encore qui vit dans le 4 812e.
   Statistiques :
     Coût 700 $ · PV 65 000 · Blindage lourd · Vision 6 cases
     Énergie -20 · Transport 5 places · Détecte les furtifs (6 cases)
@@ -800,6 +837,9 @@ SOMMAIRE
     Une jambe mécanique géante qui écrase tout ce qui s'approche.
     Le pied tombe, la terre tremble.
     La défense la plus littérale du Fétichistan.
+  Histoire :
+    Il y en a un à chaque coin de rue d'Hortielle, « pour garder la neutralité ». Les
+    touristes le prennent en photo ; les armées ennemies, rarement deux fois.
   Statistiques :
     Coût 700 $ · PV 50 000 · Blindage lourd · Vision 6,5 cases
     Arme : CoupDePied : 15 000 dégâts, portée 2,5 cases, recharge 2 s
@@ -829,6 +869,9 @@ SOMMAIRE
     Le cœur religieux d'Hortielle : un pied d'or géant flotte au-dessus de l'autel.
     Quand les prêtres l'invoquent, le Grand Pied descend du ciel.
     Il remplace le silo nucléaire allié.
+  Histoire :
+    Les fétichs descendent d'un ancêtre qui chaussait du 67. Son empreinte est sous l'autel
+    : les pèlerins y mesurent leur pied et repartent humbles.
   Statistiques :
     Coût 2 500 $ · PV 100 000 · Blindage léger de bâtiment (bois) · Vision 6 cases
     Énergie -150 · Limite 1 exemplaire
@@ -852,6 +895,9 @@ SOMMAIRE
     Chasseur de chars d'embuscade, formé à rester immobile des heures dans les rochers.
     Invisible à l'arrêt, il ne se dévoile qu'au moment de tirer sa roquette.
     Les équipages ennemis l'appellent « le rocher qui mord ».
+  Histoire :
+    Un Cazador n'a jamais reçu l'ordre de fin de la guerre contre le 4e Reich. On dit qu'il
+    attend toujours, immobile, quelque part dans les rochers.
   Statistiques :
     Coût 350 $ · PV 4 000 · Blindage aucun · Vitesse 63 · Vision 4 cases
     Arme : RedEye : 2 400 dégâts, portée 7,5 cases, recharge 2 s
@@ -899,6 +945,9 @@ SOMMAIRE
     Infiltré d'élite dont le vrai nom n'apparaît dans aucun registre.
     Invisible à l'arrêt, il marque un bâtiment au laser et un avion le rase dans la seconde.
     On ne le voit qu'une fois : au moment où la cible s'effondre.
+  Histoire :
+    Officiellement, il n'a jamais existé. Officieusement, il a marqué au laser le quartier
+    général du 4e Reich, puis sa cantine, « par erreur ».
   Statistiques :
     Coût 1 500 $ · PV 9 000 · Blindage aucun · Vitesse 50 · Vision 9 cases
     Arme : AguilaRifle : 1 000 dégâts, portée 5,5 cases, recharge 0,8 s
@@ -976,6 +1025,9 @@ SOMMAIRE
     Officier d'élite, à la fois chef et combattant.
     Son aura renforce les unités rubéniennes proches ; il manie une décharge Tesla et pose des charges.
     Un seul exemplaire : l'ennemi voudra l'abattre en priorité.
+  Histoire :
+    Le grade de Premier Galactique a été supprimé après la guerre contre le 4e Reich.
+    Personne ne sait pourquoi, et aucun Second Galactique n'accepte d'en parler.
   Statistiques :
     Coût 2 000 $ · PV 13 000 · Blindage aucun · Vitesse 56 · Vision 7 cases
     Arme : SecondGalactiqueTesla : 3 500 dégâts, portée 6 cases, recharge 2,4 s
@@ -1009,6 +1061,9 @@ SOMMAIRE
     Meneur d'hommes, orateur, agitateur. Un seul à la fois.
     Quand sa révolution est prête, tout ce qui l'entoure change de camp : soldats, chars, bâtiments.
     Fragile : l'ennemi voudra l'abattre avant qu'il ne parle.
+  Histoire :
+    Gil Louistol, le premier Révolutionnaire, a fait changer de camp une division entière du
+    4e Reich en lui promettant des vacances à la plage.
   Statistiques :
     Coût 1 500 $ · PV 8 000 · Blindage aucun · Vitesse 54 · Vision 4 cases
     Arme : Pistol : 100 dégâts, portée 3 cases, recharge 0,3 s
@@ -1074,6 +1129,9 @@ SOMMAIRE
     Opérateur de drones explosifs FPV.
     Il pilote son drone jusqu'à la cible, puis en prépare un autre.
     Le soldat ananthanien le plus craint des équipages de chars.
+  Histoire :
+    Le premier Nayrak était champion national de course de drones. Il a remporté la finale
+    en passant par la trappe d'un char ennemi.
   Statistiques :
     Coût 600 $ · PV 4 500 · Blindage aucun · Vitesse 56 · Vision 4 cases
     Arme : NayrakFPV : 8 500 dégâts, portée 7 cases, recharge 7 s
@@ -1089,6 +1147,9 @@ SOMMAIRE
     Le fusilier ananthanien, formé en masse dans des casernes modernes.
     Bien équipé, un peu plus de portée que le fusilier standard.
     L'Ananthanie ne manque jamais de Thals.
+  Histoire :
+    Les Thal de la libération ont repris la capitale au 4e Reich en sept minutes. Le
+    chronomètre est exposé au Haut Commandement.
   Statistiques :
     Coût 125 $ · PV 5 000 · Blindage aucun · Vitesse 60 · Vision 4 cases
     Arme : ThalFusil : 1 000 dégâts, portée 5,25 cases, recharge 0,8 s
@@ -1108,6 +1169,10 @@ SOMMAIRE
     Agent de la Fetich International Relationship Organization, le vrai pouvoir du Fétichistan.
     Il se déguise en soldat ennemi et entre partout.
     Le FIRO a infiltré toutes les sphères ; il n'y a pas de raison que votre base fasse exception.
+  Histoire :
+    Pendant la guerre contre le 4e Reich, un agent du FIRO a été deux ans cuisinier à
+    l'état-major ennemi. Le Reich a perdu la guerre ; le cuisinier a gagné une étoile au
+    guide.
   Statistiques :
     Coût 600 $ · PV 4 000 · Blindage aucun · Vitesse 70 · Vision 7 cases
     Arme : SilencedPPK : 15 000 dégâts, portée 2,5 cases, recharge 3,2 s
@@ -1139,6 +1204,9 @@ SOMMAIRE
     Pirate informatique : le Fétichistan est « extrêmement boosté en informatique ».
     Il prend le contrôle d'un véhicule ennemi pendant vingt secondes.
     Les blindés adverses se retournent contre leurs propres troupes.
+  Histoire :
+    Une Phalange a un jour piraté un char du 4e Reich pour lui faire jouer l'hymne podolais.
+    Le char a été décoré à titre posthume.
   Statistiques :
     Coût 900 $ · PV 4 000 · Blindage aucun · Vitesse 60 · Vision 5 cases
     Arme : PhalangePiratage : portée 5 cases, recharge 15 s
@@ -1154,6 +1222,9 @@ SOMMAIRE
     Le fantassin podolais : peu nombreux, mais le meilleur matériel que l'argent puisse acheter.
     Fusil de précision moderne, plus de portée et de dégâts qu'un fusilier ordinaire.
     Il descend, dit-on, de l'ancêtre commun qui chaussait du 67.
+  Histoire :
+    Chaque Talonnier signe un contrat de confidentialité avant son engagement, et un autre
+    avant de lire le premier.
   Statistiques :
     Coût 160 $ · PV 5 500 · Blindage aucun · Vitesse 60 · Vision 4 cases
     Arme : TalonnierFusil : 1 800 dégâts, portée 5,75 cases, recharge 0,8 s
@@ -1269,6 +1340,9 @@ SOMMAIRE
     Char lourd propulsé par un réacteur nucléaire compact : le paradoxe elielistanais.
     Blindage de char lourd, canon de 125 mm et vitesse de char léger.
     S'il est détruit, son réacteur explose et contamine la zone quelques secondes.
+  Histoire :
+    Né d'un pari de l'ingénieur Abel Cortés Bulvaine : « un char lourd aussi rapide qu'un
+    char léger ». Il a gagné le pari, mais personne n'ose s'approcher pour le payer.
   Statistiques :
     Coût 2 600 $ · PV 70 000 · Blindage lourd · Vitesse 110 · Vision 6 cases
     Arme : AguilaNuclear125 : 7 500 dégâts, rafale de 2, portée 5,5 cases, recharge 3,2 s
@@ -1323,6 +1397,10 @@ SOMMAIRE
     Véhicule de reconnaissance ultra-rapide des patrouilles frontalières.
     Grande vision, mitrailleuse, et trois fantassins à bord.
     Le Cóndor peut le déposer derrière les lignes ennemies.
+  Histoire :
+    Véhicule clé de la Grande Invasion de la Rubénie et de la libération de l'Ananthanie,
+    pendant la guerre contre le 4e Reich. Les vétérans jurent qu'il franchissait la
+    frontière avant que la guerre soit déclarée.
   Statistiques :
     Coût 450 $ · PV 13 000 · Blindage léger · Vitesse 190 · Vision 9 cases
     Arme : GavilanMG : 1 000 dégâts, rafale de 5, portée 5 cases, recharge 1,2 s
@@ -1353,6 +1431,9 @@ SOMMAIRE
     Char moyen rapide au canon de 90 mm à cadence élevée.
     Moins blindé que ses rivaux, il compense par la vitesse et le volume de feu.
     Il ouvre le chemin avant l'arrivée des chars lourds.
+  Histoire :
+    Premier char entré dans Kardova, la capitale rubénienne occupée, lors de la Grande
+    Invasion. Il en est ressorti quatre secondes plus tard : doctrine oblige.
   Statistiques :
     Coût 800 $ · PV 30 000 · Blindage lourd · Vitesse 142 · Vision 5 cases
     Arme : Jaguar90mm : 4 000 dégâts, portée 4,75 cases, recharge 1,8 s
@@ -1381,6 +1462,9 @@ SOMMAIRE
     Artillerie « tirer puis déménager » : trois obus à 14 cases, puis la fuite.
     Elle voit à peine plus loin que son canon : il lui faut des yeux.
     Après chaque salve, son moteur donne tout ce qu'il a.
+  Histoire :
+    Pendant la Grande Invasion, une batterie de Trueno a changé 214 fois de position en une
+    journée. Elle n'a jamais été touchée, ni retrouvée par son ravitaillement.
   Statistiques :
     Coût 950 $ · PV 11 000 · Blindage léger · Vitesse 100 · Vision 4 cases
     Arme : TruenoShell : 23 000 dégâts, rafale de 3, portée 14 cases, recharge 4,4 s
@@ -1414,6 +1498,9 @@ SOMMAIRE
     Artillerie tractée à la portée extrême (18 cases) et aux dégâts énormes.
     Sa cadence est très lente et elle se déplace à peine.
     Installée, elle interdit toute une région.
+  Histoire :
+    La « Vieille Tante » de Kardova a tiré sans interruption pendant toute la guerre contre
+    le 4e Reich. On ne l'a déplacée qu'une fois : de deux mètres, pour passer le balai.
   Statistiques :
     Coût 1 600 $ · PV 8 000 · Blindage léger · Vitesse 28 · Vision 4 cases
     Arme : RubObusLourd : 16 000 dégâts, portée 18 cases, recharge 8,8 s
@@ -1471,6 +1558,9 @@ SOMMAIRE
     Char lourd défensif au blindage extrême.
     Canon de 140 mm et missiles antichars et antiaériens.
     Très lent : il ne recule pas, il n'avance guère non plus.
+  Histoire :
+    Conçu après l'occupation par le 4e Reich, avec un cahier des charges d'une seule ligne :
+    « ne plus jamais reculer ». Il n'avance guère non plus.
   Statistiques :
     Coût 2 600 $ · PV 115 000 · Blindage lourd · Vitesse 32 · Vision 6 cases
     Arme : RubForteresse140mm : 7 000 dégâts, rafale de 2, portée 6,5 cases, recharge 3,6 s
@@ -1486,6 +1576,9 @@ SOMMAIRE
     Trancheuse de génie à chaîne excavatrice, sans arme, partagée par la Rubénie et l'Australouis.
     Elle creuse des tranchées case par case ; dès qu'une tranchée touche la mer, l'eau s'y engouffre
     et la transforme en canal navigable. Ceux qui se trouvent au fond se noient.
+  Histoire :
+    Baptisé d'après le grand ingénieur des canaux. Le général Danilo Bruel en fit construire
+    un en sacrifiant toute son économie, juste avant qu'une bombe atomique ne tombe dessus.
   Statistiques :
     Coût 1 200 $ · PV 40 000 · Blindage lourd · Vitesse 60 · Vision 5 cases
     Arme : aucune
@@ -1530,6 +1623,9 @@ SOMMAIRE
     Camion de troupes bâché, robuste et bon marché.
     Il emmène huit fantassins au front et les garde ravitaillés autour de lui.
     Aucune arme : il dépose ses hommes et se met à l'abri.
+  Histoire :
+    Huit fantassins, une bâche et la soupe chaude. Selon l'intendante Ilona Brudel, le
+    Ravitailleur a gagné plus de batailles que tous les chars rubéniens réunis.
   Statistiques :
     Coût 600 $ · PV 16 000 · Blindage léger · Vitesse 120 · Vision 5 cases
     Arme : aucune
@@ -1545,6 +1641,9 @@ SOMMAIRE
     Engin de sape qui avance sous terre, invisible et intouchable.
     Il emporte dix chasseurs antichars jusqu'au cœur du dispositif ennemi.
     En émergeant, il reste quelques secondes immobile et vulnérable.
+  Histoire :
+    Pendant la libération, un Tunnelier a émergé au milieu d'un état-major du 4e Reich. Les
+    dix chasseurs antichars sont sortis en s'excusant d'être en avance.
   Statistiques :
     Coût 5 000 $ · PV 52 000 · Blindage lourd · Vitesse 90 · Vision 5 cases
     Arme : aucune
@@ -1604,6 +1703,10 @@ SOMMAIRE
     Char de bataille principal, canon de 115 mm et gros blindage.
     Son nom est aussi la devise du pays.
     Hors combat, son équipage le remet en état, tant qu'il reste ravitaillé.
+  Histoire :
+    Son nom vient de la phrase du maréchal Leonid Brula, devenue la devise nationale au
+    lendemain de la libération. Les équipages n'en changent jamais les réglages, ni la
+    peinture.
   Statistiques :
     Coût 1 350 $ · PV 60 000 · Blindage lourd · Vitesse 56 · Vision 6 cases
     Arme : Rub115mm : 4 000 dégâts, rafale de 2, portée 5,5 cases, recharge 2,6 s
@@ -1621,6 +1724,9 @@ SOMMAIRE
     Char produit à la chaîne dans les usines de l'archipel.
     Petit canon, blindage léger : seul, il ne vaut presque rien.
     Par dizaines, il submerge.
+  Histoire :
+    Produit à 41 000 exemplaires pendant la guerre contre le 4e Reich. Aucun n'a jamais
+    gagné un duel. Tous ensemble, ils ont gagné la guerre.
   Statistiques :
     Coût 350 $ · PV 14 000 · Blindage léger · Vitesse 104 · Vision 5 cases
     Arme : CheaperCanon : 1 800 dégâts, portée 4,75 cases, recharge 0,8 s
@@ -1638,6 +1744,9 @@ SOMMAIRE
     Lanceur de missiles de croisière.
     Portée extrême, missile guidé très précis et gros dégâts ; cadence lente.
     Le « feu » (« agni ») de l'Ananthanie tombe toujours au bon endroit.
+  Histoire :
+    Son premier missile de croisière a manqué sa cible d'essai de trois centimètres.
+    L'Institut d'innovation a présenté ses excuses officielles au Parlement.
   Statistiques :
     Coût 1 900 $ · PV 18 000 · Blindage léger · Vitesse 84 · Vision 5 cases
     Arme : AgnarCroisiere : 12 000 dégâts, portée 16 cases, recharge 13 s
@@ -1684,6 +1793,9 @@ SOMMAIRE
     Char lourd de rupture, tourelle inhabitée.
     Canon de 130 mm, mitrailleuse téléopérée, protection active contre missiles et roquettes.
     « Tempête contre le rempart » : il enfonce les lignes fortifiées.
+  Histoire :
+    Sa tourelle est inhabitée : l'équipage a refusé d'y entrer après avoir lu le rapport des
+    essais de tir. Il conduit depuis la caisse et s'en porte beaucoup mieux.
   Statistiques :
     Coût 2 100 $ · PV 80 000 · Blindage lourd · Vitesse 60 · Vision 6 cases
     Arme : Karnvasha130mm : 10 000 dégâts, portée 6,5 cases, recharge 2,4 s
@@ -1699,6 +1811,8 @@ SOMMAIRE
     Char de combat principal, emblème du blindé ananthanien.
     Canon de 120 mm à chargement automatique, tourelle rapide, bonne mobilité.
     Ni le plus lourd ni le plus rapide : le meilleur compromis.
+  Histoire :
+    Le Lunkra orne le billet de 100 ananths. À Hortielle, ce billet paie tout juste un café.
   Statistiques :
     Coût 1 250 $ · PV 46 000 · Blindage lourd · Vitesse 92 · Vision 6 cases
     Arme : Lunkra120mm : 5 000 dégâts, portée 5,75 cases, recharge 1,7 s
@@ -1758,6 +1872,9 @@ SOMMAIRE
     Char léger de percée, très rapide.
     Canon-mitrailleur de 40 mm à cadence élevée.
     « L'éclair » : il ouvre la brèche, les autres s'y engouffrent.
+  Histoire :
+    Pendant la libération, un Vidra a percé les lignes du 4e Reich si vite qu'il a atteint
+    la frontière avant l'annonce de la victoire.
   Statistiques :
     Coût 800 $ · PV 24 000 · Blindage lourd · Vitesse 142 · Vision 5 cases
     Arme : Vidra40mm : 2 800 dégâts, portée 5,25 cases, recharge 0,7 s
@@ -1790,6 +1907,9 @@ SOMMAIRE
     Brouilleur furtif : une chaussette rayée sur chenilles, invisible.
     Elle recouvre la zone autour d'elle d'un brouillard que l'ennemi ne perce pas.
     Personne ne regarde jamais dans la chaussette.
+  Histoire :
+    Le FIRO a perdu sa jumelle en 1931. Les recherches continuent, dans le plus grand
+    secret.
   Statistiques :
     Coût 1 100 $ · PV 18 000 · Blindage lourd · Vitesse 110 · Vision 6 cases
     Arme : aucune
@@ -1834,6 +1954,9 @@ SOMMAIRE
     Un marcheur géant sur deux pieds énormes, qui marche sur les véhicules ennemis et les écrase.
     Ses coups de pied démolissent les bâtiments, ses mitrailleuses fauchent l'infanterie.
     Quand il marche, le sol tremble : tout ennemi au sol trop près de ses pieds est piétiné.
+  Histoire :
+    Le prototype a traversé Hortielle en ligne droite, de l'Académie jusqu'au port. La ville
+    a reconstruit trois quartiers et donné son nom à l'avenue ainsi tracée.
   Statistiques :
     Coût 5 000 $ · PV 160 000 · Blindage lourd · Vitesse 60 · Vision 8 cases
     Arme : MaxiPanardCoupDePied : 25 000 dégâts, portée 1,75 case, recharge 2 s
@@ -1853,6 +1976,9 @@ SOMMAIRE
     Lanceur de missiles balistiques. Le missile est un orteil géant, ongle compris.
     Portée extrême, énorme zone d'impact, cadence très lente.
     On dit qu'il en existe six autres, cachés quelque part.
+  Histoire :
+    Le premier Orteil-7 a été tiré pour fêter la fin de la guerre contre le 4e Reich.
+    Personne ne sait où il est tombé ; le Reich ne s'est jamais relevé.
   Statistiques :
     Coût 1 800 $ · PV 16 000 · Blindage léger · Vitesse 90 · Vision 5 cases
     Arme : OrteilBalistique : 15 000 dégâts, portée 18 cases, recharge 16 s
@@ -1882,6 +2008,9 @@ SOMMAIRE
     Lanceur de missile de précision, unique : il n'en existe qu'une par armée.
     Son missile détruit n'importe quelle unité d'un seul coup : char, navire, avion ou fantassin.
     Une cible, un missile, trente secondes de rechargement.
+  Histoire :
+    Une seule par armée : la seconde Sandale de la paire est gardée au Temple du Grand Pied,
+    pour le jour où il faudra vraiment courir.
   Statistiques :
     Coût 2 500 $ · PV 20 000 · Blindage léger · Vitesse 100 · Vision 6 cases
     Arme : SandaleMissile : détruit la cible d'un seul coup, portée 16 cases, recharge 30 s
@@ -1897,6 +2026,9 @@ SOMMAIRE
     Transport de troupes : un pied chaussé d'une tong géante, sur six roues.
     Rapide, cinq fantassins à bord, une mitrailleuse.
     L'été est éternel à Hortielle.
+  Histoire :
+    L'été est éternel à Hortielle : la Tong est le seul transport de troupes au monde
+    homologué pour la plage.
   Statistiques :
     Coût 900 $ · PV 30 000 · Blindage lourd · Vitesse 150 · Vision 5 cases
     Arme : M60mg : 1 000 dégâts, rafale de 5, portée 4 cases, recharge 1,2 s
@@ -1944,6 +2076,9 @@ SOMMAIRE
     Il se défend seul en vol : roquettes antiaériennes de rocket soldier et
     mini-canons qui arrosent aussi, sans grande précision, les troupes au sol.
     Deux appareils au maximum : chaque perte coûte très cher.
+  Histoire :
+    Deux exemplaires seulement. Un troisième a existé : il est si furtif que l'armée
+    elielistanaise le cherche toujours.
   Statistiques :
     Coût 2 800 $ · PV 30 000 · Blindage léger · Vitesse 200 · Vision 11 cases
     Arme : B2FireBombs : 16 000 dégâts, rafale de 6, portée 3 cases, recharge 2 s
@@ -1997,6 +2132,9 @@ SOMMAIRE
     Hélicoptère de transport lourd, capable de soulever un véhicule entier.
     Il dépose Gavilán, Halcón, Jaguar, Vigía ou Trueno n'importe où.
     Le véhicule largué reste sonné quelques secondes.
+  Histoire :
+    Pendant la libération de l'Ananthanie, les Cóndor ont déposé 312 Jaguar derrière les
+    lignes du 4e Reich. Ils en ont repris 311 ; le dernier est devenu un monument.
   Statistiques :
     Coût 1 400 $ · PV 20 000 · Blindage léger · Vitesse 140 · Vision 8 cases
     Arme : aucune
@@ -2054,6 +2192,9 @@ SOMMAIRE
     Avion de transport stratégique, le plus gros appareil elielistanais.
     Il largue en parachute quinze fantassins ou cinq chars (ou pièces d'artillerie) n'importe où.
     Très cher et sans défense : un seul chasseur peut tout ruiner.
+  Histoire :
+    Le Pelícano a largué la 3e brigade aéroportée sur la Rubénie occupée. Elle a touché le
+    sol avant d'avoir reçu son ordre de mission.
   Statistiques :
     Coût 2 500 $ · PV 30 000 · Blindage léger · Vision 7 cases
     Arme : aucune
@@ -2147,6 +2288,9 @@ SOMMAIRE
     Le chasseur multirôle de l'aéronavale, fierté des îles.
     Missiles air-air et air-sol, qui frappent aussi les navires.
     Il porte le nom de l'oiseau qui traverse les océans sans se poser.
+  Histoire :
+    Lili Gostoul a abattu 23 bombardiers du 4e Reich avec un Albatros, puis elle a apponté
+    sur le mauvais porte-avions. Il était ennemi ; il ne l'est pas resté longtemps.
   Statistiques :
     Coût 2 100 $ · PV 9 000 · Blindage léger · Vitesse 240 · Vision 13 cases
     Arme : AlbatrosAG : 7 000 dégâts, rafale de 2, portée 8 cases, recharge 2 s
@@ -2162,6 +2306,9 @@ SOMMAIRE
     Hélicoptère de transport lourd, le Chinook des îles.
     Dix fantassins d'une île à l'autre, plus vite et plus solide que le modèle allié.
     Aucune arme : il compte sur l'escorte.
+  Histoire :
+    La Baleine a évacué onze mille civils des îles bombardées par le 4e Reich. Elle n'a
+    toujours aucune arme : l'archipel dit qu'elle n'en a jamais eu besoin.
   Statistiques :
     Coût 1 000 $ · PV 17 000 · Blindage léger · Vitesse 140 · Vision 8 cases
     Arme : aucune
@@ -2177,6 +2324,9 @@ SOMMAIRE
     Hydravion bombardier d'eau, unité spéciale de l'Australouis.
     Il écope en survolant la mer, puis pulvérise un brouillard sur une zone.
     L'ennemi y perd tout ce qu'il avait découvert : la carte redevient noire.
+  Histoire :
+    Inventé par un pompier de l'archipel qui trouvait dommage d'écoper la mer pour rien.
+    Ceux qui le croisent oublient tout ce qu'ils savaient, parfois même leur mot de passe.
   Statistiques :
     Coût 1 500 $ · PV 12 000 · Blindage léger · Vitesse 170 · Vision 10 cases
     Arme : CormoranBrume : portée 2 cases, recharge 2,4 s
@@ -2207,6 +2357,9 @@ SOMMAIRE
     Drone kamikaze antichar, bon marché et très fragile.
     Il plonge sur un véhicule ou un navire et explose.
     Seul, il pique ; en essaim de trois, il tue un char léger.
+  Histoire :
+    Né d'un essai raté de drone de livraison de pizzas. Les clients ne recevaient rien ; les
+    chars, si.
   Statistiques :
     Coût 250 $ · PV 600 · Blindage léger · Vitesse 200 · Vision 6 cases
     Arme : MoustiqueDive : 10 000 dégâts, portée 2,5 cases, recharge 2 s
@@ -2221,6 +2374,9 @@ SOMMAIRE
     Chasseur de chars blindé, repris de la carte WW3.
     Son canon de 30 mm déchire les blindés, ses missiles finissent le travail.
     Lent, mais presque impossible à abattre.
+  Histoire :
+    Le bruit de son canon est classé au patrimoine sonore de l'archipel. Les tankistes
+    ennemis le classent autrement.
   Statistiques :
     Coût 2 500 $ · PV 35 000 · Blindage léger · Vitesse 180 · Vision 11 cases
     Arme : WarthogCanon : 6 000 dégâts, portée 5 cases, recharge 0,1 s
@@ -2285,6 +2441,9 @@ SOMMAIRE
     Chasseur furtif multirôle, emblème de l'Ananthanie.
     Invisible tant qu'il ne tire pas ; missiles air-air et bombes guidées.
     Le « lynx volant » : on ne le voit qu'au moment où il frappe.
+  Histoire :
+    Si furtif que son premier défilé militaire s'est tenu devant des tribunes perplexes :
+    personne ne l'a vu passer.
   Statistiques :
     Coût 2 500 $ · PV 11 000 · Blindage léger · Vitesse 260 · Vision 12 cases
     Arme : LunkravynBombe : 10 000 dégâts, portée 7 cases, recharge 1,6 s
@@ -2378,6 +2537,9 @@ SOMMAIRE
     Avion furtif d'attaque : invisible tant qu'il ne tire pas.
     Une flèche dorée est plantée dans son talon : c'est son point faible, et tout le monde le sait.
     Deux salves de missiles de précision, puis retour à l'aéroport.
+  Histoire :
+    Les pilotes ennemis visent toujours la flèche dorée plantée dans son talon. Ils la
+    touchent rarement : il faut d'abord le voir.
   Statistiques :
     Coût 2 600 $ · PV 6 000 · Blindage léger · Vitesse 260 · Vision 13 cases
     Arme : TalonMissile : 16 000 dégâts, rafale de 2, portée 9 cases, recharge 1,6 s
@@ -2569,6 +2731,9 @@ SOMMAIRE
     Destroyer léger, mal armé et peu blindé.
     Son sonar est le meilleur de toutes les mers : aucun sous-marin ne lui échappe à 18 cases.
     Il ne gagne pas les combats : il dit à la flotte où tirer.
+  Histoire :
+    Son nom vient d'une faute de frappe sur le bon de commande. L'amirauté a jugé que la
+    corriger coûterait plus cher qu'un destroyer.
   Statistiques :
     Coût 900 $ · PV 25 000 · Blindage lourd · Vitesse 92 · Vision 9 cases
     Arme : L0U15Canon : 1 600 dégâts, portée 5,5 cases, recharge 0,8 s
@@ -2585,6 +2750,9 @@ SOMMAIRE
     Le navire-mère de l'archipel, immense et presque sans armes.
     Sous son blindage dort une machine à faire naître des îles : 2 min 50 pour sortir 8×8 cases de terre de l'océan.
     Là où il jette l'ancre, l'Australouis peut bâtir une nouvelle base.
+  Histoire :
+    Les cartographes de l'archipel ont renoncé à publier un atlas : depuis la mise en
+    service du Mothership, il est périmé avant l'impression.
   Statistiques :
     Coût 3 500 $ · PV 200 000 · Blindage lourd · Vitesse 36 · Vision 9 cases
     Arme : MothershipAA : 1 500 dégâts, rafale de 2, portée 10 cases, recharge 0,2 s
@@ -2600,6 +2768,9 @@ SOMMAIRE
     Le vrai porte-avions de l'archipel : cinq avions, quinze places en soute.
     Il lâche des nuées de seize petits missiles à tête chercheuse sur les unités ennemies à 26 cases, sans gaspiller une salve sur un bâtiment.
     DCA, missiles mer-mer et canons mer-sol ; chantier de construction flottant.
+  Histoire :
+    Le Southern Cross a tenu la mer pendant toute la guerre contre le 4e Reich. Son équipage
+    n'a jamais revu le même port : à chaque escale, le Mothership avait ajouté une île.
   Statistiques :
     Coût 3 250 $ · PV 85 000 · Blindage lourd · Vitesse 64 · Vision 9 cases
     Arme : PorteAvionsAA : 1 650 dégâts, rafale de 4, portée 10 cases, recharge 1,6 s
@@ -2938,6 +3109,9 @@ SOMMAIRE
     Train blindé polyvalent de 4 voitures : locomotive blindée PR-35 (mitrailleuse, cinq fantassins),
     deux wagons d'artillerie PL-37 de 76 mm et une plate-forme antiaérienne.
     Il escorte les trains logistiques et soutient les troupes le long des voies.
+  Histoire :
+    Le BP-42 a ravitaillé Kardova pendant tout le siège du 4e Reich. Son équipage affirme
+    qu'il roulait si lentement que la voie avait le temps d'être réparée devant lui.
   Statistiques :
     Coût 2 400 $ · PV 70 000 · Blindage lourd · Vision 6 cases
     Arme : BP42Mitrailleuse : 1 000 dégâts, rafale de 5, portée 5 cases, recharge 1,2 s
@@ -3088,6 +3262,9 @@ SOMMAIRE
     Canon ferroviaire géant de 800 mm sur un affût de cinq cases, encadré de deux locomotives D311 : un obus par minute, à 40 cases.
     Il doit se mettre en batterie (10 secondes, immobile) avant de tirer, puis se replier pour repartir.
     Très lent et unique : l'ennemi en fera sa cible prioritaire.
+  Histoire :
+    Pris dans les arsenaux du 4e Reich à la libération. L'Ananthanie a gardé le canon, et le
+    nom : il fait plus peur en allemand.
   Statistiques :
     Coût 7 500 $ · PV 220 000 · Blindage lourd · Vision 8 cases
     Arme : GustavObus : 45 000 dégâts, portée 40 cases, recharge 1 min
@@ -3399,6 +3576,258 @@ SOMMAIRE
   Stratégie :
     Plus l'ennemi est riche, plus le coup rapporte : lancez-le quand il vient d'encaisser,
     avant qu'il ne dépense.
+
+============================================================================================
+                                       9. CHRONIQUES                                        
+============================================================================================
+--------------------------------------------------------------------------------------------
+■ L'HISTOIRE COMMUNE
+  La guerre contre le 4e Reich est le grand événement de l'histoire des pays fictifs. Le
+  Reich occupa la Rubénie, dont la capitale Kardova subit un long siège, puis l'Ananthanie.
+  Les armées alliées, menées par les raids elielistanais, lancèrent la Grande Invasion de la
+  Rubénie puis la libération de l'Ananthanie. L'Australouis tint la mer pendant toute la
+  guerre ; le Fétichistan resta neutre et finança les deux camps.
+  Depuis, la Rubénie bétonne (« plus jamais occupés »), l'Ananthanie gagne toutes ses
+  batailles en sept minutes, par tradition, et le traité d'Hortielle, signé par toutes les
+  armées du monde, reste protégé par le secret bancaire.
+--------------------------------------------------------------------------------------------
+■ LES GRANDS PERSONNAGES
+  Le nom de chaque grand personnage est un anagramme exact du nom d'origine de son pays.
+  • Elielistan (eliel barbu covantes) : Esteban Cuervo-Llabi (général), Isabel Cuervo Blante
+    (présidente), Abel Cortés Bulvaine (ingénieur en chef de l'Aguila Nuclear), Octavia
+    Bersel-Lubén (opérations spéciales), Lucas Belabert-Vineo (fusilier Aguila), Benito Vela
+    Cubarles (pilote de Gavilán), Vicente Barbal Lusoé (pilote de Harpía).
+  • Rubénie (ruben diallo) : Leonid Brula (maréchal), Danilo Bruel (général), Ilona Brudel
+    (intendante de la logistique), Branilo Dulé (Second Galactique), Radul Belino
+    (artillerie lourde), Odilla Brune (génie).
+  • Australouis (louis gillot) : Sol Guilliot (amiral), Guillo Tilos (cartographe royal),
+    Tullio Gilos (directeur des usines), Gil Louistol (le Révolutionnaire), Lili Gostoul (as
+    de l'aéronavale).
+  • Ananthanie (nathan fernandez) : Nazendra Fanthen (Premier ministre), Zarathen Fendann
+    (chef d'état-major), Dhanzé Fernantan (Institut d'innovation), Fazendra Nathenn
+    (opérateur Nayrak), Thanzen Fernanda (amirale), Nandrea Fenthanz (ministre des
+    Finances), Zennath Fandrane (génie ferroviaire).
+  • Fétichistan (matthieu perraut) : Pierre Tutu-Matha (maire d'Hortielle), Arthur Tempiteau
+    (chef du FIRO), Maïté Ruth-Prateu (gouverneure de la Banque d'Hortielle), Ruth Ampère-
+    Tatui (directrice de l'Académie), Théa Murat-Puiter (grande prêtresse du Temple du Grand
+    Pied).
+--------------------------------------------------------------------------------------------
+■ CITATIONS
+  Affichées au hasard sur l'écran de chargement (mods/fictifs/chroniques.txt).
+
+  ▶ ELIELISTAN
+
+  • « Si tu vois un Gavilán, c'est qu'il est déjà reparti. »
+    — Général Esteban Cuervo-Llabi, discours aux cadets de l'école des hauts plateaux
+  • « Je ne me replie pas. J'avance dans une autre direction, à +35 % de vitesse. »
+    — Général Esteban Cuervo-Llabi, à un journaliste rubénien qui l'accusait de fuir
+  • « Tu ne combats pas l'armée elielistanaise. Tu combats l'endroit où elle était il y a
+    dix secondes. »
+    — Général Esteban Cuervo-Llabi, préface du manuel de doctrine
+  • « On m'a élue pour un quinquennat de quinze minutes. J'ai passé les huit premières à
+    chercher le bouton de la Frappe Aguila. »
+    — Présidente Isabel Cuervo Blante, mémoires, tome II
+  • « Dix ordres prioritaires par quinquennat. J'en ai utilisé neuf pour réclamer du café au
+    Palacio. »
+    — Présidente Isabel Cuervo Blante, bilan de fin de mandat
+  • « Nous n'avons pas perdu le B-2 Spirit. Il est furtif. Même pour nous. »
+    — Présidente Isabel Cuervo Blante, conférence de presse après un exercice aérien
+  • « Un réacteur nucléaire dans un char ? Évidemment que c'est dangereux. Pour l'ennemi. »
+    — Abel Cortés Bulvaine, ingénieur en chef de l'Aguila Nuclear, devant la commission de
+    sûreté
+  • « La commission m'a demandé où était le bouton d'arrêt d'urgence. Je lui ai montré le
+    Cóndor. »
+    — Abel Cortés Bulvaine, même audition, dix minutes plus tard
+  • « Nathan n'existe pas. D'ailleurs, ce bâtiment non plus, dans dix secondes. »
+    — Octavia Bersel-Lubén, cheffe des opérations spéciales
+  • « Un Cazador immobile n'est pas paresseux. Il est en embuscade. Depuis trois semaines. »
+    — Octavia Bersel-Lubén, réponse à un rapport d'inspection
+  • « Le Cóndor m'a déposé avec mon Jaguar au milieu de la base ennemie, puis il est
+    reparti. Il a dit qu'il revenait. »
+    — Lucas Belabert-Vineo, fusilier Aguila, carnet de guerre, dernière page
+  • « Le Pelícano largue quinze fantassins. Les parachutes, en général, quatorze. »
+    — Lucas Belabert-Vineo, fusilier Aguila, à la cantine de l'Aeródromo
+  • « J'ai franchi la frontière rubénienne trois fois avant le petit-déjeuner. La troisième,
+    c'était pour rendre la tranchée. »
+    — Benito Vela Cubarles, pilote de Gavilán, médaillé de la Grande Invasion
+  • « Le Trueno tire trois obus, puis il déménage. Comme mon beau-frère. »
+    — Benito Vela Cubarles, pilote de Gavilán
+  • « Les Rubéniens creusent. Nous, on passe au-dessus. »
+    — Vicente Barbal Lusoé, pilote de Harpía, au-dessus de la troisième ligne de tranchées
+  • « Le porte-avions Aguila emporte cinq appareils. Six, si le sixième se tient bien. »
+    — Vicente Barbal Lusoé, pilote de Harpía, avant son appontage le plus contesté
+
+  ▶ RUBÉNIE
+
+  • « Ah, shit. »
+    — Général Danilo Bruel, voyant une bombe atomique tomber sur son Ferdinand de Lesseps
+    fraîchement construit, pour lequel il avait sacrifié toute son économie
+  • « Le Tunnelier est bien arrivé sous la base ennemie. Malheureusement, c'était la nôtre.
+    »
+    — Général Danilo Bruel, rapport de fin de campagne
+  • « On s'est battus trois heures pour ce champ de minerai. Le Fétichistan l'avait déjà
+    acheté. »
+    — Général Danilo Bruel, mémoires, chapitre « Pourquoi je n'aime pas Hortielle »
+  • « Si ça tient, touche à rien. »
+    — Maréchal Leonid Brula, à l'ingénieur qui voulait repeindre son bunker (la phrase
+    devint la devise nationale)
+  • « Si ça ne tient pas, construis un deuxième bunker devant le premier. »
+    — Maréchal Leonid Brula, corollaire, enseigné en deuxième année à l'école de guerre
+  • « Plus jamais occupés. À partir d'aujourd'hui, on bétonne. »
+    — Maréchal Leonid Brula, au lendemain de la libération de la Rubénie
+  • « Ils ont des drones. Nous avons du béton. Le béton ne tombe jamais en panne de
+    batterie. »
+    — Maréchal Leonid Brula, à l'attaché militaire ananthanien
+  • « Un soldat isolé perd 25 % d'efficacité. Un soldat isolé sans soupe, 100 %. »
+    — Ilona Brudel, intendante générale de la logistique rubénienne
+  • « Le BP-42 a quatre voitures, le BP-43 en a sept. Je propose le BP-44 : la voie ferrée
+    entière. »
+    — Ilona Brudel, devant l'état-major, budget ferroviaire
+  • « L'armée rubénienne marche sur son ventre. Et sur trois wagons logistiques. »
+    — Ilona Brudel, inauguration du Centre logistique de Kardova
+  • « L'ennemi est à 18 cases ? Parfait. Revenez dans trois rechargements. »
+    — Radul Belino, commandant de l'artillerie lourde
+  • « L'artillerie lourde se déplace à peine. Nous préférons dire qu'elle a des convictions.
+    »
+    — Radul Belino, réponse au ministre qui voulait « plus de mobilité »
+  • « Mon aura donne +15 % de dégâts à mes hommes. Mon sourire, −15 % de moral à l'ennemi. »
+    — Branilo Dulé, Second Galactique
+  • « Un Second Galactique ? Et où est le Premier ? — On n'en parle pas. »
+    — Branilo Dulé, Second Galactique, interrogé par un journaliste australouisien
+  • « La tranchée est finie. Maintenant, creusez-en une pour aller à la cantine. »
+    — Odilla Brune, ingénieure en chef du génie rubénien
+  • « Le Ferdinand de Lesseps a creusé quarante cases de tranchée en une nuit. À travers la
+    raffinerie, mais quarante quand même. »
+    — Odilla Brune, rapport au maréchal Brula
+
+  ▶ FÉTICHISTAN
+
+  • « Liberté, égalité, pied. »
+    — Pierre Tutu-Matha, maire d'Hortielle, premier discours (le texte original faisait
+    quarante pages ; il n'en reste que la fin)
+  • « Je ne gouverne que la ville. Pour le reste, demandez au FIRO. Non, finalement, ne
+    demandez pas au FIRO. »
+    — Pierre Tutu-Matha, maire d'Hortielle, conférence de presse
+  • « On dit qu'il existe six autres Orteils. Je confirme : j'en ai compté onze. »
+    — Pierre Tutu-Matha, maire d'Hortielle, conférence de presse écourtée par le FIRO
+  • « Le FIRO n'existe pas, et il vous remercie de votre visite. »
+    — Arthur Tempiteau, chef du FIRO (titre officiel : « personne »)
+  • « Nos agents se déguisent en soldats ennemis. Le plus difficile, c'est de cacher le 67.
+    »
+    — Arthur Tempiteau, chef du FIRO, cours inaugural de l'école des agents
+  • « La Chaussette est invisible. Si vous en voyez une, elle n'est pas à nous. »
+    — Arthur Tempiteau, chef du FIRO, démenti officiel
+  • « Votre argent travaille ici : 2 % par minute. Ne demandez pas sur quoi. »
+    — Maïté Ruth-Prateu, gouverneure de la Banque d'Hortielle
+  • « Le secret bancaire, c'est simple : même moi, je ne sais pas combien j'ai. »
+    — Maïté Ruth-Prateu, gouverneure de la Banque d'Hortielle
+  • « Pendant la guerre contre le 4e Reich, nous étions neutres. Nous avons financé les deux
+    camps, puis gardé la monnaie. »
+    — Maïté Ruth-Prateu, gouverneure de la Banque d'Hortielle, discours du centenaire
+  • « Un Talonnier coûte cher. Un Talonnier mort coûte encore plus cher. Faites le calcul,
+    puis faites un virement. »
+    — Maïté Ruth-Prateu, au ministre de la Défense
+  • « Les Elielistanais frappent puis disparaissent. On les retrouve toujours : à la Banque
+    d'Hortielle. »
+    — Maïté Ruth-Prateu, gouverneure de la Banque d'Hortielle
+  • « Les unités, elles ont des maxi panards. »
+    — Ruth Ampère-Tatui, directrice de l'Académie, présentant le premier Maxi Panard au
+    conseil
+  • « Le Maxi Panard n'a pas de marche arrière. Le Fétichistan non plus. »
+    — Ruth Ampère-Tatui, directrice de l'Académie
+  • « La flèche dorée plantée dans le Talon d'Achille ? Un choix esthétique. »
+    — Ruth Ampère-Tatui, directrice de l'Académie, audition sur le budget de l'aviation
+  • « Le Grand Pied ne pardonne pas. Il écrase, puis il pardonne. »
+    — Théa Murat-Puiter, grande prêtresse du Temple du Grand Pied
+  • « Nos ancêtres chaussaient du 67. Nos missiles aussi. »
+    — Théa Murat-Puiter, grande prêtresse, bénédiction du premier Orteil-7
+
+  ▶ AUSTRALOUIS
+
+  • « Il n'y avait pas d'île ici hier ? Maintenant, il y en a une. Vous êtes chez nous. »
+    — Amiral Sol Guilliot, à l'ambassadeur rubénien, après le passage du Mothership
+  • « Le L-0U15 entend un sous-marin à 18 cases. Il entend aussi son équipage se plaindre de
+    ses canons. »
+    — Amiral Sol Guilliot, revue navale
+  • « Nous ne sommes pas une puissance maritime. Nous sommes la mer, avec quelques îles
+    dedans. »
+    — Amiral Sol Guilliot, sommet d'Hortielle
+  • « Notre carte change toutes les 2 minutes 50. Nos ennemis n'ont jamais la bonne. »
+    — Guillo Tilos, cartographe royal de l'archipel
+  • « Le Cormoran écope la mer et efface la mémoire de l'ennemi. J'aimerais le même pour ma
+    déclaration d'impôts. »
+    — Guillo Tilos, cartographe royal, en vacances à Hortielle
+  • « Un Cheaper ne vaut presque rien. Trente Cheaper non plus, mais ils sont devant votre
+    base. »
+    — Tullio Gilos, directeur des usines de l'archipel
+  • « Nos chars ne sont pas bon marché. Ils sont accessibles. »
+    — Tullio Gilos, campagne publicitaire des usines de l'archipel
+  • « Le 4e Reich avait des chars lourds. Nous avions des Cheaper. Ils n'avaient pas assez
+    d'obus. »
+    — Tullio Gilos, commémoration de la victoire
+  • « Camarades soldats ennemis ! Rejoignez-nous ! Nous avons des plages ! »
+    — Gil Louistol, le Révolutionnaire, cinq cases avant la victoire
+  • « La révolution est prête. Prochaine révolution dans cinq minutes. »
+    — Gil Louistol, le Révolutionnaire, entre deux révolutions
+  • « Un Moustique pique. Trois Moustiques, et le char devient un barbecue. »
+    — Lili Gostoul, as de l'aéronavale
+  • « Abattue deux fois au-dessus de la mer. Les deux fois, un Cormoran m'a écopée avec
+    l'eau. »
+    — Lili Gostoul, pilote d'Albatros, à la commission des pensions
+
+  ▶ ANANTHANIE
+
+  • « Une bataille, c'est sept minutes. Les six premières, on prend le thé. »
+    — Zarathen Fendann, chef d'état-major
+  • « Le 4e Reich est tombé en sept minutes. Depuis, toutes nos batailles durent sept
+    minutes. Par tradition. »
+    — Zarathen Fendann, chef d'état-major, cours à l'école de guerre
+  • « Je voulais attaquer l'Australouis. Le temps d'arriver, il y avait trois îles de plus.
+    »
+    — Zarathen Fendann, chef d'état-major, rapport annuel
+  • « Je contrôle le champ de bataille. — Et la météo ? — Le Nayra-Ambar s'en occupe. »
+    — Zarathen Fendann, chef d'état-major, interview télévisée
+  • « Nous sommes une démocratie parlementaire très stable : le Parlement a voté 412 fois
+    pour plus de drones. »
+    — Nazendra Fanthen, Premier ministre
+  • « Prospérité, innovation, puissance, fraternité. Et un Karnvasha pour les sceptiques. »
+    — Nazendra Fanthen, Premier ministre, vœux du Nouvel An
+  • « Le Vidrakarn traverse tout ce qui se trouve sur sa trajectoire. Y compris, une fois,
+    mon bureau. »
+    — Dhanzé Fernantan, directrice de l'Institut d'innovation
+  • « L'Ananta abat les missiles en vol. Nous testons maintenant s'il abat les mauvaises
+    idées. »
+    — Dhanzé Fernantan, directrice de l'Institut d'innovation
+  • « Je ne pilote pas le drone. Le drone me laisse croire que je le pilote. »
+    — Fazendra Nathenn, opérateur Nayrak décoré
+  • « Un Thal coûte moins cher qu'un café à Hortielle. Ça en dit plus sur Hortielle que sur
+    le Thal. »
+    — Fazendra Nathenn, opérateur Nayrak, permission à Hortielle
+  • « Nous n'avons pas un porte-avions. Nous avons une piste d'atterrissage qui menace vos
+    côtes à 26 cases. »
+    — Thanzen Fernanda, amirale de la flotte Ambarnath
+  • « Le Lunkravyn est invisible tant qu'il ne tire pas. Son budget aussi. »
+    — Nandrea Fenthanz, ministre des Finances
+  • « Le Schwerer Gustav tire un obus par minute. Le reste du temps, il inspire le respect.
+    »
+    — Zennath Fandrane, chef du génie ferroviaire
+
+  ▶ ENTRE PAYS
+
+  • « Le Fétichistan est neutre. Neutre, avec un Coup de Pied à chaque coin de rue. »
+    — Présidente Isabel Cuervo Blante, sommet d'Hortielle
+  • « Sans le Gavilán, la Grande Invasion de la Rubénie aurait duré dix ans. Avec, elle en a
+    duré neuf, mais beaucoup plus vite. »
+    — Benito Vela Cubarles, pilote de Gavilán, commémoration de la Grande Invasion
+  • « Nous avons libéré l'Ananthanie. Elle nous a remerciés, puis elle a inventé un char qui
+    traverse les murs. Nous sommes un peu inquiets. »
+    — Général Esteban Cuervo-Llabi, sommet d'Hortielle
+  • « Les Rubéniens nous ont accueillis en libérateurs. Ensuite, ils ont construit un bunker
+    entre nous et eux, par précaution. »
+    — Lucas Belabert-Vineo, fusilier Aguila, souvenirs de la Grande Invasion
+  • « Toutes les armées du monde ont signé le traité d'Hortielle. Personne ne l'a lu : il
+    est protégé par le secret bancaire. »
+    — Pierre Tutu-Matha, maire d'Hortielle
 
 ============================================================================================
                                    Fin de l'encyclopédie.                                   

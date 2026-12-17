@@ -22,6 +22,7 @@ from textes_ananthanie import TEXTES as T_ANA  # noqa: E402
 from textes_fetichistan import TEXTES as T_FET  # noqa: E402
 from textes_pouvoirs import TEXTES as T_POW  # noqa: E402
 from textes_communs import TEXTES as T_COM  # noqa: E402
+from textes_chroniques import HISTOIRE, HISTOIRE_PAYS, HISTOIRE_COMMUNE, PERSONNAGES  # noqa: E402
 
 SORTIE = os.path.join(regles.ROOT, "Encyclopédie ultime du mod.txt")
 LARGEUR = 92
@@ -178,6 +179,9 @@ def entree(s, manquants):
     elif s["description"]:
         out.append("  Description :")
         out.append(para(s["description"]))
+    if s["key"] in HISTOIRE:
+        out.append("  Histoire :")
+        out.append(para(HISTOIRE[s["key"]]))
     out.append("  Statistiques :")
     for l in bloc_stats(s):
         out.append(para(l))
@@ -272,6 +276,8 @@ def main():
     for nom, (devise, texte, regles_pays) in PAYS.items():
         corps += ["-" * LARGEUR, f"■ {nom.upper()} — « {devise} »"]
         corps += [para(l.strip(), "  ") for l in texte.strip().splitlines()]
+        if nom in HISTOIRE_PAYS:
+            corps.append(para("Histoire : " + HISTOIRE_PAYS[nom], "  "))
         corps.append("  Règles propres :")
         corps += [puce(r) for r in regles_pays]
 
@@ -327,6 +333,25 @@ def main():
             corps.append("  Stratégie :")
             corps.append(para(strat))
 
+    # Chroniques : histoire commune, grands personnages, citations de l'écran de chargement
+    n += 1
+    citations = lire_chroniques()
+    sommaire.append(f"  {n}. CHRONIQUES ({len(citations)} citations)")
+    corps += ["", "=" * LARGEUR, f"{n}. CHRONIQUES".center(LARGEUR), "=" * LARGEUR]
+    corps += ["-" * LARGEUR, "■ L'HISTOIRE COMMUNE"]
+    corps += [para(l, "  ") for l in HISTOIRE_COMMUNE]
+    corps += ["-" * LARGEUR, "■ LES GRANDS PERSONNAGES",
+              para("Le nom de chaque grand personnage est un anagramme exact du nom d'origine de son pays.", "  ")]
+    for p, (origine, noms) in PERSONNAGES.items():
+        corps.append(puce(f"{p} ({origine}) : {noms}."))
+    corps += ["-" * LARGEUR, "■ CITATIONS",
+              para("Affichées au hasard sur l'écran de chargement (mods/fictifs/chroniques.txt).", "  ")]
+    for groupe, lignes in citations_par_groupe(citations):
+        corps += ["", f"  ▶ {groupe.upper()}", ""]
+        for cit, auteur in lignes:
+            corps.append(puce(cit))
+            corps.append(para(auteur, "    "))
+
     out += ["SOMMAIRE"] + sommaire + corps + ["", "=" * LARGEUR, "Fin de l'encyclopédie.".center(LARGEUR), "=" * LARGEUR]
     with open(SORTIE, "w", encoding="utf-8") as f:
         f.write("\n".join(out) + "\n")
@@ -336,6 +361,33 @@ def main():
     inutiles = set(TEXTES) - {s["key"] for s in tous}
     if inutiles:
         print("Textes sans élément correspondant :", ", ".join(sorted(inutiles)))
+
+
+def lire_chroniques():
+    """Citations de mods/fictifs/chroniques.txt : (groupe, citation, auteur)."""
+    chemin = os.path.join(regles.ROOT, "mods", "fictifs", "chroniques.txt")
+    groupe, res = "", []
+    with open(chemin, encoding="utf-8") as f:
+        for l in f:
+            l = l.strip()
+            if l.startswith(";"):
+                m = l.strip("; -")
+                if l.startswith("; ---"):
+                    groupe = m
+                continue
+            if "|" in l:
+                cit, auteur = l.split("|", 1)
+                res.append((groupe, cit.strip(), auteur.strip()))
+    return res
+
+
+def citations_par_groupe(citations):
+    groupes = []
+    for g, cit, auteur in citations:
+        if not groupes or groupes[-1][0] != g:
+            groupes.append((g, []))
+        groupes[-1][1].append((cit, auteur))
+    return groupes
 
 
 def prereq_pays(prereq, R):
