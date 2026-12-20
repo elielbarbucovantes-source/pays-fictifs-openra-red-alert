@@ -35,7 +35,7 @@ namespace OpenRA.Mods.Fictifs.ServerTraits
 	/// moteur, vérifié par la dernière empreinte de synchronisation). Puis les fantômes sont
 	/// déclarés déconnectés : l'IA de l'hôte les joue (ReprisePartie), comme avant.
 	/// </summary>
-	public class ReprisePartieServeur : ServerTrait, IInterpretCommand, IClientJoined, IStartGame, ITick
+	public class ReprisePartieServeur : ServerTrait, IInterpretCommand, IClientJoined, IStartGame, ITick, INotifyServerStart
 	{
 		/// <summary>Marque (champ Location, partagé par le salon) d'un joueur absent tenu par un fantôme.</summary>
 		public const string MarqueAbsent = "Absent : joué par l'IA de l'hôte";
@@ -55,6 +55,14 @@ namespace OpenRA.Mods.Fictifs.ServerTraits
 		public static bool EstAbsent(Session.Client c)
 		{
 			return c != null && c.Bot == null && c.Location == MarqueAbsent;
+		}
+
+		// Rapports de désynchronisation toujours actifs (réglage serveur désactivé par défaut) :
+		// à la prochaine désynchronisation, Logs/syncreport-*.log nomme l'acteur, le trait et la
+		// valeur qui diffèrent entre les joueurs.
+		void INotifyServerStart.ServerStarted(S server)
+		{
+			server.LobbyInfo.GlobalSettings.EnableSyncReports = true;
 		}
 
 		bool IInterpretCommand.InterpretCommand(S server, Connection conn, Session.Client client, string cmd)
@@ -152,6 +160,7 @@ namespace OpenRA.Mods.Fictifs.ServerTraits
 				server.LobbyInfo.GlobalSettings = Session.Global.Deserialize(r.Salon.GlobalSettings.Serialize().Value);
 				server.LobbyInfo.GlobalSettings.ServerName = nomServeur;
 				server.LobbyInfo.GlobalSettings.MapStatus = server.MapStatusCache[carte];
+				server.LobbyInfo.GlobalSettings.EnableSyncReports = true;
 				server.LobbyInfo.Slots = r.Salon.Slots.ToDictionary(kv => kv.Key, kv => Session.Slot.Deserialize(kv.Value.Serialize().Value));
 
 				// Les emplacements de départ désactivés changent le tirage des positions de départ.
