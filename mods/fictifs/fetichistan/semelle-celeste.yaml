@@ -127,10 +127,6 @@ Player:
 		Turret: t4
 		Weapon: SemelleRailgun
 		LocalOffset: 640,0,141
-	# Oriente les tourelles des railguns ; sans arme : aucun ordre d'attaque (CanonsArche les pilote).
-	AttackTurreted@RAILGUNS:
-		Turrets: t1, t2, t3, t4
-		Armaments: aucune
 	CanonsArche:
 		Voice: Action
 		Armaments: canon1, canon2, canon3, canon4
@@ -157,8 +153,12 @@ Player:
 		Turret: defense
 		Weapon: SemelleMitrailleuse
 		LocalOffset: 1500,0,200, -1500,0,200
-	AttackTurreted@DEFENSE:
-		Turrets: defense
+	# UN SEUL trait d'attaque (le moteur plante s'il y en a deux : crash du 19/12).
+	# Il connaît les tourelles des railguns (CanonsArche en a besoin pour les orienter)
+	# mais ne les oriente jamais lui-même : seule la tourelle de défense vise.
+	AttackTurretedSemelle:
+		Turrets: defense, t1, t2, t3, t4
+		PilotedTurrets: t1, t2, t3, t4
 		Armaments: primary, secondary
 		TargetFrozenActors: false
 	AutoTarget:
