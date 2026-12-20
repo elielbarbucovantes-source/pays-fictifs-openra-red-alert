@@ -34,7 +34,7 @@ HOBIE:
 		Queue: Infantry
 		BuildAtProductionType: Soldier
 		BuildPaletteOrder: 62
-		Prerequisites: ~barracks, bio
+		Prerequisites: ~barracks, ~bio
 		BuildLimit: 1
 		Description: Une maman qui fait des gâteaux. Aucune arme. Une seule à la fois.\nNécessite un Biological Lab capturé.\nDéploiement (F) : pose un gâteau sur sa case (un à la fois, 2 min de préparation).\nToutes les unités terrestres à 10 cases, de tous les joueurs, y courent\nirrésistiblement et le mangent : 3 $ par seconde et par mangeur, pris\nà leur propriétaire et versés au vôtre.\nLes mangeurs ne peuvent pas l'abîmer : détruisez-le de loin.\n  Faible contre : tout
 	Valued:
