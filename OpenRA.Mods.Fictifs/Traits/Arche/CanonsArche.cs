@@ -118,8 +118,9 @@ namespace OpenRA.Mods.Fictifs.Traits
 				if (c.Armament.IsTraitDisabled)
 					continue;
 
-				// Cible désignée : une unité disparue, hors de vue ou trop loin rend la main à l'automatique.
-				if (c.ADesignee && c.Designee.Type == TargetType.Actor && !Valide(c.Designee, c, PorteeMax(c)))
+				// Cible désignée : une unité disparue, hors de vue ou trop loin, ou un point du sol
+				// devenu hors de portée (la Semelle a bougé), rend la main à l'automatique.
+				if (c.ADesignee && !Valide(c.Designee, c, PorteeMax(c)))
 					c.Designee = Target.Invalid;
 
 				if (!c.ADesignee)
