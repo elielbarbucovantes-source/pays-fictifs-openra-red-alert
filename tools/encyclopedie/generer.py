@@ -236,6 +236,15 @@ def main():
                 "sélectionné, escale de chargement puis de déchargement (Base logistique amphibie ou rectangle "
                 "sur une plage) ; il fait la boucle seul, comme les navettes ferroviaires.", ""),
            "",
+           para("Diplomatie (tous les pays) : drapeau blanc en haut à gauche, à droite du virement. "
+                "Cessez-le-feu : proposez 2, 5 ou 10 minutes à un ennemi, qui accepte ou refuse (le panneau "
+                "s'ouvre seul quand une proposition arrive). Pendant la trêve, plus de tirs, de captures, "
+                "d'espionnage ni d'écrasement entre vous ; vous restez ennemis (pas de vision partagée). "
+                "Chacun peut la rompre : la guerre reprend 30 s plus tard, annoncée aux deux. Énergie : "
+                "vendez de l'énergie à un allié ou à un ennemi en trêve (10 MW pour 11 $ par minute), par "
+                "des transformateurs reliés par des lignes haute tension. Les IA acceptent une trêve sauf "
+                "si leur armée vaut plus de 125 % de la vôtre.", ""),
+           "",
            para("IA : quand aucune route terrestre ne mène à l'ennemi (îles), l'IA construit un transport "
                 "amphibie (ou une Base logistique amphibie), charge ses unités et débarque sur la côte la "
                 "moins défendue près de la base adverse. Sur une carte toute terrestre, elle ne débarque pas.", ""),

@@ -1,0 +1,651 @@
+#region Copyright & License Information
+/*
+ * Copyright (c) The OpenRA Developers and Contributors
+ * This file is part of OpenRA, which is free software. It is made
+ * available to you under the terms of the GNU General Public License
+ * as published by the Free Software Foundation, either version 3 of
+ * the License, or (at your option) any later version. For more
+ * information, see COPYING.
+ */
+#endregion
+
+using System.Collections.Generic;
+using System.Linq;
+using OpenRA.Activities;
+using OpenRA.Mods.Common.Traits;
+using OpenRA.Network;
+using OpenRA.Traits;
+
+namespace OpenRA.Mods.Fictifs.Traits
+{
+	// Diplomatie entre joueurs (interface : DiplomatieLogic, drapeau blanc en haut à gauche).
+	//
+	// Cessez-le-feu : un joueur propose une durée à un ennemi, qui accepte ou refuse. Pendant la
+	// trêve, les deux joueurs sont « neutres » l'un pour l'autre (on retire chacun du masque
+	// d'ennemis de l'autre) : plus de tir automatique, et tout ordre visant une unité ou un
+	// bâtiment de l'autre (attaque forcée, capture, espionnage...) est refusé (IValidateOrder).
+	// L'infanterie des deux joueurs ne peut plus être écrasée (ProtectionTreve). Chacun peut
+	// rompre la trêve : les hostilités reprennent après un préavis annoncé aux deux.
+	//
+	// Énergie : un joueur propose de vendre X MW à un allié ou à un ennemi en trêve. Accepté, le
+	// contrat fait passer l'énergie d'un transformateur du vendeur à un transformateur de
+	// l'acheteur, s'ils sont reliés par des lignes haute tension (ReseauElectrique.cs) ; l'acheteur
+	// paie chaque seconde (Prix $ pour 10 MW et par minute). Le contrat s'arrête à la fin de la
+	// trêve, si l'acheteur ne peut plus payer, ou à la demande de l'un des deux.
+	//
+	// Tout passe par des ordres (OrdresDiplomatie sur l'acteur joueur) : l'état est le même chez
+	// tous les clients. Les IA répondent seules aux propositions qu'on leur fait.
+
+	public enum TypeProposition { Treve, Energie }
+
+	public class Proposition
+	{
+		public TypeProposition Type;
+		public Player De;
+		public Player A;
+		public int Valeur;
+		public int Expire;
+		public int DecisionIA = -1;
+	}
+
+	public class Treve
+	{
+		public Player J1;
+		public Player J2;
+		public int Fin;
+		public int Rupture = -1;
+		public Player RompuePar;
+
+		public bool Concerne(Player a, Player b) { return (J1 == a && J2 == b) || (J1 == b && J2 == a); }
+
+		public Player Autre(Player p) { return p == J1 ? J2 : J1; }
+	}
+
+	public class ContratEnergie
+	{
+		public Player Vendeur;
+		public Player Acheteur;
+		public int MW;
+		public bool Relie;
+		public int Reste;
+	}
+
+	[TraitLocation(SystemActors.World)]
+	[Desc("Ceasefires between enemies and energy sales between players (see DiplomatieLogic).")]
+	public class DiplomatieInfo : TraitInfo
+	{
+		[Desc("Ceasefire durations that can be proposed, in minutes.")]
+		public readonly int[] Durees = { 2, 5, 10 };
+
+		[Desc("Notice before hostilities resume when a ceasefire is broken, in ticks.")]
+		public readonly int DelaiRupture = 750;
+
+		[Desc("A proposal not answered within this delay (ticks) expires.")]
+		public readonly int DelaiProposition = 1500;
+
+		[Desc("Price, in $, of 10 MW for one minute.")]
+		public readonly int Prix = 11;
+
+		[Desc("Energy is sold in steps of this many MW.")]
+		public readonly int PasEnergie = 10;
+
+		[Desc("Largest amount of energy that can be sold in one contract.")]
+		public readonly int MaxEnergie = 500;
+
+		[Desc("Delay (ticks) before an AI answers a proposal.")]
+		public readonly int DelaiReponseIA = 75;
+
+		[Desc("An AI accepts a ceasefire unless its army is worth more than this percentage of the proposer's.")]
+		public readonly int SeuilArmeeIA = 125;
+
+		public override object Create(ActorInitializer init) { return new Diplomatie(init.Self, this); }
+	}
+
+	public class Diplomatie : ITick, IValidateOrder
+	{
+		public const string OrderName = "FictifsDiplomatie";
+		public const int TicksParSeconde = 25;
+
+		public readonly DiplomatieInfo Info;
+		readonly World world;
+		readonly List<Proposition> propositions = new();
+		readonly List<Treve> treves = new();
+		readonly List<ContratEnergie> contrats = new();
+		int ticks;
+
+		public Diplomatie(Actor self, DiplomatieInfo info)
+		{
+			Info = info;
+			world = self.World;
+		}
+
+		public int Tick => ticks;
+
+		public IEnumerable<Proposition> Propositions => propositions;
+
+		public IEnumerable<Treve> Treves => treves;
+
+		public IEnumerable<ContratEnergie> Contrats => contrats;
+
+		// Prix par minute d'un contrat, en dixièmes de dollar (10 MW à 11 $ : 110 pour 100 MW → 11,0 $).
+		public int PrixParMinuteDixiemes(int mw) { return mw * Info.Prix; }
+
+		public static string FormatDollars(int dixiemes)
+		{
+			return dixiemes % 10 == 0 ? $"{dixiemes / 10} $" : $"{dixiemes / 10},{dixiemes % 10} $";
+		}
+
+		public static Order Ordre(Player de, Player autre, string action, int valeur = 0)
+		{
+			return new Order(OrderName, de.PlayerActor, false)
+			{
+				ExtraData = autre.PlayerActor.ActorID,
+				TargetString = action + ":" + valeur,
+			};
+		}
+
+		public static bool Actif(Player p)
+		{
+			return p != null && !p.NonCombatant && !p.Spectating && p.WinState != WinState.Lost
+				&& p.PlayerActor != null && !p.PlayerActor.Disposed;
+		}
+
+		// Joueurs avec qui l'on peut avoir une relation diplomatique.
+		public IEnumerable<Player> Autres(Player moi)
+		{
+			return world.Players.Where(p => p != moi && Actif(p) && p.PlayerActor.TraitOrDefault<OrdresDiplomatie>() != null);
+		}
+
+		public Treve TreveEntre(Player a, Player b)
+		{
+			return treves.FirstOrDefault(t => t.Concerne(a, b));
+		}
+
+		public bool EnTreve(Player a, Player b) { return a != b && TreveEntre(a, b) != null; }
+
+		public bool ATreve(Player p) { return treves.Any(t => t.J1 == p || t.J2 == p); }
+
+		public bool Allies(Player a, Player b) { return a.IsAlliedWith(b) && b.IsAlliedWith(a); }
+
+		public bool Ennemis(Player a, Player b)
+		{
+			return a.RelationshipWith(b) == PlayerRelationship.Enemy && b.RelationshipWith(a) == PlayerRelationship.Enemy;
+		}
+
+		public bool PeutCommercer(Player a, Player b)
+		{
+			return a != b && Actif(a) && Actif(b) && (Allies(a, b) || EnTreve(a, b));
+		}
+
+		public Proposition PropositionDe(Player de, Player a, TypeProposition type)
+		{
+			return propositions.FirstOrDefault(p => p.Type == type && p.De == de && p.A == a);
+		}
+
+		public ContratEnergie ContratDe(Player vendeur, Player acheteur)
+		{
+			return contrats.FirstOrDefault(c => c.Vendeur == vendeur && c.Acheteur == acheteur);
+		}
+
+		public bool PeutProposerTreve(Player de, Player a)
+		{
+			return Actif(de) && Actif(a) && de != a && Ennemis(de, a) && !EnTreve(de, a);
+		}
+
+		public bool PeutProposerEnergie(Player de, Player a)
+		{
+			return PeutCommercer(de, a) && ContratDe(de, a) == null;
+		}
+
+		static void Message(Player p, string texte) { TextNotificationsManager.AddTransientLine(texte, p); }
+
+		void Signal(Player p)
+		{
+			Game.Sound.PlayNotification(world.Map.Rules, p, "Sounds", "Beacon", null);
+		}
+
+		static string Duree(int ticks)
+		{
+			var s = (ticks + TicksParSeconde - 1) / TicksParSeconde;
+			return $"{s / 60}:{s % 60:D2}";
+		}
+
+		public static string DureeRestante(int ticks) { return Duree(System.Math.Max(0, ticks)); }
+
+		// ------------------------------------------------------------------
+		// Ordres
+		// ------------------------------------------------------------------
+		public void Resoudre(Player de, Order order)
+		{
+			if (!Actif(de) || string.IsNullOrEmpty(order.TargetString))
+				return;
+
+			var autre = world.Players.FirstOrDefault(p => p.PlayerActor != null && p.PlayerActor.ActorID == order.ExtraData);
+			if (autre == null || autre == de || !Actif(autre))
+				return;
+
+			var parts = order.TargetString.Split(':');
+			var action = parts[0];
+			var valeur = parts.Length > 1 && int.TryParse(parts[1], out var v) ? v : 0;
+
+			switch (action)
+			{
+				case "treve-proposer":
+					if (!PeutProposerTreve(de, autre) || !Info.Durees.Contains(valeur))
+						return;
+
+					// Deux propositions croisées valent accord sur la plus courte.
+					var croisee = PropositionDe(autre, de, TypeProposition.Treve);
+					if (croisee != null)
+					{
+						propositions.Remove(croisee);
+						CommencerTreve(de, autre, System.Math.Min(valeur, croisee.Valeur));
+						return;
+					}
+
+					propositions.RemoveAll(p => p.Type == TypeProposition.Treve && p.De == de && p.A == autre);
+					Ajouter(new Proposition { Type = TypeProposition.Treve, De = de, A = autre, Valeur = valeur });
+					Message(de, $"Proposition de cessez-le-feu de {valeur} min envoyée à {autre.PlayerName}.");
+					Message(autre, $"{de.PlayerName} propose un cessez-le-feu de {valeur} min (drapeau blanc en haut à gauche).");
+					Signal(autre);
+					break;
+
+				case "treve-accepter":
+				{
+					var p = PropositionDe(autre, de, TypeProposition.Treve);
+					if (p == null)
+						return;
+
+					propositions.Remove(p);
+					if (PeutProposerTreve(autre, de))
+						CommencerTreve(autre, de, p.Valeur);
+					break;
+				}
+
+				case "treve-refuser":
+				{
+					var p = PropositionDe(autre, de, TypeProposition.Treve);
+					if (p == null)
+						return;
+
+					propositions.Remove(p);
+					Message(autre, $"{de.PlayerName} refuse le cessez-le-feu.");
+					Message(de, $"Cessez-le-feu de {autre.PlayerName} refusé.");
+					break;
+				}
+
+				case "treve-annuler":
+					if (propositions.RemoveAll(p => p.Type == TypeProposition.Treve && p.De == de && p.A == autre) > 0)
+						Message(autre, $"{de.PlayerName} retire sa proposition de cessez-le-feu.");
+					break;
+
+				case "treve-rompre":
+				{
+					var t = TreveEntre(de, autre);
+					if (t == null || t.Rupture >= 0)
+						return;
+
+					t.Rupture = ticks + Info.DelaiRupture;
+					t.RompuePar = de;
+					var delai = Info.DelaiRupture / TicksParSeconde;
+					Message(de, $"Vous rompez le cessez-le-feu avec {autre.PlayerName} : reprise des hostilités dans {delai} s.");
+					Message(autre, $"{de.PlayerName} rompt le cessez-le-feu : reprise des hostilités dans {delai} s !");
+					Signal(autre);
+					break;
+				}
+
+				case "energie-proposer":
+					if (!PeutProposerEnergie(de, autre) || valeur <= 0 || valeur > Info.MaxEnergie || valeur % Info.PasEnergie != 0)
+						return;
+
+					propositions.RemoveAll(p => p.Type == TypeProposition.Energie && p.De == de && p.A == autre);
+					Ajouter(new Proposition { Type = TypeProposition.Energie, De = de, A = autre, Valeur = valeur });
+					var prix = FormatDollars(PrixParMinuteDixiemes(valeur));
+					Message(de, $"Offre envoyée à {autre.PlayerName} : {valeur} MW pour {prix} par minute.");
+					Message(autre, $"{de.PlayerName} vous propose {valeur} MW d'énergie pour {prix} par minute.");
+					Signal(autre);
+					break;
+
+				case "energie-accepter":
+				{
+					var p = PropositionDe(autre, de, TypeProposition.Energie);
+					if (p == null)
+						return;
+
+					propositions.Remove(p);
+					if (PeutCommercer(autre, de))
+						CommencerContrat(autre, de, p.Valeur);
+					break;
+				}
+
+				case "energie-refuser":
+				{
+					var p = PropositionDe(autre, de, TypeProposition.Energie);
+					if (p == null)
+						return;
+
+					propositions.Remove(p);
+					Message(autre, $"{de.PlayerName} refuse votre offre d'énergie.");
+					break;
+				}
+
+				case "energie-annuler":
+					propositions.RemoveAll(p => p.Type == TypeProposition.Energie && p.De == de && p.A == autre);
+					break;
+
+				case "energie-arreter":
+					if (contrats.RemoveAll(c => (c.Vendeur == de && c.Acheteur == autre) || (c.Vendeur == autre && c.Acheteur == de)) > 0)
+					{
+						Message(de, $"Contrat d'énergie avec {autre.PlayerName} arrêté.");
+						Message(autre, $"{de.PlayerName} arrête le contrat d'énergie.");
+						MettreAJourReseau();
+					}
+
+					break;
+			}
+		}
+
+		void Ajouter(Proposition p)
+		{
+			p.Expire = ticks + Info.DelaiProposition;
+			if (p.A.IsBot)
+				p.DecisionIA = ticks + Info.DelaiReponseIA;
+
+			propositions.Add(p);
+		}
+
+		// ------------------------------------------------------------------
+		// Trêves
+		// ------------------------------------------------------------------
+		void CommencerTreve(Player a, Player b, int minutes)
+		{
+			propositions.RemoveAll(p => p.Type == TypeProposition.Treve && ((p.De == a && p.A == b) || (p.De == b && p.A == a)));
+			treves.Add(new Treve { J1 = a, J2 = b, Fin = ticks + minutes * 60 * TicksParSeconde });
+
+			a.EnemyPlayersMask = a.EnemyPlayersMask.Except(b.PlayerMask);
+			b.EnemyPlayersMask = b.EnemyPlayersMask.Except(a.PlayerMask);
+
+			ArreterHostilites(a, b);
+			ActualiserProtection(a);
+			ActualiserProtection(b);
+
+			Message(a, $"Cessez-le-feu avec {b.PlayerName} pendant {minutes} min.");
+			Message(b, $"Cessez-le-feu avec {a.PlayerName} pendant {minutes} min.");
+			Signal(a);
+			Signal(b);
+		}
+
+		void FinirTreve(Treve t, string raison)
+		{
+			treves.Remove(t);
+			t.J1.EnemyPlayersMask = t.J1.EnemyPlayersMask.Union(t.J2.PlayerMask);
+			t.J2.EnemyPlayersMask = t.J2.EnemyPlayersMask.Union(t.J1.PlayerMask);
+			ActualiserProtection(t.J1);
+			ActualiserProtection(t.J2);
+
+			if (raison != null)
+			{
+				Message(t.J1, $"{raison} avec {t.J2.PlayerName} : vous êtes de nouveau en guerre.");
+				Message(t.J2, $"{raison} avec {t.J1.PlayerName} : vous êtes de nouveau en guerre.");
+				Signal(t.J1);
+				Signal(t.J2);
+			}
+		}
+
+		static Player Proprietaire(in Target t)
+		{
+			if (t.Type == TargetType.Actor)
+				return t.Actor.Owner;
+
+			if (t.Type == TargetType.FrozenActor)
+				return t.FrozenActor.Owner;
+
+			return null;
+		}
+
+		// Les unités qui visaient l'autre camp (attaque, capture, infiltration...) s'arrêtent.
+		void ArreterHostilites(Player a, Player b)
+		{
+			foreach (var actor in world.Actors.ToList())
+			{
+				if (actor.IsDead || !actor.IsInWorld || (actor.Owner != a && actor.Owner != b))
+					continue;
+
+				var partenaire = actor.Owner == a ? b : a;
+				var vise = false;
+				if (actor.CurrentActivity != null)
+					foreach (var act in actor.CurrentActivity.ActivitiesImplementing<Activity>())
+						foreach (var t in act.GetTargets(actor))
+							if (Proprietaire(t) == partenaire)
+								vise = true;
+
+				foreach (var af in actor.TraitsImplementing<AttackFollow>())
+					if (Proprietaire(af.RequestedTarget) == partenaire || Proprietaire(af.OpportunityTarget) == partenaire)
+						vise = true;
+
+				if (!vise)
+					continue;
+
+				foreach (var ab in actor.TraitsImplementing<AttackBase>())
+					ab.OnStopOrder(actor);
+
+				if (actor.CurrentActivity != null)
+					actor.CancelActivity();
+			}
+		}
+
+		void ActualiserProtection(Player p)
+		{
+			var actif = ATreve(p);
+			foreach (var tp in world.ActorsWithTrait<ProtectionTreve>())
+				if (tp.Actor.Owner == p && !tp.Actor.IsDead)
+					tp.Trait.Definir(tp.Actor, actif);
+		}
+
+		// Ordre visant une unité ou un bâtiment d'un joueur en trêve avec le donneur d'ordre : refusé.
+		bool IValidateOrder.OrderValidation(OrderManager orderManager, World world, int clientId, Order order)
+		{
+			if (order.Subject == null || treves.Count == 0)
+				return true;
+
+			var cible = Proprietaire(order.Target);
+			var sujet = order.Subject.Owner;
+			if (cible == null || cible == sujet || !EnTreve(sujet, cible))
+				return true;
+
+			Message(sujet, $"Cessez-le-feu avec {cible.PlayerName} : ordre refusé.");
+			return false;
+		}
+
+		// ------------------------------------------------------------------
+		// Énergie
+		// ------------------------------------------------------------------
+		void CommencerContrat(Player vendeur, Player acheteur, int mw)
+		{
+			contrats.RemoveAll(c => c.Vendeur == vendeur && c.Acheteur == acheteur);
+			contrats.Add(new ContratEnergie { Vendeur = vendeur, Acheteur = acheteur, MW = mw });
+			var prix = FormatDollars(PrixParMinuteDixiemes(mw));
+			Message(vendeur, $"Contrat signé : vous vendez {mw} MW à {acheteur.PlayerName} pour {prix} par minute.");
+			Message(acheteur, $"Contrat signé : vous achetez {mw} MW à {vendeur.PlayerName} pour {prix} par minute.");
+			MettreAJourReseau();
+		}
+
+		void MettreAJourReseau()
+		{
+			var transfos = world.ActorsWithTrait<Transformateur>()
+				.Where(t => !t.Actor.IsDead && t.Actor.IsInWorld && !t.Trait.IsTraitDisabled)
+				.OrderBy(t => t.Actor.ActorID).ToList();
+			var composantes = ReseauElectrique.Composantes(world, transfos.Select(t => t.Actor));
+
+			var flux = new Dictionary<Actor, int>();
+			foreach (var t in transfos)
+				flux[t.Actor] = 0;
+
+			foreach (var c in contrats)
+			{
+				c.Relie = false;
+				foreach (var v in transfos.Where(t => t.Actor.Owner == c.Vendeur))
+				{
+					var b = transfos.FirstOrDefault(t => t.Actor.Owner == c.Acheteur && composantes[t.Actor] == composantes[v.Actor]);
+					if (b.Actor == null)
+						continue;
+
+					c.Relie = true;
+					flux[v.Actor] -= c.MW;
+					flux[b.Actor] += c.MW;
+					break;
+				}
+			}
+
+			foreach (var t in transfos)
+				t.Trait.DefinirFlux(t.Actor, flux[t.Actor]);
+		}
+
+		void Payer()
+		{
+			foreach (var c in contrats.ToList())
+			{
+				if (!c.Relie)
+					continue;
+
+				// Prix par seconde : MW × Prix / 10 / 60 $ ; on compte en 600es de dollar.
+				c.Reste += c.MW * Info.Prix;
+				var montant = c.Reste / 600;
+				c.Reste %= 600;
+				if (montant <= 0)
+					continue;
+
+				var achat = c.Acheteur.PlayerActor.Trait<PlayerResources>();
+				if (!achat.TakeCash(montant))
+				{
+					contrats.Remove(c);
+					Message(c.Acheteur, $"Fonds insuffisants : contrat d'énergie avec {c.Vendeur.PlayerName} arrêté.");
+					Message(c.Vendeur, $"{c.Acheteur.PlayerName} ne peut plus payer : contrat d'énergie arrêté.");
+					continue;
+				}
+
+				c.Vendeur.PlayerActor.Trait<PlayerResources>().GiveCash(montant);
+			}
+		}
+
+		// ------------------------------------------------------------------
+		// IA
+		// ------------------------------------------------------------------
+		static int Armee(Player p)
+		{
+			return p.PlayerActor.TraitOrDefault<PlayerStatistics>()?.ArmyValue ?? 0;
+		}
+
+		void DecisionIA(Proposition p)
+		{
+			p.DecisionIA = -1;
+			var accepte = false;
+			if (p.Type == TypeProposition.Treve)
+				accepte = (long)Armee(p.A) * 100 <= (long)Armee(p.De) * Info.SeuilArmeeIA;
+
+			// L'IA ne construit pas de transformateur : elle refuse l'énergie.
+			Resoudre(p.A, Ordre(p.A, p.De, (p.Type == TypeProposition.Treve ? "treve-" : "energie-") + (accepte ? "accepter" : "refuser")));
+		}
+
+		void ITick.Tick(Actor self)
+		{
+			ticks++;
+
+			foreach (var p in propositions.ToList())
+			{
+				if (!propositions.Contains(p))
+					continue;
+
+				if (!Actif(p.De) || !Actif(p.A))
+					propositions.Remove(p);
+				else if (ticks >= p.Expire)
+				{
+					propositions.Remove(p);
+					Message(p.De, $"{p.A.PlayerName} n'a pas répondu : proposition expirée.");
+				}
+				else if (p.DecisionIA >= 0 && ticks >= p.DecisionIA)
+					DecisionIA(p);
+			}
+
+			foreach (var t in treves.ToList())
+			{
+				if (!Actif(t.J1) || !Actif(t.J2))
+					FinirTreve(t, null);
+				else if (t.Rupture >= 0 && ticks >= t.Rupture)
+					FinirTreve(t, "Cessez-le-feu rompu");
+				else if (ticks >= t.Fin)
+					FinirTreve(t, "Fin du cessez-le-feu");
+			}
+
+			if (ticks % TicksParSeconde != 0)
+				return;
+
+			foreach (var c in contrats.ToList())
+			{
+				if (PeutCommercer(c.Vendeur, c.Acheteur))
+					continue;
+
+				contrats.Remove(c);
+				Message(c.Vendeur, $"Contrat d'énergie avec {c.Acheteur.PlayerName} arrêté (ni allié ni en trêve).");
+				Message(c.Acheteur, $"Contrat d'énergie avec {c.Vendeur.PlayerName} arrêté (ni allié ni en trêve).");
+			}
+
+			MettreAJourReseau();
+			Payer();
+		}
+	}
+
+	[TraitLocation(SystemActors.Player)]
+	[Desc("Lets the player use the diplomacy orders (" + nameof(Diplomatie) + ").")]
+	public class OrdresDiplomatieInfo : TraitInfo<OrdresDiplomatie> { }
+
+	public class OrdresDiplomatie : IResolveOrder
+	{
+		void IResolveOrder.ResolveOrder(Actor self, Order order)
+		{
+			if (order.OrderString == Diplomatie.OrderName)
+				self.World.WorldActor.TraitOrDefault<Diplomatie>()?.Resoudre(self.Owner, order);
+		}
+	}
+
+	[Desc("Grants a condition while the owner is in a ceasefire (used to make infantry uncrushable).")]
+	public class ProtectionTreveInfo : TraitInfo
+	{
+		[GrantedConditionReference]
+		[FieldLoader.Require]
+		public readonly string Condition = null;
+
+		// Déclarée aussi consommée : la vérification des règles ne signale pas les unités qui
+		// n'ont pas de Crushable (Tanya, Karnthal, civils...) et ignorent donc la condition.
+		[ConsumedConditionReference]
+		public IEnumerable<string> ConditionVerifiee => new[] { Condition };
+
+		public override object Create(ActorInitializer init) { return new ProtectionTreve(this); }
+	}
+
+	public class ProtectionTreve : INotifyCreated, INotifyOwnerChanged
+	{
+		readonly ProtectionTreveInfo info;
+		int token = Actor.InvalidConditionToken;
+
+		public ProtectionTreve(ProtectionTreveInfo info) { this.info = info; }
+
+		public void Definir(Actor self, bool actif)
+		{
+			if (actif && token == Actor.InvalidConditionToken)
+				token = self.GrantCondition(info.Condition);
+			else if (!actif && token != Actor.InvalidConditionToken)
+				token = self.RevokeCondition(token);
+		}
+
+		void Actualiser(Actor self)
+		{
+			var d = self.World.WorldActor.TraitOrDefault<Diplomatie>();
+			Definir(self, d != null && d.ATreve(self.Owner));
+		}
+
+		void INotifyCreated.Created(Actor self) { Actualiser(self); }
+
+		void INotifyOwnerChanged.OnOwnerChanged(Actor self, Player oldOwner, Player newOwner) { Actualiser(self); }
+	}
+}

@@ -123,6 +123,7 @@ Rules:
 	fictifs|common/ponts-cpc.yaml
 	# Hobie, unité troll (tous les pays) : gâteau irrésistible.
 	fictifs|common/hobie.yaml
+	fictifs|common/diplomatie.yaml
 	# Rayon de construction +50 % (en dernier : s'applique à tout ce qui précède).
 	fictifs|common/rayon-construction.yaml
 
@@ -144,6 +145,7 @@ Sequences:
 	fictifs|common/sequences-amphibie.yaml
 	fictifs|common/sequences-ponts-cpc.yaml
 	fictifs|common/sequences-hobie.yaml
+	fictifs|common/sequences-diplomatie.yaml
 TileSets:
 	ra|tilesets/snow.yaml
 	ra|tilesets/interior.yaml

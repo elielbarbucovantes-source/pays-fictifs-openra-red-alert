@@ -1,0 +1,137 @@
+# =====================================================================
+# PAYS FICTIFS — diplomatie et réseau électrique (tous les pays)
+#
+# Drapeau blanc en haut à gauche (DiplomatieLogic) :
+# - Cessez-le-feu : proposer 2, 5 ou 10 min à un ennemi, qui accepte ou refuse.
+#   Pendant la trêve : plus de tirs, de captures, d'espionnage ni d'écrasement
+#   entre les deux joueurs (ils restent ennemis : pas de vision partagée).
+#   Chacun peut la rompre : guerre 30 s plus tard, annoncée aux deux.
+# - Énergie : vendre de l'énergie à un allié ou à un ennemi en trêve,
+#   10 MW pour 11 $ par minute, payés chaque seconde par l'acheteur.
+#   L'énergie passe d'un transformateur du vendeur à un transformateur de
+#   l'acheteur reliés par des lignes haute tension (celles de tous les joueurs
+#   se raccordent). Ligne coupée : plus d'énergie, plus de paiement.
+# - IA : accepte une trêve sauf si son armée vaut plus de 125 % de celle
+#   du demandeur ; ne fait pas de commerce d'énergie.
+#
+# Code : Traits/World/Diplomatie.cs, Traits/ReseauElectrique.cs,
+#   Widgets/Logic/DiplomatieLogic.cs.
+# Sprites : tools/reseau_electrique.py, icône : tools/icone_diplomatie.py.
+# =====================================================================
+
+World:
+	Diplomatie:
+
+Player:
+	OrdresDiplomatie:
+
+# Pendant une trêve, l'infanterie du joueur ne peut plus être écrasée.
+^Infantry:
+	Crushable:
+		RequiresCondition: !treve-protection
+	ProtectionTreve:
+		Condition: treve-protection
+
+# ---------------------------------------------------------------------
+# Transformateur : point de départ et d'arrivée des lignes haute tension.
+# ---------------------------------------------------------------------
+TRANSFORMATEUR:
+	Inherits: ^Building
+	Inherits@shape: ^2x2Shape
+	RenderSprites:
+		Image: transformateur
+	Selectable:
+		Bounds: 2048, 2048
+	Buildable:
+		Queue: Building
+		BuildPaletteOrder: 56
+		Prerequisites: anypower, ~techlevel.low
+		Description: Envoie ou reçoit l'énergie vendue dans le panneau Diplomatie\n(drapeau blanc en haut à gauche) : 10 MW pour 11 $ par minute.\nÀ relier par des lignes haute tension au transformateur\nd'un allié ou d'un ennemi en trêve.\nDétruit ou isolé : l'énergie ne passe plus.
+	Valued:
+		Cost: 800
+	Tooltip:
+		Name: Transformateur
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Health:
+		HP: 60000
+	Armor:
+		Type: Wood
+	RevealsShroud:
+		Range: 4c0
+	# Vaut 1, porté par Transformateur au flux du moment (+ reçu, - envoyé).
+	Power@TRANSFERT:
+		Amount: 1
+		RequiresCondition: transfert-electrique
+	Transformateur:
+		Condition: transfert-electrique
+	ProvidesPrerequisite@buildingname:
+	GivesBuildableArea:
+		AreaTypes: building, fake, ligneht
+	OilPipelineConnector@LIGNEHT:
+		Type: ligneht
+	LineBuildNode@LIGNEHT:
+		Types: ligneht
+	WithTextDecoration@FLUX:
+		Text: MW
+		Position: Top
+		Color: F0D040
+		ValidRelationships: Ally
+		RequiresCondition: transfert-electrique
+
+# ---------------------------------------------------------------------
+# Ligne haute tension : segments posés comme des murs, à partir d'un
+# transformateur ou d'un segment. Les unités passent dessous.
+# ---------------------------------------------------------------------
+LIGNE.HT:
+	Inherits: ^Wall
+	RenderSprites:
+		Image: ligneht
+	Buildable:
+		Queue: Defense
+		BuildPaletteOrder: 6
+		Prerequisites: transformateur, ~techlevel.low
+		Description: Ligne haute tension : relie votre transformateur à celui\nd'un allié ou d'un ennemi en trêve pour vendre ou acheter\nde l'énergie. Se pose en ligne, à partir d'un transformateur\nou d'un pylône ; vos lignes se raccordent à celles des autres.\nLes unités passent dessous. Un pylône détruit coupe le courant.
+	Valued:
+		Cost: 25
+	CustomSellValue:
+		Value: 0
+	Tooltip:
+		Name: Ligne haute tension
+	Building:
+		Footprint: +
+		TerrainTypes: Clear, Road, Rough
+	HitShape:
+		UseTargetableCellsOffsets: false
+	Health:
+		HP: 5000
+	Armor:
+		Type: Wood
+	-Crushable:
+	Targetable:
+		TargetTypes: GroundActor, DetonateAttack, Wall, NoAutoTarget
+	RequiresBuildableArea:
+		AreaTypes: ligneht
+		Adjacent: 7
+	GivesBuildableArea:
+		AreaTypes: ligneht
+	LineBuild:
+		Range: 8
+		NodeTypes: ligneht
+	LineBuildNode:
+		Types: ligneht
+	WithWallSpriteBody:
+		Type: ligneht
+	LigneHT:
+	RepairableBuilding:
+		RepairStep: 700
+		PlayerExperience: 5
+		RepairingNotification: Repairing
+	WithBuildingRepairDecoration:
+		Image: allyrepair
+		Sequence: repair
+		Position: Center
+		Palette: player
+		IsPlayerPalette: True
+	-SoundOnDamageTransition:

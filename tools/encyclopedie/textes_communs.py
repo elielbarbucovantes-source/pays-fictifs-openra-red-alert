@@ -12,4 +12,12 @@ Personne, dans aucune armée, n'a jamais su y résister.""",
 Il jette des ponts au-dessus des rivières et des bras de mer, et bétonne la mer elle-même.
 Là où il passe, la carte change.""",
 "Touche de déploiement (F), puis tracer sur la carte (glisser, ou deux clics) ; F de nouveau : mode suivant. Pont : de la rive vers l'autre rive, 16 travées au plus, 100 $ la travée ; retracer sur un pont coupé le complète. Béton : rectangle de 8 × 8 cases au plus sur l'eau, 40 $ la case, qui devient une dalle de béton constructible, bordée d'un quai. Pont ferroviaire (75 $ la travée, les trains y roulent) ou pont fortifié (300 $ la travée : tourelle antiaérienne, mitrailleuse et canon antichar en alternance) : un clic sur un de vos ponts. Les travées se réparent comme des bâtiments (un clic répare tout le pont) ; une travée détruite noie les unités terrestres qui étaient dessus. La voie d'un pont ferroviaire se raccorde aux voies des rives. Escortez-le : il ne se défend pas. Les IA s'en servent aussi (ponts vers l'ennemi, béton, fortification)."),
+"TRANSFORMATEUR": ("Transformateur", """Un poste haute tension cerné de grillage, qui grésille et sent l'ozone.
+Inventé pendant la guerre contre le 4e Reich, quand les pays partageaient leurs centrales pour tenir.
+Ce que l'on ne peut plus se dire en face, on se l'envoie encore par les câbles.""",
+"Il envoie ou reçoit l'énergie vendue dans le panneau Diplomatie (drapeau blanc en haut à gauche) : 10 MW pour 11 $ par minute, payés chaque seconde par l'acheteur. Reliez-le au transformateur d'un allié, ou d'un ennemi en cessez-le-feu, par des lignes haute tension ; tant que la ligne tient, l'énergie passe (+ chez l'acheteur, - chez le vendeur). Le contrat s'arrête si l'acheteur ne peut plus payer, à la fin de la trêve ou à la demande de l'un des deux. Les IA ne font pas de commerce d'énergie."),
+"LIGNE.HT": ("Ligne haute tension", """Des pylônes en treillis, alignés à travers champs, d'une base à l'autre.
+Les lignes de tous les pays se raccordent : les ingénieurs ont fixé la norme bien avant la guerre.
+Un seul pylône à terre, et c'est une ville entière qui retombe dans le noir.""",
+"Se pose en ligne, comme un mur, à partir d'un transformateur ou d'un pylône (25 $ le pylône). Vos lignes se raccordent à celles des autres joueurs : il suffit qu'une ligne touche le transformateur de l'autre ou l'une de ses lignes. Les unités passent dessous. Un pylône détruit coupe l'énergie et le paiement jusqu'à ce que la ligne soit refaite : protégez-les, ou visez ceux de l'adversaire."),
 }

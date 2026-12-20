@@ -1,0 +1,28 @@
+# Réseau électrique (common/diplomatie.yaml), sprites : tools/reseau_electrique.py.
+transformateur:
+	Defaults:
+		Filename: fictifs|bits/transformateur.png
+	idle:
+		Length: 4
+		Tick: 120
+	damaged-idle:
+		Start: 4
+		Length: 4
+		Tick: 120
+	make:
+		Start: 8
+		Length: 8
+		Tick: 60
+	icon:
+		Filename: fictifs|bits/transformateuricon.png
+
+ligneht:
+	Defaults:
+		Filename: fictifs|bits/ligneht.png
+	idle:
+		Length: 16
+	damaged-idle:
+		Start: 16
+		Length: 16
+	icon:
+		Filename: fictifs|bits/lignehticon.png

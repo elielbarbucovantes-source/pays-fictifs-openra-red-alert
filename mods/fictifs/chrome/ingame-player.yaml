@@ -37,7 +37,7 @@ Container@PLAYER_WIDGETS:
 							ImageCollection: sidebar
 							ImageName: background-supportoverlay
 		SupportPowerTimer@SUPPORT_POWER_TIMER:
-			X: 80
+			X: 126
 			Y: 10
 			Order: Descending
 		# Virements entre alliés (VirementLogic, Traits/Player/Virements.cs) : icône en
@@ -162,6 +162,126 @@ Container@PLAYER_WIDGETS:
 								Button@FERMER:
 									X: 160
 									Y: 26
+									Width: 90
+									Height: 26
+									Text: Fermer
+		# Diplomatie (DiplomatieLogic, Traits/World/Diplomatie.cs) : drapeau blanc à droite du
+		# bouton Virement ; cessez-le-feu entre ennemis et vente d'énergie.
+		Container@DIPLOMATIE:
+			Logic: DiplomatieLogic
+			X: 56
+			Y: 10
+			Width: 640
+			Height: 640
+			Children:
+				Button@DIPLOMATIE_BOUTON:
+					Width: 40
+					Height: 40
+					TooltipText: Diplomatie
+					TooltipContainer: TOOLTIP_CONTAINER
+					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
+					Children:
+						Image@ICONE:
+							X: 8
+							Y: 8
+							Width: 24
+							Height: 24
+							ImageCollection: diplomatie
+							ImageName: diplomatie
+				Background@DIPLOMATIE_PANNEAU:
+					X: 0
+					Y: 46
+					Width: 600
+					Height: 150
+					Background: dialog
+					Children:
+						Label@TITRE:
+							X: 10
+							Y: 6
+							Width: 580
+							Height: 20
+							Font: Bold
+							Text: Diplomatie : cessez-le-feu et énergie
+						Label@INFO:
+							X: 10
+							Y: 26
+							Width: 580
+							Height: 18
+							Font: TinyBold
+						Container@LIGNES:
+							X: 10
+							Y: 50
+							Width: 580
+							Height: 52
+							Children:
+								Container@LIGNE_MODELE:
+									Width: 580
+									Height: 52
+									Children:
+										Label@NOM:
+											Width: 110
+											Height: 24
+											Font: Bold
+										Label@ETAT:
+											X: 112
+											Width: 276
+											Height: 24
+											Font: Small
+										Button@B1:
+											X: 390
+											Y: 1
+											Width: 60
+											Height: 22
+											Font: TinyBold
+										Button@B2:
+											X: 455
+											Y: 1
+											Width: 60
+											Height: 22
+											Font: TinyBold
+										Button@B3:
+											X: 520
+											Y: 1
+											Width: 60
+											Height: 22
+											Font: TinyBold
+										Label@ETAT_ENERGIE:
+											X: 112
+											Y: 26
+											Width: 276
+											Height: 24
+											Font: Small
+										Button@E1:
+											X: 390
+											Y: 27
+											Width: 60
+											Height: 22
+											Font: TinyBold
+										Button@E2:
+											X: 455
+											Y: 27
+											Width: 60
+											Height: 22
+											Font: TinyBold
+										Button@E3:
+											X: 520
+											Y: 27
+											Width: 60
+											Height: 22
+											Font: TinyBold
+						Container@BAS:
+							X: 10
+							Y: 108
+							Width: 580
+							Height: 32
+							Children:
+								Label@AIDE:
+									Width: 400
+									Height: 26
+									Font: Tiny
+									Text: Énergie : reliez vos transformateurs par des lignes haute tension.
+								Button@FERMER:
+									X: 490
 									Width: 90
 									Height: 26
 									Text: Fermer

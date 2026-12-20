@@ -26,6 +26,15 @@ inaccessibles sont évitées ; une zone sans case accessible est refusée. Navet
 logistique amphibie ou rectangle sur une plage) ; il fait la boucle seul, comme les navettes
 ferroviaires.
 
+Diplomatie (tous les pays) : drapeau blanc en haut à gauche, à droite du virement. Cessez-
+le-feu : proposez 2, 5 ou 10 minutes à un ennemi, qui accepte ou refuse (le panneau s'ouvre
+seul quand une proposition arrive). Pendant la trêve, plus de tirs, de captures,
+d'espionnage ni d'écrasement entre vous ; vous restez ennemis (pas de vision partagée).
+Chacun peut la rompre : la guerre reprend 30 s plus tard, annoncée aux deux. Énergie :
+vendez de l'énergie à un allié ou à un ennemi en trêve (10 MW pour 11 $ par minute), par des
+transformateurs reliés par des lignes haute tension. Les IA acceptent une trêve sauf si leur
+armée vaut plus de 125 % de la vôtre.
+
 IA : quand aucune route terrestre ne mène à l'ennemi (îles), l'IA construit un transport
 amphibie (ou une Base logistique amphibie), charge ses unités et débarque sur la côte la
 moins défendue près de la base adverse. Sur une carte toute terrestre, elle ne débarque pas.
@@ -63,8 +72,8 @@ n'est plus aidé.
 
 SOMMAIRE
   0. LES PAYS (5)
-  1. BÂTIMENTS (23)
-  2. DÉFENSES (16)
+  1. BÂTIMENTS (24)
+  2. DÉFENSES (17)
   3. INFANTERIE (22)
   4. VÉHICULES (42)
   5. AVIATION (30)
@@ -630,6 +639,23 @@ SOMMAIRE
     l'autre pour le compléter (seules les travées manquantes sont payées). La voie d'un pont
     ferroviaire se raccorde aux voies posées sur les rives. Tout le monde, ennemi compris,
     peut emprunter vos ponts : fortifiez ceux qui mènent à votre base.
+--------------------------------------------------------------------------------------------
+■ TRANSFORMATEUR
+  Pays : Tous les pays
+  Lore :
+    Un poste haute tension cerné de grillage, qui grésille et sent l'ozone.
+    Inventé pendant la guerre contre le 4e Reich, quand les pays partageaient leurs centrales pour tenir.
+    Ce que l'on ne peut plus se dire en face, on se l'envoie encore par les câbles.
+  Statistiques :
+    Coût 800 $ · PV 60 000 · Blindage léger de bâtiment (bois) · Vision 4 cases
+    Prérequis : une centrale · Niveau technologique : bas
+  Stratégie :
+    Il envoie ou reçoit l'énergie vendue dans le panneau Diplomatie (drapeau blanc en haut à
+    gauche) : 10 MW pour 11 $ par minute, payés chaque seconde par l'acheteur. Reliez-le au
+    transformateur d'un allié, ou d'un ennemi en cessez-le-feu, par des lignes haute tension
+    ; tant que la ligne tient, l'énergie passe (+ chez l'acheteur, - chez le vendeur). Le
+    contrat s'arrête si l'acheteur ne peut plus payer, à la fin de la trêve ou à la demande
+    de l'un des deux. Les IA ne font pas de commerce d'énergie.
 
 ============================================================================================
                                         2. DÉFENSES                                         
@@ -881,6 +907,24 @@ SOMMAIRE
     Porte la super-arme du Fétichistan. Construisez-le au fond de la base et protégez-le :
     tous les joueurs voient le compte à rebours.
 
+  ▶ PAYS : TOUS LES PAYS
+
+--------------------------------------------------------------------------------------------
+■ LIGNE HAUTE TENSION
+  Pays : Tous les pays
+  Lore :
+    Des pylônes en treillis, alignés à travers champs, d'une base à l'autre.
+    Les lignes de tous les pays se raccordent : les ingénieurs ont fixé la norme bien avant la guerre.
+    Un seul pylône à terre, et c'est une ville entière qui retombe dans le noir.
+  Statistiques :
+    Coût 25 $ · PV 5 000 · Blindage léger de bâtiment (bois)
+    Prérequis : Transformateur · Niveau technologique : bas
+  Stratégie :
+    Se pose en ligne, comme un mur, à partir d'un transformateur ou d'un pylône (25 $ le
+    pylône). Vos lignes se raccordent à celles des autres joueurs : il suffit qu'une ligne
+    touche le transformateur de l'autre ou l'une de ses lignes. Les unités passent dessous.
+    Un pylône détruit coupe l'énergie et le paiement jusqu'à ce que la ligne soit refaite :
+    protégez-les, ou visez ceux de l'adversaire.
 
 ============================================================================================
                                        3. INFANTERIE                                        

@@ -59,3 +59,13 @@ virement:
 	Regions:
 		virement: 0, 0, 24, 24
 		virement-disabled: 24, 0, 24, 24
+
+# Bouton « Diplomatie » (drapeau blanc) à droite du bouton Virement (tools/icone_diplomatie.py).
+diplomatie:
+	Image: fictifs|uibits/diplomatie.png
+	Image2x: fictifs|uibits/diplomatie-2x.png
+	Image3x: fictifs|uibits/diplomatie-3x.png
+	Regions:
+		diplomatie: 0, 0, 24, 24
+		diplomatie-disabled: 24, 0, 24, 24
+		diplomatie-alerte: 48, 0, 24, 24
