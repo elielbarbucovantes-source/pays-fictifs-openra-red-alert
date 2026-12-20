@@ -2160,16 +2160,18 @@ SOMMAIRE
 ■ HARPÍA
   Pays : Elielistan
   Lore :
-    Avion d'attaque à décollage vertical, armé de missiles air-sol.
+    Avion multirôle à décollage vertical, armé de missiles air-sol et air-air.
     Il peut apponter sur le porte-avions Aguila, qui le réarme à bord.
     Sa silhouette annonce toujours le débarquement qui va suivre.
   Statistiques :
     Coût 1 600 $ · PV 8 000 · Blindage léger · Vitesse 223 · Vision 13 cases
     Arme : HarpiaMissile : 7 000 dégâts, rafale de 2, portée 9 cases, recharge 2 s
+    Arme : HarpiaAA : 4 000 dégâts, rafale de 2, portée 7 cases, recharge 1,2 s
     Prérequis : Aeródromo · Niveau technologique : moyen
   Stratégie :
-    Opérez depuis le porte-avions pour frapper la côte ennemie. À court de munitions, il
-    rentre seul au porte-avions ou à l'aérodrome le plus proche.
+    Opérez depuis le porte-avions pour frapper la côte ennemie ; ses missiles air-air lui
+    permettent aussi d'abattre les avions ennemis. Les deux armes partagent les mêmes
+    munitions : à court, il rentre seul au porte-avions ou à l'aérodrome le plus proche.
 --------------------------------------------------------------------------------------------
 ■ KIROV
   Pays : Elielistan

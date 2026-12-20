@@ -76,10 +76,10 @@ Les soldats ennemis finissent par craindre le bourdonnement.""",
 Après ses deux tirs, il rentre se réarmer à l'héliport.
 Deux missiles, souvent un char de moins.""",
 "Visez les chars isolés ou endommagés, puis renvoyez-le se réarmer. En groupe, il arrête une percée blindée."),
-"HARPIA": ("Harpía", """Avion d'attaque à décollage vertical, armé de missiles air-sol.
+"HARPIA": ("Harpía", """Avion multirôle à décollage vertical, armé de missiles air-sol et air-air.
 Il peut apponter sur le porte-avions Aguila, qui le réarme à bord.
 Sa silhouette annonce toujours le débarquement qui va suivre.""",
-"Opérez depuis le porte-avions pour frapper la côte ennemie. À court de munitions, il rentre seul au porte-avions ou à l'aérodrome le plus proche."),
+"Opérez depuis le porte-avions pour frapper la côte ennemie ; ses missiles air-air lui permettent aussi d'abattre les avions ennemis. Les deux armes partagent les mêmes munitions : à court, il rentre seul au porte-avions ou à l'aérodrome le plus proche."),
 "PELICANO": ("Pelícano", """Avion de transport stratégique, le plus gros appareil elielistanais.
 Il largue en parachute quinze fantassins ou cinq chars (ou pièces d'artillerie) n'importe où.
 Très cher et sans défense : un seul chasseur peut tout ruiner.""",

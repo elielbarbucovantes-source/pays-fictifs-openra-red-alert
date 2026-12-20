@@ -171,6 +171,16 @@ AguilaRadiationPulse:
 HarpiaMissile:
 	Inherits: Maverick
 
+# Harpía : missiles air-air (multirôle), un peu moins forts que ceux d'un intercepteur.
+HarpiaAA:
+	Inherits: HellfireAA
+	Range: 7c0
+	ReloadDelay: 30
+	Projectile: Missile
+		RangeLimit: 10c0
+	Warhead@1Dam: SpreadDamage
+		Damage: 4000
+
 # ---------------------------------------------------------------------
 # Marine
 # ---------------------------------------------------------------------

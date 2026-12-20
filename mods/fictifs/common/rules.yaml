@@ -423,7 +423,7 @@ WEAP:
 		Prerequisite: vehicles.australouis
 1TNK:
 	Buildable:
-		Prerequisites: ~vehicles.allies, ~techlevel.low, ~!vehicles.australouis
+		Prerequisites: ~vehicles.allies, ~techlevel.low, ~!vehicles.australouis, ~!vehicles.elielistan, ~!vehicles.fetichistan
 SYRD:
 	ProvidesPrerequisite@australouis:
 		Factions: australouis
@@ -521,3 +521,22 @@ WEAP:
 	ProvidesPrerequisite@fetichistan:
 		Factions: fetichistan
 		Prerequisite: vehicles.fetichistan
+
+# ---------------------------------------------------------------------
+# Unités de Red Alert retirées de certains pays (ils ont les leurs) :
+#   Elielistan : Ranger, char léger (plus haut), char moyen
+#   Rubénie : poseur de mines
+#   Fétichistan : Ranger, char léger (plus haut), char moyen, poseur de mines, artillerie
+# ---------------------------------------------------------------------
+JEEP:
+	Buildable:
+		Prerequisites: ~vehicles.allies, ~techlevel.low, ~!vehicles.elielistan, ~!vehicles.fetichistan
+2TNK:
+	Buildable:
+		Prerequisites: fix, ~vehicles.allies, ~techlevel.medium, ~!vehicles.elielistan, ~!vehicles.fetichistan
+MNLY:
+	Buildable:
+		Prerequisites: fix, ~techlevel.medium, ~!vehicles.rubenie, ~!vehicles.fetichistan
+ARTY:
+	Buildable:
+		Prerequisites: dome, ~vehicles.allies, ~techlevel.medium, ~!vehicles.fetichistan

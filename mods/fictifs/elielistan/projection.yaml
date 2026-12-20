@@ -232,13 +232,19 @@ HARPIA:
 	Buildable:
 		BuildPaletteOrder: 60
 		Prerequisites: ~aerodromo, ~techlevel.medium
-		Description: Avion d'attaque à décollage vertical. Missiles air-sol.\nPeut apponter sur un porte-avions (clic droit dessus).\nÀ court de munitions, rentre seul se réarmer.\n  Fort contre : véhicules, navires, bâtiments\n  Faible contre : infanterie, aviation
+		Description: Avion multirôle à décollage vertical. Missiles air-sol et air-air.\nPeut apponter sur un porte-avions (clic droit dessus).\nÀ court de munitions, rentre seul se réarmer.\n  Fort contre : véhicules, navires, bâtiments, aviation\n  Faible contre : infanterie
 	Valued:
 		Cost: 1600
 	Tooltip:
 		Name: Harpía
 	Armament:
 		Weapon: HarpiaMissile
+	Armament@AA:
+		Name: secondary
+		Weapon: HarpiaAA
+		LocalOffset: 0,-640,0, 0,640,0
+		LocalYaw: -40, 24
+		PauseOnCondition: !ammo
 	Rearmable:
 		RearmActors: aerodromo, porta.aguila, porte.avions.rub, porte.avions.ana, porte.avions.aus
 	CarrierAircraft:
