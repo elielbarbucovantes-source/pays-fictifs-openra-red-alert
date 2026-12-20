@@ -177,7 +177,8 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 		int IDamageModifier.GetDamageModifier(Actor attacker, Damage damage)
 		{
-			if (IsTraitDisabled || damage.Value <= 0)
+			// Les huttes de pont et Demolishable appellent avec damage == null.
+			if (IsTraitDisabled || damage == null || damage.Value <= 0)
 				return 100;
 
 			calme = 0;

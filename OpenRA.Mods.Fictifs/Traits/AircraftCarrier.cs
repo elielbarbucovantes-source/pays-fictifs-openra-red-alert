@@ -194,6 +194,22 @@ namespace OpenRA.Mods.Fictifs.Traits
 			}
 
 			stowed.Clear();
+
+			// Un avion pouvait être en cours d'appontage (Stow a déjà programmé son
+			// retrait en fin de frame) au moment de la transformation. On le transmet
+			// aussi, et on annule ce retrait pour qu'il ne soit pas perdu en chemin.
+			foreach (var a in stowing)
+			{
+				list.Add((a, Info.RearmDelay));
+				var aircraftActor = a;
+				self.World.AddFrameEndTask(w =>
+				{
+					if (aircraftActor.IsInWorld)
+						w.Remove(aircraftActor);
+				});
+			}
+
+			stowing.Clear();
 			return list;
 		}
 
@@ -249,6 +265,17 @@ namespace OpenRA.Mods.Fictifs.Traits
 				}
 				else
 					launchesPending = 0;
+			}
+			else
+			{
+				// Appareil d'un allié : son propriétaire ne peut pas donner l'ordre de
+				// décollage, il redécolle donc seul une fois réarmé et réparé.
+				var allie = stowed.FirstOrDefault(s => s.Actor.Owner != self.Owner && IsReady(s));
+				if (allie != null)
+				{
+					Launch(allie);
+					launchCooldown = Info.LaunchInterval;
+				}
 			}
 
 			// Stow the aircraft that are landing on us.
@@ -321,7 +348,11 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 			self.World.AddFrameEndTask(w =>
 			{
-				stowing.Remove(a);
+				// Une transformation a pu prendre l'avion entre-temps : TakeAllStowed
+				// l'a retiré de stowing et l'a déjà transmis à la nouvelle forme.
+				if (!stowing.Remove(a))
+					return;
+
 				if (a.IsDead || !a.IsInWorld || self.IsDead || !self.IsInWorld)
 					return;
 
@@ -347,7 +378,12 @@ namespace OpenRA.Mods.Fictifs.Traits
 			var aircraft = a.Trait<Aircraft>();
 			var facing = self.TraitOrDefault<IFacing>();
 			var angle = facing != null ? facing.Facing : WAngle.Zero;
-			var spawn = self.CenterPosition + new WVec(0, 0, aircraft.Info.CruiseAltitude.Length);
+
+			// Un porte-avions en vol est déjà à son altitude de croisière : ne pas
+			// ajouter une seconde fois toute la CruiseAltitude.
+			var groundZ = self.World.Map.CenterOfCell(self.Location).Z;
+			var spawn = self.CenterPosition + new WVec(0, 0,
+				System.Math.Max(0, groundZ + aircraft.Info.CruiseAltitude.Length - self.CenterPosition.Z));
 			var ahead = self.CenterPosition + new WVec(0, -Info.LaunchDistance.Length, 0).Rotate(WRot.FromYaw(angle));
 
 			self.World.AddFrameEndTask(w =>

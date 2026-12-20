@@ -101,6 +101,8 @@ Player:
 	# (Types : propres à chaque porte-avions ; s'ils étaient ici, l'héritage
 	# écraserait ceux de la Porta Aguila, définis dans un fichier précédent.)
 	AircraftCarrier:
+		# Les appareils des joueurs alliés peuvent apponter et repartir.
+		AcceptAllies: true
 		RearmDelay: 100
 		PassengerRepairInterval: 5
 	Reservable:

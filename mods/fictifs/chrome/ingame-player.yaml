@@ -773,6 +773,24 @@ Container@PLAYER_WIDGETS:
 									X: 6
 									Y: 6
 									ImageCollection: order-icons
+						Button@REPAIR_ALL_BUTTON:
+							Logic: RepairAllButtonLogic, AddFactionSuffixLogic
+							X: 128
+							Width: 28
+							Height: 28
+							Background: sidebar-button
+							Key: RepairAll
+							TooltipText: Réparer tout
+							TooltipDesc: Lance la réparation de tous vos bâtiments endommagés.\nMême coût que le bouton Réparer, déduit pendant la réparation.
+							TooltipContainer: TOOLTIP_CONTAINER
+							TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
+							VisualHeight: 0
+							Children:
+								Image@ICON:
+									X: 6
+									Y: 6
+									ImageCollection: order-icons
+									ImageName: repair
 						MenuButton@OPTIONS_BUTTON:
 							Logic: AddFactionSuffixLogic
 							X: 192

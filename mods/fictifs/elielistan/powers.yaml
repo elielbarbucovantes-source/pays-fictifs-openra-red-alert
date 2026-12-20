@@ -220,7 +220,7 @@ AGUILA.GATE:
 		Type: Concrete
 	HitShape:
 	Targetable:
-		TargetTypes: GroundActor, Structure
+		TargetTypes: GroundActor, Structure, Bridge
 	KillsSelf:
 		Delay: 15000
 		RemoveInstead: true

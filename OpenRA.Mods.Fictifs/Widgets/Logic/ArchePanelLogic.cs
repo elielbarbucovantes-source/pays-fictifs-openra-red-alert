@@ -85,7 +85,11 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 			avions.OnClick = () => Ordre(AircraftCarrier.LaunchOnlyOrder, 0);
 
 			var debarquer = widget.Get<ButtonWidget>("DEBARQUER");
-			debarquer.IsDisabled = () => Arche()?.TraitOrDefault<Cargo>()?.IsEmpty() ?? true;
+			debarquer.IsDisabled = () =>
+			{
+				var cargo = Arche()?.TraitOrDefault<Cargo>();
+				return cargo == null || cargo.IsEmpty() || !cargo.CanUnload();
+			};
 			debarquer.OnClick = () => Ordre("Unload", 0);
 
 			for (var i = 0; i < 2; i++)
@@ -227,7 +231,7 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 
 			var arm = c.Armament;
 			var recharge = arm.FireDelay > 0
-				? $"recharge {100 - arm.FireDelay * 100 / System.Math.Max(1, arm.Weapon.ReloadDelay)} %"
+				? $"recharge {System.Math.Clamp(100 - arm.FireDelay * 100 / System.Math.Max(1, arm.Weapon.ReloadDelay), 0, 100)} %"
 				: "prêt";
 
 			string mode;

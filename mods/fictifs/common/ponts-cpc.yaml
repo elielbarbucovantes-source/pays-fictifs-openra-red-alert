@@ -111,7 +111,8 @@ INGENIEUR.CPC:
 	Armor:
 		Type: Concrete
 	Targetable:
-		TargetTypes: GroundActor, Structure, NoAutoTarget
+		# Bridge : les torpilles des sous-marins peuvent viser et abîmer les ponts.
+		TargetTypes: GroundActor, Structure, Bridge, NoAutoTarget
 	RenderSprites:
 		Image: aguilapuente
 	WithSpriteBody@NS:
@@ -166,7 +167,7 @@ PONT.CPC.RAIL:
 		Name: rails
 		Type: rail
 	Targetable:
-		TargetTypes: GroundActor, Structure, NoAutoTarget, Rail
+		TargetTypes: GroundActor, Structure, Bridge, NoAutoTarget, Rail
 	RailTrack:
 	# Les voies peuvent repartir de l'autre bout du pont.
 	GivesBuildableArea:

@@ -24,3 +24,8 @@ NavetteAmphibie: J
 	Description: Program amphibious shuttle
 	Types: Unit
 	Contexts: Player
+
+RepairAll: R Shift
+	Description: Réparer tous les bâtiments
+	Types: World
+	Contexts: Player
