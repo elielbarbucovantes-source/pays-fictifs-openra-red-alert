@@ -128,7 +128,12 @@ namespace OpenRA.Mods.Fictifs.Traits
 				return;
 
 			Controleur = controleur;
-			jeton = self.GrantCondition(info.Condition);
+
+			// La condition n'est accordée qu'une fois et jamais retirée : SupportPowerBotModule
+			// (moteur) plante s'il est réactivé (clé en double, crash du 29/11 lors d'une deuxième
+			// prise en main). Sans ModularBot actif, les modules ne font rien.
+			if (jeton == Actor.InvalidConditionToken)
+				jeton = self.GrantCondition(info.Condition);
 
 			// L'IA ne réfléchit que chez l'hôte ; ses ordres passent par le réseau.
 			if (Game.IsHost && controleur == self.World.LocalPlayer)
@@ -141,8 +146,6 @@ namespace OpenRA.Mods.Fictifs.Traits
 		void Liberer()
 		{
 			Controleur = null;
-			if (jeton != Actor.InvalidConditionToken)
-				jeton = self.RevokeCondition(jeton);
 
 			if (ia != null)
 			{
