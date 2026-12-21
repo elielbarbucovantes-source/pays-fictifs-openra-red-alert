@@ -325,6 +325,7 @@ SPEN:
 
 ^Vehicle:
 	Inherits@DESIGNATABLE: ^Designatable
+	Inherits@BRUME: ^TrempeParCormoran
 	# Clic sur une bouche de tunnel (Aguila Gate, Opération Taupe) : l'unité s'y rend.
 	UsesAguilaGate:
 
@@ -335,9 +336,37 @@ SPEN:
 
 ^Ship:
 	Inherits@DESIGNATABLE: ^Designatable
+	Inherits@BRUME: ^TrempeParCormoran
 
 ^Building:
 	Inherits@DESIGNATABLE: ^Designatable
+	# Brume du Cormoran : court-circuit, le bâtiment est hors service (défenses, radar, pouvoirs)
+	# comme en manque d'énergie, pendant 10 secondes.
+	ExternalCondition@BRUME:
+		Condition: brume
+	GrantCondition@COURTCIRCUIT:
+		RequiresCondition: brume
+		Condition: disabled
+	# Reflet bleu pendant le court-circuit (consomme aussi « disabled » pour les bâtiments
+	# qui ne l'utilisent pas autrement).
+	WithColoredOverlay@COURTCIRCUIT:
+		RequiresCondition: brume && disabled
+		Color: 3C78DC50
+
+# Brume du Cormoran sur un véhicule ou un navire : 30 % plus lent et vue réduite de moitié,
+# pendant 10 secondes.
+^TrempeParCormoran:
+	ExternalCondition@BRUME:
+		Condition: brume
+	SpeedMultiplier@BRUME:
+		RequiresCondition: brume
+		Modifier: 70
+	RevealsShroudMultiplier@BRUME:
+		RequiresCondition: brume
+		Modifier: 50
+	WithColoredOverlay@BRUME:
+		RequiresCondition: brume
+		Color: 3C78DC50
 
 # ---------------------------------------------------------------------
 # Joueur : mandat présidentiel (utilisé par le palais de l'Elielistan).

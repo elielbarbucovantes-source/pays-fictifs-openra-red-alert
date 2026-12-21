@@ -90,7 +90,7 @@ MoustiqueDive:
 		ValidTargets: Ground, GroundActor, Water, WaterActor
 
 # Cormoran : pulvérisation d'eau. Aucun dégât ; les ennemis oublient ce
-# qu'ils avaient découvert dans un rayon de 6 cases.
+# qu'ils avaient découvert dans un rayon de 6 cases, et court-circuit (voir plus bas).
 CormoranBrume:
 	ReloadDelay: 60
 	Range: 2c0
@@ -104,6 +104,13 @@ CormoranBrume:
 		Explosions: idle
 		Image: smoke_m
 		ValidTargets: Ground, Water
+	# Court-circuit : bâtiments ennemis hors service, véhicules et navires ralentis et aveuglés, 10 s.
+	Warhead@3CourtCircuit: GrantExternalCondition
+		Range: 6c0
+		Duration: 250
+		Condition: brume
+		ValidRelationships: Enemy
+		ValidTargets: GroundActor, WaterActor
 
 # Cheaper : petit canon, cadence moyenne.
 CheaperCanon:

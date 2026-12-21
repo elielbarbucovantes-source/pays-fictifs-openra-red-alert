@@ -18,8 +18,9 @@ Il glisse au-dessus de l'ennemi comme une raie dans l'eau.""",
 "Visez les bâtiments et l'infanterie groupée. Escortez-le avec des Albatros : il est visible au radar."),
 "CORMORAN": ("Cormoran", """Hydravion bombardier d'eau, unité spéciale de l'Australouis.
 Il écope en survolant la mer, puis pulvérise un brouillard sur une zone.
-L'ennemi y perd tout ce qu'il avait découvert : la carte redevient noire.""",
-"Faites-lui survoler l'eau 2 secondes, puis Ctrl + clic sur la zone à cacher (base, flotte, colonne en marche). Idéal avant une attaque surprise."),
+L'ennemi y perd tout ce qu'il avait découvert : la carte redevient noire.
+L'eau court-circuite tout : défenses, radars et pouvoirs ennemis s'éteignent 10 secondes.""",
+"Faites-lui survoler l'eau 1 seconde, puis Ctrl + clic sur la zone visée. Juste avant un assaut, il éteint les défenses pendant 10 secondes et ralentit les blindés ennemis : faites suivre les Warthog ou les Manta."),
 "BALEINE": ("Baleine", """Hélicoptère de transport lourd, le Chinook des îles.
 Dix fantassins d'une île à l'autre, plus vite et plus solide que le modèle allié.
 Aucune arme : il compte sur l'escorte.""",

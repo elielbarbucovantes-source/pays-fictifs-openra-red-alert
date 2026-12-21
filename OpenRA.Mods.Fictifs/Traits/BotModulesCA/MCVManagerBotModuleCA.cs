@@ -49,6 +49,11 @@ namespace OpenRA.Mods.Fictifs.Traits
 		[Desc("Should deployment of additional MCVs be restricted to MaxBaseRadius if explicit deploy locations are missing or occupied?")]
 		public readonly bool RestrictMCVDeploymentFallbackToBase = true;
 
+		[Desc("Armée d'abord : un chantier supplémentaire n'est commandé que si la valeur de l'armée",
+			"atteint cette somme multipliée par le nombre de chantiers déjà bâtis. 0 = pas de condition.",
+			"Sans aucun chantier, le VCM de remplacement est toujours commandé.")]
+		public readonly int ValeurArmeeParChantier = 0;
+
 		public override object Create(ActorInitializer init) { return new McvManagerBotModuleCA(init.Self, this); }
 	}
 
@@ -160,8 +165,19 @@ namespace OpenRA.Mods.Fictifs.Traits
 				return false;
 
 			// Build MCV if we don't have the desired number of construction yards, unless we have no factory (can't build it).
-			return AIUtilsCA.CountBuildingByCommonName(Info.ConstructionYardTypes, player) < Info.MinimumConstructionYardCount &&
-				AIUtilsCA.CountBuildingByCommonName(Info.McvFactoryTypes, player) > 0;
+			var chantiers = AIUtilsCA.CountBuildingByCommonName(Info.ConstructionYardTypes, player);
+			if (chantiers >= Info.MinimumConstructionYardCount || AIUtilsCA.CountBuildingByCommonName(Info.McvFactoryTypes, player) == 0)
+				return false;
+
+			// Armée d'abord : pas d'expansion tant que l'armée ne peut pas la défendre.
+			if (chantiers > 0 && Info.ValeurArmeeParChantier > 0)
+			{
+				var stats = player.PlayerActor.TraitOrDefault<PlayerStatistics>();
+				if (stats != null && stats.ArmyValue < Info.ValeurArmeeParChantier * chantiers)
+					return false;
+			}
+
+			return true;
 		}
 
 		void DeployMcvs(IBot bot, bool chooseLocation)

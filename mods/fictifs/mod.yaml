@@ -124,6 +124,7 @@ Rules:
 	# Hobie, unité troll (tous les pays) : gâteau irrésistible.
 	fictifs|common/hobie.yaml
 	fictifs|common/diplomatie.yaml
+	fictifs|common/court-circuit.yaml
 	# Rayon de construction +50 % (en dernier : s'applique à tout ce qui précède).
 	fictifs|common/rayon-construction.yaml
 

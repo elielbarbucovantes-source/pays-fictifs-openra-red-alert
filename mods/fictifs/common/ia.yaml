@@ -714,6 +714,9 @@ Player:
 		ScanForNewMcvInterval: 40
 		MaxBaseRadius: 30
 		MinimumConstructionYardCount: 4
+		# Armée d'abord : un 2e chantier quand l'armée vaut 4000 $, un 3e à 8000 $, un 4e à 12000 $
+		# (sinon elle bâtissait 20 bâtiments pour 6 unités et tombait à la première attaque).
+		ValeurArmeeParChantier: 4000
 		# Expansion : les VCM partent vers les champs de minerai libres, loin de la base.
 		RestrictMCVDeploymentFallbackToBase: false
 	DebarquementBotModule@desperate:
@@ -785,7 +788,7 @@ Player:
 		CheckForNewBasesDelay: 750
 		BuildingProductionMinCashRequirement: 300
 		DefenseProductionMinCashRequirement: 800
-		NewProductionCashThreshold: 2000
+		NewProductionCashThreshold: 4000
 		MaxExtraRefineries: 4
 		NormalMinimumRefineryCount: 3
 		ConstructionYardTypes: fact

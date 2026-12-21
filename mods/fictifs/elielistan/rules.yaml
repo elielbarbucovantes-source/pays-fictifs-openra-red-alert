@@ -71,7 +71,7 @@ AGUILA:
 	Selectable:
 		Class: aguila
 	Valued:
-		Cost: 120
+		Cost: 130
 	Tooltip:
 		Name: Fusilier Aguila
 	Health:

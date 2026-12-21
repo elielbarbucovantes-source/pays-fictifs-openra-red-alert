@@ -145,10 +145,13 @@ SOMMAIRE
   n'y avait pas d'île ici hier ? Maintenant, il y en a une. Vous êtes chez nous. » — Amiral
   Sol Guilliot, à l'ambassadeur rubénien
   Règles propres :
-  • Écopage : le Cormoran se remplit en survolant l'eau (2 secondes au total) ; un plein =
+  • Écopage : le Cormoran se remplit en survolant l'eau (1 seconde au total) ; un plein =
     un brouillard.
   • Brouillard : les ennemis perdent tout ce qu'ils avaient découvert dans un rayon de 6
     cases, sauf ce que leurs unités voient encore.
+  • Court-circuit : pendant 10 secondes, les bâtiments ennemis touchés par le brouillard
+    sont hors service (défenses, radar, pouvoirs) ; véhicules et navires ennemis y sont 30 %
+    plus lents et voient deux fois moins loin.
   • Essaim : 3 drones Moustique suffisent à détruire un char léger ; 2 ne suffisent pas.
   • Îles : le Mothership fait sortir de l'océan des îles de 8×8 cases (plage autour, terrain
     constructible au centre) où un chantier de construction peut s'installer.
@@ -974,7 +977,7 @@ SOMMAIRE
     Léger, rapide, il porte un fusil un peu plus précis que celui des armées étrangères.
     Sa devise : « Tire, bouge, recommence. »
   Statistiques :
-    Coût 120 $ · PV 4 200 · Blindage aucun · Vitesse 71 · Vision 4 cases
+    Coût 130 $ · PV 4 200 · Blindage aucun · Vitesse 71 · Vision 4 cases
     Arme : AguilaRifle : 1 000 dégâts, portée 5,5 cases, recharge 0,8 s
     Arme : Vulcan (en garnison) : 1 000 dégâts, portée 6 cases, recharge 1,4 s
     Détecte les furtifs (1 case)
@@ -1772,7 +1775,7 @@ SOMMAIRE
     Produit à 41 000 exemplaires pendant la guerre contre le 4e Reich. Aucun n'a jamais
     gagné un duel. Tous ensemble, ils ont gagné la guerre.
   Statistiques :
-    Coût 350 $ · PV 14 000 · Blindage léger · Vitesse 104 · Vision 5 cases
+    Coût 350 $ · PV 15 500 · Blindage léger · Vitesse 104 · Vision 5 cases
     Arme : CheaperCanon : 1 800 dégâts, portée 4,75 cases, recharge 0,8 s
     Prérequis : aucun · Niveau technologique : bas
   Stratégie :
@@ -2338,7 +2341,7 @@ SOMMAIRE
     Lili Gostoul a abattu 23 bombardiers du 4e Reich avec un Albatros, puis elle a apponté
     sur le mauvais porte-avions. Il était ennemi ; il ne l'est pas resté longtemps.
   Statistiques :
-    Coût 2 100 $ · PV 9 000 · Blindage léger · Vitesse 240 · Vision 13 cases
+    Coût 1 900 $ · PV 9 000 · Blindage léger · Vitesse 240 · Vision 13 cases
     Arme : AlbatrosAG : 7 000 dégâts, rafale de 2, portée 8 cases, recharge 2 s
     Arme : AlbatrosAA : 4 000 dégâts, rafale de 2, portée 6 cases, recharge 1,2 s
     Prérequis : Base aéronavale · Niveau technologique : moyen
@@ -2370,17 +2373,19 @@ SOMMAIRE
     Hydravion bombardier d'eau, unité spéciale de l'Australouis.
     Il écope en survolant la mer, puis pulvérise un brouillard sur une zone.
     L'ennemi y perd tout ce qu'il avait découvert : la carte redevient noire.
+    L'eau court-circuite tout : défenses, radars et pouvoirs ennemis s'éteignent 10 secondes.
   Histoire :
     Inventé par un pompier de l'archipel qui trouvait dommage d'écoper la mer pour rien.
     Ceux qui le croisent oublient tout ce qu'ils savaient, parfois même leur mot de passe.
   Statistiques :
-    Coût 1 500 $ · PV 12 000 · Blindage léger · Vitesse 170 · Vision 10 cases
+    Coût 1 000 $ · PV 12 000 · Blindage léger · Vitesse 170 · Vision 10 cases
     Arme : CormoranBrume : portée 2 cases, recharge 2,4 s
     Limite 2 exemplaires
     Prérequis : Base aéronavale · Niveau technologique : moyen
   Stratégie :
-    Faites-lui survoler l'eau 2 secondes, puis Ctrl + clic sur la zone à cacher (base,
-    flotte, colonne en marche). Idéal avant une attaque surprise.
+    Faites-lui survoler l'eau 1 seconde, puis Ctrl + clic sur la zone visée. Juste avant un
+    assaut, il éteint les défenses pendant 10 secondes et ralentit les blindés ennemis :
+    faites suivre les Warthog ou les Manta.
 --------------------------------------------------------------------------------------------
 ■ MANTA
   Pays : Australouis
@@ -2781,7 +2786,7 @@ SOMMAIRE
     Son nom vient d'une faute de frappe sur le bon de commande. L'amirauté a jugé que la
     corriger coûterait plus cher qu'un destroyer.
   Statistiques :
-    Coût 900 $ · PV 25 000 · Blindage lourd · Vitesse 92 · Vision 9 cases
+    Coût 900 $ · PV 27 500 · Blindage lourd · Vitesse 92 · Vision 9 cases
     Arme : L0U15Canon : 1 600 dégâts, portée 5,5 cases, recharge 0,8 s
     Arme : StingerAA : 1 650 dégâts, rafale de 2, portée 7,5 cases, recharge 2,4 s
     Détecte les furtifs (18 cases)

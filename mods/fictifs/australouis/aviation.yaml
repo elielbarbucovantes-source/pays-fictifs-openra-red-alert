@@ -36,7 +36,7 @@ ALBATROS:
 	Selectable:
 		Class: albatros
 	Valued:
-		Cost: 2100
+		Cost: 1900
 	Tooltip:
 		Name: Albatros
 	Health:
@@ -225,7 +225,8 @@ MANTA.Husk:
 # CORMORAN — hydravion bombardier d'eau. Il écope en survolant l'eau,
 # puis pulvérise sa cargaison au-dessus d'une zone : les ennemis perdent
 # tout ce qu'ils y avaient découvert (retour au noir), sauf ce que leurs
-# unités voient encore.
+# unités voient encore. Court-circuit de 10 s : bâtiments hors service,
+# véhicules et navires ralentis et à demi aveugles.
 # ---------------------------------------------------------------------
 CORMORAN:
 	Inherits: ^Plane
@@ -237,13 +238,13 @@ CORMORAN:
 		BuildPaletteOrder: 40
 		BuildLimit: 2
 		Prerequisites: ~base.aeronavale, ~techlevel.medium
-		Description: Hydravion bombardier d'eau. Sort vide :\nle faire survoler l'eau 2 secondes pour écoper.\nCtrl + clic sur une zone : il la survole et y pulvérise\nun brouillard. Les ennemis y perdent tout ce qu'ils avaient\ndécouvert (retour au noir, rayon 6 cases), sauf ce que\nleurs unités voient encore. Aucune arme. 2 au maximum.\n  Faible contre : chasseurs, défense antiaérienne\n\nInventé par un pompier de l'archipel qui trouvait\ndommage d'écoper la mer pour rien. Ceux qui le croisent\noublient tout ce qu'ils savaient, parfois même leur mot\nde passe.
+		Description: Hydravion bombardier d'eau. Sort vide :\nle faire survoler l'eau 1 seconde pour écoper.\nCtrl + clic sur une zone : il la survole et y pulvérise\nun brouillard (rayon 6 cases). Les ennemis y perdent tout\nce qu'ils avaient découvert (retour au noir), sauf ce que\nleurs unités voient encore. Court-circuit pendant 10 s :\nleurs bâtiments (défenses, radar, pouvoirs) sont hors service,\nleurs véhicules et navires 30 % plus lents et à demi aveugles.\nAucun dégât. 2 au maximum.\n  Faible contre : chasseurs, défense antiaérienne\n\nInventé par un pompier de l'archipel qui trouvait\ndommage d'écoper la mer pour rien. Ceux qui le croisent\noublient tout ce qu'ils savaient, parfois même leur mot\nde passe.
 	Selectable:
 		Class: cormoran
 		Bounds: 1536, 1194, 0, 85
 		DecorationBounds: 1706, 1237, 0, 42
 	Valued:
-		Cost: 1500
+		Cost: 1000
 	Tooltip:
 		Name: Cormoran
 	UpdatesPlayerStatistics:
@@ -281,7 +282,7 @@ CORMORAN:
 		PipCount: 1
 	ScoopsWater:
 		AmmoPool: primary
-		Delay: 50
+		Delay: 25
 		ScoopingCondition: ecope
 	# Gerbe d'eau en écopant, traînée de brume en pulvérisant.
 	LeavesTrails@ECOPE:

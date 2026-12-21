@@ -147,7 +147,8 @@ Player:
 			vidra: 35
 			lunkra: 55
 			karnvasha: 20
-			ratha: 20
+			# Ratha (char lourd) plus fréquent : l'IA normale était trop faible en début de partie.
+			ratha: 45
 			mukhar: 12
 			agnar: 10
 			ambarkesh: 20

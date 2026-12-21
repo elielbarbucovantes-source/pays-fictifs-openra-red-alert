@@ -69,8 +69,9 @@ Camp : Alliés (base alliée, base aéronavale propre).
 Doctrine : tenir le ciel et la mer. L'Australouis est un archipel ; sa puissance tient à son aviation et à sa marine.
 Il construit la base alliée, plus un chantier naval avancé et une centrale d'enrichissement. Sa caserne forme l'infanterie soviétique et le Révolutionnaire ; son usine produit les chars de base alliés et le Cheaper.
 """, [
-"Écopage : le Cormoran se remplit en survolant l'eau (2 secondes au total) ; un plein = un brouillard.",
+"Écopage : le Cormoran se remplit en survolant l'eau (1 seconde au total) ; un plein = un brouillard.",
 "Brouillard : les ennemis perdent tout ce qu'ils avaient découvert dans un rayon de 6 cases, sauf ce que leurs unités voient encore.",
+"Court-circuit : pendant 10 secondes, les bâtiments ennemis touchés par le brouillard sont hors service (défenses, radar, pouvoirs) ; véhicules et navires ennemis y sont 30 % plus lents et voient deux fois moins loin.",
 "Essaim : 3 drones Moustique suffisent à détruire un char léger ; 2 ne suffisent pas.",
 "Îles : le Mothership fait sortir de l'océan des îles de 8×8 cases (plage autour, terrain constructible au centre) où un chantier de construction peut s'installer.",
 "Révolution : le Révolutionnaire fait passer dans votre camp tout ce qui est ennemi à 5 cases (recharge 5 minutes).",

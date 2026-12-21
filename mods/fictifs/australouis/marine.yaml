@@ -97,7 +97,7 @@ L0U15:
 	Tooltip:
 		Name: L-0U15
 	Health:
-		HP: 25000
+		HP: 27500
 	# pivot et bout du canon de la tourelle du modèle 3D (tools/modeles/australouis.py)
 	Turreted:
 		Offset: 408,0,102

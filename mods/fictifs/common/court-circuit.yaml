@@ -1,0 +1,61 @@
+# =====================================================================
+# COURT-CIRCUIT DU CORMORAN (Australouis)
+# La brume du Cormoran donne aux bâtiments ennemis la condition « brume »,
+# qui accorde « disabled » (common/rules.yaml, ^Building) pendant 10 s.
+# Les défenses alimentées (DCA, SAM, Tesla) s'arrêtaient déjà avec
+# « disabled » ; ici, toutes les autres défenses cessent aussi le feu.
+# Chargé en dernier pour l'emporter sur les fichiers de chaque pays.
+# Une nouvelle défense doit être ajoutée ici.
+# =====================================================================
+
+GUN:
+	AttackTurreted:
+		PauseOnCondition: disabled || build-incomplete
+
+FTUR:
+	AttackTurreted:
+		PauseOnCondition: disabled || build-incomplete
+
+CASEMATE.AT:
+	AttackTurreted:
+		PauseOnCondition: disabled || build-incomplete
+
+COTIERE:
+	AttackTurreted:
+		PauseOnCondition: disabled || build-incomplete
+
+COUP.DE.PIED:
+	AttackTurreted:
+		PauseOnCondition: disabled || build-incomplete
+
+DURILLON:
+	AttackTurreted:
+		PauseOnCondition: disabled || build-incomplete
+
+HALLUX:
+	AttackTurreted:
+		PauseOnCondition: disabled || build-incomplete
+
+KHESHKARN:
+	AttackTurreted:
+		PauseOnCondition: disabled || build-incomplete
+
+RUCHE:
+	AttackTurreted:
+		PauseOnCondition: disabled || build-incomplete
+
+PBOX:
+	AttackGarrisoned:
+		PauseOnCondition: disabled || build-incomplete
+
+HBOX:
+	AttackGarrisoned:
+		PauseOnCondition: disabled || build-incomplete
+
+BUNKER.RUB:
+	AttackGarrisoned:
+		PauseOnCondition: disabled || build-incomplete
+
+ANTENA:
+	AttackOmni:
+		PauseOnCondition: disabled
