@@ -716,7 +716,7 @@ SOMMAIRE
   Lore :
     Casemate d'infanterie très résistante, livrée avec un fusilier.
     Cinq occupants tirent par les meurtrières ; elle détecte les unités furtives.
-    Sa puissance dépend de sa garnison.
+    Sa puissance dépend de sa garnison, qui périt avec elle si elle est détruite.
   Histoire :
     La Rubénie compte plus de bunkers que d'habitants. Le recensement continue : on cherche
     encore qui vit dans le 4 812e.

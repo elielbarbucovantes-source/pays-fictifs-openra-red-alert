@@ -95,7 +95,7 @@ Choisissez l'orientation face à la menace.""",
 "Combinez les deux orientations pour fermer un passage."),
 "BUNKER.RUB": ("Bunker", """Casemate d'infanterie très résistante, livrée avec un fusilier.
 Cinq occupants tirent par les meurtrières ; elle détecte les unités furtives.
-Sa puissance dépend de sa garnison.""",
+Sa puissance dépend de sa garnison, qui périt avec elle si elle est détruite.""",
 "Garnissez-le de chasseurs antichars contre les blindés, de grenadiers contre l'infanterie."),
 "CASEMATE.AT": ("Casemate antichar", """Canon antichar fixe à longue portée (8 cases).
 Il tient les axes d'approche des blindés.
