@@ -80,7 +80,10 @@ namespace OpenRA.Mods.Fictifs.Activities
 
 				// Lambdas can't use 'in' variables, so capture a copy for later
 				var rangeTarget = target;
-				lastVisibleMaximumRange = attackTraits.Min(x => x.GetMaximumRangeVersusTarget(rangeTarget));
+				// Toutes les armes peuvent être désactivées au moment de l'ordre (brume, court-circuit) :
+				// Min() planterait sur une liste vide. Tick() annule alors l'activité.
+				if (attackTraits.Any())
+					lastVisibleMaximumRange = attackTraits.Min(x => x.GetMaximumRangeVersusTarget(rangeTarget));
 
 				if (target.Type == TargetType.Actor)
 				{

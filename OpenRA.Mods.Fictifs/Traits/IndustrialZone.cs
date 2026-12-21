@@ -276,7 +276,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 					var pos = w.Map.CenterOfCell(cell) + bi.CenterOffset(w);
 					var dists = homes.Select(h => (pos - w.Map.CenterOfCell(h)).Length).ToList();
-					if (dists.Min() < info.MinHomeDistance.Length)
+					if (dists.Count == 0 || dists.Min() < info.MinHomeDistance.Length)
 						continue;
 
 					if (locomotor != null && pathFinder != null && !homes.Any(h => pathFinder.PathExistsForLocomotor(locomotor, h, cell)))

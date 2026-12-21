@@ -132,7 +132,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 						EnvoyerMarine(s);
 						break;
 					case SquadCAType.Assault:
-						if (Info.RegrouperAssauts && s.FuzzyStateMachine.CurrentState is GroundUnitsAttackMoveStateCA)
+						if (Info.RegrouperAssauts && s.FuzzyStateMachine.CurrentState is GroundUnitsAttackMoveStateCA && s.GetLeader() != null)
 							Viser(s, objectif, s.GetLeader());
 
 						break;

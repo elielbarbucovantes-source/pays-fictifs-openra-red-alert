@@ -32,6 +32,8 @@ namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
 				return;
 
 			var leader = owner.GetLeader();
+			if (leader == null)
+				return;
 
 			if (!owner.IsTargetValid(leader))
 			{

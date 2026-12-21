@@ -179,7 +179,7 @@ namespace OpenRA.Mods.Fictifs.ServerTraits
 					}
 				}
 
-				var admin = server.LobbyInfo.Clients.First(c => c.IsAdmin).Index;
+				var admin = (server.LobbyInfo.Clients.FirstOrDefault(c => c.IsAdmin) ?? server.LobbyInfo.Clients.FirstOrDefault())?.Index ?? 0;
 				foreach (var origine in r.Salon.Clients.Where(c => c.Slot != null))
 				{
 					if (origine.Bot != null)

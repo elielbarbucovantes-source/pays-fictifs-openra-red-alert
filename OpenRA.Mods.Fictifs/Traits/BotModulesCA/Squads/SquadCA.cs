@@ -70,7 +70,7 @@ namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
 		/// </summary>
 		public Actor GetLeader()
 		{
-			if (leader == null || !Units.Contains(leader))
+			if (leader == null || leader.IsDead || !leader.IsInWorld || !Units.Contains(leader))
 			{
 				leader = NewLeader(this);
 				LeaderLocomotor = leader?.TraitOrDefault<Mobile>()?.Locomotor;
@@ -81,7 +81,11 @@ namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
 
 		static Actor NewLeader(SquadCA owner)
 		{
-			IEnumerable<Actor> units = owner.Units;
+			// Une unité morte peut encore traîner dans Units jusqu'au prochain nettoyage :
+			// lire ses traits lève une exception (« destroyed object », 21/12).
+			IEnumerable<Actor> units = owner.Units.Where(a => !a.IsDead && a.IsInWorld).ToList();
+			if (!units.Any())
+				return null;
 
 			// Identify the Locomotor with the most restrictive passable terrain list. For squads with mixed
 			// locomotors, we hope to choose the most restrictive option. This means we won't nominate a leader who has
@@ -159,7 +163,7 @@ namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
 				FuzzyStateMachine.Update(this);
 		}
 
-		public bool IsValid => Units.Count > 0;
+		public bool IsValid => Units.Any(a => !a.IsDead);
 
 		public void SetActorToTarget((Actor Actor, WVec Offset) target)
 		{

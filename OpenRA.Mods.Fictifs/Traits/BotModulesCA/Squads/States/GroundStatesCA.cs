@@ -33,14 +33,14 @@ namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
 
 		protected (Actor Actor, WVec Offset) NewLeaderAndFindClosestEnemy(SquadCA owner, bool highValueCheck = false)
 		{
-			return owner.SquadManager.FindClosestEnemy(owner.GetLeader(), highValueCheck);
+			var leader = owner.GetLeader();
+			return leader == null ? (null, WVec.Zero) : owner.SquadManager.FindClosestEnemy(leader, highValueCheck);
 		}
 
 		protected IEnumerable<(Actor Actor, WVec Offset)> FindEnemies(SquadCA owner, IEnumerable<Actor> actors)
 		{
-			return owner.SquadManager.FindEnemies(
-				actors,
-				owner.GetLeader());
+			var leader = owner.GetLeader();
+			return leader == null ? Enumerable.Empty<(Actor, WVec)>() : owner.SquadManager.FindEnemies(actors, leader);
 		}
 
 		protected static Actor ClosestToEnemy(SquadCA owner)
@@ -59,6 +59,8 @@ namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
 				return;
 
 			var leader = owner.GetLeader();
+			if (leader == null)
+				return;
 
 			if (!owner.IsTargetValid(leader))
 			{
@@ -128,6 +130,8 @@ namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
 				return;
 
 			var leader = owner.GetLeader();
+			if (leader == null)
+				return;
 
 			if (!owner.IsTargetValid(leader))
 			{
@@ -311,6 +315,8 @@ namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
 				return;
 
 			var leader = owner.GetLeader();
+			if (leader == null)
+				return;
 
 			if (!owner.IsTargetValid(leader))
 			{
@@ -387,6 +393,8 @@ namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
 				return;
 
 			var leader = owner.GetLeader();
+			if (leader == null)
+				return;
 
 			if (!ShouldHarass(owner))
 				return;

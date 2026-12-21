@@ -173,7 +173,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 			if (enMer || agresseurEnMer)
 			{
 				var escadre = squads.Squads.Where(s => s.Type == SquadCAType.Naval && s.IsValid
-						&& s.FuzzyStateMachine.CurrentState is NavyUnitsIdleState)
+						&& s.FuzzyStateMachine.CurrentState is NavyUnitsIdleState && s.GetLeader() != null)
 					.OrderBy(s => (s.GetLeader().Location - convoi.Location).LengthSquared)
 					.FirstOrDefault();
 				if (escadre != null)
