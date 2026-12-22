@@ -1,0 +1,10522 @@
+[
+{
+"a": "forteresse",
+"b": "caiman",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "reco.rub",
+"b": "gavilan",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "chasseur.poly",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "porte.drone",
+"b": "tiburon",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "bastion",
+"b": "sandale",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "tormenta",
+"b": "chaland.rub",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "chasseur.poly",
+"b": "agnar",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "pico",
+"b": "agent.firo",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "blackhawk",
+"b": "revolutionnaire",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "maxi.panard",
+"b": "vidrakarn",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "agnar",
+"b": "e7",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "spy",
+"b": "cheaper",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "halcon",
+"b": "2tnk",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "kheshar",
+"b": "sicatient",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "ulmar",
+"b": "tiburon",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "agnivyn",
+"b": "bombardier.tactique",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "ananta",
+"b": "forteresse",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "pico",
+"b": "moustique",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "tong",
+"b": "ratha",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "l0u15",
+"b": "escorteur",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "lanzador",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "vasha",
+"b": "escorteur",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "e7",
+"b": "sicatient",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "bastion",
+"b": "ananta",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "lunkar",
+"b": "jaguar",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "cormoran",
+"b": "ulkar",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "dd",
+"b": "sous.marin",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "contreattaque",
+"b": "arty",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "carro.aguila",
+"b": "lancemissile",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "garra",
+"b": "intercepteur",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "e4",
+"b": "cazador",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "e3",
+"b": "eclaireur",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "porte.avions.rub",
+"b": "ongle",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "nathan",
+"b": "mukhar",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "jeep",
+"b": "nayrak",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "b2.spirit",
+"b": "lunkravyn",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "sousmarin.icbm",
+"b": "ambarkarn",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "vigia",
+"b": "panard",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "porte.avions.ana",
+"b": "porte.avions.aus",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "aguila",
+"b": "thal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "pt",
+"b": "bunion",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "karnthal",
+"b": "trueno",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "explorador",
+"b": "talonnier",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "medi",
+"b": "e2",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "warthog",
+"b": "talon.achille",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "heli",
+"b": "second.galactique",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "ambaroth",
+"b": "aguila.nuclear",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "mh60",
+"b": "vidravyn",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "avion.attaque",
+"b": "orteil7",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "centinela",
+"b": "rathambar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "vidra",
+"b": "cheville",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "mech",
+"b": "khesh.thal",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "fregate",
+"b": "semelle",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "ca",
+"b": "porta.aguila",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "ambarkesh",
+"b": "canon.auto",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "lunkra",
+"b": "grand.panard",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "fusilier",
+"b": "e1",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "grenadier",
+"b": "dog",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "harpia",
+"b": "artillerie.lourde",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "plante",
+"b": "albatros",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "kirov",
+"b": "karnvasha",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "chasseur.at",
+"b": "voute",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "mothership",
+"b": "agnikhesh",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "halcon",
+"b": "aa.rub",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "phalange",
+"b": "arty",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "vigia",
+"b": "lrm",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "cormoran",
+"b": "escarpin",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "avispa",
+"b": "eclaireur",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "manta",
+"b": "bombardier.tactique",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "ulmar",
+"b": "tormenta",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "spy",
+"b": "reco.rub",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "blackhawk",
+"b": "vidravyn",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "ratha",
+"b": "contreattaque",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "jeep",
+"b": "mech",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "lunkra",
+"b": "lanzador",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "carro.aguila",
+"b": "grand.panard",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "agent.firo",
+"b": "nayrak",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "voute",
+"b": "gavilan",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "mothership",
+"b": "porte.avions.ana",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "bunion",
+"b": "rathambar",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "talonnier",
+"b": "grenadier",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "panard",
+"b": "aa.rub",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "fregate",
+"b": "porte.drone",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "sous.marin",
+"b": "l0u15",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "talon.achille",
+"b": "lunkravyn",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "jaguar",
+"b": "vidra",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "avion.attaque",
+"b": "albatros",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "sandale",
+"b": "aguila.nuclear",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "moustique",
+"b": "avispa",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "trueno",
+"b": "canon.auto",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "orteil7",
+"b": "caiman",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "porta.aguila",
+"b": "porte.avions.aus",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "thal",
+"b": "fusilier",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "garra",
+"b": "ulkar",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "explorador",
+"b": "e3",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "chaland.rub",
+"b": "semelle",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "agnikhesh",
+"b": "ca",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "harpia",
+"b": "mh60",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "karnvasha",
+"b": "second.galactique",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "ambaroth",
+"b": "b2.spirit",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "khesh.thal",
+"b": "cazador",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "dog",
+"b": "e2",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "centinela",
+"b": "vasha",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "aguila",
+"b": "e1",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "mukhar",
+"b": "nathan",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "ongle",
+"b": "porte.avions.rub",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "warthog",
+"b": "kirov",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "vidrakarn",
+"b": "maxi.panard",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "cheaper",
+"b": "chasseur.at",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "heli",
+"b": "agnivyn",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "lrm",
+"b": "lunkar",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "ananta",
+"b": "forteresse",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "eclaireur",
+"b": "e3",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "agnar",
+"b": "second.galactique",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "gavilan",
+"b": "reco.rub",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "arty",
+"b": "vidra",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "revolutionnaire",
+"b": "nathan",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "contreattaque",
+"b": "ratha",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "rathambar",
+"b": "tiburon",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "escarpin",
+"b": "halcon",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "lanzador",
+"b": "grand.panard",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "e7",
+"b": "mukhar",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "pt",
+"b": "escorteur",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "e2",
+"b": "talonnier",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "albatros",
+"b": "heli",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "vidravyn",
+"b": "mh60",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "canon.auto",
+"b": "trueno",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "ambarkarn",
+"b": "tormenta",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "lunkravyn",
+"b": "warthog",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "ulkar",
+"b": "garra",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "nayrak",
+"b": "panard",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "medi",
+"b": "grenadier",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "e1",
+"b": "thal",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "aa.rub",
+"b": "vigia",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "kirov",
+"b": "talon.achille",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "artillerie.lourde",
+"b": "caiman",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "e4",
+"b": "explorador",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "chasseur.at",
+"b": "cazador",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "phalange",
+"b": "2tnk",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "chasseur.poly",
+"b": "bombardier.tactique",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "intercepteur",
+"b": "blackhawk",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "porte.drone",
+"b": "ambarkarn",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "sicatient",
+"b": "carro.aguila",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "aguila.nuclear",
+"b": "sandale",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "porte.avions.aus",
+"b": "porte.avions.rub",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "cheville",
+"b": "jaguar",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "semelle",
+"b": "chaland.rub",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "avispa",
+"b": "moustique",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "plante",
+"b": "avion.attaque",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "2tnk",
+"b": "vidra",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "krajina",
+"b": "lunkra",
+"na": 1,
+"nb": 2,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "krajina",
+"b": "lancemissile",
+"na": 1,
+"nb": 2,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "krajina",
+"b": "grand.panard",
+"na": 1,
+"nb": 2,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "locomotive.aerienne",
+"b": "lunkra",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "locomotive.aerienne",
+"b": "lancemissile",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "locomotive.aerienne",
+"b": "grand.panard",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "locomotive.eli",
+"b": "aa.rub",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "locomotive.eli",
+"b": "lunkar",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "locomotive.eli",
+"b": "panard",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "locomotive.nucleaire",
+"b": "lunkra",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "locomotive.nucleaire",
+"b": "lancemissile",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "locomotive.nucleaire",
+"b": "grand.panard",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.atelier.aerien",
+"b": "lunkra",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.atelier.aerien",
+"b": "lancemissile",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.atelier.aerien",
+"b": "grand.panard",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.carburant",
+"b": "canon.auto",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.carburant",
+"b": "ratha",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.carburant",
+"b": "escarpin",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.leger.eli",
+"b": "nayrak",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.leger.eli",
+"b": "agent.firo",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.leger.eli",
+"b": "aa.rub",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.lourd.eli",
+"b": "nayrak",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.lourd.eli",
+"b": "agent.firo",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.lourd.eli",
+"b": "aa.rub",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.munitions",
+"b": "lunkra",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.munitions",
+"b": "lancemissile",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.munitions",
+"b": "grand.panard",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "bp42",
+"b": "lunkra",
+"na": 1,
+"nb": 2,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "bp42",
+"b": "carro.aguila",
+"na": 1,
+"nb": 2,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "bp42",
+"b": "grand.panard",
+"na": 1,
+"nb": 2,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "bp43",
+"b": "lunkra",
+"na": 1,
+"nb": 4,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "bp43",
+"b": "carro.aguila",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "bp43",
+"b": "grand.panard",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "locomotive.rub",
+"b": "nayrak",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "locomotive.rub",
+"b": "agent.firo",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "locomotive.rub",
+"b": "vigia",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.leger.rub",
+"b": "nayrak",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.leger.rub",
+"b": "agent.firo",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.leger.rub",
+"b": "vigia",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.lourd.rub",
+"b": "nayrak",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.lourd.rub",
+"b": "agent.firo",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.lourd.rub",
+"b": "vigia",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "zaamurets",
+"b": "lunkra",
+"na": 1,
+"nb": 2,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "zaamurets",
+"b": "carro.aguila",
+"na": 1,
+"nb": 2,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "zaamurets",
+"b": "grand.panard",
+"na": 1,
+"nb": 2,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "locomotive.aus",
+"b": "jaguar",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "locomotive.aus",
+"b": "vidra",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "locomotive.aus",
+"b": "cheville",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.bateaux",
+"b": "nayrak",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.bateaux",
+"b": "agent.firo",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.bateaux",
+"b": "vigia",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.leger.aus",
+"b": "nayrak",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.leger.aus",
+"b": "agent.firo",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.leger.aus",
+"b": "vigia",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.lourd.aus",
+"b": "nayrak",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.lourd.aus",
+"b": "agent.firo",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.lourd.aus",
+"b": "vigia",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "gustav",
+"b": "carro.aguila",
+"na": 1,
+"nb": 6,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "gustav",
+"b": "lancemissile",
+"na": 1,
+"nb": 6,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "gustav",
+"b": "grand.panard",
+"na": 1,
+"nb": 6,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "locomotive.ana",
+"b": "trueno",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "locomotive.ana",
+"b": "canon.auto",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "locomotive.ana",
+"b": "escarpin",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.industriel",
+"b": "agent.firo",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.industriel",
+"b": "vigia",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.industriel",
+"b": "aa.rub",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.leger.ana",
+"b": "agent.firo",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.leger.ana",
+"b": "vigia",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.leger.ana",
+"b": "aa.rub",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "locomotive.diesel",
+"b": "jaguar",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "locomotive.diesel",
+"b": "vidra",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "locomotive.diesel",
+"b": "2tnk",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.leger",
+"b": "nayrak",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.leger",
+"b": "vigia",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.leger",
+"b": "aa.rub",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.lourd",
+"b": "nayrak",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.lourd",
+"b": "vigia",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "wagon.lourd",
+"b": "aa.rub",
+"na": 1,
+"nb": 3,
+"mode": "train",
+"dom": "rail"
+},
+{
+"a": "tiburon",
+"b": "chaland.rub",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "grand.panard",
+"b": "lanzador",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "bombardier.tactique",
+"b": "heli",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "forteresse",
+"b": "sandale",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "b2.spirit",
+"b": "lunkravyn",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "caiman",
+"b": "artillerie.lourde",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "second.galactique",
+"b": "karnvasha",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "cazador",
+"b": "eclaireur",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "tong",
+"b": "trueno",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "bastion",
+"b": "ananta",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "escorteur",
+"b": "l0u15",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "mh60",
+"b": "blackhawk",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "lancemissile",
+"b": "carro.aguila",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "kheshar",
+"b": "mh60",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "dd",
+"b": "centinela",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "lancemissile",
+"b": "ambarkesh",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "sousmarin.icbm",
+"b": "ongle",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "agnivyn",
+"b": "manta",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "karnthal",
+"b": "phalange",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "spy",
+"b": "mech",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "pico",
+"b": "cormoran",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "khesh.thal",
+"b": "voute",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "sousmarin.icbm",
+"b": "agnikhesh",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "porte.avions.ana",
+"b": "porta.aguila",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "sous.marin",
+"b": "dd",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "dog",
+"b": "medi",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "fusilier",
+"b": "aguila",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "harpia",
+"b": "intercepteur",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "lunkar",
+"b": "lrm",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "ulmar",
+"b": "fregate",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "pt",
+"b": "vasha",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "e3",
+"b": "explorador",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "vasha",
+"b": "centinela",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "contreattaque",
+"b": "karnthal",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "canon.auto",
+"b": "ratha",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "gavilan",
+"b": "khesh.thal",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "warthog",
+"b": "talon.achille",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "lrm",
+"b": "vigia",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "moustique",
+"b": "garra",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "orteil7",
+"b": "artillerie.lourde",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "jaguar",
+"b": "cheville",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "mech",
+"b": "reco.rub",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "avion.attaque",
+"b": "plante",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "mothership",
+"b": "porte.avions.rub",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "talonnier",
+"b": "e2",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "vidrakarn",
+"b": "aguila.nuclear",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "grenadier",
+"b": "medi",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "maxi.panard",
+"b": "bastion",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "agnikhesh",
+"b": "ongle",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "fregate",
+"b": "ambarkarn",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "avispa",
+"b": "ulkar",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "rathambar",
+"b": "bunion",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "halcon",
+"b": "arty",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "karnvasha",
+"b": "orteil7",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "e1",
+"b": "fusilier",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "aa.rub",
+"b": "panard",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "manta",
+"b": "agnivyn",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "nayrak",
+"b": "agent.firo",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "lunkra",
+"b": "lancemissile",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "porte.avions.aus",
+"b": "porte.avions.ana",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "mukhar",
+"b": "e7",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "aguila",
+"b": "thal",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "plante",
+"b": "albatros",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "intercepteur",
+"b": "harpia",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "l0u15",
+"b": "sous.marin",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "tormenta",
+"b": "bunion",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "jeep",
+"b": "spy",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "cormoran",
+"b": "kheshar",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "nathan",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "chasseur.at",
+"b": "cheaper",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "ambaroth",
+"b": "kirov",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "ananta",
+"b": "aguila.nuclear",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "e4",
+"b": "eclaireur",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "voute",
+"b": "cazador",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "vidra",
+"b": "jaguar",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "trueno",
+"b": "contreattaque",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "lanzador",
+"b": "sicatient",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "sicatient",
+"b": "grand.panard",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "garra",
+"b": "kheshar",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "dd",
+"b": "escorteur",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "bunion",
+"b": "tiburon",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "2tnk",
+"b": "halcon",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "talon.achille",
+"b": "warthog",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "kirov",
+"b": "lunkravyn",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "agent.firo",
+"b": "vigia",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "karnthal",
+"b": "canon.auto",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "carro.aguila",
+"b": "lancemissile",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "explorador",
+"b": "dog",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "sandale",
+"b": "forteresse",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "reco.rub",
+"b": "spy",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "vidravyn",
+"b": "blackhawk",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "albatros",
+"b": "avion.attaque",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "second.galactique",
+"b": "agnar",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "chaland.rub",
+"b": "dd",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "ongle",
+"b": "agnikhesh",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "porte.drone",
+"b": "fregate",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "ulkar",
+"b": "cormoran",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "porta.aguila",
+"b": "porte.avions.rub",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "e7",
+"b": "artillerie.lourde",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "centinela",
+"b": "pt",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "panard",
+"b": "lrm",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "medi",
+"b": "dog",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "bombardier.tactique",
+"b": "chasseur.poly",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "caiman",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "thal",
+"b": "aguila",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "e2",
+"b": "grenadier",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "heli",
+"b": "chasseur.poly",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "agnar",
+"b": "orteil7",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "aguila.nuclear",
+"b": "forteresse",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "arty",
+"b": "jaguar",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "escorteur",
+"b": "tiburon",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "blackhawk",
+"b": "mh60",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "lancemissile",
+"b": "grand.panard",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "eclaireur",
+"b": "cazador",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "lunkravyn",
+"b": "talon.achille",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "ambarkesh",
+"b": "contreattaque",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "ratha",
+"b": "canon.auto",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "cheville",
+"b": "halcon",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "b2.spirit",
+"b": "warthog",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "artillerie.lourde",
+"b": "e7",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "porte.avions.rub",
+"b": "ca",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "ca",
+"b": "agnikhesh",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "bastion",
+"b": "sandale",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "ambarkarn",
+"b": "bunion",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "escarpin",
+"b": "2tnk",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "chasseur.poly",
+"b": "heli",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "phalange",
+"b": "trueno",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "revolutionnaire",
+"b": "mukhar",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "tiburon",
+"b": "escorteur",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "cheaper",
+"b": "cazador",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "grand.panard",
+"b": "carro.aguila",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "mh60",
+"b": "harpia",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "tong",
+"b": "halcon",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "kheshar",
+"b": "blackhawk",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "forteresse",
+"b": "aguila.nuclear",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "cazador",
+"b": "chasseur.at",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "semelle",
+"b": "escorteur",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "gavilan",
+"b": "jeep",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "voute",
+"b": "khesh.thal",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "agent.firo",
+"b": "mech",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "mothership",
+"b": "porta.aguila",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "l0u15",
+"b": "vasha",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "tormenta",
+"b": "rathambar",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "porte.avions.ana",
+"b": "mothership",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "aa.rub",
+"b": "lunkar",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "moustique",
+"b": "pico",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "ananta",
+"b": "bastion",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "lrm",
+"b": "panard",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "cormoran",
+"b": "garra",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "grenadier",
+"b": "e2",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "fusilier",
+"b": "thal",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "orteil7",
+"b": "agnar",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "nayrak",
+"b": "vigia",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "spy",
+"b": "jeep",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "plante",
+"b": "bombardier.tactique",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "pico",
+"b": "ulkar",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "pt",
+"b": "centinela",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "chasseur.at",
+"b": "e3",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "vasha",
+"b": "l0u15",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "e1",
+"b": "aguila",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "porta.aguila",
+"b": "porte.avions.ana",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "caiman",
+"b": "mukhar",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "lunkar",
+"b": "aa.rub",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "reco.rub",
+"b": "mech",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "fregate",
+"b": "ulmar",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "ongle",
+"b": "ca",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "khesh.thal",
+"b": "gavilan",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "sicatient",
+"b": "lanzador",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "harpia",
+"b": "vidravyn",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "rathambar",
+"b": "tormenta",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "cheville",
+"b": "vidra",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "maxi.panard",
+"b": "ananta",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "lunkra",
+"b": "carro.aguila",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "canon.auto",
+"b": "karnthal",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "manta",
+"b": "heli",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "panard",
+"b": "vigia",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "karnthal",
+"b": "contreattaque",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "ratha",
+"b": "trueno",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "lunkravyn",
+"b": "kirov",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "b2.spirit",
+"b": "talon.achille",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "mukhar",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "lanzador",
+"b": "lancemissile",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "garra",
+"b": "cormoran",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "artillerie.lourde",
+"b": "nathan",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "eclaireur",
+"b": "e4",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "talonnier",
+"b": "aguila",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "jaguar",
+"b": "2tnk",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "avion.attaque",
+"b": "bombardier.tactique",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "porte.drone",
+"b": "agnikhesh",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "vidrakarn",
+"b": "bastion",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "agnar",
+"b": "caiman",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "bunion",
+"b": "tormenta",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "kirov",
+"b": "warthog",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "sandale",
+"b": "karnvasha",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "sousmarin.icbm",
+"b": "fregate",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "ca",
+"b": "porte.avions.rub",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "centinela",
+"b": "l0u15",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "nathan",
+"b": "e7",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "thal",
+"b": "e1",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "mech",
+"b": "jeep",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "porte.avions.aus",
+"b": "porta.aguila",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "second.galactique",
+"b": "orteil7",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "agnivyn",
+"b": "heli",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "tiburon",
+"b": "semelle",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "halcon",
+"b": "vidra",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "carro.aguila",
+"b": "sicatient",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "trueno",
+"b": "karnthal",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "bastion",
+"b": "aguila.nuclear",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "talon.achille",
+"b": "kirov",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "lancemissile",
+"b": "lanzador",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "revolutionnaire",
+"b": "e7",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "ulkar",
+"b": "blackhawk",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "intercepteur",
+"b": "mh60",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "cheaper",
+"b": "eclaireur",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "2tnk",
+"b": "jaguar",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "e2",
+"b": "aguila",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "ulmar",
+"b": "bunion",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "vigia",
+"b": "aa.rub",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "forteresse",
+"b": "karnvasha",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "albatros",
+"b": "bombardier.tactique",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "avispa",
+"b": "cormoran",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "ambarkarn",
+"b": "fregate",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "warthog",
+"b": "lunkravyn",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "karnvasha",
+"b": "sandale",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "vidra",
+"b": "halcon",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "heli",
+"b": "avion.attaque",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "semelle",
+"b": "tiburon",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "aguila.nuclear",
+"b": "bastion",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "grand.panard",
+"b": "lancemissile",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "e7",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "cazador",
+"b": "cheaper",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "mh60",
+"b": "vidravyn",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "contreattaque",
+"b": "trueno",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "escorteur",
+"b": "dd",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "ambaroth",
+"b": "talon.achille",
+"na": 2,
+"nb": 3,
+"mode": "sous_nombre",
+"dom": "air"
+},
+{
+"a": "explorador",
+"b": "eclaireur",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "tong",
+"b": "2tnk",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "aguila",
+"b": "fusilier",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "arty",
+"b": "halcon",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "e3",
+"b": "cazador",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "chaland.rub",
+"b": "tiburon",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "ambarkesh",
+"b": "trueno",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "phalange",
+"b": "halcon",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "sous.marin",
+"b": "tiburon",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "e4",
+"b": "cazador",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "escarpin",
+"b": "trueno",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "sol"
+},
+{
+"a": "dd",
+"b": "tiburon",
+"na": 3,
+"nb": 5,
+"mode": "sous_nombre",
+"dom": "mer"
+},
+{
+"a": "vidrakarn",
+"b": "maxi.panard",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ambarkesh",
+"b": "escarpin",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ambaroth",
+"b": "b2.spirit",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "manta",
+"b": "agnivyn",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "sousmarin.icbm",
+"b": "ambarkarn",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "nathan",
+"b": "lunkra",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "tong",
+"b": "arty",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "agent.firo",
+"b": "lunkar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "e4",
+"b": "dog",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "moustique",
+"b": "intercepteur",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "pico",
+"b": "nayrak",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "ambaroth",
+"b": "maxi.panard",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "ulmar",
+"b": "porte.drone",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "pt",
+"b": "sous.marin",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "talonnier",
+"b": "medi",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "gavilan",
+"b": "voute",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "avispa",
+"b": "e3",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "plante",
+"b": "vidravyn",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "mothership",
+"b": "porte.avions.ana",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "ratha",
+"b": "phalange",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "cheville",
+"b": "lrm",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "manta",
+"b": "second.galactique",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "sousmarin.icbm",
+"b": "ca",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "kheshar",
+"b": "intercepteur",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "porte.avions.aus",
+"b": "ongle",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "ambarkesh",
+"b": "arty",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "vidrakarn",
+"b": "caiman",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "tong",
+"b": "canon.auto",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "sicatient",
+"b": "lunkra",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ulkar",
+"b": "escarpin",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "chaland.rub",
+"b": "vasha",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "grenadier",
+"b": "talonnier",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "spy",
+"b": "nayrak",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "chasseur.at",
+"b": "khesh.thal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ambaroth",
+"b": "chasseur.poly",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "reco.rub",
+"b": "jeep",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "moustique",
+"b": "medi",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "ulmar",
+"b": "semelle",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "explorador",
+"b": "dog",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "pt",
+"b": "rathambar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "fusilier",
+"b": "e1",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "albatros",
+"b": "agnivyn",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "lunkar",
+"b": "cheville",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "cheaper",
+"b": "voute",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "porte.avions.aus",
+"b": "tormenta",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "lrm",
+"b": "agent.firo",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "porte.drone",
+"b": "ongle",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "harpia",
+"b": "intercepteur",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "sousmarin.icbm",
+"b": "agnikhesh",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "mothership",
+"b": "porte.avions.rub",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "plante",
+"b": "agnar",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "manta",
+"b": "chasseur.poly",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "avispa",
+"b": "dog",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "explorador",
+"b": "e4",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ratha",
+"b": "escarpin",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ananta",
+"b": "maxi.panard",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "sous.marin",
+"b": "semelle",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "b2.spirit",
+"b": "karnvasha",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "pico",
+"b": "moustique",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "tong",
+"b": "karnthal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "kheshar",
+"b": "blackhawk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "carro.aguila",
+"b": "lunkra",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "vidrakarn",
+"b": "forteresse",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "lanzador",
+"b": "ambarkesh",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "canon.auto",
+"b": "phalange",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "chaland.rub",
+"b": "l0u15",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "mech",
+"b": "reco.rub",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "vidravyn",
+"b": "artillerie.lourde",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "grenadier",
+"b": "thal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "avion.attaque",
+"b": "albatros",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "panard",
+"b": "jeep",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "centinela",
+"b": "vasha",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "khesh.thal",
+"b": "voute",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "chasseur.at",
+"b": "e3",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "gavilan",
+"b": "cheaper",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "fusilier",
+"b": "medi",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "porte.drone",
+"b": "ca",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "agnivyn",
+"b": "second.galactique",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "nayrak",
+"b": "agent.firo",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "porta.aguila",
+"b": "mothership",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "aa.rub",
+"b": "lunkar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "e1",
+"b": "talonnier",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "dd",
+"b": "rathambar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "nathan",
+"b": "mukhar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "garra",
+"b": "escarpin",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "porte.avions.aus",
+"b": "porte.avions.ana",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "plante",
+"b": "bombardier.tactique",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "chasseur.poly",
+"b": "orteil7",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "dog",
+"b": "e2",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "tormenta",
+"b": "ulmar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "tong",
+"b": "contreattaque",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "pico",
+"b": "ulkar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "spy",
+"b": "reco.rub",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ongle",
+"b": "ambarkarn",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "vidra",
+"b": "cheville",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "fregate",
+"b": "sousmarin.icbm",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "maxi.panard",
+"b": "caiman",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "pt",
+"b": "semelle",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "vidrakarn",
+"b": "sandale",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "e4",
+"b": "medi",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "harpia",
+"b": "vidravyn",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "sous.marin",
+"b": "l0u15",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "ambarkesh",
+"b": "grand.panard",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "avispa",
+"b": "moustique",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "manta",
+"b": "karnvasha",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "ambaroth",
+"b": "warthog",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "b2.spirit",
+"b": "bastion",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "kheshar",
+"b": "revolutionnaire",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "lanzador",
+"b": "lunkra",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "phalange",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "albatros",
+"b": "agnar",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "porte.avions.rub",
+"b": "porte.avions.ana",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "arty",
+"b": "karnthal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "jaguar",
+"b": "lrm",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "vigia",
+"b": "lunkar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "artillerie.lourde",
+"b": "mukhar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "thal",
+"b": "talonnier",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "grenadier",
+"b": "e2",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "aa.rub",
+"b": "panard",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "e3",
+"b": "khesh.thal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "garra",
+"b": "cormoran",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "gavilan",
+"b": "mech",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ambarkarn",
+"b": "chaland.rub",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "chasseur.at",
+"b": "explorador",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "rathambar",
+"b": "bunion",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "porta.aguila",
+"b": "agnikhesh",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "jeep",
+"b": "agent.firo",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "dd",
+"b": "vasha",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "centinela",
+"b": "pt",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "avion.attaque",
+"b": "plante",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "second.galactique",
+"b": "orteil7",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "porte.avions.aus",
+"b": "ca",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "nathan",
+"b": "sicatient",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "pico",
+"b": "intercepteur",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "kirov",
+"b": "lunkravyn",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "e4",
+"b": "voute",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "maxi.panard",
+"b": "forteresse",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "vidrakarn",
+"b": "aguila.nuclear",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "mothership",
+"b": "tormenta",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "fregate",
+"b": "porte.drone",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "b2.spirit",
+"b": "talon.achille",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "ananta",
+"b": "sandale",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "aguila",
+"b": "fusilier",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "arty",
+"b": "escarpin",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "lrm",
+"b": "nayrak",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "mech",
+"b": "cheaper",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ulmar",
+"b": "bunion",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "manta",
+"b": "heli",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "kheshar",
+"b": "carro.aguila",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "medi",
+"b": "e1",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "lancemissile",
+"b": "lunkra",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "sousmarin.icbm",
+"b": "porte.avions.rub",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "ambarkesh",
+"b": "canon.auto",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "harpia",
+"b": "mh60",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "cheville",
+"b": "aa.rub",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "contreattaque",
+"b": "ratha",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "spy",
+"b": "chasseur.at",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "bombardier.tactique",
+"b": "agnivyn",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "sous.marin",
+"b": "vasha",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "avispa",
+"b": "ulkar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "ambaroth",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "tong",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "contreattaque",
+"b": "phalange",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "blackhawk",
+"b": "mukhar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "nathan",
+"b": "grand.panard",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "centinela",
+"b": "escorteur",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "l0u15",
+"b": "semelle",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "warthog",
+"b": "lunkravyn",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "plante",
+"b": "caiman",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "agnikhesh",
+"b": "ongle",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "jaguar",
+"b": "lunkar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "second.galactique",
+"b": "karnvasha",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "eclaireur",
+"b": "dog",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "kirov",
+"b": "chasseur.poly",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "vigia",
+"b": "panard",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "reco.rub",
+"b": "nayrak",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "garra",
+"b": "karnthal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "chaland.rub",
+"b": "dd",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "fusilier",
+"b": "e2",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "gavilan",
+"b": "khesh.thal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "avion.attaque",
+"b": "agnar",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "e3",
+"b": "voute",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "explorador",
+"b": "thal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "orteil7",
+"b": "e7",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "vidra",
+"b": "escarpin",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "porta.aguila",
+"b": "porte.avions.ana",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "intercepteur",
+"b": "vidravyn",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "mothership",
+"b": "ca",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "spy",
+"b": "jeep",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "porte.drone",
+"b": "ambarkarn",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "sous.marin",
+"b": "rathambar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "cormoran",
+"b": "ratha",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "grenadier",
+"b": "e1",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "pico",
+"b": "mh60",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "porte.avions.aus",
+"b": "fregate",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "albatros",
+"b": "caiman",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "vidrakarn",
+"b": "bastion",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "dog",
+"b": "talonnier",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "moustique",
+"b": "ulkar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "agnivyn",
+"b": "sandale",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "ambaroth",
+"b": "talon.achille",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "karnvasha",
+"b": "artillerie.lourde",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "cheaper",
+"b": "eclaireur",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "vigia",
+"b": "agent.firo",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ananta",
+"b": "aguila.nuclear",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "carro.aguila",
+"b": "sicatient",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "arty",
+"b": "cheville",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "pt",
+"b": "vasha",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "sousmarin.icbm",
+"b": "tormenta",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "harpia",
+"b": "e7",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "b2.spirit",
+"b": "chasseur.poly",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "e4",
+"b": "khesh.thal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ulmar",
+"b": "chaland.rub",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "avispa",
+"b": "intercepteur",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "manta",
+"b": "bombardier.tactique",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "ambarkesh",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "maxi.panard",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "phalange",
+"b": "halcon",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "tong",
+"b": "trueno",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "e7",
+"b": "lunkra",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "kheshar",
+"b": "mh60",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "lunkravyn",
+"b": "forteresse",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "porte.avions.rub",
+"b": "ongle",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "lanzador",
+"b": "lancemissile",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "aguila",
+"b": "medi",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "escorteur",
+"b": "semelle",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "vidra",
+"b": "aa.rub",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "second.galactique",
+"b": "agnar",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "albatros",
+"b": "heli",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "lrm",
+"b": "lunkar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "jaguar",
+"b": "escarpin",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "l0u15",
+"b": "rathambar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "mech",
+"b": "chasseur.at",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "kirov",
+"b": "warthog",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "blackhawk",
+"b": "artillerie.lourde",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "gavilan",
+"b": "nayrak",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "reco.rub",
+"b": "voute",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "garra",
+"b": "canon.auto",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "fusilier",
+"b": "thal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "mukhar",
+"b": "grand.panard",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "porte.drone",
+"b": "agnikhesh",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "porta.aguila",
+"b": "ca",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "dd",
+"b": "bunion",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "explorador",
+"b": "e3",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "avion.attaque",
+"b": "vidravyn",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "e2",
+"b": "talonnier",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "spy",
+"b": "agent.firo",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "pico",
+"b": "jeep",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "centinela",
+"b": "sous.marin",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "cormoran",
+"b": "ulkar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "bombardier.tactique",
+"b": "orteil7",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "mothership",
+"b": "fregate",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "lrm",
+"b": "panard",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "caiman",
+"b": "sicatient",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "moustique",
+"b": "dog",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "ambarkarn",
+"b": "tormenta",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "ambaroth",
+"b": "bastion",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "cheaper",
+"b": "khesh.thal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "eclaireur",
+"b": "e4",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ratha",
+"b": "arty",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "plante",
+"b": "artillerie.lourde",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "porte.avions.aus",
+"b": "porte.avions.rub",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "b2.spirit",
+"b": "sandale",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "agnivyn",
+"b": "aguila.nuclear",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "medi",
+"b": "grenadier",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "porte.avions.ana",
+"b": "ongle",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "carro.aguila",
+"b": "ambarkesh",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "harpia",
+"b": "mukhar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "karnthal",
+"b": "escarpin",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "jaguar",
+"b": "cheville",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "e1",
+"b": "thal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "pt",
+"b": "escorteur",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "ulmar",
+"b": "dd",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "vidrakarn",
+"b": "2tnk",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "nathan",
+"b": "revolutionnaire",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ananta",
+"b": "caiman",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "tong",
+"b": "halcon",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "maxi.panard",
+"b": "bastion",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "sousmarin.icbm",
+"b": "tiburon",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "trueno",
+"b": "phalange",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "avispa",
+"b": "mh60",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "kheshar",
+"b": "e7",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "manta",
+"b": "aguila.nuclear",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "revolutionnaire",
+"b": "lunkra",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "forteresse",
+"b": "agnar",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "lunkravyn",
+"b": "chasseur.poly",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "vasha",
+"b": "semelle",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "aguila",
+"b": "talonnier",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "albatros",
+"b": "second.galactique",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "warthog",
+"b": "karnvasha",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "centinela",
+"b": "l0u15",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "cazador",
+"b": "chasseur.at",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "mech",
+"b": "nayrak",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "lanzador",
+"b": "grand.panard",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "chaland.rub",
+"b": "bunion",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "lunkar",
+"b": "panard",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "heli",
+"b": "agnivyn",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "gavilan",
+"b": "reco.rub",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "porte.avions.ana",
+"b": "ca",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "aa.rub",
+"b": "agent.firo",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "blackhawk",
+"b": "vidravyn",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "cheaper",
+"b": "explorador",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "kirov",
+"b": "talon.achille",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "porte.avions.aus",
+"b": "agnikhesh",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "cormoran",
+"b": "canon.auto",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "vigia",
+"b": "jeep",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ambarkesh",
+"b": "contreattaque",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "porte.avions.rub",
+"b": "porte.drone",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "jaguar",
+"b": "vidra",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "e3",
+"b": "medi",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "intercepteur",
+"b": "mukhar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "escorteur",
+"b": "rathambar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "porta.aguila",
+"b": "ongle",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "cazador",
+"b": "voute",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "aguila",
+"b": "e2",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "agnar",
+"b": "orteil7",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "garra",
+"b": "ulkar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "ambarkarn",
+"b": "semelle",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "spy",
+"b": "mech",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "lancemissile",
+"b": "grand.panard",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "lanzador",
+"b": "sicatient",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "fusilier",
+"b": "dog",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "sous.marin",
+"b": "bunion",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "avion.attaque",
+"b": "bombardier.tactique",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "moustique",
+"b": "explorador",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "canon.auto",
+"b": "ratha",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "manta",
+"b": "sandale",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "b2.spirit",
+"b": "warthog",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "e4",
+"b": "chasseur.at",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "nathan",
+"b": "artillerie.lourde",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "pico",
+"b": "reco.rub",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "fregate",
+"b": "ulmar",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "contreattaque",
+"b": "karnthal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "pt",
+"b": "tiburon",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "ananta",
+"b": "2tnk",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "halcon",
+"b": "cheville",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "mothership",
+"b": "ongle",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "dog",
+"b": "e1",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "aguila",
+"b": "grenadier",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "maxi.panard",
+"b": "aguila.nuclear",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "avispa",
+"b": "medi",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "vidrakarn",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "lunkra",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "harpia",
+"b": "revolutionnaire",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "plante",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "heli",
+"b": "chasseur.poly",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "lrm",
+"b": "arty",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "tormenta",
+"b": "l0u15",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "e2",
+"b": "thal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "karnvasha",
+"b": "orteil7",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "jeep",
+"b": "khesh.thal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "kirov",
+"b": "forteresse",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "vigia",
+"b": "nayrak",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "eclaireur",
+"b": "voute",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ca",
+"b": "ambarkarn",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "chaland.rub",
+"b": "rathambar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "blackhawk",
+"b": "intercepteur",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "lunkravyn",
+"b": "talon.achille",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "porta.aguila",
+"b": "porte.avions.aus",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "sous.marin",
+"b": "dd",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "fusilier",
+"b": "talonnier",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "cormoran",
+"b": "mh60",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "second.galactique",
+"b": "caiman",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "trueno",
+"b": "ratha",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "agnikhesh",
+"b": "fregate",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "carro.aguila",
+"b": "grand.panard",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "cazador",
+"b": "e3",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "arty",
+"b": "vidra",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "panard",
+"b": "jaguar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "vidravyn",
+"b": "e7",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "albatros",
+"b": "orteil7",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "l0u15",
+"b": "vasha",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "chasseur.at",
+"b": "cheaper",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "contreattaque",
+"b": "escarpin",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "porte.drone",
+"b": "tormenta",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "gavilan",
+"b": "jeep",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "centinela",
+"b": "semelle",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "vigia",
+"b": "aa.rub",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "chasseur.poly",
+"b": "agnivyn",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "sicatient",
+"b": "mukhar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "canon.auto",
+"b": "karnthal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "agent.firo",
+"b": "mech",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "spy",
+"b": "khesh.thal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "garra",
+"b": "mh60",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "avion.attaque",
+"b": "caiman",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "lunkar",
+"b": "halcon",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "porte.avions.ana",
+"b": "fregate",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "nathan",
+"b": "e7",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "grenadier",
+"b": "dog",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ambarkesh",
+"b": "trueno",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "aguila",
+"b": "e1",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "moustique",
+"b": "mh60",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "maxi.panard",
+"b": "2tnk",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "lancemissile",
+"b": "e7",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "2tnk",
+"b": "cheville",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ananta",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "b2.spirit",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "bombardier.tactique",
+"b": "agnar",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "porta.aguila",
+"b": "porte.avions.rub",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "forteresse",
+"b": "sandale",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "bastion",
+"b": "karnvasha",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "vasha",
+"b": "bunion",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "escorteur",
+"b": "dd",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "explorador",
+"b": "eclaireur",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "nayrak",
+"b": "panard",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ca",
+"b": "agnikhesh",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "reco.rub",
+"b": "cheaper",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "vidra",
+"b": "lrm",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ulkar",
+"b": "intercepteur",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "lunkravyn",
+"b": "aguila.nuclear",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "bombardier.tactique",
+"b": "heli",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "tiburon",
+"b": "chaland.rub",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "kirov",
+"b": "sandale",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "warthog",
+"b": "forteresse",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "artillerie.lourde",
+"b": "agnar",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "tormenta",
+"b": "rathambar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "talon.achille",
+"b": "chasseur.poly",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "jaguar",
+"b": "aa.rub",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ambarkarn",
+"b": "bunion",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "lunkar",
+"b": "arty",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "canon.auto",
+"b": "escarpin",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "sicatient",
+"b": "grand.panard",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "cormoran",
+"b": "intercepteur",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "medi",
+"b": "thal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "eclaireur",
+"b": "e3",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "gavilan",
+"b": "chasseur.at",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "trueno",
+"b": "karnthal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "bombardier.tactique",
+"b": "second.galactique",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "ratha",
+"b": "halcon",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "porte.avions.ana",
+"b": "tormenta",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "sous.marin",
+"b": "tiburon",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "centinela",
+"b": "bunion",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "voute",
+"b": "dog",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "blackhawk",
+"b": "e7",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "albatros",
+"b": "bombardier.tactique",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "carro.aguila",
+"b": "e7",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "garra",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "lancemissile",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "lanzador",
+"b": "e7",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "avion.attaque",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "agent.firo",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "vidravyn",
+"b": "revolutionnaire",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "nathan",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "agnivyn",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "escorteur",
+"b": "l0u15",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "chaland.rub",
+"b": "semelle",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "cazador",
+"b": "mech",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "vigia",
+"b": "lrm",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ongle",
+"b": "ca",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "bastion",
+"b": "orteil7",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "talon.achille",
+"b": "karnvasha",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "porte.avions.rub",
+"b": "agnikhesh",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "reco.rub",
+"b": "khesh.thal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "aa.rub",
+"b": "nayrak",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "caiman",
+"b": "artillerie.lourde",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ulkar",
+"b": "canon.auto",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "lunkravyn",
+"b": "sandale",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "warthog",
+"b": "aguila.nuclear",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "porta.aguila",
+"b": "fregate",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "jeep",
+"b": "chasseur.at",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "cazador",
+"b": "cheaper",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "escorteur",
+"b": "vasha",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "dd",
+"b": "semelle",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "heli",
+"b": "agnar",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "explorador",
+"b": "medi",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "halcon",
+"b": "escarpin",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "mh60",
+"b": "mukhar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "trueno",
+"b": "contreattaque",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ambarkarn",
+"b": "tiburon",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "e3",
+"b": "dog",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "rathambar",
+"b": "semelle",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "halcon",
+"b": "vidra",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "cormoran",
+"b": "trueno",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "blackhawk",
+"b": "mh60",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "halcon",
+"b": "karnthal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "second.galactique",
+"b": "e7",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "panard",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "lunkar",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "lanzador",
+"b": "revolutionnaire",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "carro.aguila",
+"b": "revolutionnaire",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "sicatient",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "lancemissile",
+"b": "revolutionnaire",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ratha",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "kirov",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "jaguar",
+"b": "arty",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "forteresse",
+"b": "karnvasha",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "mech",
+"b": "khesh.thal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "warthog",
+"b": "chasseur.poly",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "artillerie.lourde",
+"b": "orteil7",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "porte.avions.rub",
+"b": "ca",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "talon.achille",
+"b": "aguila.nuclear",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "intercepteur",
+"b": "caiman",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "ongle",
+"b": "tormenta",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "l0u15",
+"b": "bunion",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "aa.rub",
+"b": "arty",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "fregate",
+"b": "ambarkarn",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "cazador",
+"b": "eclaireur",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "mech",
+"b": "jeep",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "tiburon",
+"b": "dd",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "caiman",
+"b": "mukhar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "cheaper",
+"b": "dog",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "agnikhesh",
+"b": "tormenta",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "aguila.nuclear",
+"b": "bastion",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ulkar",
+"b": "trueno",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "tiburon",
+"b": "vasha",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "tormenta",
+"b": "chaland.rub",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "aguila",
+"b": "dog",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "contreattaque",
+"b": "halcon",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "trueno",
+"b": "escarpin",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "tiburon",
+"b": "rathambar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "grand.panard",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "lrm",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "lunkravyn",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "nayrak",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "second.galactique",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "vigia",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "sicatient",
+"b": "revolutionnaire",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "2tnk",
+"b": "karnthal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "carro.aguila",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "2tnk",
+"b": "vidra",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "warthog",
+"b": "sandale",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "talon.achille",
+"b": "forteresse",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "eclaireur",
+"b": "medi",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "bombardier.tactique",
+"b": "chasseur.poly",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "ongle",
+"b": "fregate",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "sandale",
+"b": "agnar",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "canon.auto",
+"b": "arty",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "forteresse",
+"b": "orteil7",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "cazador",
+"b": "khesh.thal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "escorteur",
+"b": "bunion",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "mh60",
+"b": "artillerie.lourde",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "aguila.nuclear",
+"b": "karnvasha",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ca",
+"b": "fregate",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "bastion",
+"b": "caiman",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "porte.avions.rub",
+"b": "tormenta",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "chasseur.at",
+"b": "dog",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ulkar",
+"b": "mh60",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "tiburon",
+"b": "l0u15",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "tormenta",
+"b": "dd",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "e7",
+"b": "mukhar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "intercepteur",
+"b": "mh60",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air"
+},
+{
+"a": "revolutionnaire",
+"b": "grand.panard",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "contreattaque",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "2tnk",
+"b": "escarpin",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "aa.rub",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "second.galactique",
+"b": "2tnk",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "jaguar",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "eclaireur",
+"b": "khesh.thal",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "karnvasha",
+"b": "sandale",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "caiman",
+"b": "agnar",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "aguila.nuclear",
+"b": "orteil7",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "halcon",
+"b": "canon.auto",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "chasseur.poly",
+"b": "caiman",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "medi",
+"b": "dog",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "tormenta",
+"b": "escorteur",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "tiburon",
+"b": "semelle",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "e7",
+"b": "artillerie.lourde",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ca",
+"b": "tormenta",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "intercepteur",
+"b": "e7",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "talon.achille",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "revolutionnaire",
+"b": "mukhar",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "bastion",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "ulkar",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "fregate",
+"b": "bunion",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "aguila.nuclear",
+"b": "forteresse",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "trueno",
+"b": "arty",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "cazador",
+"b": "dog",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "caiman",
+"b": "orteil7",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "aguila.nuclear",
+"b": "agnar",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "trueno",
+"b": "canon.auto",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "tiburon",
+"b": "escorteur",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "karnvasha",
+"b": "caiman",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "tormenta",
+"b": "semelle",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "bombardier.tactique",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "artillerie.lourde",
+"b": "revolutionnaire",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "intercepteur",
+"b": "revolutionnaire",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "bastion",
+"b": "2tnk",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "mukhar",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "halcon",
+"b": "arty",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "aguila.nuclear",
+"b": "sandale",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "tiburon",
+"b": "bunion",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "forteresse",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "agnar",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "orteil7",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "karnvasha",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "canon.auto",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "artillerie.lourde",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "sandale",
+"b": "caiman",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "tormenta",
+"b": "bunion",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "fregate",
+"b": "tiburon",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "forteresse",
+"b": "2tnk",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "orteil7",
+"b": "2tnk",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "agnar",
+"b": "2tnk",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "karnvasha",
+"b": "2tnk",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "mh60",
+"b": "e7",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "air/sol"
+},
+{
+"a": "fregate",
+"b": "tormenta",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "mer"
+},
+{
+"a": "sandale",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "trueno",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "sandale",
+"b": "2tnk",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "halcon",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "aguila.nuclear",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "caiman",
+"b": "e7",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "aguila.nuclear",
+"b": "2tnk",
+"na": 3,
+"nb": 3,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "e7",
+"b": "revolutionnaire",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "caiman",
+"b": "revolutionnaire",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "e7",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "caiman",
+"b": "2tnk",
+"na": 5,
+"nb": 5,
+"mode": "egal",
+"dom": "sol"
+},
+{
+"a": "2tnk",
+"b": "halcon",
+"na": 5,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "aa.rub",
+"b": "vigia",
+"na": 6,
+"nb": 6,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "agent.firo",
+"b": "nayrak",
+"na": 7,
+"nb": 7,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "agnar",
+"b": "second.galactique",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "agnikhesh",
+"b": "ca",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "agnivyn",
+"b": "manta",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "aguila",
+"b": "thal",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "aguila.nuclear",
+"b": "forteresse",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "albatros",
+"b": "bombardier.tactique",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "ambarkarn",
+"b": "fregate",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "ambarkesh",
+"b": "canon.auto",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "ambaroth",
+"b": "b2.spirit",
+"na": 1,
+"nb": 1,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "ananta",
+"b": "bastion",
+"na": 1,
+"nb": 1,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "artillerie.lourde",
+"b": "caiman",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "arty",
+"b": "jaguar",
+"na": 5,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "avion.attaque",
+"b": "plante",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "avispa",
+"b": "moustique",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "blackhawk",
+"b": "mh60",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "bunion",
+"b": "tormenta",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "carro.aguila",
+"b": "lancemissile",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "cazador",
+"b": "chasseur.at",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "centinela",
+"b": "vasha",
+"na": 6,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "chaland.rub",
+"b": "tiburon",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "chasseur.poly",
+"b": "heli",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "cheaper",
+"b": "eclaireur",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "cheville",
+"b": "vidra",
+"na": 5,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "contreattaque",
+"b": "ratha",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "cormoran",
+"b": "garra",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "dd",
+"b": "escorteur",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "dog",
+"b": "medi",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "e1",
+"b": "fusilier",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "e2",
+"b": "talonnier",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "e3",
+"b": "explorador",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "e7",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "escarpin",
+"b": "trueno",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "gavilan",
+"b": "reco.rub",
+"na": 9,
+"nb": 9,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "grand.panard",
+"b": "lanzador",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "harpia",
+"b": "intercepteur",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "jeep",
+"b": "mech",
+"na": 8,
+"nb": 8,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "karnvasha",
+"b": "orteil7",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "khesh.thal",
+"b": "voute",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "kirov",
+"b": "warthog",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "l0u15",
+"b": "sous.marin",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "lrm",
+"b": "lunkar",
+"na": 6,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "lunkravyn",
+"b": "talon.achille",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "maxi.panard",
+"b": "vidrakarn",
+"na": 1,
+"nb": 1,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "mothership",
+"b": "porte.avions.ana",
+"na": 1,
+"nb": 1,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "mukhar",
+"b": "nathan",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "ongle",
+"b": "porte.avions.rub",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "pico",
+"b": "ulkar",
+"na": 7,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "porta.aguila",
+"b": "porte.avions.aus",
+"na": 1,
+"nb": 1,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "aa.rub",
+"b": "panard",
+"na": 6,
+"nb": 6,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "aguila.nuclear",
+"b": "sandale",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "blackhawk",
+"b": "vidravyn",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "bunion",
+"b": "rathambar",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "canon.auto",
+"b": "karnthal",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "carro.aguila",
+"b": "sicatient",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "centinela",
+"b": "pt",
+"na": 6,
+"nb": 8,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "chaland.rub",
+"b": "semelle",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "cormoran",
+"b": "kheshar",
+"na": 4,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "e2",
+"b": "grenadier",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "e4",
+"b": "eclaireur",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "fregate",
+"b": "ulmar",
+"na": 2,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "jeep",
+"b": "spy",
+"na": 8,
+"nb": 8,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "lunkra",
+"b": "lanzador",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "phalange",
+"b": "halcon",
+"na": 4,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "porte.drone",
+"b": "agnikhesh",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "sousmarin.icbm",
+"b": "ambarkarn",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "tong",
+"b": "trueno",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "2tnk",
+"b": "jaguar",
+"na": 5,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "agent.firo",
+"b": "vigia",
+"na": 7,
+"nb": 6,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "agnar",
+"b": "orteil7",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "agnivyn",
+"b": "bombardier.tactique",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "aguila",
+"b": "fusilier",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "albatros",
+"b": "heli",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "ambarkesh",
+"b": "contreattaque",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "ambaroth",
+"b": "talon.achille",
+"na": 1,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "ananta",
+"b": "forteresse",
+"na": 1,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "artillerie.lourde",
+"b": "e7",
+"na": 2,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "arty",
+"b": "vidra",
+"na": 5,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "avispa",
+"b": "ulkar",
+"na": 10,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "b2.spirit",
+"b": "warthog",
+"na": 1,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "bastion",
+"b": "sandale",
+"na": 1,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "ca",
+"b": "porte.avions.rub",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "caiman",
+"b": "revolutionnaire",
+"na": 2,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "cazador",
+"b": "cheaper",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "chasseur.at",
+"b": "e3",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "dd",
+"b": "sous.marin",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "e1",
+"b": "thal",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "e4",
+"b": "explorador",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "escorteur",
+"b": "tiburon",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "garra",
+"b": "kheshar",
+"na": 4,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "gavilan",
+"b": "khesh.thal",
+"na": 9,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "grand.panard",
+"b": "lancemissile",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "grenadier",
+"b": "medi",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "harpia",
+"b": "mh60",
+"na": 2,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "karnvasha",
+"b": "second.galactique",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "kirov",
+"b": "lunkravyn",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "l0u15",
+"b": "vasha",
+"na": 4,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "lrm",
+"b": "panard",
+"na": 6,
+"nb": 6,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "mech",
+"b": "reco.rub",
+"na": 8,
+"nb": 9,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "mothership",
+"b": "porta.aguila",
+"na": 1,
+"nb": 1,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "moustique",
+"b": "pico",
+"na": 10,
+"nb": 7,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "porte.avions.ana",
+"b": "porte.avions.aus",
+"na": 1,
+"nb": 1,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "rathambar",
+"b": "tormenta",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "aa.rub",
+"b": "lunkar",
+"na": 6,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "agnikhesh",
+"b": "ongle",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "albatros",
+"b": "avion.attaque",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "artillerie.lourde",
+"b": "nathan",
+"na": 2,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "bombardier.tactique",
+"b": "chasseur.poly",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "caiman",
+"b": "mukhar",
+"na": 2,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "canon.auto",
+"b": "ratha",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "cheville",
+"b": "jaguar",
+"na": 5,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "contreattaque",
+"b": "karnthal",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "dog",
+"b": "e2",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "escarpin",
+"b": "halcon",
+"na": 4,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "fregate",
+"b": "porte.drone",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "harpia",
+"b": "vidravyn",
+"na": 2,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "intercepteur",
+"b": "blackhawk",
+"na": 2,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "lanzador",
+"b": "sicatient",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "lunkra",
+"b": "carro.aguila",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "manta",
+"b": "heli",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "maxi.panard",
+"b": "ananta",
+"na": 1,
+"nb": 1,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "nayrak",
+"b": "vigia",
+"na": 7,
+"nb": 6,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "phalange",
+"b": "trueno",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "pt",
+"b": "vasha",
+"na": 8,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "reco.rub",
+"b": "spy",
+"na": 9,
+"nb": 8,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "semelle",
+"b": "tiburon",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "talonnier",
+"b": "grenadier",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "tong",
+"b": "2tnk",
+"na": 4,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "ulmar",
+"b": "tormenta",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "vidrakarn",
+"b": "bastion",
+"na": 1,
+"nb": 1,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "voute",
+"b": "cazador",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "plante",
+"b": "albatros",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "sousmarin.icbm",
+"b": "agnikhesh",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "agent.firo",
+"b": "mech",
+"na": 7,
+"nb": 8,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "aguila",
+"b": "e1",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "ambarkarn",
+"b": "bunion",
+"na": 2,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "ambaroth",
+"b": "kirov",
+"na": 1,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "avispa",
+"b": "cormoran",
+"na": 10,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "b2.spirit",
+"b": "talon.achille",
+"na": 1,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "ca",
+"b": "porta.aguila",
+"na": 2,
+"nb": 1,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "centinela",
+"b": "l0u15",
+"na": 6,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "chaland.rub",
+"b": "dd",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "chasseur.at",
+"b": "cheaper",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "e3",
+"b": "eclaireur",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "e7",
+"b": "mukhar",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "explorador",
+"b": "dog",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "forteresse",
+"b": "sandale",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "fusilier",
+"b": "thal",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "garra",
+"b": "ulkar",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "gavilan",
+"b": "jeep",
+"na": 9,
+"nb": 8,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "intercepteur",
+"b": "mh60",
+"na": 2,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "lunkra",
+"b": "lancemissile",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "lunkravyn",
+"b": "warthog",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "mothership",
+"b": "porte.avions.rub",
+"na": 1,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "nathan",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "nayrak",
+"b": "panard",
+"na": 7,
+"nb": 6,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "pt",
+"b": "escorteur",
+"na": 8,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "second.galactique",
+"b": "orteil7",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "sicatient",
+"b": "grand.panard",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "vidrakarn",
+"b": "aguila.nuclear",
+"na": 1,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "2tnk",
+"b": "vidra",
+"na": 5,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "agnar",
+"b": "caiman",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "agnivyn",
+"b": "heli",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "ambarkesh",
+"b": "trueno",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "arty",
+"b": "halcon",
+"na": 5,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "avion.attaque",
+"b": "bombardier.tactique",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "e4",
+"b": "cazador",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "forteresse",
+"b": "karnvasha",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "kheshar",
+"b": "blackhawk",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "lrm",
+"b": "vigia",
+"na": 6,
+"nb": 6,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "lunkar",
+"b": "jaguar",
+"na": 5,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "maxi.panard",
+"b": "bastion",
+"na": 1,
+"nb": 1,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "mech",
+"b": "khesh.thal",
+"na": 8,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "mh60",
+"b": "vidravyn",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "moustique",
+"b": "garra",
+"na": 10,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "ongle",
+"b": "ca",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "pico",
+"b": "cormoran",
+"na": 7,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "porta.aguila",
+"b": "porte.avions.ana",
+"na": 1,
+"nb": 1,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "porte.avions.aus",
+"b": "porte.avions.rub",
+"na": 1,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "porte.drone",
+"b": "ambarkarn",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "rathambar",
+"b": "tiburon",
+"na": 3,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "semelle",
+"b": "escorteur",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "sousmarin.icbm",
+"b": "fregate",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "talonnier",
+"b": "aguila",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "ulmar",
+"b": "bunion",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "voute",
+"b": "gavilan",
+"na": 10,
+"nb": 9,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "cheville",
+"b": "halcon",
+"na": 5,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "escarpin",
+"b": "2tnk",
+"na": 4,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "karnthal",
+"b": "trueno",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "manta",
+"b": "bombardier.tactique",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "sous.marin",
+"b": "tiburon",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "spy",
+"b": "mech",
+"na": 8,
+"nb": 8,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "phalange",
+"b": "2tnk",
+"na": 4,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "plante",
+"b": "bombardier.tactique",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "ratha",
+"b": "trueno",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "tong",
+"b": "halcon",
+"na": 4,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "ananta",
+"b": "aguila.nuclear",
+"na": 1,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "b2.spirit",
+"b": "lunkravyn",
+"na": 1,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "carro.aguila",
+"b": "grand.panard",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "explorador",
+"b": "eclaireur",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "grenadier",
+"b": "dog",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "karnvasha",
+"b": "sandale",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "kirov",
+"b": "talon.achille",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "lancemissile",
+"b": "lanzador",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "mukhar",
+"b": "revolutionnaire",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "nathan",
+"b": "e7",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "orteil7",
+"b": "artillerie.lourde",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "tormenta",
+"b": "chaland.rub",
+"na": 3,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "cormoran",
+"b": "ulkar",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "e2",
+"b": "aguila",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "e3",
+"b": "cazador",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "escorteur",
+"b": "l0u15",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "heli",
+"b": "avion.attaque",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "jaguar",
+"b": "vidra",
+"na": 5,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "kheshar",
+"b": "mh60",
+"na": 3,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "panard",
+"b": "vigia",
+"na": 6,
+"nb": 6,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "talon.achille",
+"b": "warthog",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "dd",
+"b": "tiburon",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "khesh.thal",
+"b": "cazador",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "vasha",
+"b": "escorteur",
+"na": 5,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "canon.auto",
+"b": "trueno",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "contreattaque",
+"b": "trueno",
+"na": 4,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "aguila.nuclear",
+"b": "bastion",
+"na": 2,
+"nb": 1,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "ambarkarn",
+"b": "tormenta",
+"na": 2,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "orteil7",
+"b": "caiman",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "porta.aguila",
+"b": "porte.avions.rub",
+"na": 1,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "ulkar",
+"b": "blackhawk",
+"na": 4,
+"nb": 3,
+"mode": "cout_egal",
+"dom": "air"
+},
+{
+"a": "bunion",
+"b": "tiburon",
+"na": 3,
+"nb": 4,
+"mode": "cout_egal",
+"dom": "mer"
+},
+{
+"a": "cazador",
+"b": "eclaireur",
+"na": 10,
+"nb": 10,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "halcon",
+"b": "vidra",
+"na": 5,
+"nb": 5,
+"mode": "cout_egal",
+"dom": "sol"
+},
+{
+"a": "bombardier.tactique",
+"b": "heli",
+"na": 2,
+"nb": 2,
+"mode": "cout_egal",
+"dom": "air"
+}
+]
