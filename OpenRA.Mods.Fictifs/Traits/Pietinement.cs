@@ -100,8 +100,11 @@ namespace OpenRA.Mods.Fictifs.Traits
 					cibles.Add(a);
 			}
 
+			// Un impact peut en tuer un autre de la liste (dégâts de zone) : une cible morte donne une
+			// Target invalide, et ShakeScreenWarhead plantait alors la partie de tous les joueurs.
 			foreach (var a in cibles)
-				Info.WeaponInfo.Impact(Target.FromActor(a), self);
+				if (!a.IsDead && a.IsInWorld)
+					Info.WeaponInfo.Impact(Target.FromActor(a), self);
 		}
 
 		bool TouchePied(Actor a, WPos pos)
