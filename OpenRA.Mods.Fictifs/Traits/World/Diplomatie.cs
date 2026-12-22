@@ -415,9 +415,18 @@ namespace OpenRA.Mods.Fictifs.Traits
 				var vise = false;
 				if (actor.CurrentActivity != null)
 					foreach (var act in actor.CurrentActivity.ActivitiesImplementing<Activity>())
+					{
 						foreach (var t in act.GetTargets(actor))
 							if (Proprietaire(t) == partenaire)
 								vise = true;
+
+						// Les activités « entrer dans » (capture, infiltration, C4...) ne déclarent leur
+						// cible que par leur ligne de visée : sans ça, un ingénieur parti capturer avant
+						// la trêve allait au bout et prenait le bâtiment pendant le cessez-le-feu.
+						foreach (var n in act.TargetLineNodes(actor))
+							if (Proprietaire(n.Target) == partenaire)
+								vise = true;
+					}
 
 				foreach (var af in actor.TraitsImplementing<AttackFollow>())
 					if (Proprietaire(af.RequestedTarget) == partenaire || Proprietaire(af.OpportunityTarget) == partenaire)
@@ -575,6 +584,12 @@ namespace OpenRA.Mods.Fictifs.Traits
 					FinirTreve(t, "Cessez-le-feu rompu");
 				else if (ticks >= t.Fin)
 					FinirTreve(t, "Fin du cessez-le-feu");
+				else if (ticks % TicksParSeconde == 0)
+				{
+					// Filet chaque seconde : une cible cachée dans le brouillard au début de la trêve,
+					// ou une unité sortie d'un transport, ne doit pas pouvoir agir contre l'autre camp.
+					ArreterHostilites(t.J1, t.J2);
+				}
 			}
 
 			if (ticks % TicksParSeconde != 0)
