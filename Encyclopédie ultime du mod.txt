@@ -2127,7 +2127,7 @@ SOMMAIRE
     Deux exemplaires seulement. Un troisième a existé : il est si furtif que l'armée
     elielistanaise le cherche toujours.
   Statistiques :
-    Coût 2 800 $ · PV 30 000 · Blindage léger · Vitesse 200 · Vision 11 cases
+    Coût 2 800 $ · PV 30 000 · Blindage léger · Vitesse 260 · Vision 11 cases
     Arme : B2FireBombs : 16 000 dégâts, rafale de 6, portée 3 cases, recharge 2 s
     Arme : B2MissileSismique : 1 par sortie, tiré avec les bombes. Séisme d'environ
       5 s (8 secousses) sur 3 cases de rayon. Au centre : 24 000 contre un bâtiment

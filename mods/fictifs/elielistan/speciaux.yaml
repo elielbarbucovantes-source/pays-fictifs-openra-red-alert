@@ -179,7 +179,7 @@ B2.SPIRIT:
 	Aircraft:
 		CruiseAltitude: 2560
 		TurnSpeed: 16
-		Speed: 200
+		Speed: 260
 	-AppearsOnRadar:
 	-GpsDot:
 	Contrail:
