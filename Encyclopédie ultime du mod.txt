@@ -1145,7 +1145,7 @@ SOMMAIRE
     Un missile antichar et un missile antiaérien : il ne choisit pas, il fait les deux.
     La pointe de la lance (« khesh ») de l'infanterie ananthanienne.
   Statistiques :
-    Coût 450 $ · PV 4 500 · Blindage aucun · Vitesse 56 · Vision 4 cases
+    Coût 400 $ · PV 4 500 · Blindage aucun · Vitesse 56 · Vision 4 cases
     Arme : KheshAA : 2 400 dégâts, portée 7 cases, recharge 2,2 s
     Arme : KheshAT : 5 000 dégâts, portée 6 cases, recharge 2,2 s
     Détecte les furtifs (1 case)
@@ -1861,7 +1861,7 @@ SOMMAIRE
   Histoire :
     Le Lunkra orne le billet de 100 ananths. À Hortielle, ce billet paie tout juste un café.
   Statistiques :
-    Coût 1 250 $ · PV 46 000 · Blindage lourd · Vitesse 92 · Vision 6 cases
+    Coût 1 250 $ · PV 46 000 · Blindage lourd · Vitesse 105 · Vision 6 cases
     Arme : Lunkra120mm : 5 000 dégâts, portée 5,75 cases, recharge 1,7 s
     Prérequis : aucun · Niveau technologique : moyen
   Stratégie :
@@ -1905,7 +1905,7 @@ SOMMAIRE
     Le « char de guerre » des fantassins ananthaniens.
   Statistiques :
     Coût 1 000 $ · PV 32 000 · Blindage lourd · Vitesse 128 · Vision 5 cases
-    Arme : RathaCanonAG : 1 800 dégâts, portée 5 cases, recharge 0,6 s
+    Arme : RathaCanonAG : 1 800 dégâts, portée 5 cases, recharge 0,6 s (85 % contre blindé lourd)
     Arme : RathaCanonAA : 1 200 dégâts, portée 6 cases, recharge 0,4 s
     Transport 5 places
     Prérequis : aucun · Niveau technologique : bas

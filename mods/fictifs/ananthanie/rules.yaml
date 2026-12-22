@@ -77,7 +77,7 @@ KHESH.THAL:
 	Selectable:
 		Class: khesh.thal
 	Valued:
-		Cost: 450
+		Cost: 400
 	Tooltip:
 		Name: Khesh-Thal
 	Health:
@@ -242,7 +242,7 @@ LUNKRA:
 	Health:
 		HP: 46000
 	Mobile:
-		Speed: 92
+		Speed: 105
 	Turreted:
 		TurnSpeed: 32
 		Offset: -39,0,175

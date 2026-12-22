@@ -134,6 +134,10 @@ RathaCanonAG:
 	Range: 5c0
 	Warhead@1Dam: SpreadDamage
 		Damage: 1800
+		# Perce mieux les blindés lourds que le 25 mm de base (48 %) : le Ratha
+		# perdait tous ses duels contre les chars ennemis de même prix.
+		Versus:
+			Heavy: 85
 
 RathaCanonAA:
 	Inherits: FLAK-23-AA
