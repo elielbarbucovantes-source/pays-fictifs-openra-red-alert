@@ -140,9 +140,7 @@ Player:
 	UnitBuilderBotModuleCA@normal:
 		UnitsToBuild:
 			thal: 70
-			# Khesh-Thal (fantassin antiaérien, 450 $) : un quart de l'armée y passait,
-			# même sans aviation ennemie. Plafonné à 6.
-			khesh.thal: 10
+			khesh.thal: 35
 			nayrak: 20
 			lunkar: 4
 			karnthal: 15
@@ -167,7 +165,6 @@ Player:
 			agnikhesh: 10
 			ulmar: 12
 		UnitLimits:
-			khesh.thal: 6
 			lunkar: 2
 			mukhar: 3
 			agnar: 3
