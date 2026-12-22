@@ -270,7 +270,16 @@ MaxiPanardMG:
 # au sol trop gros pour être écrasé (bâtiments, défenses, navires à quai…), toutes les 15 images.
 MaxiPanardPietinement:
 	ValidTargets: GroundActor, WaterActor, Structure
-	Warhead@1Dam: TargetDamage
+	# Dégâts en dernier : s'ils tuent la cible, les effets suivants liraient la position d'une
+	# cible morte (ShakeScreen plantait alors la partie de tous les joueurs).
+	Warhead@1Eff: CreateEffect
+		Explosions: small_explosion
+		ImpactSounds: kaboom1.aud
+		ValidTargets: GroundActor, WaterActor, Structure
+	Warhead@2Shake: ShakeScreen
+		Duration: 3
+		Intensity: 1
+	Warhead@3Dam: TargetDamage
 		Damage: 6000
 		ValidTargets: GroundActor, WaterActor, Structure
 		Versus:
@@ -280,13 +289,6 @@ MaxiPanardPietinement:
 			Heavy: 80
 			Concrete: 60
 		DamageTypes: ExplosionDeath
-	Warhead@2Eff: CreateEffect
-		Explosions: small_explosion
-		ImpactSounds: kaboom1.aud
-		ValidTargets: GroundActor, WaterActor, Structure
-	Warhead@3Shake: ShakeScreen
-		Duration: 3
-		Intensity: 1
 
 # Chute du Maxi Panard quand il est détruit.
 MaxiPanardChute:
