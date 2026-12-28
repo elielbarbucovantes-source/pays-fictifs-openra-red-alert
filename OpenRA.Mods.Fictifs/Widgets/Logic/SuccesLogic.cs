@@ -47,7 +47,10 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 		}
 	}
 
-	/// <summary>Écran des succès : catégories à gauche, liste et avancement à droite.</summary>
+	/// <summary>
+	/// Écran des succès : catégories à gauche, liste et avancement à droite.
+	/// Un succès secret n'apparaît, dans la liste comme dans les totaux, qu'une fois obtenu.
+	/// </summary>
 	public class SuccesLogic : ChromeLogic
 	{
 		static readonly Color Or = Color.FromArgb(255, 208, 64);
@@ -68,10 +71,12 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 		readonly HashSet<string> nouveaux;
 		string categorie;
 
+		static List<DefinitionSucces> Visibles => CatalogueSucces.Tous.Where(s => !s.Secret || StockSucces.Debloque(s.Id)).ToList();
+
 		[ObjectCreator.UseCtor]
 		public SuccesLogic(Widget widget, System.Action onExit)
 		{
-			var tous = CatalogueSucces.Tous;
+			var tous = Visibles;
 			nouveaux = tous.Where(s => StockSucces.EstNouveau(s.Id)).Select(s => s.Id).ToHashSet();
 			StockSucces.ToutVu();
 
@@ -82,7 +87,8 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 			var part = tous.Count > 0 ? faits * 100 / tous.Count : 0;
 			widget.Get<ProgressBarWidget>("BARRE_TOTAL").Percentage = part;
 			widget.Get<LabelWidget>("TEXTE_TOTAL").Text = $"{faits} / {tous.Count} succès ({part} %)";
-			widget.Get<LabelWidget>("AIDE").Text = "Escarmouches et parties en ligne, sans triche. Les « ??? » se méritent.";
+			var resteSecrets = tous.Count < CatalogueSucces.Tous.Count;
+			widget.Get<LabelWidget>("AIDE").Text = "Escarmouches et parties en ligne, sans menu debug." + (resteSecrets ? " Des succès secrets se cachent encore..." : "");
 
 			var categories = widget.Get("CATEGORIES");
 			var bouton = categories.Get<ButtonWidget>("CATEGORIE_MODELE");
@@ -126,17 +132,16 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 		{
 			categorie = cat;
 			liste.RemoveChildren();
-			foreach (var s in CatalogueSucces.Tous.Where(s => cat == null || s.Categorie == cat))
+			foreach (var s in Visibles.Where(s => cat == null || s.Categorie == cat))
 			{
 				var debloque = StockSucces.Debloque(s.Id);
-				var cache = s.Secret && !debloque;
 				var ligne = modele.Clone();
 
 				var insigne = ligne.Get<ImageWidget>("INSIGNE");
 				insigne.IsVisible = () => debloque;
 
 				var nom = ligne.Get<LabelWidget>("NOM");
-				var titre = cache ? "???" : s.Titre;
+				var titre = s.Secret ? s.Titre + "  (secret)" : s.Titre;
 				if (cat == null && Drapeaux.ContainsKey(s.Categorie))
 					titre += $"  [{s.Categorie}]";
 				if (nouveaux.Contains(s.Id))
@@ -144,20 +149,20 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 				nom.GetText = () => titre;
 				nom.GetColor = () => debloque ? Or : Color.White;
 
-				var y = Remplir(ligne.Get<LabelWidget>("TEXTE"), cache ? "Indice : " + s.Texte : s.Texte, 25, debloque ? Color.White : Gris);
-				y = Remplir(ligne.Get<LabelWidget>("OBJECTIF"), cache ? "Succès secret." : s.Objectif, y, debloque ? Gris : Sombre);
+				var y = Remplir(ligne.Get<LabelWidget>("TEXTE"), s.Texte, 25, debloque ? Color.White : Gris);
+				y = Remplir(ligne.Get<LabelWidget>("OBJECTIF"), s.Objectif, y, debloque ? Gris : Sombre);
 
 				var (part, texte) = StockSucces.Avancement(s);
 				var etat = ligne.Get<LabelWidget>("ETAT");
 				var date = StockSucces.Date(s.Id);
-				var texteEtat = date != null ? date.Value.ToString("dd/MM/yyyy") : cache ? "" : texte ?? "";
+				var texteEtat = date != null ? date.Value.ToString("dd/MM/yyyy") : texte ?? "";
 				etat.GetText = () => texteEtat;
 				etat.GetColor = () => debloque ? Or : Gris;
 
 				var barre = ligne.Get<ProgressBarWidget>("BARRE");
 				var pourcent = (int)(part * 100);
 				barre.GetPercentage = () => pourcent;
-				barre.IsVisible = () => !debloque && !cache && texte != null;
+				barre.IsVisible = () => !debloque && texte != null;
 
 				ligne.Bounds = new Rectangle(ligne.Bounds.X, ligne.Bounds.Y, ligne.Bounds.Width, y + 6);
 				liste.AddChild(ligne);
@@ -175,7 +180,7 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 		readonly World world;
 		readonly LabelWidget titre;
 		readonly LabelWidget texte;
-		DefinitionSucces affiche;
+		Annonce affiche;
 		long fin;
 
 		[ObjectCreator.UseCtor]
@@ -186,6 +191,7 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 			texte = widget.Get<LabelWidget>("TEXTE");
 			// Seul le fond est masqué : un widget invisible ne reçoit plus Tick.
 			widget.Get("FOND").IsVisible = () => affiche != null;
+			widget.Get<LabelWidget>("ENTETE").GetText = () => affiche?.Entete ?? "";
 			titre.GetText = () => affiche?.Titre ?? "";
 			texte.GetText = () => affiche == null ? "" : WidgetUtils.TruncateText(affiche.Texte, texte.Bounds.Width, Game.Renderer.Fonts[texte.Font]);
 

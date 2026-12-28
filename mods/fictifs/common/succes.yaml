@@ -8,6 +8,8 @@
 
 World:
 	SuiviSucces:
+	# Titres décernés pendant la partie : Traits/World/TitresPartie.cs.
+	TitresPartie:
 
 ^ExistsInWorld:
 	SujetSucces:

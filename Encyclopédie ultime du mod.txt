@@ -29,19 +29,27 @@ ferroviaires.
 Diplomatie (tous les pays) : drapeau blanc en haut à gauche, à droite du virement. Cessez-
 le-feu : proposez 2, 5 ou 10 minutes à un ennemi, qui accepte ou refuse (le panneau s'ouvre
 seul quand une proposition arrive). Pendant la trêve, plus de tirs, de captures,
-d'espionnage ni d'écrasement entre vous ; vous restez ennemis (pas de vision partagée).
-Caution : chacun verse 3000 $, rendus à la fin si personne ne trahit (une IA verse ce
-qu'elle a). Zone interdite : on n'entre pas à moins de 12 cases des bâtiments de l'autre
-(contour rouge), et les pouvoirs spéciaux n'y visent pas ; les collecteurs et les avions
-sont libres. Trahir : la caution va à la victime, qui voit les unités du traître jusqu'à la
-guerre, 30, 50 ou 90 s plus tard selon la durée de la trêve (2, 5 ou 10 min). Casus belli :
-une unité laissée plus de 30 s dans la base de l'autre lui permet de rompre sans trahir et
-de prendre la caution. Réputation (sur 100) : -25 par trahison, -10 par casus belli subi,
-+10 par trêve tenue ; plus elle baisse, plus les IA se méfient, et à 25 elles refusent
-toujours. Énergie : vendez de l'énergie à un allié ou à un ennemi en trêve (10 MW pour 11 $
-par minute), par des transformateurs reliés par des lignes haute tension. Les IA acceptent
-une trêve sauf si leur armée vaut plus de 125 % de la vôtre (moins si votre réputation est
+d'espionnage ni d'écrasement entre vous ; vous restez ennemis (pas de vision partagée). Pour
+proposer, il faut un ambassadeur (500 $) dans votre ambassade (500 $) ; la paix est gratuite
+et accepter ne demande rien. Zone interdite : on n'entre pas à moins de 12 cases des
+bâtiments de l'autre (contour rouge), et les pouvoirs spéciaux n'y visent pas ; les
+collecteurs et les avions sont libres. Trahir : la victime voit les unités du traître
+jusqu'à la guerre, 30, 50 ou 90 s plus tard selon la durée de la trêve (2, 5 ou 10 min).
+Casus belli : une unité laissée plus de 30 s dans la base de l'autre lui permet de rompre
+sans trahir. Réputation (sur 100) : -25 par trahison, -10 par casus belli subi, +10 par
+trêve tenue ; plus elle baisse, plus les IA se méfient, et à 25 elles refusent toujours.
+Énergie : vendez de l'énergie à un allié ou à un ennemi en trêve (10 MW pour 11 $ par
+minute), par des transformateurs reliés par des lignes haute tension. Les IA acceptent une
+trêve sauf si leur armée vaut plus de 125 % de la vôtre (moins si votre réputation est
 mauvaise).
+
+Titres de partie : à partir de 3 min, le jeu décerne des titres au meilleur du moment,
+annoncés dans le chat, avec un palmarès à la fin. Équipe seulement : « Je te carry, mec »
+(points), « Sac à dos », « La Banque de Maman » (virements), « Picsou » (caisse), « C'est
+qui le papa ? » (armée), « Le vrai patron du CAC 40 » (gains). Tous les joueurs : « Sors de
+ce corps, Rambo », « Permis de démolir », « Chair à canon premium », « Expulsé sans préavis
+», « Rapport qualité-prix », « Doigts en feu », « Touriste », « Couteau dans le dos ». Ils
+n'ont aucun effet sur la partie. Succès : menu principal > Succès.
 
 IA : quand aucune route terrestre ne mène à l'ennemi (îles), l'IA construit un transport
 amphibie (ou une Base logistique amphibie), charge ses unités et débarque sur la côte la
@@ -650,6 +658,38 @@ SOMMAIRE
     l'autre pour le compléter (seules les travées manquantes sont payées). La voie d'un pont
     ferroviaire se raccorde aux voies posées sur les rives. Tout le monde, ennemi compris,
     peut emprunter vos ponts : fortifiez ceux qui mènent à votre base.
+--------------------------------------------------------------------------------------------
+■ AMBASSADE
+  Pays : Tous les pays
+  Lore :
+    Une façade à colonnes, un drapeau bleu, et un tapis rouge que personne n'a le droit de salir.
+    Pendant la guerre contre le 4e Reich, c'est dans un salon comme celui-là que les pays ont juré de s'entendre.
+    Depuis, on y sert le même thé, et on y croit un peu moins.
+  Statistiques :
+    Coût 500 $ · PV 60 000 · Blindage léger de bâtiment (bois) · Vision 5 cases
+    Prérequis : une centrale · Niveau technologique : bas
+  Stratégie :
+    Il faut un ambassadeur à l'intérieur pour proposer un cessez-le-feu à n'importe quel
+    ennemi (drapeau blanc en haut à gauche). La paix elle-même est gratuite, et celui qui
+    accepte n'a besoin de rien. Elle se pose à 8 cases au plus de vos bâtiments ou de ceux
+    d'un allié, et voit à 5 cases. Elle n'agrandit pas la zone constructible et ne compte
+    pas pour survivre. Déploiement (F) ou vente : l'ambassadeur sort. Détruite : il meurt
+    avec elle, mais les trêves déjà signées continuent. Celui qui l'a détruite perd 50 % de
+    sa vision, unités et bâtiments, jusqu'à la fin de la partie.
+--------------------------------------------------------------------------------------------
+■ AMBASSADEUR
+  Pays : Tous les pays
+  Lore :
+    Haut-de-forme, écharpe bleue, et une réponse polie à tout, même aux obus.
+    Il a signé plus de traités de paix qu'il n'y a eu de guerres.
+    Il garde toujours un deuxième stylo, pour le jour où l'on trahira le premier.
+  Statistiques :
+    Coût 500 $ · PV 5 000 · Vitesse 60 · Vision 4 cases
+    Prérequis : une caserne et une ambassade · Niveau technologique : bas
+  Stratégie :
+    Se forme à la caserne une fois l'ambassade construite. Clic droit sur l'ambassade pour
+    l'y faire entrer. Sans arme et fragile : gardez-le à l'abri. Il ne monte pas dans les
+    transports.
 --------------------------------------------------------------------------------------------
 ■ TRANSFORMATEUR
   Pays : Tous les pays

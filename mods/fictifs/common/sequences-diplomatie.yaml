@@ -26,3 +26,26 @@ ligneht:
 		Length: 16
 	icon:
 		Filename: fictifs|bits/lignehticon.png
+
+# Ambassade et ambassadeur, sprites : tools/ambassade.py (l'ambassadeur reprend l'agent Delphi).
+ambassade:
+	Defaults:
+		Filename: fictifs|bits/ambassade.png
+	idle:
+		Length: 4
+		Tick: 160
+	damaged-idle:
+		Start: 4
+		Length: 4
+		Tick: 160
+	make:
+		Start: 8
+		Length: 8
+		Tick: 60
+	icon:
+		Filename: fictifs|bits/ambassadeicon.png
+
+ambassadeur:
+	Inherits: delphi
+	icon:
+		Filename: fictifs|bits/ambassadeuricon.png

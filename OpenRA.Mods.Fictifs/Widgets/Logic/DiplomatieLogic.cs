@@ -93,7 +93,7 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 					var pm = Moi?.PlayerActor.TraitOrDefault<PowerManager>();
 					var surplus = pm != null ? pm.ExcessPower : 0;
 					var reputation = Moi != null && D != null ? D.Reputation(Moi) : 100;
-					return $"Vous : {Diplomatie.NomReputation(reputation)} ({reputation}/100). 10 MW coûtent {D?.Info.Prix ?? 11} $/min, surplus : {surplus} MW. Caution de trêve : {D?.Info.Caution ?? 3000} $.";
+					return $"Vous : {Diplomatie.NomReputation(reputation)} ({reputation}/100). 10 MW coûtent {D?.Info.Prix ?? 11} $/min, surplus : {surplus} MW.";
 				};
 
 			var fermer = bas.GetOrNull<ButtonWidget>("FERMER");
@@ -199,8 +199,8 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 			if (envoyee != null)
 				return $"Trêve de {envoyee.Valeur} min proposée...";
 
-			if (D.Ennemis(Moi, p) && !D.PeutPayerCaution(Moi))
-				return $"En guerre — trêve : il faut {D.Info.Caution} $";
+			if (D.Ennemis(Moi, p) && !Diplomatie.AAmbassadeur(Moi))
+				return "En guerre — paix : ambassadeur requis";
 
 			return D.Ennemis(Moi, p) ? "En guerre — proposer une trêve :" : "Neutre";
 		}
@@ -221,7 +221,7 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 			if (D.PropositionDe(Moi, p, TypeProposition.Treve) != null)
 				return i == 0 ? ("Annuler", () => Ordre(p, "treve-annuler")) : (null, null);
 
-			if (!D.PeutProposerTreve(Moi, p) || !D.PeutPayerCaution(Moi) || i >= D.Info.Durees.Length)
+			if (!D.PeutProposerTreve(Moi, p) || !Diplomatie.AAmbassadeur(Moi) || i >= D.Info.Durees.Length)
 				return (null, null);
 
 			var minutes = D.Info.Durees[i];

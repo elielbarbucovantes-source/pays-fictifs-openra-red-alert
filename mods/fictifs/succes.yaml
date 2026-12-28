@@ -4,7 +4,7 @@
 # Catégorie:
 #	identifiant:            (ne plus le changer : c'est lui qui est sauvegardé)
 #		Titre / Texte / Objectif
-#		Secret: True        (titre et objectif cachés ; le Texte sert d'indice)
+#		Secret: True        (absent de l'écran des succès tant qu'il n'est pas obtenu)
 #		Partie:   conditions à réunir dans UNE partie, séparées par des virgules
 #		Carriere: conditions sur le TOTAL de toutes les parties
 #	Opérateurs : >=  <=  =
@@ -14,6 +14,7 @@
 #	total de carrière victoires, victoires:PAYS, victoires.ia:TYPE, defaites, abandons, parties, minutes
 #	adversaires       ennemis, allies, ennemis.humains, ennemis.ia:TYPE, ennemis.pays:PAYS, pays:PAYS (le mien)
 #	combat            tues, tues.unite, tues.G, tues:X, tues_par:X, tues.serie (en 2 s), tues.civil, tues.allie, tues.moi
+#	                  tues.arme.X : détruits par terre, mer, air, pouvoir, defense ou divers (mines...)
 #	                  perdus.unite, perdus.G, perdus:X, perdus.gateau, ecrases, ecrases_par:X, david
 #	                  premier.sang, premier.tue (s), rapport.min (mon armée en % des adversaires, au pire moment)
 #	base              produits.unite, produits.G, produits.mur, produits:X, vendus, vendus:X
@@ -24,6 +25,7 @@
 #	trêves            treves, treves.minutes, treves.tenues, treves.rompues, treves.eclair (rompue en 30 s), treves.trahies
 #	                  treves.propositions, treves.refus.recus, treves.refus.donnes, treves.actives.max, treve.premiere (s), trahison.tues
 #	gâteau de Hobie   gateaux, gateau.gains, gateau.note ($ perdus), gateau.convives.max, gateau.gourmands.max (mes unités)
+#	exploration       nomade (% de la carte découvert avec un MCV, une autre unité au plus et aucun bâtiment)
 #	divers            ordres, ordres:NOM, pouvoirs, pouvoir:NOM, sieste.max (s sans ordre), sauvegardes, chat, chat.gg, chat.ez
 #
 # Une condition « <= » seule est vraie dès le début : toujours l'accompagner de victoire, defaite ou fin.
@@ -61,6 +63,16 @@ Classiques:
 		Texte: gg jungle diff
 		Objectif: Abandonner une partie.
 		Carriere: abandons >= 1
+	rage-quit:
+		Titre: Nah, they cheatin' bro
+		Texte: Il a vu mon MCV à travers le brouillard. C'est sûr, il a un aimbot.
+		Objectif: Rage quit : abandonner 3 parties.
+		Carriere: abandons >= 3
+	cinq-gg:
+		Titre: Fair play
+		Texte: Le respect, c'est gratuit. Même quand on vous a rasé la base.
+		Objectif: Écrire au moins 5 fois « gg » dans le chat (au total).
+		Carriere: chat.gg >= 5
 	alt-f4:
 		Titre: Alt+F4 est une stratégie
 		Texte: On ne peut pas perdre une partie qu'on ne finit pas.
@@ -103,9 +115,9 @@ Classiques:
 		Partie: victoire >= 1, rapport.min <= 20
 	cinq-drapeaux:
 		Titre: Citoyen du monde
-		Texte: Cinq passeports, zéro impôt.
-		Objectif: Gagner avec chacun des 5 pays fictifs.
-		Carriere: victoires:elielistan >= 1, victoires:rubenie >= 1, victoires:australouis >= 1, victoires:ananthanie >= 1, victoires:fetichistan >= 1
+		Texte: Dix passeports, zéro impôt.
+		Objectif: Gagner avec chacune des 10 factions : les 5 pays fictifs, Angleterre, France, Allemagne, Russie et Ukraine.
+		Carriere: victoires:elielistan >= 1, victoires:rubenie >= 1, victoires:australouis >= 1, victoires:ananthanie >= 1, victoires:fetichistan >= 1, victoires:england >= 1, victoires:france >= 1, victoires:germany >= 1, victoires:russia >= 1, victoires:ukraine >= 1
 	cinq-ia:
 		Titre: Captcha réussi
 		Texte: Vous n'êtes définitivement pas un robot. Eux, si.
@@ -121,6 +133,11 @@ Classiques:
 		Texte: Encore 62 ans et vous avez droit à la retraite à taux plein.
 		Objectif: Jouer 50 heures au total (parties terminées).
 		Carriere: minutes >= 3000
+	chomeur:
+		Titre: Chômeur
+		Texte: France Travail a essayé de vous joindre. Vous étiez en game.
+		Objectif: Jouer 100 heures au total (parties terminées).
+		Carriere: minutes >= 6000
 
 Guerre:
 	premier-sang:
@@ -238,6 +255,26 @@ Guerre:
 		Texte: Avec de grands pouvoirs vient un grand temps de recharge.
 		Objectif: Utiliser 25 pouvoirs spéciaux dans une partie.
 		Partie: pouvoirs >= 25
+	que-terre:
+		Titre: Le plancher des vaches
+		Texte: Ça ne vole pas, ça ne flotte pas, ça gagne.
+		Objectif: Gagner en ne détruisant qu'avec des unités terrestres (défenses permises, 10 cibles au moins).
+		Partie: victoire >= 1, tues.arme.terre >= 10, tues.arme.mer <= 0, tues.arme.air <= 0, tues.arme.pouvoir <= 0
+	que-mer:
+		Titre: Captain! Captain! Looooook
+		Texte: Il a perdu contre un bateau. Dans les terres.
+		Objectif: Gagner en ne détruisant qu'avec des navires (défenses permises, 10 cibles au moins).
+		Partie: victoire >= 1, tues.arme.mer >= 10, tues.arme.terre <= 0, tues.arme.air <= 0, tues.arme.pouvoir <= 0
+	que-air:
+		Titre: Antonov does not follow physics, physics follow Antonov
+		Texte: Nous traversons actuellement une zone de turbulences : nous.
+		Objectif: Gagner en ne détruisant qu'avec des unités aériennes (défenses permises, 10 cibles au moins).
+		Partie: victoire >= 1, tues.arme.air >= 10, tues.arme.terre <= 0, tues.arme.mer <= 0, tues.arme.pouvoir <= 0
+	etat-major:
+		Titre: État-major
+		Texte: La guerre se gagne depuis un fauteuil, avec un gros bouton rouge.
+		Objectif: Gagner en ne détruisant qu'avec des pouvoirs spéciaux : bombe atomique, frappes... (défenses permises, 10 cibles au moins).
+		Partie: victoire >= 1, tues.arme.pouvoir >= 10, tues.arme.terre <= 0, tues.arme.mer <= 0, tues.arme.air <= 0
 
 Économie:
 	picsou:
@@ -430,6 +467,11 @@ Barjots:
 		Texte: Personne d'autre n'est venu.
 		Objectif: 12 de vos propres unités mangent votre gâteau en même temps.
 		Partie: gateau.gourmands.max >= 12
+	pas-de-vie:
+		Titre: Mais what, t'as vraiment pas de vie
+		Texte: Il y avait une guerre. Vous avez fait du tourisme.
+		Objectif: Découvrir au moins 90 % de la carte avec seulement un MCV et une autre unité au plus (ni bâtiment, ni allié, carte non explorée au départ).
+		Partie: nomade >= 90
 	sieste:
 		Titre: AFK, mais en chef
 		Texte: Je réfléchissais les yeux fermés.

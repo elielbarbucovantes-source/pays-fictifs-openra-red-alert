@@ -12,6 +12,14 @@ Personne, dans aucune armée, n'a jamais su y résister.""",
 Il jette des ponts au-dessus des rivières et des bras de mer, et bétonne la mer elle-même.
 Là où il passe, la carte change.""",
 "Touche de déploiement (F), puis tracer sur la carte (glisser, ou deux clics) ; F de nouveau : mode suivant. Pont : de la rive vers l'autre rive, 16 travées au plus, 100 $ la travée ; retracer sur un pont coupé le complète. Béton : rectangle de 8 × 8 cases au plus sur l'eau, 40 $ la case, qui devient une dalle de béton constructible, bordée d'un quai. Pont ferroviaire (75 $ la travée, les trains y roulent) ou pont fortifié (300 $ la travée : tourelle antiaérienne, mitrailleuse et canon antichar en alternance) : un clic sur un de vos ponts. Les travées se réparent comme des bâtiments (un clic répare tout le pont) ; une travée détruite noie les unités terrestres qui étaient dessus. La voie d'un pont ferroviaire se raccorde aux voies des rives. Escortez-le : il ne se défend pas. Les IA s'en servent aussi (ponts vers l'ennemi, béton, fortification)."),
+"AMBASSADE": ("Ambassade", """Une façade à colonnes, un drapeau bleu, et un tapis rouge que personne n'a le droit de salir.
+Pendant la guerre contre le 4e Reich, c'est dans un salon comme celui-là que les pays ont juré de s'entendre.
+Depuis, on y sert le même thé, et on y croit un peu moins.""",
+"Il faut un ambassadeur à l'intérieur pour proposer un cessez-le-feu à n'importe quel ennemi (drapeau blanc en haut à gauche). La paix elle-même est gratuite, et celui qui accepte n'a besoin de rien. Elle se pose à 8 cases au plus de vos bâtiments ou de ceux d'un allié, et voit à 5 cases. Elle n'agrandit pas la zone constructible et ne compte pas pour survivre. Déploiement (F) ou vente : l'ambassadeur sort. Détruite : il meurt avec elle, mais les trêves déjà signées continuent. Celui qui l'a détruite perd 50 % de sa vision, unités et bâtiments, jusqu'à la fin de la partie."),
+"AMBASSADEUR": ("Ambassadeur", """Haut-de-forme, écharpe bleue, et une réponse polie à tout, même aux obus.
+Il a signé plus de traités de paix qu'il n'y a eu de guerres.
+Il garde toujours un deuxième stylo, pour le jour où l'on trahira le premier.""",
+"Se forme à la caserne une fois l'ambassade construite. Clic droit sur l'ambassade pour l'y faire entrer. Sans arme et fragile : gardez-le à l'abri. Il ne monte pas dans les transports."),
 "TRANSFORMATEUR": ("Transformateur", """Un poste haute tension cerné de grillage, qui grésille et sent l'ozone.
 Inventé pendant la guerre contre le 4e Reich, quand les pays partageaient leurs centrales pour tenir.
 Ce que l'on ne peut plus se dire en face, on se l'envoie encore par les câbles.""",

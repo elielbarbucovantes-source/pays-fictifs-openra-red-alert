@@ -39,7 +39,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 		public override object Create(ActorInitializer init) { return new SuiviSucces(init.Self, this); }
 	}
 
-	public class SuiviSucces : ITick, IWorldLoaded, IValidateOrder, IGameOver, INotifyActorDisposing, INotifyGameSaved
+	public class SuiviSucces : ITick, ITickRender, IWorldLoaded, IValidateOrder, IGameOver, INotifyActorDisposing, INotifyGameSaved
 	{
 		const int TicksParSeconde = 25;
 		const int IntervalleSauvegarde = 60 * TicksParSeconde;
@@ -59,10 +59,14 @@ namespace OpenRA.Mods.Fictifs.Traits
 		readonly Queue<int> victimes = new();
 		readonly Dictionary<string, string> genres = new();
 
+		HashSet<string> avionsDePouvoirs;
 		string[] suivisCarriere = Array.Empty<string>();
 		List<DefinitionSucces> restants = new();
 		Player moi;
-		SuiviOrdres ordresJoueur;
+		Dictionary<string, long> dejaNotes;
+		bool triche;
+		int dejaDecouvertes;
+		int casesNomades;
 		string idPartie;
 		string dernierType;
 		int dernierOrdre;
@@ -146,7 +150,6 @@ namespace OpenRA.Mods.Fictifs.Traits
 				return;
 
 			actif = true;
-			ordresJoueur = moi.PlayerActor.TraitOrDefault<SuiviOrdres>();
 			Observer(() =>
 			{
 				var tous = CatalogueSucces.Tous;
@@ -155,6 +158,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 				var joueurs = string.Join(";", w.Players.Where(p => p.Playable).Select(p => p.InternalName + "=" + p.PlayerName));
 				idPartie = CryptoUtil.SHA1Hash($"{w.LobbyInfo.GlobalSettings.RandomSeed}|{w.Map.Uid}|{joueurs}|{moi.InternalName}")[..16];
+				dejaNotes = StockSucces.CompteursPartie(idPartie);
 
 				Fixer("pays:" + moi.Faction.InternalName, 1);
 				Fixer("rapport.min", 100);
@@ -178,6 +182,9 @@ namespace OpenRA.Mods.Fictifs.Traits
 		// ------------------------------------------------------------------
 		// Relevé chaque seconde
 		// ------------------------------------------------------------------
+		// Après la victoire, le jeu est souvent en pause : seul l'affichage continue.
+		void ITickRender.TickRender(OpenRA.Graphics.WorldRenderer wr, Actor self) { LireApresFin(); }
+
 		void ITick.Tick(Actor self)
 		{
 			if (!actif || termine)
@@ -229,11 +236,16 @@ namespace OpenRA.Mods.Fictifs.Traits
 					continue;
 
 				Ajouter("avoir:" + a.Info.Name);
-				Ajouter(genre == "batiment" ? "avoir.batiment" : "avoir.unite");
+				Ajouter(EstUnite(genre) ? "avoir.unite" : genre == "batiment" ? "avoir.batiment" : "avoir.mur");
+				if (genre == "vehicule" && a.Info.HasTraitInfo<BaseBuildingInfo>())
+					Ajouter("avoir.mcv");
+
 				var xp = a.TraitOrDefault<GainsExperience>();
 				if (xp != null && xp.MaxLevel > 0 && xp.Level == xp.MaxLevel)
 					Ajouter("avoir.elite");
 			}
+
+			Explorer(temps);
 
 			var types = compteurs.Count(c => c.Value > 0 && c.Key.StartsWith("avoir:", StringComparison.Ordinal));
 			Fixer("avoir.types", types);
@@ -257,7 +269,51 @@ namespace OpenRA.Mods.Fictifs.Traits
 			Verifier();
 		}
 
+		// Part de la carte (en %) découverte en nomade : un MCV, au plus une autre unité, aucun bâtiment.
+		// Le terrain découvert autrement, ou par un allié, n'est jamais compté.
+		void Explorer(int temps)
+		{
+			if (temps % 2 != 0 || moi.Shroud.ExploreMapEnabled || Valeur("allies") > 0)
+				return;
+
+			var cases = world.Map.ProjectedCells;
+			var decouvertes = cases.Count(c => moi.Shroud.IsExplored(c));
+			var nomade = Valeur("avoir.mcv") == 1 && Valeur("avoir.unite") <= 2 && Valeur("avoir.batiment") == 0;
+			if (nomade && decouvertes > dejaDecouvertes)
+				casesNomades += decouvertes - dejaDecouvertes;
+
+			dejaDecouvertes = decouvertes;
+			Fixer("nomade", casesNomades * 100L / cases.Length);
+		}
+
 		static long Armee(Player p) { return p.PlayerActor.TraitOrDefault<PlayerStatistics>()?.ArmyValue ?? 0; }
+
+		// On dit « gg » une fois la partie finie : ceux-là comptent aussi (mais pas les autres messages).
+		void LireApresFin()
+		{
+			if (!actif || !termine || triche || messagesLus == TextNotificationsManager.Notifications.Count)
+				return;
+
+			try
+			{
+				var avant = Valeur("chat.gg");
+				var ez = Valeur("chat.ez");
+				var chat = Valeur("chat");
+				LireMessages();
+				Fixer("chat.ez", ez);
+				Fixer("chat", chat);
+				if (Valeur("chat.gg") == avant)
+					return;
+
+				Verifier();
+				StockSucces.Sauver();
+			}
+			catch (Exception e)
+			{
+				actif = false;
+				Log.Write("debug", $"Succès : lecture du chat arrêtée : {e}");
+			}
+		}
 
 		void LireMessages()
 		{
@@ -310,6 +366,39 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 			return genres[a.Name] = g;
 		}
+
+		// Qui a détruit : terre, mer, air, pouvoir (pouvoir spécial), defense ou divers (mine, baril...).
+		string Arme(Actor tueur)
+		{
+			if (tueur == moi.PlayerActor || AvionsDePouvoirs.Contains(tueur.Info.Name))
+				return "pouvoir";
+
+			switch (Genre(tueur.Info))
+			{
+				case "infanterie":
+				case "vehicule":
+					return "terre";
+				case "navire":
+					return "mer";
+				case "avion":
+					return "air";
+
+				// Les missiles d'un pouvoir partent au nom du bâtiment qui le donne.
+				case "batiment":
+					return tueur.Info.HasTraitInfo<SupportPowerInfo>() && !tueur.Info.HasTraitInfo<AttackBaseInfo>() ? "pouvoir" : "defense";
+				default:
+					return "divers";
+			}
+		}
+
+		// Appareils envoyés par un pouvoir (bombardier, drones, chasseurs...), jamais ceux qu'on construit.
+		HashSet<string> AvionsDePouvoirs => avionsDePouvoirs ??= world.Map.Rules.Actors.Values
+			.SelectMany(a => a.TraitInfos<SupportPowerInfo>())
+			.Select(p => p.GetType().GetField("UnitType")?.GetValue(p) as string)
+			.Where(n => n != null)
+			.Select(n => n.ToLowerInvariant())
+			.Where(n => world.Map.Rules.Actors.TryGetValue(n, out var a) && !a.HasTraitInfo<BuildableInfo>())
+			.ToHashSet();
 
 		static bool EstUnite(string genre) { return genre != null && genre != "batiment" && genre != "mur"; }
 
@@ -386,6 +475,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 				Ajouter("tues:" + victime.Info.Name);
 				Ajouter("tues." + genre);
 				Ajouter("tues_par:" + tueur.Info.Name);
+				Ajouter("tues.arme." + Arme(tueur));
 				if (EstUnite(genre))
 					Ajouter("tues.unite");
 
@@ -525,6 +615,9 @@ namespace OpenRA.Mods.Fictifs.Traits
 		// ------------------------------------------------------------------
 		bool IValidateOrder.OrderValidation(OrderManager orderManager, World w, int clientId, Order order)
 		{
+			// Avant tout filtre : le menu debug de n'importe quel joueur compte.
+			SurveillerDebug(order);
+
 			if (!actif || termine || clientId != moi.ClientIndex)
 				return true;
 
@@ -575,6 +668,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 		// Partie quittée (menu, fermeture du jeu) avant la fin.
 		void INotifyActorDisposing.Disposing(Actor self)
 		{
+			LireApresFin();
 			if (actif && !termine && !world.IsLoadingGameSave && !ReprisePartie.EstDesynchronisee(world))
 				Terminer();
 		}
@@ -583,7 +677,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 		{
 			Observer(() =>
 			{
-				if (Triche)
+				if (triche)
 					return;
 
 				var temps = world.WorldTick / TicksParSeconde;
@@ -629,6 +723,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 					Fixer("abandons", 1);
 				}
 
+				LireMessages();
 				NoterPartie();
 				Verifier();
 				StockSucces.Sauver();
@@ -640,19 +735,33 @@ namespace OpenRA.Mods.Fictifs.Traits
 		// ------------------------------------------------------------------
 		// Déblocage
 		// ------------------------------------------------------------------
-		// Les parties avec triche ne comptent pas (même règle que le classement Elo).
-		// Trait gardé dès le début : à la fermeture, l'acteur du joueur est détruit avant celui du monde.
-		bool Triche => ordresJoueur?.HorsClassement == true;
+		// Menu ou commandes debug utilisés, par n'importe quel joueur : plus aucun succès dans cette
+		// partie, et sa progression est retirée. Sans exception, contrairement au classement Elo.
+		void SurveillerDebug(Order order)
+		{
+			if (triche || !actif || order.OrderString == null || !order.OrderString.StartsWith("Dev", StringComparison.Ordinal))
+				return;
+
+			// DevLevelUp vise une unité, les autres le joueur. Refusés si la triche n'est pas permise.
+			var joueur = order.Subject?.Owner?.PlayerActor;
+			if (joueur?.TraitOrDefault<DeveloperMode>()?.Enabled != true)
+				return;
+
+			triche = true;
+			StockSucces.RetablirPartie(idPartie, dejaNotes);
+			if (!world.IsLoadingGameSave)
+				TextNotificationsManager.AddSystemLine("Succès", "Menu debug utilisé : aucun succès ne sera reçu dans cette partie.");
+		}
 
 		void NoterPartie()
 		{
-			if (!Triche)
+			if (!triche)
 				StockSucces.NoterPartie(idPartie, suivisCarriere.Select(c => new KeyValuePair<string, long>(c, Valeur(c))));
 		}
 
 		void Verifier()
 		{
-			if (world.IsLoadingGameSave || Triche)
+			if (world.IsLoadingGameSave || triche)
 				return;
 
 			var gagnes = restants.Where(s => s.Partie.All(c => c.Vraie(Valeur(c.Compteur)))).ToList();

@@ -9,7 +9,8 @@ textes = "\n".join(open(f, encoding="utf-8").read() for f in regles if not f.end
 acteurs = {a.lower() for a in re.findall(r"^([A-Za-z0-9][\w.\-]*):", textes, re.M)}
 pouvoirs = {o.lower() for o in re.findall(r"OrderName: (\w+)", textes)}
 GENRES = {"infanterie", "vehicule", "avion", "navire", "batiment", "mur", "unite"}
-PAYS = {"elielistan", "rubenie", "australouis", "ananthanie", "fetichistan"}
+PAYS = {"elielistan", "rubenie", "australouis", "ananthanie", "fetichistan",
+        "england", "france", "germany", "russia", "ukraine"}
 IA = {"rush", "normal", "turtle", "naval", "desperate"}
 FIN = {"victoire", "defaite", "fin", "abandon"}
 # Compteurs qui ne font qu'augmenter : les seuls additionnables d'une partie à l'autre.
@@ -51,6 +52,8 @@ def connu(c):
         return f'"{base}:"' in code and x in acteurs
     if f'"{base}"' in code:
         return True
+    if base.startswith("tues.arme."):
+        return base[10:] in ("terre", "mer", "air", "pouvoir", "defense", "divers")
     p, _, g = base.rpartition(".")
     return g in GENRES and f'"{p}."' in code
 

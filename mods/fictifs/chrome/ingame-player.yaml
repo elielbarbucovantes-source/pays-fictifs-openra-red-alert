@@ -325,7 +325,7 @@ Container@PLAYER_WIDGETS:
 									Width: 400
 									Height: 26
 									Font: Tiny
-									Text: Trahir : caution perdue, réputation en baisse. Base adverse interdite (contour rouge).
+									Text: Paix : ambassadeur dans l'ambassade. Base adverse interdite (contour rouge).
 								Button@FERMER:
 									X: 490
 									Width: 90

@@ -31,12 +31,12 @@ namespace OpenRA.Mods.Fictifs.Traits
 	// rompre la trêve : les hostilités reprennent après un préavis annoncé aux deux.
 	//
 	// Ce qui rend la trêve sérieuse :
-	// - caution : chacun la verse à la signature et la récupère si personne ne trahit ; celle du
-	//   traître va à la victime. Une IA verse ce qu'elle a, dans la limite de la caution ;
+	// - ambassade : pour proposer une trêve, il faut un ambassadeur dans son ambassade
+	//   (Ambassade.cs). Accepter ne demande rien, donc les IA n'en ont pas besoin ;
 	// - zone interdite autour des bâtiments de l'autre (ZoneTreve.cs), pouvoirs spéciaux compris ;
 	// - préavis d'autant plus long que la trêve l'est ; la victime voit les unités du traître ;
 	// - casus belli : qui laisse des unités dans la zone de l'autre lui permet de rompre sans
-	//   être un traître, et perd sa caution s'il le fait ;
+	//   être un traître ;
 	// - réputation (0 à 100) : baisse à chaque trahison, remonte à chaque trêve tenue ; plus elle
 	//   est basse, moins les IA acceptent.
 	//
@@ -70,8 +70,6 @@ namespace OpenRA.Mods.Fictifs.Traits
 		public int Rupture = -1;
 		public Player RompuePar;
 		public int Preavis;
-		public int Caution1;
-		public int Caution2;
 		public ZoneTreve Zone;
 
 		// Fin du casus belli de chacun contre l'autre.
@@ -106,9 +104,6 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 		[Desc("Notice (ticks) before hostilities resume when a ceasefire is broken, for each of Durees.")]
 		public readonly int[] Preavis = { 750, 1250, 2250 };
-
-		[Desc("Deposit, in $, paid by each side. Given back unless one of them betrays the other.")]
-		public readonly int Caution = 3000;
 
 		[Desc("Cells closer than this to the other side's buildings are off limits during a ceasefire.")]
 		public readonly int RayonZone = 12;
@@ -240,11 +235,8 @@ namespace OpenRA.Mods.Fictifs.Traits
 				: reputation > 0 ? "Traître" : "Judas";
 		}
 
-		/// <summary>Le joueur a-t-il de quoi verser la caution ? Une IA verse ce qu'elle a.</summary>
-		public bool PeutPayerCaution(Player p)
-		{
-			return p.IsBot || p.PlayerActor.Trait<PlayerResources>().GetCashAndResources() >= Info.Caution;
-		}
+		/// <summary>Une IA ne construit pas d'ambassade ; elle ne propose jamais, elle répond.</summary>
+		public static bool AAmbassadeur(Player p) { return p.IsBot || Ambassade.Occupee(p); }
 
 		public int DelaiPour(Treve t, Player p) { return t.CasusBelli(p, ticks) ? Info.Preavis[0] : t.Preavis; }
 
@@ -308,9 +300,9 @@ namespace OpenRA.Mods.Fictifs.Traits
 					if (!PeutProposerTreve(de, autre) || !Info.Durees.Contains(valeur))
 						return;
 
-					if (!PeutPayerCaution(de))
+					if (!AAmbassadeur(de))
 					{
-						Message(de, $"Il faut {Info.Caution} $ de caution pour proposer un cessez-le-feu.");
+						Message(de, "Pour proposer la paix, il faut un ambassadeur dans votre ambassade.");
 						return;
 					}
 
@@ -336,13 +328,6 @@ namespace OpenRA.Mods.Fictifs.Traits
 					var p = PropositionDe(autre, de, TypeProposition.Treve);
 					if (p == null)
 						return;
-
-					// La proposition reste ouverte : il peut encore réunir la somme.
-					if (!PeutPayerCaution(de))
-					{
-						Message(de, $"Il faut {Info.Caution} $ de caution pour accepter ce cessez-le-feu.");
-						return;
-					}
 
 					propositions.Remove(p);
 					if (PeutProposerTreve(autre, de))
@@ -446,16 +431,6 @@ namespace OpenRA.Mods.Fictifs.Traits
 		void CommencerTreve(Player a, Player b, int minutes)
 		{
 			propositions.RemoveAll(p => p.Type == TypeProposition.Treve && ((p.De == a && p.A == b) || (p.De == b && p.A == a)));
-			foreach (var (p, autre) in new[] { (a, b), (b, a) })
-			{
-				if (PeutPayerCaution(p))
-					continue;
-
-				Message(p, $"Pas de cessez-le-feu avec {autre.PlayerName} : il vous manque la caution de {Info.Caution} $.");
-				Message(autre, $"Pas de cessez-le-feu : {p.PlayerName} ne peut pas verser la caution.");
-				return;
-			}
-
 			var t = new Treve
 			{
 				J1 = a,
@@ -463,8 +438,6 @@ namespace OpenRA.Mods.Fictifs.Traits
 				Debut = ticks,
 				Fin = ticks + minutes * 60 * TicksParSeconde,
 				Preavis = Info.Preavis[System.Array.IndexOf(Info.Durees, minutes)],
-				Caution1 = Verser(a),
-				Caution2 = Verser(b),
 				Zone = new ZoneTreve(world, Info, a, b),
 			};
 			treves.Add(t);
@@ -478,31 +451,10 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 			SuiviSucces.TreveSignee(a, minutes);
 			SuiviSucces.TreveSignee(b, minutes);
-			Message(a, $"Cessez-le-feu avec {b.PlayerName} pendant {minutes} min. Caution versée : {t.Caution1} $.");
-			Message(b, $"Cessez-le-feu avec {a.PlayerName} pendant {minutes} min. Caution versée : {t.Caution2} $.");
+			Message(a, $"Cessez-le-feu avec {b.PlayerName} pendant {minutes} min.");
+			Message(b, $"Cessez-le-feu avec {a.PlayerName} pendant {minutes} min.");
 			Signal(a);
 			Signal(b);
-		}
-
-		// La caution n'est ni une dépense ni un revenu : les statistiques n'en tiennent pas compte.
-		int Verser(Player p)
-		{
-			var r = p.PlayerActor.Trait<PlayerResources>();
-			var montant = System.Math.Min(Info.Caution, r.GetCashAndResources());
-			if (montant > 0 && r.TakeCash(montant))
-				r.Spent -= montant;
-
-			return montant;
-		}
-
-		static void Rendre(Player p, int montant, int gagne = 0)
-		{
-			if (montant + gagne <= 0 || !Actif(p))
-				return;
-
-			var r = p.PlayerActor.Trait<PlayerResources>();
-			r.GiveCash(montant + gagne);
-			r.Earned -= montant;
 		}
 
 		void Rompre(Treve t, Player de, Player autre)
@@ -511,24 +463,20 @@ namespace OpenRA.Mods.Fictifs.Traits
 			var delai = DelaiPour(t, de);
 			t.Rupture = ticks + delai;
 
-			var (sienne, adverse) = de == t.J1 ? (t.Caution1, t.Caution2) : (t.Caution2, t.Caution1);
-			t.Caution1 = t.Caution2 = 0;
 			delai /= TicksParSeconde;
 			if (juste)
 			{
-				Rendre(de, sienne, adverse);
 				ChangerReputation(autre, -Info.ReputationViolation);
-				Message(de, $"Casus belli contre {autre.PlayerName} : vous gagnez sa caution ({adverse} $). Guerre dans {delai} s.");
-				Message(autre, $"Casus belli ! Vos unités étaient chez {de.PlayerName} : caution perdue. Guerre dans {delai} s.");
+				Message(de, $"Casus belli contre {autre.PlayerName} : votre réputation est intacte. Guerre dans {delai} s.");
+				Message(autre, $"Casus belli ! Vos unités étaient chez {de.PlayerName} : votre réputation baisse. Guerre dans {delai} s.");
 			}
 			else
 			{
 				t.RompuePar = de;
-				Rendre(autre, adverse, sienne);
 				ChangerReputation(de, -Info.ReputationTrahison);
 				SuiviSucces.TreveRompue(de, autre, ticks - t.Debut);
-				Message(de, $"Vous trahissez {autre.PlayerName} : caution de {sienne} $ perdue. Guerre dans {delai} s.");
-				Message(autre, $"{de.PlayerName} vous trahit : vous gagnez sa caution ({sienne} $) et voyez ses unités. Guerre dans {delai} s !");
+				Message(de, $"Vous trahissez {autre.PlayerName} : votre réputation baisse. Guerre dans {delai} s.");
+				Message(autre, $"{de.PlayerName} vous trahit : vous voyez ses unités. Guerre dans {delai} s !");
 			}
 
 			Signal(autre);
@@ -568,7 +516,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 					if (!nouveau || t.Rupture >= 0)
 						return;
 
-					Message(hote, $"Casus belli : {intrus.PlayerName} a des unités dans votre base. Vous pouvez rompre et prendre sa caution.");
+					Message(hote, $"Casus belli : {intrus.PlayerName} a des unités dans votre base. Vous pouvez rompre sans trahir.");
 					Message(intrus, $"Vos unités sont restées chez {hote.PlayerName} : il a un casus belli.");
 					Signal(hote);
 				});
@@ -579,14 +527,6 @@ namespace OpenRA.Mods.Fictifs.Traits
 			treves.Remove(t);
 			t.J1.Shroud.RemoveSource(t.Devoilement);
 			t.J2.Shroud.RemoveSource(t.Devoilement);
-			if (t.Caution1 + t.Caution2 > 0)
-			{
-				Rendre(t.J1, t.Caution1);
-				Rendre(t.J2, t.Caution2);
-				Message(t.J1, $"Votre caution de {t.Caution1} $ est rendue.");
-				Message(t.J2, $"Votre caution de {t.Caution2} $ est rendue.");
-			}
-
 			t.J1.EnemyPlayersMask = t.J1.EnemyPlayersMask.Union(t.J2.PlayerMask);
 			t.J2.EnemyPlayersMask = t.J2.EnemyPlayersMask.Union(t.J1.PlayerMask);
 			ActualiserProtection(t.J1);

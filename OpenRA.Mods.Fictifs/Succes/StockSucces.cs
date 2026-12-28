@@ -130,6 +130,9 @@ namespace OpenRA.Mods.Fictifs.Succes
 		}
 	}
 
+	/// <summary>Bandeau affiché en partie : succès débloqué ou titre décerné.</summary>
+	public record Annonce(string Entete, string Titre, string Texte);
+
 	public sealed class PartieSucces
 	{
 		public string Id { get; set; }
@@ -158,8 +161,8 @@ namespace OpenRA.Mods.Fictifs.Succes
 		static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
 		static DonneesSucces donnees;
 
-		/// <summary>Succès à annoncer à l'écran.</summary>
-		public static readonly Queue<DefinitionSucces> Annonces = new();
+		/// <summary>Succès et titres à annoncer à l'écran.</summary>
+		public static readonly Queue<Annonce> Annonces = new();
 
 		static string Chemin => Path.Combine(Platform.SupportDir, NomFichier);
 
@@ -226,7 +229,29 @@ namespace OpenRA.Mods.Fictifs.Succes
 
 			Donnees.Debloques[s.Id] = DateTime.Now;
 			Donnees.NonVus.Add(s.Id);
-			Annonces.Enqueue(s);
+			Annonces.Enqueue(new Annonce("Succès débloqué", s.Titre, s.Texte));
+			Sauver();
+		}
+
+		/// <summary>Copie de ce qui est déjà noté pour une partie (null si rien) : utile si elle est rechargée.</summary>
+		public static Dictionary<string, long> CompteursPartie(string idPartie)
+		{
+			var partie = Donnees.Recentes.FirstOrDefault(p => p.Id == idPartie);
+			return partie == null ? null : new Dictionary<string, long>(partie.Compteurs);
+		}
+
+		/// <summary>Remet une partie dans l'état donné, ou l'oublie si null (menu debug utilisé).</summary>
+		public static void RetablirPartie(string idPartie, Dictionary<string, long> compteurs)
+		{
+			var partie = Donnees.Recentes.FirstOrDefault(p => p.Id == idPartie);
+			if (partie == null)
+				return;
+
+			if (compteurs == null)
+				Donnees.Recentes.Remove(partie);
+			else
+				partie.Compteurs = new Dictionary<string, long>(compteurs);
+
 			Sauver();
 		}
 

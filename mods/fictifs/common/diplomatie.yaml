@@ -5,9 +5,9 @@
 # - Cessez-le-feu : proposer 2, 5 ou 10 min à un ennemi, qui accepte ou refuse.
 #   Pendant la trêve : plus de tirs, de captures, d'espionnage ni d'écrasement
 #   entre les deux joueurs (ils restent ennemis : pas de vision partagée).
-#   Caution de 3000 $ chacun, rendue si personne ne trahit, sinon donnée à la victime.
+#   Pour proposer : un ambassadeur (500 $) dans son ambassade (500 $). Accepter est libre.
 #   Zone interdite à 12 cases des bâtiments de l'autre ; y laisser des unités 30 s
-#   donne un casus belli (rompre sans trahir, et prendre la caution).
+#   donne un casus belli (rompre sans trahir).
 #   Trahir : guerre 30, 50 ou 90 s plus tard selon la durée, unités du traître visibles.
 #   Réputation : -25 par trahison, -10 par violation, +10 par trêve tenue.
 # - Énergie : vendre de l'énergie à un allié ou à un ennemi en trêve,
@@ -20,7 +20,7 @@
 #
 # Code : Traits/World/Diplomatie.cs, Traits/ReseauElectrique.cs,
 #   Widgets/Logic/DiplomatieLogic.cs.
-# Sprites : tools/reseau_electrique.py, icône : tools/icone_diplomatie.py.
+# Sprites : tools/reseau_electrique.py, tools/ambassade.py, icône : tools/icone_diplomatie.py.
 # =====================================================================
 
 World:
@@ -28,6 +28,13 @@ World:
 
 Player:
 	OrdresDiplomatie:
+	# Qui détruit une ambassade voit moitié moins loin, jusqu'à la fin de la partie (Duree: 0).
+	SanctionAmbassade:
+		Vision: 50
+		Duree: 0
+
+^ExistsInWorld:
+	VisionSanctionnee:
 
 # Pendant une trêve, l'infanterie du joueur ne peut plus être écrasée.
 ^Infantry:
@@ -35,6 +42,87 @@ Player:
 		RequiresCondition: !treve-protection
 	ProtectionTreve:
 		Condition: treve-protection
+
+# ---------------------------------------------------------------------
+# Ambassade et ambassadeur : nécessaires pour proposer un cessez-le-feu.
+# L'ambassade se pose près de ses bâtiments ou de ceux d'un allié
+# (Traits/Ambassade.cs), et n'agrandit pas la zone constructible.
+# ---------------------------------------------------------------------
+AMBASSADE:
+	Inherits: ^Building
+	Inherits@shape: ^2x2Shape
+	RenderSprites:
+		Image: ambassade
+	Selectable:
+		Bounds: 2048, 2048
+	Buildable:
+		Queue: Building
+		BuildPaletteOrder: 55
+		Prerequisites: anypower, ~techlevel.low
+		Description: Avec un ambassadeur à l'intérieur, permet de proposer\nun cessez-le-feu à n'importe quel ennemi (drapeau blanc).\nSe pose près de vos bâtiments ou de ceux d'un allié.\nDéploiement (F) : fait sortir l'ambassadeur.\nDétruite : il meurt avec elle, et celui qui l'a détruite\nperd 50 % de sa vision.
+	Valued:
+		Cost: 500
+	Tooltip:
+		Name: Ambassade
+	-Building:
+	BuildingChezAllies:
+		Footprint: xx xx
+		Dimensions: 2,2
+		TerrainTypes: Clear,Road
+		Distance: 8
+	-GivesBuildableArea:
+	-SpawnActorsOnSell:
+	# Cachée chez un allié, elle ne doit pas empêcher la défaite.
+	MustBeDestroyed:
+		RequiredForShortGame: false
+	Health:
+		HP: 60000
+	Armor:
+		Type: Wood
+	RevealsShroud:
+		Range: 5c0
+	Cargo:
+		Types: Ambassadeur
+		MaxWeight: 1
+		# Ambassade détruite : l'ambassadeur meurt avec elle. Vendue : il sort.
+		EjectOnDeath: false
+		LoadedCondition: ambassadeur-present
+	WithTextDecoration@AMBASSADEUR:
+		Text: Ambassadeur
+		Position: Top
+		Color: 80B8FF
+		ValidRelationships: Ally
+		RequiresCondition: ambassadeur-present
+	Ambassade:
+	ProvidesPrerequisite@buildingname:
+
+AMBASSADEUR:
+	Inherits: ^CivInfantry
+	-Wanders:
+	-ScaredyCat:
+	RenderSprites:
+		Image: ambassadeur
+	Buildable:
+		Queue: Infantry
+		BuildAtProductionType: Soldier
+		BuildPaletteOrder: 62
+		Prerequisites: ~barracks, ambassade, ~techlevel.low
+		Description: À faire entrer dans votre ambassade (clic droit)\npour pouvoir proposer un cessez-le-feu.\n  Sans arme
+	Valued:
+		Cost: 500
+	Tooltip:
+		Name: Ambassadeur
+		-GenericVisibility:
+	UpdatesPlayerStatistics:
+	Health:
+		HP: 5000
+	Mobile:
+		Speed: 60
+	Passenger:
+		CargoType: Ambassadeur
+		CustomPipType: blue
+	RevealsShroud:
+		Range: 4c0
 
 # ---------------------------------------------------------------------
 # Transformateur : point de départ et d'arrivée des lignes haute tension.

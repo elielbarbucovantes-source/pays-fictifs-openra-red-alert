@@ -23,7 +23,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 	// utilisables. Une unité qui entre est renvoyée à la dernière case qu'elle occupait dehors.
 	// Celles qui étaient déjà dedans (signature, débarquement) ont un délai pour sortir, puis
 	// donnent un casus belli. Une unité rattrapée par une base qui s'agrandit est tolérée : sinon,
-	// il suffirait de construire à côté d'une armée pour gagner sa caution. Les collecteurs et les avions qui ne
+	// il suffirait de construire à côté d'une armée pour salir sa réputation. Les collecteurs et les avions qui ne
 	// savent pas s'arrêter en vol sont libres ; les unités des IA rentrent toutes seules.
 	public class ZoneTreve
 	{

@@ -92,6 +92,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 			toResources.GiveCash(received);
 			SuiviSucces.Signaler(from, "virements");
 			SuiviSucces.Signaler(from, "virements.total", amount);
+			TitresPartie.Virement(from, amount);
 
 			TextNotificationsManager.AddTransientLine($"Virement de {amount} $ à {to.PlayerName} : {received} $ reçus (taxe {amount - received} $).", from);
 			TextNotificationsManager.AddTransientLine($"{from.PlayerName} vous a viré {received} $.", to);
