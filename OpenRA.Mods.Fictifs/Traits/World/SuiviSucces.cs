@@ -1,0 +1,712 @@
+#region Copyright & License Information
+/*
+ * Copyright (c) The OpenRA Developers and Contributors
+ * This file is part of OpenRA, which is free software. It is made
+ * available to you under the terms of the GNU General Public License
+ * as published by the Free Software Foundation, either version 3 of
+ * the License, or (at your option) any later version. For more
+ * information, see COPYING.
+ */
+#endregion
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using OpenRA.Mods.Common;
+using OpenRA.Mods.Common.Traits;
+using OpenRA.Mods.Common.Traits.Render;
+using OpenRA.Mods.Fictifs.Activities;
+using OpenRA.Mods.Fictifs.Succes;
+using OpenRA.Network;
+using OpenRA.Primitives;
+using OpenRA.Traits;
+
+namespace OpenRA.Mods.Fictifs.Traits
+{
+	// Succès : compte ce que fait le joueur de CE PC et débloque les succès de mods/fictifs/succes.yaml.
+	//
+	// Ne fait qu'observer : aucun ordre, aucun tirage au hasard partagé, rien de synchronisé. Les
+	// compteurs sont donc différents chez chaque joueur sans risque de désynchronisation. Toutes les
+	// entrées passent par Observer, qui avale les erreurs : une exception chez un seul joueur
+	// arrêterait sa partie.
+	[TraitLocation(SystemActors.World)]
+	[Desc("Tracks the local player's achievements (mods/fictifs/succes.yaml).")]
+	public class SuiviSuccesInfo : TraitInfo
+	{
+		[Desc("A unit killed within this many ticks after breaking a ceasefire counts as a betrayal.")]
+		public readonly int DelaiTrahison = 2250;
+
+		public override object Create(ActorInitializer init) { return new SuiviSucces(init.Self, this); }
+	}
+
+	public class SuiviSucces : ITick, IWorldLoaded, IValidateOrder, IGameOver, INotifyActorDisposing, INotifyGameSaved
+	{
+		const int TicksParSeconde = 25;
+		const int IntervalleSauvegarde = 60 * TicksParSeconde;
+
+		// Coût d'un « David » et d'un « Goliath ».
+		const int CoutDavid = 200;
+		const int CoutGoliath = 2500;
+
+		static readonly BitSet<TargetableType> Naval = new("Ship", "Submarine", "WaterActor");
+		static readonly char[] Separateurs = { ' ', ',', '.', '!', '?', ';', ':' };
+
+		readonly SuiviSuccesInfo info;
+		readonly World world;
+		readonly Dictionary<string, long> compteurs = new();
+		readonly Dictionary<Player, int> ruptures = new();
+		readonly HashSet<Player> adversaires = new();
+		readonly Queue<int> victimes = new();
+		readonly Dictionary<string, string> genres = new();
+
+		string[] suivisCarriere = Array.Empty<string>();
+		List<DefinitionSucces> restants = new();
+		Player moi;
+		SuiviOrdres ordresJoueur;
+		string idPartie;
+		string dernierType;
+		int dernierOrdre;
+		int messagesLus;
+		bool actif;
+		bool termine;
+
+		public SuiviSucces(Actor self, SuiviSuccesInfo info)
+		{
+			this.info = info;
+			world = self.World;
+		}
+
+		// ------------------------------------------------------------------
+		// Compteurs
+		// ------------------------------------------------------------------
+		public long Valeur(string nom) { return compteurs.TryGetValue(nom, out var v) ? v : 0; }
+
+		void Ajouter(string nom, long n = 1) { compteurs[nom] = Valeur(nom) + n; }
+
+		void Fixer(string nom, long v) { compteurs[nom] = v; }
+
+		void Maximum(string nom, long v)
+		{
+			if (v > Valeur(nom))
+				compteurs[nom] = v;
+		}
+
+		void Minimum(string nom, long v)
+		{
+			if (!compteurs.TryGetValue(nom, out var avant) || v < avant)
+				compteurs[nom] = v;
+		}
+
+		void Observer(Action action)
+		{
+			if (!actif || termine)
+				return;
+
+			try
+			{
+				action();
+			}
+			catch (Exception e)
+			{
+				actif = false;
+				Log.Write("debug", $"Succès : suivi arrêté pour cette partie : {e}");
+			}
+		}
+
+		/// <summary>Événement signalé par un autre trait (diplomatie, gâteau, virement...) pour un joueur.</summary>
+		public static void Signaler(Player joueur, string compteur, long n = 1)
+		{
+			var s = Pour(joueur);
+			s?.Observer(() => s.Ajouter(compteur, n));
+		}
+
+		/// <summary>Comme Signaler, mais garde le plus grand nombre atteint.</summary>
+		public static void SignalerMaximum(Player joueur, string compteur, long n)
+		{
+			var s = Pour(joueur);
+			s?.Observer(() => s.Maximum(compteur, n));
+		}
+
+		static SuiviSucces Pour(Player joueur)
+		{
+			if (joueur == null || joueur != joueur.World.LocalPlayer)
+				return null;
+
+			return joueur.World.WorldActor.TraitOrDefault<SuiviSucces>();
+		}
+
+		// ------------------------------------------------------------------
+		// Début de partie
+		// ------------------------------------------------------------------
+		void IWorldLoaded.WorldLoaded(World w, OpenRA.Graphics.WorldRenderer wr)
+		{
+			moi = w.LocalPlayer;
+			if (moi == null || w.Type != WorldType.Regular || w.IsReplay || moi.NonCombatant || moi.Spectating
+				|| !moi.Playable || w.Map.Visibility.HasFlag(MapVisibility.MissionSelector))
+				return;
+
+			actif = true;
+			ordresJoueur = moi.PlayerActor.TraitOrDefault<SuiviOrdres>();
+			Observer(() =>
+			{
+				var tous = CatalogueSucces.Tous;
+				restants = tous.Where(s => !StockSucces.Debloque(s.Id)).ToList();
+				suivisCarriere = tous.SelectMany(s => s.Carriere).Select(c => c.Compteur).Distinct().ToArray();
+
+				var joueurs = string.Join(";", w.Players.Where(p => p.Playable).Select(p => p.InternalName + "=" + p.PlayerName));
+				idPartie = CryptoUtil.SHA1Hash($"{w.LobbyInfo.GlobalSettings.RandomSeed}|{w.Map.Uid}|{joueurs}|{moi.InternalName}")[..16];
+
+				Fixer("pays:" + moi.Faction.InternalName, 1);
+				Fixer("rapport.min", 100);
+				adversaires.UnionWith(w.Players.Where(p => p != moi && !p.NonCombatant && !p.IsAlliedWith(moi)));
+				foreach (var p in w.Players.Where(p => p != moi && (p.Playable || p.IsBot) && !p.NonCombatant))
+				{
+					if (!Adverse(p))
+						Ajouter("allies");
+					else
+					{
+						Ajouter("ennemis");
+						Ajouter(p.IsBot ? "ennemis.ia:" + p.BotType : "ennemis.humains");
+						Ajouter("ennemis.pays:" + p.Faction.InternalName);
+					}
+				}
+
+				messagesLus = TextNotificationsManager.Notifications.Count;
+			});
+		}
+
+		// ------------------------------------------------------------------
+		// Relevé chaque seconde
+		// ------------------------------------------------------------------
+		void ITick.Tick(Actor self)
+		{
+			if (!actif || termine)
+				return;
+
+			if (world.WorldTick % TicksParSeconde == 0)
+				Observer(Relever);
+
+			if (moi.WinState != WinState.Undefined)
+				Terminer();
+			else if (world.WorldTick % IntervalleSauvegarde == 0 && !world.IsLoadingGameSave)
+				Observer(() =>
+				{
+					NoterPartie();
+					StockSucces.Sauver();
+				});
+		}
+
+		void Relever()
+		{
+			var temps = world.WorldTick / TicksParSeconde;
+			Fixer("temps", temps);
+
+			var ressources = moi.PlayerActor.Trait<PlayerResources>();
+			var tresor = ressources.Cash + ressources.Resources;
+			Fixer("tresor", tresor);
+			Maximum("tresor.max", tresor);
+			if (tresor == 0)
+				Ajouter("fauche");
+
+			var energie = moi.PlayerActor.TraitOrDefault<PowerManager>()?.ExcessPower ?? 0;
+			Fixer("energie", energie);
+			if (energie < 0)
+				Ajouter("panne");
+
+			var sieste = (world.WorldTick - dernierOrdre) / TicksParSeconde;
+			Maximum("sieste.max", sieste);
+
+			foreach (var c in compteurs.Keys.Where(c => c.StartsWith("avoir", StringComparison.Ordinal)).ToList())
+				compteurs[c] = 0;
+
+			foreach (var a in world.Actors)
+			{
+				if (a.Owner != moi || a.IsDead || !a.IsInWorld)
+					continue;
+
+				var genre = Genre(a.Info);
+				if (genre == null)
+					continue;
+
+				Ajouter("avoir:" + a.Info.Name);
+				Ajouter(genre == "batiment" ? "avoir.batiment" : "avoir.unite");
+				var xp = a.TraitOrDefault<GainsExperience>();
+				if (xp != null && xp.MaxLevel > 0 && xp.Level == xp.MaxLevel)
+					Ajouter("avoir.elite");
+			}
+
+			var types = compteurs.Count(c => c.Value > 0 && c.Key.StartsWith("avoir:", StringComparison.Ordinal));
+			Fixer("avoir.types", types);
+			foreach (var c in compteurs.Where(c => c.Key.StartsWith("avoir", StringComparison.Ordinal)).ToList())
+				Maximum("max." + c.Key, c.Value);
+
+			// Rapport de force : mon armée en % de celle de tous mes adversaires, après 5 minutes.
+			if (temps >= 300)
+			{
+				var armee = Armee(moi);
+				var adverse = world.Players.Where(p => Adverse(p) && p.WinState != WinState.Lost).Sum(Armee);
+				if (adverse > 5000)
+					Minimum("rapport.min", armee * 100 / adverse);
+			}
+
+			var diplomatie = world.WorldActor.TraitOrDefault<Diplomatie>();
+			if (diplomatie != null)
+				Maximum("treves.actives.max", diplomatie.Treves.Count(t => t.J1 == moi || t.J2 == moi));
+
+			LireMessages();
+			Verifier();
+		}
+
+		static long Armee(Player p) { return p.PlayerActor.TraitOrDefault<PlayerStatistics>()?.ArmyValue ?? 0; }
+
+		void LireMessages()
+		{
+			var messages = TextNotificationsManager.Notifications;
+			if (messagesLus > messages.Count)
+				messagesLus = 0;
+
+			for (; messagesLus < messages.Count; messagesLus++)
+			{
+				var m = messages[messagesLus];
+				if (m.Pool != TextNotificationPool.Chat || m.ClientId != moi.ClientIndex)
+					continue;
+
+				Ajouter("chat");
+				var mots = m.Text.ToLowerInvariant().Split(Separateurs, StringSplitOptions.RemoveEmptyEntries);
+				if (mots.Contains("gg"))
+					Ajouter("chat.gg");
+				if (mots.Contains("ez") || mots.Contains("facile") || mots.Contains("easy"))
+					Ajouter("chat.ez");
+			}
+		}
+
+		// ------------------------------------------------------------------
+		// Unités et bâtiments (SujetSucces)
+		// ------------------------------------------------------------------
+		// Liste fixée au début : une trêve ne fait pas un ami, et à la fin de la partie le moteur
+		// donne tout le monde pour allié.
+		bool Adverse(Player p) { return adversaires.Contains(p); }
+
+		// infanterie, vehicule, avion, navire, batiment, mur, ou null (carcasses, décor, caméras...).
+		string Genre(ActorInfo a)
+		{
+			if (genres.TryGetValue(a.Name, out var g))
+				return g;
+
+			if (a.HasTraitInfo<HuskInfo>() || a.Name.EndsWith(".husk", StringComparison.OrdinalIgnoreCase))
+				g = null;
+			else if (a.HasTraitInfo<LineBuildInfo>() || a.HasTraitInfo<LineBuildNodeInfo>())
+				g = "mur";
+			else if (a.HasTraitInfo<BuildingInfo>())
+				g = "batiment";
+			else if (a.HasTraitInfo<AircraftInfo>())
+				g = "avion";
+			else if (a.HasTraitInfo<WithInfantryBodyInfo>())
+				g = "infanterie";
+			else if (!a.HasTraitInfo<MobileInfo>())
+				g = null;
+			else
+				g = a.GetAllTargetTypes().Overlaps(Naval) ? "navire" : "vehicule";
+
+			return genres[a.Name] = g;
+		}
+
+		static bool EstUnite(string genre) { return genre != null && genre != "batiment" && genre != "mur"; }
+
+		public void Cree(Actor a)
+		{
+			// Les unités de départ et les acteurs de la carte ne comptent pas.
+			if (a.Owner != moi || world.WorldTick < TicksParSeconde)
+				return;
+
+			Observer(() =>
+			{
+				var genre = Genre(a.Info);
+				if (genre == null)
+					return;
+
+				Ajouter("produits:" + a.Info.Name);
+				Ajouter("produits." + genre);
+				if (EstUnite(genre))
+					Ajouter("produits.unite");
+			});
+		}
+
+		public void Detruit(Actor victime, AttackInfo e)
+		{
+			var tueur = e.Attacker;
+			var aMoi = victime.Owner == moi;
+			var parMoi = tueur != null && tueur.Owner == moi;
+			if (!aMoi && !parMoi)
+				return;
+
+			Observer(() =>
+			{
+				var genre = Genre(victime.Info);
+				if (genre == null || genre == "mur")
+					return;
+
+				if (aMoi)
+				{
+					Ajouter("perdus:" + victime.Info.Name);
+					Ajouter("perdus." + genre);
+					if (EstUnite(genre))
+						Ajouter("perdus.unite");
+
+					if (victime.CurrentActivity is MangerGateau)
+						Ajouter("perdus.gateau");
+
+					if (parMoi && tueur != victime)
+						Ajouter("tues.moi");
+
+					return;
+				}
+
+				if (victime.Owner.NonCombatant)
+				{
+					if (genre == "infanterie")
+						Ajouter("tues.civil");
+
+					return;
+				}
+
+				if (!Adverse(victime.Owner))
+				{
+					Ajouter("tues.allie");
+					return;
+				}
+
+				if (Valeur("tues") + Valeur("perdus.unite") + Valeur("perdus.batiment") == 0)
+					Ajouter("premier.sang");
+
+				if (Valeur("tues") == 0)
+					Fixer("premier.tue", world.WorldTick / TicksParSeconde);
+
+				Ajouter("tues");
+				Ajouter("tues:" + victime.Info.Name);
+				Ajouter("tues." + genre);
+				Ajouter("tues_par:" + tueur.Info.Name);
+				if (EstUnite(genre))
+					Ajouter("tues.unite");
+
+				var cout = victime.Info.TraitInfoOrDefault<ValuedInfo>()?.Cost ?? 0;
+				var coutTueur = tueur.Info.TraitInfoOrDefault<ValuedInfo>()?.Cost ?? int.MaxValue;
+				if (EstUnite(genre) && cout >= CoutGoliath && coutTueur <= CoutDavid)
+					Ajouter("david");
+
+				if (ruptures.TryGetValue(victime.Owner, out var rupture) && world.WorldTick - rupture <= info.DelaiTrahison)
+					Ajouter("trahison.tues");
+
+				victimes.Enqueue(world.WorldTick);
+				while (victimes.Count > 0 && world.WorldTick - victimes.Peek() > 2 * TicksParSeconde)
+					victimes.Dequeue();
+
+				Maximum("tues.serie", victimes.Count);
+			});
+		}
+
+		public void Ecrase(Actor victime, Actor ecraseur)
+		{
+			if (ecraseur == null || ecraseur.Owner != moi || victime.Owner == moi)
+				return;
+
+			Observer(() =>
+			{
+				if (!Adverse(victime.Owner) || Genre(victime.Info) == null)
+					return;
+
+				Ajouter("ecrases");
+				Ajouter("ecrases_par:" + ecraseur.Info.Name);
+			});
+		}
+
+		public void Capture(Actor cible, Actor captureur, Player avant, Player apres)
+		{
+			if (apres != moi && avant != moi)
+				return;
+
+			Observer(() =>
+			{
+				var genre = Genre(cible.Info);
+				if (genre == null)
+					return;
+
+				if (avant == moi)
+				{
+					Ajouter("voles");
+					Ajouter("voles:" + cible.Info.Name);
+					return;
+				}
+
+				if (!Adverse(avant))
+				{
+					Ajouter("captures.neutre");
+					return;
+				}
+
+				Ajouter("captures." + genre);
+				Ajouter("captures:" + cible.Info.Name);
+				Ajouter("captures_par:" + captureur.Info.Name);
+			});
+		}
+
+		public void ChangeCamp(Actor a, Player avant, Player apres)
+		{
+			if (apres != moi || avant == moi)
+				return;
+
+			Observer(() =>
+			{
+				if (Adverse(avant) && Genre(a.Info) != null)
+					Ajouter("ralliements");
+			});
+		}
+
+		public void Infiltre(Actor cible, Actor espion)
+		{
+			if (espion.Owner == moi)
+				Observer(() => Ajouter("infiltrations"));
+		}
+
+		public void Vendu(Actor a)
+		{
+			if (a.Owner != moi)
+				return;
+
+			Observer(() =>
+			{
+				var genre = Genre(a.Info);
+				if (genre == null || genre == "mur")
+					return;
+
+				Ajouter("vendus");
+				Ajouter("vendus:" + a.Info.Name);
+			});
+		}
+
+		// ------------------------------------------------------------------
+		// Diplomatie
+		// ------------------------------------------------------------------
+		public static void TreveRompue(Player par, Player victime, int age)
+		{
+			var s = Pour(par);
+			s?.Observer(() =>
+			{
+				s.Ajouter("treves.rompues");
+				if (age <= 30 * TicksParSeconde)
+					s.Ajouter("treves.eclair");
+			});
+
+			Signaler(victime, "treves.trahies");
+		}
+
+		/// <summary>Reprise de la guerre après une rupture : les victimes de l'attaque éclair comptent.</summary>
+		public static void GuerreReprise(Player par, Player victime)
+		{
+			var s = Pour(par);
+			s?.Observer(() => s.ruptures[victime] = s.world.WorldTick);
+		}
+
+		public static void TreveSignee(Player joueur, int minutes)
+		{
+			var s = Pour(joueur);
+			s?.Observer(() =>
+			{
+				if (s.Valeur("treves") == 0)
+					s.Fixer("treve.premiere", s.world.WorldTick / TicksParSeconde);
+
+				s.Ajouter("treves");
+				s.Ajouter("treves.minutes", minutes);
+			});
+		}
+
+		// ------------------------------------------------------------------
+		// Ordres (vus par tous, sans jamais en refuser)
+		// ------------------------------------------------------------------
+		bool IValidateOrder.OrderValidation(OrderManager orderManager, World w, int clientId, Order order)
+		{
+			if (!actif || termine || clientId != moi.ClientIndex)
+				return true;
+
+			Observer(() =>
+			{
+				var sujet = order.Subject ?? order.GroupedActors?.FirstOrDefault();
+				if (sujet == null || sujet.Owner != moi || order.IsImmediate)
+					return;
+
+				// Un ordre donné à un groupe arrive une fois par unité : il ne compte qu'une fois.
+				if (dernierOrdre == w.WorldTick && dernierType == order.OrderString)
+					return;
+
+				dernierOrdre = w.WorldTick;
+				dernierType = order.OrderString;
+				Ajouter("ordres");
+				Ajouter("ordres:" + order.OrderString.ToLowerInvariant());
+
+				if (sujet == moi.PlayerActor)
+				{
+					var pouvoirs = moi.PlayerActor.TraitOrDefault<SupportPowerManager>();
+					if (pouvoirs != null && pouvoirs.Powers.TryGetValue(order.OrderString, out var p) && p.Ready)
+					{
+						Ajouter("pouvoirs");
+						Ajouter("pouvoir:" + p.Info.OrderName.ToLowerInvariant());
+					}
+				}
+			});
+
+			return true;
+		}
+
+		void INotifyGameSaved.GameSaved(World w) { Observer(() => Ajouter("sauvegardes")); }
+
+		// ------------------------------------------------------------------
+		// Fin de partie
+		// ------------------------------------------------------------------
+		void IGameOver.GameOver(World w)
+		{
+			// Une désynchronisation termine aussi la partie, mais n'est signalée qu'après : elle ne compte pas.
+			Game.RunAfterTick(() =>
+			{
+				if (!ReprisePartie.EstDesynchronisee(w) && moi != null && moi.WinState != WinState.Undefined)
+					Terminer();
+			});
+		}
+
+		// Partie quittée (menu, fermeture du jeu) avant la fin.
+		void INotifyActorDisposing.Disposing(Actor self)
+		{
+			if (actif && !termine && !world.IsLoadingGameSave && !ReprisePartie.EstDesynchronisee(world))
+				Terminer();
+		}
+
+		void Terminer()
+		{
+			Observer(() =>
+			{
+				if (Triche)
+					return;
+
+				var temps = world.WorldTick / TicksParSeconde;
+				var gagne = moi.WinState == WinState.Won;
+				var perdu = moi.WinState == WinState.Lost;
+				var abandon = !gagne && (!perdu || Valeur("ordres:surrender") > 0);
+				var maintenant = DateTime.Now;
+
+				// Quitter juste après avoir sauvegardé, ce n'est pas abandonner.
+				if (!gagne && !perdu && Valeur("sauvegardes") > 0)
+					abandon = false;
+
+				Fixer("temps", temps);
+				Fixer("heure", maintenant.Hour);
+				Fixer("jour", maintenant.Day);
+				Fixer("mois", maintenant.Month);
+				Fixer("semaine", (int)maintenant.DayOfWeek);
+				Fixer("fin", gagne || perdu ? 1 : 0);
+				if (gagne || perdu)
+				{
+					Fixer("parties", 1);
+					Fixer("minutes", temps / 60);
+				}
+
+				if (gagne)
+				{
+					Fixer("victoire", 1);
+					Fixer("victoires", 1);
+					Fixer("victoires:" + moi.Faction.InternalName, 1);
+					foreach (var p in world.Players.Where(p => p.IsBot && Adverse(p)))
+						Fixer("victoires.ia:" + p.BotType, 1);
+				}
+
+				if (perdu)
+				{
+					Fixer("defaite", 1);
+					Fixer("defaites", 1);
+				}
+
+				if (abandon)
+				{
+					Fixer("abandon", 1);
+					Fixer("abandons", 1);
+				}
+
+				NoterPartie();
+				Verifier();
+				StockSucces.Sauver();
+			});
+
+			termine = true;
+		}
+
+		// ------------------------------------------------------------------
+		// Déblocage
+		// ------------------------------------------------------------------
+		// Les parties avec triche ne comptent pas (même règle que le classement Elo).
+		// Trait gardé dès le début : à la fermeture, l'acteur du joueur est détruit avant celui du monde.
+		bool Triche => ordresJoueur?.HorsClassement == true;
+
+		void NoterPartie()
+		{
+			if (!Triche)
+				StockSucces.NoterPartie(idPartie, suivisCarriere.Select(c => new KeyValuePair<string, long>(c, Valeur(c))));
+		}
+
+		void Verifier()
+		{
+			if (world.IsLoadingGameSave || Triche)
+				return;
+
+			var gagnes = restants.Where(s => s.Partie.All(c => c.Vraie(Valeur(c.Compteur)))).ToList();
+			NoterPartie();
+
+			foreach (var s in gagnes)
+			{
+				if (!s.Carriere.All(c => c.Vraie(StockSucces.Carriere(c.Compteur))))
+					continue;
+
+				restants.Remove(s);
+				StockSucces.Debloquer(s);
+				TextNotificationsManager.AddSystemLine("Succès", $"{s.Titre} — {s.Objectif}");
+			}
+		}
+	}
+
+	[Desc("Reports what happens to this actor to " + nameof(SuiviSucces) + ".")]
+	public class SujetSuccesInfo : TraitInfo<SujetSucces> { }
+
+	public class SujetSucces : INotifyCreated, INotifyKilled, INotifyCapture, INotifyOwnerChanged,
+		INotifyInfiltrated, INotifySold, INotifyCrushed
+	{
+		SuiviSucces suivi;
+
+		void INotifyCreated.Created(Actor self)
+		{
+			suivi = self.World.WorldActor?.TraitOrDefault<SuiviSucces>();
+			suivi?.Cree(self);
+		}
+
+		void INotifyKilled.Killed(Actor self, AttackInfo e) { suivi?.Detruit(self, e); }
+
+		void INotifyCapture.OnCapture(Actor self, Actor captor, Player oldOwner, Player newOwner, BitSet<CaptureType> captureTypes)
+		{
+			suivi?.Capture(self, captor, oldOwner, newOwner);
+		}
+
+		void INotifyOwnerChanged.OnOwnerChanged(Actor self, Player oldOwner, Player newOwner)
+		{
+			suivi?.ChangeCamp(self, oldOwner, newOwner);
+		}
+
+		void INotifyInfiltrated.Infiltrated(Actor self, Actor infiltrator, BitSet<TargetableType> types)
+		{
+			suivi?.Infiltre(self, infiltrator);
+		}
+
+		void INotifySold.Selling(Actor self) { }
+
+		void INotifySold.Sold(Actor self) { suivi?.Vendu(self); }
+
+		void INotifyCrushed.OnCrush(Actor self, Actor crusher, BitSet<CrushClass> crushClasses) { suivi?.Ecrase(self, crusher); }
+
+		void INotifyCrushed.WarnCrush(Actor self, Actor crusher, BitSet<CrushClass> crushClasses) { }
+	}
+}

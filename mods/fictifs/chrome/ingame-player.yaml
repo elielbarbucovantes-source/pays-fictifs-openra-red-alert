@@ -12,6 +12,47 @@ Container@PLAYER_WIDGETS:
 			CombineWithGroupKeyPrefix: ControlGroupCombineWith
 			JumpToGroupKeyPrefix: ControlGroupJumpTo
 		LogicTicker@SIDEBAR_TICKER:
+		# Bandeau « succès débloqué » (SuccesAnnonceLogic), en haut au centre ; laisse passer les clics.
+		Container@SUCCES_ANNONCE:
+			Logic: SuccesAnnonceLogic
+			X: (WINDOW_RIGHT - WIDTH) / 2
+			Y: 60
+			Width: 460
+			Height: 78
+			Children:
+				Background@FOND:
+					Width: PARENT_RIGHT
+					Height: PARENT_BOTTOM
+					Background: dialog
+					ClickThrough: true
+					Children:
+						Image@INSIGNE:
+							X: 18
+							Y: 30
+							Width: 16
+							Height: 16
+							ImageCollection: grades
+							ImageName: marechal
+						Label@ENTETE:
+							X: 50
+							Y: 6
+							Width: PARENT_RIGHT - 60
+							Height: 16
+							Font: Small
+							Text: Succès débloqué
+						Label@TITRE:
+							X: 50
+							Y: 22
+							Width: PARENT_RIGHT - 60
+							Height: 26
+							Font: MediumBold
+							TextColor: FFD040
+						Label@TEXTE:
+							X: 50
+							Y: 49
+							Width: PARENT_RIGHT - 60
+							Height: 18
+							Font: Small
 		Container@SUPPORT_POWERS:
 			Logic: SupportPowerBinLogic
 			X: 10
@@ -222,6 +263,11 @@ Container@PLAYER_WIDGETS:
 											Width: 110
 											Height: 24
 											Font: Bold
+										Label@REPUTATION:
+											Y: 26
+											Width: 110
+											Height: 24
+											Font: Tiny
 										Label@ETAT:
 											X: 112
 											Width: 276
@@ -279,7 +325,7 @@ Container@PLAYER_WIDGETS:
 									Width: 400
 									Height: 26
 									Font: Tiny
-									Text: Énergie : reliez vos transformateurs par des lignes haute tension.
+									Text: Trahir : caution perdue, réputation en baisse. Base adverse interdite (contour rouge).
 								Button@FERMER:
 									X: 490
 									Width: 90

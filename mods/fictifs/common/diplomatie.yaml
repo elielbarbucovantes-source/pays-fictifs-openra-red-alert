@@ -5,14 +5,18 @@
 # - Cessez-le-feu : proposer 2, 5 ou 10 min à un ennemi, qui accepte ou refuse.
 #   Pendant la trêve : plus de tirs, de captures, d'espionnage ni d'écrasement
 #   entre les deux joueurs (ils restent ennemis : pas de vision partagée).
-#   Chacun peut la rompre : guerre 30 s plus tard, annoncée aux deux.
+#   Caution de 3000 $ chacun, rendue si personne ne trahit, sinon donnée à la victime.
+#   Zone interdite à 12 cases des bâtiments de l'autre ; y laisser des unités 30 s
+#   donne un casus belli (rompre sans trahir, et prendre la caution).
+#   Trahir : guerre 30, 50 ou 90 s plus tard selon la durée, unités du traître visibles.
+#   Réputation : -25 par trahison, -10 par violation, +10 par trêve tenue.
 # - Énergie : vendre de l'énergie à un allié ou à un ennemi en trêve,
 #   10 MW pour 11 $ par minute, payés chaque seconde par l'acheteur.
 #   L'énergie passe d'un transformateur du vendeur à un transformateur de
 #   l'acheteur reliés par des lignes haute tension (celles de tous les joueurs
 #   se raccordent). Ligne coupée : plus d'énergie, plus de paiement.
 # - IA : accepte une trêve sauf si son armée vaut plus de 125 % de celle
-#   du demandeur ; ne fait pas de commerce d'énergie.
+#   du demandeur (seuil réduit par sa réputation) ; ne fait pas de commerce d'énergie.
 #
 # Code : Traits/World/Diplomatie.cs, Traits/ReseauElectrique.cs,
 #   Widgets/Logic/DiplomatieLogic.cs.

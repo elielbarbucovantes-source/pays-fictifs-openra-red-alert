@@ -125,6 +125,7 @@ Rules:
 	fictifs|common/hobie.yaml
 	fictifs|common/diplomatie.yaml
 	fictifs|common/court-circuit.yaml
+	fictifs|common/succes.yaml
 	# Rayon de construction +50 % (en dernier : s'applique à tout ce qui précède).
 	fictifs|common/rayon-construction.yaml
 
@@ -185,6 +186,7 @@ ChromeLayout:
 	common|chrome/ingame-debuginfo.yaml
 	common|chrome/ingame-infochat.yaml
 	fictifs|chrome/mainmenu.yaml
+	fictifs|chrome/succes.yaml
 	common|chrome/mainmenu-prompts.yaml
 	common|chrome/settings.yaml
 	common|chrome/settings-display.yaml

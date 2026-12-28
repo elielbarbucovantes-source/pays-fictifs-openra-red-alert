@@ -237,14 +237,22 @@ def main():
                 "sélectionné, escale de chargement puis de déchargement (Base logistique amphibie ou rectangle "
                 "sur une plage) ; il fait la boucle seul, comme les navettes ferroviaires.", ""),
            "",
-           para("Diplomatie (tous les pays) : drapeau blanc en haut à gauche, à droite du virement. "
-                "Cessez-le-feu : proposez 2, 5 ou 10 minutes à un ennemi, qui accepte ou refuse (le panneau "
-                "s'ouvre seul quand une proposition arrive). Pendant la trêve, plus de tirs, de captures, "
+           para("Diplomatie (tous les pays) : drapeau blanc en haut à gauche, à droite du virement. Cessez-"
+                "le-feu : proposez 2, 5 ou 10 minutes à un ennemi, qui accepte ou refuse (le panneau s'ouvre "
+                "seul quand une proposition arrive). Pendant la trêve, plus de tirs, de captures, "
                 "d'espionnage ni d'écrasement entre vous ; vous restez ennemis (pas de vision partagée). "
-                "Chacun peut la rompre : la guerre reprend 30 s plus tard, annoncée aux deux. Énergie : "
-                "vendez de l'énergie à un allié ou à un ennemi en trêve (10 MW pour 11 $ par minute), par "
-                "des transformateurs reliés par des lignes haute tension. Les IA acceptent une trêve sauf "
-                "si leur armée vaut plus de 125 % de la vôtre.", ""),
+                "Caution : chacun verse 3000 $, rendus à la fin si personne ne trahit (une IA verse ce "
+                "qu'elle a). Zone interdite : on n'entre pas à moins de 12 cases des bâtiments de l'autre "
+                "(contour rouge), et les pouvoirs spéciaux n'y visent pas ; les collecteurs et les avions "
+                "sont libres. Trahir : la caution va à la victime, qui voit les unités du traître jusqu'à la "
+                "guerre, 30, 50 ou 90 s plus tard selon la durée de la trêve (2, 5 ou 10 min). Casus belli : "
+                "une unité laissée plus de 30 s dans la base de l'autre lui permet de rompre sans trahir et "
+                "de prendre la caution. Réputation (sur 100) : -25 par trahison, -10 par casus belli subi, "
+                "+10 par trêve tenue ; plus elle baisse, plus les IA se méfient, et à 25 elles refusent "
+                "toujours. Énergie : vendez de l'énergie à un allié ou à un ennemi en trêve (10 MW pour 11 $ "
+                "par minute), par des transformateurs reliés par des lignes haute tension. Les IA acceptent "
+                "une trêve sauf si leur armée vaut plus de 125 % de la vôtre (moins si votre réputation est "
+                "mauvaise).", ""),
            "",
            para("IA : quand aucune route terrestre ne mène à l'ennemi (îles), l'IA construit un transport "
                 "amphibie (ou une Base logistique amphibie), charge ses unités et débarque sur la côte la "

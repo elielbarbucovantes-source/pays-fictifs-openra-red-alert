@@ -1,0 +1,776 @@
+# =====================================================================
+# PAYS FICTIFS — liste des succès (menu principal > Succès)
+#
+# Catégorie:
+#	identifiant:            (ne plus le changer : c'est lui qui est sauvegardé)
+#		Titre / Texte / Objectif
+#		Secret: True        (titre et objectif cachés ; le Texte sert d'indice)
+#		Partie:   conditions à réunir dans UNE partie, séparées par des virgules
+#		Carriere: conditions sur le TOTAL de toutes les parties
+#	Opérateurs : >=  <=  =
+#
+# Compteurs (X = nom de l'acteur en minuscules, G = infanterie, vehicule, avion, navire, batiment) :
+#	fin de partie     victoire, defaite, abandon, fin (1 à la fin), temps (s), heure, jour, mois, semaine (0 = dimanche)
+#	total de carrière victoires, victoires:PAYS, victoires.ia:TYPE, defaites, abandons, parties, minutes
+#	adversaires       ennemis, allies, ennemis.humains, ennemis.ia:TYPE, ennemis.pays:PAYS, pays:PAYS (le mien)
+#	combat            tues, tues.unite, tues.G, tues:X, tues_par:X, tues.serie (en 2 s), tues.civil, tues.allie, tues.moi
+#	                  perdus.unite, perdus.G, perdus:X, perdus.gateau, ecrases, ecrases_par:X, david
+#	                  premier.sang, premier.tue (s), rapport.min (mon armée en % des adversaires, au pire moment)
+#	base              produits.unite, produits.G, produits.mur, produits:X, vendus, vendus:X
+#	                  avoir.unite, avoir.batiment, avoir.elite, avoir.types, avoir:X (en ce moment) ; max.avoir... (record)
+#	capture           captures.G, captures:X, captures_par:X, captures.neutre, voles, voles:X, ralliements, infiltrations
+#	argent, énergie   tresor, tresor.max, fauche (s à 0 $), energie, panne (s), virements, virements.total
+#	                  energie.vendue, energie.vendue.ennemi ($)
+#	trêves            treves, treves.minutes, treves.tenues, treves.rompues, treves.eclair (rompue en 30 s), treves.trahies
+#	                  treves.propositions, treves.refus.recus, treves.refus.donnes, treves.actives.max, treve.premiere (s), trahison.tues
+#	gâteau de Hobie   gateaux, gateau.gains, gateau.note ($ perdus), gateau.convives.max, gateau.gourmands.max (mes unités)
+#	divers            ordres, ordres:NOM, pouvoirs, pouvoir:NOM, sieste.max (s sans ordre), sauvegardes, chat, chat.gg, chat.ez
+#
+# Une condition « <= » seule est vraie dès le début : toujours l'accompagner de victoire, defaite ou fin.
+# Vérification : python3 tools/verifier_succes.py
+# =====================================================================
+
+Classiques:
+	premiere-victoire:
+		Titre: Ça, c'est fait
+		Texte: Maman, regarde !
+		Objectif: Gagner une partie.
+		Carriere: victoires >= 1
+	dix-victoires:
+		Titre: Pas un coup de bol
+		Texte: Neuf, c'était peut-être de la chance.
+		Objectif: Gagner 10 parties.
+		Carriere: victoires >= 10
+	touche-herbe:
+		Titre: Va toucher de l'herbe
+		Texte: C'est vert, c'est dehors, et ça ne se capture pas avec un ingénieur.
+		Objectif: Terminer 100 parties.
+		Carriere: parties >= 100
+	outnumbered:
+		Titre: Won when outnumbered
+		Texte: Ils étaient plus nombreux. Étaient.
+		Objectif: Gagner sans allié contre au moins 2 adversaires.
+		Partie: victoire >= 1, ennemis >= 2, allies <= 0
+	seul-contre-tous:
+		Titre: Ils sont encerclés. Par moi.
+		Texte: « Ils sont devant, derrière, à gauche, à droite. Ils ne peuvent plus nous échapper. »
+		Objectif: Gagner sans allié contre au moins 4 adversaires.
+		Partie: victoire >= 1, ennemis >= 4, allies <= 0
+	ff:
+		Titre: It's FF, guys
+		Texte: gg jungle diff
+		Objectif: Abandonner une partie.
+		Carriere: abandons >= 1
+	alt-f4:
+		Titre: Alt+F4 est une stratégie
+		Texte: On ne peut pas perdre une partie qu'on ne finit pas.
+		Objectif: Abandonner 20 parties.
+		Carriere: abandons >= 20
+	skill-issue:
+		Titre: Skill issue
+		Texte: C'était le lag. Et le soleil. Et la souris.
+		Objectif: Perdre une partie.
+		Carriere: defaites >= 1
+	collection-l:
+		Titre: Collectionneur de L
+		Texte: L'album est complet, il ne manque que la dignité.
+		Objectif: Perdre 25 parties.
+		Carriere: defaites >= 25
+	speedrun:
+		Titre: Speedrun any%
+		Texte: Il n'avait même pas fini de lire l'écran de chargement.
+		Objectif: Gagner en moins de 8 minutes.
+		Partie: victoire >= 1, temps <= 480
+	guerre-et-paix:
+		Titre: Guerre et Paix, tome 4
+		Texte: Des enfants sont nés pendant cette partie.
+		Objectif: Terminer une partie de plus de 2 heures.
+		Partie: fin >= 1, temps >= 7200
+	sans-une-egratignure:
+		Titre: Je viens de laver le sol
+		Texte: Personne n'entre avec ses chenilles.
+		Objectif: Gagner sans perdre un seul bâtiment (partie d'au moins 10 min).
+		Partie: victoire >= 1, perdus.batiment <= 0, temps >= 600
+	david:
+		Titre: David, 1. Goliath, 0.
+		Texte: Le budget n'est pas tout.
+		Objectif: Une unité à 200 $ ou moins détruit une unité à 2 500 $ ou plus.
+		Partie: david >= 1
+	comeback:
+		Titre: Tout était calculé
+		Texte: (Non.)
+		Objectif: Gagner après avoir eu une armée 5 fois plus faible que celle des adversaires.
+		Partie: victoire >= 1, rapport.min <= 20
+	cinq-drapeaux:
+		Titre: Citoyen du monde
+		Texte: Cinq passeports, zéro impôt.
+		Objectif: Gagner avec chacun des 5 pays fictifs.
+		Carriere: victoires:elielistan >= 1, victoires:rubenie >= 1, victoires:australouis >= 1, victoires:ananthanie >= 1, victoires:fetichistan >= 1
+	cinq-ia:
+		Titre: Captcha réussi
+		Texte: Vous n'êtes définitivement pas un robot. Eux, si.
+		Objectif: Battre chaque type d'IA : rush, normal, turtle, naval et desperate.
+		Carriere: victoires.ia:rush >= 1, victoires.ia:normal >= 1, victoires.ia:turtle >= 1, victoires.ia:naval >= 1, victoires.ia:desperate >= 1
+	humain:
+		Titre: Il y avait quelqu'un derrière l'écran
+		Texte: Et maintenant, ce quelqu'un est triste.
+		Objectif: Gagner contre un adversaire humain.
+		Partie: victoire >= 1, ennemis.humains >= 1
+	retraite:
+		Titre: Trimestres cotisés
+		Texte: Encore 62 ans et vous avez droit à la retraite à taux plein.
+		Objectif: Jouer 50 heures au total (parties terminées).
+		Carriere: minutes >= 3000
+
+Guerre:
+	premier-sang:
+		Titre: C'est lui qui a commencé
+		Texte: (C'était vous.)
+		Objectif: Détruire quelque chose avant d'avoir subi la moindre perte.
+		Partie: premier.sang >= 1
+	mcv:
+		Titre: That's my MCV now
+		Texte: Les clés étaient sur le contact.
+		Objectif: Capturer un MCV ennemi.
+		Partie: captures:mcv >= 1
+	airbnb:
+		Titre: Airbnb hostile
+		Texte: Logement entier, bien situé, ancien propriétaire encore dedans. 2 étoiles.
+		Objectif: Capturer le Construction Yard (MCV déployé) d'un ennemi.
+		Partie: captures:fact >= 1
+	squatteur:
+		Titre: Trêve hivernale
+		Texte: Légalement, vous ne pouvez plus me déloger.
+		Objectif: Capturer 10 bâtiments ennemis dans une partie.
+		Partie: captures.batiment >= 10
+	gta:
+		Titre: On l'a eu avant GTA VI
+		Texte: Cinq étoiles de recherche.
+		Objectif: Voler 5 véhicules ennemis dans une partie.
+		Partie: captures.vehicule >= 5
+	tondeuse:
+		Titre: Tondeuse à gazon
+		Texte: Le gazon criait.
+		Objectif: Écraser 30 unités ennemies dans une partie.
+		Partie: ecrases >= 30
+	ctrl-a-suppr:
+		Titre: Ctrl+A, Suppr
+		Texte: Voulez-vous vraiment supprimer 15 éléments ?
+		Objectif: Détruire 15 cibles en moins de 2 secondes.
+		Partie: tues.serie >= 15
+	friendly-fire:
+		Titre: Friendly fire will not be tolerated
+		Texte: Il était de dos. Et en uniforme. Le nôtre.
+		Objectif: Détruire 5 de ses propres unités ou bâtiments dans une partie.
+		Partie: tues.moi >= 5
+	ami-oups:
+		Titre: Ça reste entre nous
+		Texte: On dira que c'était un accident d'entraînement.
+		Objectif: Détruire quelque chose qui appartient à un allié.
+		Partie: tues.allie >= 1
+	recolteuses:
+		Titre: Mangez local
+		Texte: Le circuit court du minerai s'arrête ici.
+		Objectif: Détruire 8 collecteurs ennemis dans une partie.
+		Partie: tues:harv >= 8
+	pluie-avions:
+		Titre: Cloudy with a chance of MiG
+		Texte: Prévoyez un parapluie. En béton.
+		Objectif: Abattre 20 appareils ennemis dans une partie.
+		Partie: tues.avion >= 20
+	coule:
+		Titre: B4. Touché, coulé.
+		Texte: Il avait mis tous ses bateaux au même endroit.
+		Objectif: Couler 12 navires ennemis dans une partie.
+		Partie: tues.navire >= 12
+	chien-mechant:
+		Titre: Il est gentil, il veut jouer
+		Texte: Non, il n'a jamais mordu. Aujourd'hui.
+		Objectif: Tuer 15 ennemis avec des chiens dans une partie.
+		Partie: tues_par:dog >= 15
+	john-wick:
+		Titre: C'était juste un chien
+		Texte: « It wasn't just a puppy. »
+		Objectif: Perdre un chien, puis détruire 77 unités ennemies dans la même partie.
+		Partie: perdus:dog >= 1, tues.unite >= 77
+	tanya:
+		Titre: Tanya, on avait dit doucement
+		Texte: Elle appelle ça « se détendre ».
+		Objectif: Tanya fait 40 victimes dans une partie.
+		Partie: tues_par:e7 >= 40
+	gandhi:
+		Titre: Gandhi (pas celui de Civilization)
+		Texte: Il s'est vaincu tout seul. Je regardais.
+		Objectif: Gagner sans détruire une seule unité ennemie.
+		Partie: victoire >= 1, tues.unite <= 0
+	ryan:
+		Titre: Il faut sauver le soldat Ryan
+		Texte: Tout ça pour un gars qui s'appelle Ryan.
+		Objectif: Gagner avec exactement une unité encore en vie.
+		Partie: victoire >= 1, avoir.unite = 1
+	brannigan:
+		Titre: La manœuvre Zapp Brannigan
+		Texte: « J'ai envoyé vague après vague de mes propres hommes. »
+		Objectif: Gagner en ayant perdu au moins 300 unités.
+		Partie: victoire >= 1, perdus.unite >= 300
+	papys:
+		Titre: Papy fait de la résistance
+		Texte: De leur temps, les chars, ça se conduisait debout.
+		Objectif: Avoir 10 unités au grade maximum en même temps.
+		Partie: avoir.elite >= 10
+	statistique:
+		Titre: Une simple statistique
+		Texte: Le comptable a demandé un deuxième tableur.
+		Objectif: Détruire 10 000 cibles au total.
+		Carriere: tues >= 10000
+	bouton-rouge:
+		Titre: C'est quoi, ce bouton ?
+		Texte: Ah.
+		Objectif: Lancer une bombe atomique.
+		Partie: pouvoir:nukepowerinfoorder >= 1
+	oppenheimer:
+		Titre: Now I am become Death
+		Texte: Trois heures de film, dix secondes de vol.
+		Objectif: Lancer 25 bombes atomiques au total.
+		Carriere: pouvoir:nukepowerinfoorder >= 25
+	pouvoirs:
+		Titre: Mes pouvoirs sont prêts, Seigneur
+		Texte: Avec de grands pouvoirs vient un grand temps de recharge.
+		Objectif: Utiliser 25 pouvoirs spéciaux dans une partie.
+		Partie: pouvoirs >= 25
+
+Économie:
+	picsou:
+		Titre: Plongeon dans le coffre
+		Texte: Médicalement, nager dans des pièces est une très mauvaise idée.
+		Objectif: Avoir 50 000 $ en caisse.
+		Partie: tresor >= 50000
+	quatre-du-mois:
+		Titre: Le 4 du mois
+		Texte: Il reste des pâtes ?
+		Objectif: Passer 5 minutes à 0 $ dans une partie.
+		Partie: fauche >= 300
+	crypto:
+		Titre: Tout mis dans la crypto
+		Texte: « C'est le moment d'acheter » — un ami, ruiné.
+		Objectif: Tomber à 0 $ après avoir eu 20 000 $ dans la même partie.
+		Partie: tresor.max >= 20000, tresor <= 0
+	bougies:
+		Titre: Dîner aux chandelles
+		Texte: Ce n'est pas une panne, c'est une ambiance.
+		Objectif: Passer 10 minutes en manque d'énergie dans une partie.
+		Partie: panne >= 600
+	centrale:
+		Titre: Il fait un peu clair, non ?
+		Texte: La base est visible depuis Mars.
+		Objectif: Avoir 2 000 MW d'énergie en trop.
+		Partie: energie >= 2000
+	liquidation:
+		Titre: Liquidation totale avant fermeture
+		Texte: Tout doit disparaître. Surtout le propriétaire.
+		Objectif: Vendre 20 bâtiments dans une partie.
+		Partie: vendus >= 20
+	vendre-maison:
+		Titre: J'ai vendu la maison
+		Texte: Chérie, ne t'énerve pas.
+		Objectif: Vendre son propre Construction Yard (MCV déployé).
+		Partie: vendus:fact >= 1
+	western-union:
+		Titre: Cher bénéficiaire,
+		Texte: Votre héritage est débloqué, il manque juste un tout dernier virement.
+		Objectif: Envoyer 25 000 $ à des alliés au total.
+		Carriere: virements.total >= 25000
+	papa-verse:
+		Titre: Papa a fait un virement
+		Texte: C'est pour tes chars, pas pour des bêtises.
+		Objectif: Envoyer 5 000 $ à des alliés dans une partie.
+		Partie: virements.total >= 5000
+	edf:
+		Titre: Votre conseiller EDF
+		Texte: Avez-vous pensé à passer en heures creuses ?
+		Objectif: Gagner 1 000 $ en vendant de l'énergie dans une partie.
+		Partie: energie.vendue >= 1000
+	gazoduc:
+		Titre: Business is business
+		Texte: On se tire dessus, mais la facture reste payable à 30 jours.
+		Objectif: Vendre pour 300 $ d'énergie à un ennemi en trêve.
+		Partie: energie.vendue.ennemi >= 300
+	betonneur:
+		Titre: Permis de construire (refusé)
+		Texte: Il y avait une forêt, avant. Je crois.
+		Objectif: Construire 100 bâtiments dans une partie.
+		Partie: produits.batiment >= 100
+	muraille:
+		Titre: Et c'est Minecraft qui paiera
+		Texte: Visible depuis l'espace. Inutile depuis le ciel.
+		Objectif: Poser 200 segments (murs, rails, pipelines, lignes) dans une partie.
+		Partie: produits.mur >= 200
+	sncf:
+		Titre: En raison d'un mouvement social
+		Texte: Le train de 8 h 42 partira à 14 h 10. Ou demain.
+		Objectif: Poser 120 voies ferrées dans une partie.
+		Partie: produits:rail >= 120
+	there-will-be-blood:
+		Titre: I drink your milkshake
+		Texte: Je le bois. Tout entier.
+		Objectif: Construire 3 raffineries de pétrole dans une partie.
+		Partie: produits:raffinerie.petrole >= 3
+
+Diplomatie:
+	thorfinn:
+		Titre: Thorfinn
+		Texte: « Je n'ai pas d'ennemis. »
+		Objectif: Conclure 155 trêves (tous ennemis confondus).
+		Carriere: treves >= 155
+	judas:
+		Titre: Judas
+		Texte: Trente fois. Une par pièce d'argent.
+		Objectif: Rompre 30 paix.
+		Carriere: treves.rompues >= 30
+	premiere-treve:
+		Titre: On peut en parler ?
+		Texte: Posez ce lance-roquettes, on va prendre un café.
+		Objectif: Conclure une trêve.
+		Carriere: treves >= 1
+	munich:
+		Titre: Peace for our time
+		Texte: Il avait pourtant l'air honnête, sur la photo.
+		Objectif: Se faire trahir pendant une trêve.
+		Carriere: treves.trahies >= 1
+	charlie-brown:
+		Titre: Charlie Brown et le ballon
+		Texte: Cette fois, elle ne va pas le retirer. Cette fois, c'est sûr.
+		Objectif: Se faire trahir 10 fois au total.
+		Carriere: treves.trahies >= 10
+	eclair:
+		Titre: C'est pas toi, c'est moi
+		Texte: Le plus long mariage de Las Vegas.
+		Objectif: Rompre une trêve moins de 30 secondes après l'avoir signée.
+		Partie: treves.eclair >= 1
+	et-tu-brute:
+		Titre: Tu quoque, mi fili
+		Texte: Vingt-trois coups de couteau. Il s'était un peu cogné.
+		Objectif: Détruire 23 cibles chez quelqu'un dans les 90 s qui suivent votre trahison.
+		Partie: trahison.tues >= 23
+	nobel:
+		Titre: Prix Nobel de la paix
+		Texte: Comme Obama, mais en ayant fait quelque chose.
+		Objectif: Gagner après 3 trêves allées à leur terme, sans en rompre aucune.
+		Partie: victoire >= 1, treves.tenues >= 3, treves.rompues <= 0
+	suisse:
+		Titre: La Suisse
+		Texte: Neutre avec tout le monde. Surtout avec l'argent.
+		Objectif: Être en trêve avec 3 ennemis en même temps.
+		Partie: treves.actives.max >= 3
+	talleyrand:
+		Titre: Talleyrand
+		Texte: « De la m... dans un bas de soie » — Napoléon, trahi 4 fois.
+		Objectif: Rompre 3 trêves dans une partie, et la gagner.
+		Partie: victoire >= 1, treves.rompues >= 3
+	ghoste:
+		Titre: Vu à 14 h 32
+		Texte: Il n'a pas répondu. Il a rechargé.
+		Objectif: Essuyer 15 refus de trêve au total.
+		Carriere: treves.refus.recus >= 15
+	non:
+		Titre: Non.
+		Texte: Non.
+		Objectif: Refuser 15 trêves au total.
+		Carriere: treves.refus.donnes >= 15
+	harcelement:
+		Titre: Bonjour, vous avez 5 minutes pour parler de paix ?
+		Texte: Ne raccrochez pas, c'est au sujet de votre base.
+		Objectif: Proposer 12 trêves dans une partie.
+		Partie: treves.propositions >= 12
+	guerre-froide:
+		Titre: Guerre froide
+		Texte: Couvrez-vous, ça va durer.
+		Objectif: Cumuler 40 minutes de trêves signées dans une partie.
+		Partie: treves.minutes >= 40
+	paix-precoce:
+		Titre: Make love, not base
+		Texte: On n'avait même pas encore de raison de se battre.
+		Objectif: Conclure une trêve dans les 2 premières minutes.
+		Partie: treves >= 1, treve.premiere <= 120
+
+Barjots:
+	joe-biden:
+		Titre: What ?
+		Texte: — Joe Biden
+		Objectif: Dans une même partie : vendre son Construction Yard, voler un MCV, respecter une trêve, en trahir une autre, régaler 5 de ses unités de son propre gâteau... et gagner.
+		Secret: True
+		Partie: victoire >= 1, vendus:fact >= 1, captures:mcv >= 1, treves.tenues >= 1, treves.rompues >= 1, gateau.gourmands.max >= 5
+	cake-is-a-lie:
+		Titre: The cake is a lie
+		Texte: Celui-ci existe vraiment. C'est bien le problème.
+		Objectif: Poser un gâteau de Hobie.
+		Partie: gateaux >= 1
+	bake-off:
+		Titre: Le Meilleur Pâtissier, spéciale artillerie
+		Texte: Le biscuit est sec, mais l'ambiance est explosive.
+		Objectif: Réunir 25 unités autour du même gâteau.
+		Partie: gateau.convives.max >= 25
+	marie-antoinette:
+		Titre: Qu'ils mangent de la brioche
+		Texte: Et qu'ils la paient.
+		Objectif: Gagner 1 500 $ grâce aux gâteaux dans une partie.
+		Partie: gateau.gains >= 1500
+	diabete:
+		Titre: Diabète de type 2
+		Texte: Le char refuse la salade.
+		Objectif: Perdre 1 000 $ en mangeant les gâteaux des autres dans une partie.
+		Partie: gateau.note >= 1000
+	mort-chocolat:
+		Titre: Mort par chocolat
+		Texte: Ils sont partis la bouche pleine.
+		Objectif: Perdre 10 unités pendant qu'elles mangent un gâteau.
+		Partie: perdus.gateau >= 10
+	auto-gateau:
+		Titre: Joyeux anniversaire moi-même
+		Texte: Personne d'autre n'est venu.
+		Objectif: 12 de vos propres unités mangent votre gâteau en même temps.
+		Partie: gateau.gourmands.max >= 12
+	sieste:
+		Titre: AFK, mais en chef
+		Texte: Je réfléchissais les yeux fermés.
+		Objectif: Gagner après être resté 2 minutes sans donner un ordre.
+		Partie: victoire >= 1, sieste.max >= 120
+	insomnie:
+		Titre: Encore une petite et je dors
+		Texte: Il est quelle heure ? Non. Ne me dites pas.
+		Objectif: Terminer une partie entre 3 h et 5 h du matin.
+		Partie: fin >= 1, heure >= 3, heure <= 4
+	vendredi-13:
+		Titre: Un chat noir sous une échelle
+		Texte: Il y a des jours où il vaut mieux ne rien lancer.
+		Objectif: Perdre une partie un vendredi 13.
+		Secret: True
+		Partie: defaite >= 1, jour = 13, semaine = 5
+	noel:
+		Titre: Le Père Noël est une ordure
+		Texte: Ho. Ho. Ho. Feu.
+		Objectif: Gagner une partie le jour de Noël.
+		Secret: True
+		Partie: victoire >= 1, jour = 25, mois = 12
+	poisson:
+		Titre: Poisson d'avril
+		Texte: Je rigolais, je savais que j'allais perdre.
+		Objectif: Perdre une partie un 1er avril.
+		Secret: True
+		Partie: defaite >= 1, jour = 1, mois = 4
+	quarante-deux:
+		Titre: La réponse
+		Texte: La grande question sur la vie, l'univers et le reste.
+		Objectif: Gagner avec exactement 42 unités.
+		Secret: True
+		Partie: victoire >= 1, avoir.unite = 42
+	nice:
+		Titre: Nice.
+		Texte: Nice.
+		Objectif: Avoir exactement 69 $ en caisse.
+		Secret: True
+		Partie: tresor = 69
+	leet:
+		Titre: h4ck3r m4n
+		Texte: « Je suis dans le système. »
+		Objectif: Avoir exactement 1 337 $ en caisse.
+		Secret: True
+		Partie: tresor = 1337
+	quicksave:
+		Titre: F5 F5 F5 F5 F5
+		Texte: On ne sait jamais.
+		Objectif: Sauvegarder 10 fois dans une partie.
+		Partie: sauvegardes >= 10
+	ez:
+		Titre: Celle-là, elle va vieillir mal
+		Texte: On garde la capture d'écran.
+		Objectif: Écrire « ez » ou « facile » dans le chat... et perdre.
+		Secret: True
+		Partie: defaite >= 1, chat.ez >= 1
+	fair-play:
+		Titre: Mauvais perdant (non)
+		Texte: Votre mère serait fière.
+		Objectif: Écrire « gg » dans le chat, et perdre dignement.
+		Partie: defaite >= 1, chat.gg >= 1
+	monologue:
+		Titre: Il parle aux robots
+		Texte: Ils ne répondent pas, mais ils jugent.
+		Objectif: Écrire 30 messages dans une partie sans adversaire humain.
+		Partie: chat >= 30, ennemis.humains <= 0
+	noe:
+		Titre: L'arche de Noé
+		Texte: Deux de chaque. Sauf les licornes, elles étaient en retard.
+		Objectif: Posséder 35 types d'unités et de bâtiments différents en même temps.
+		Partie: avoir.types >= 35
+	hammer-time:
+		Titre: Stop ! Hammer time
+		Texte: Can't touch this.
+		Objectif: Donner 50 fois l'ordre Stop dans une partie.
+		Partie: ordres:stop >= 50
+	dispersion:
+		Titre: Circulez, y'a rien à voir
+		Texte: (Il y avait clairement quelque chose à voir.)
+		Objectif: Donner 40 fois l'ordre de dispersion dans une partie.
+		Partie: ordres:scatter >= 40
+	starcraft:
+		Titre: Tendinite coréenne
+		Texte: Le kiné vous appelle par votre prénom.
+		Objectif: Donner 6 000 ordres dans une partie.
+		Partie: ordres >= 6000
+	fantome:
+		Titre: Commandant de rien
+		Texte: L'armée, c'est surtout un état d'esprit.
+		Objectif: Gagner sans plus avoir une seule unité.
+		Partie: victoire >= 1, avoir.unite <= 0, temps >= 300
+	studio:
+		Titre: Studio 9 m², vue sur ruines
+		Texte: Douche dans la centrale. Dossier béton exigé.
+		Objectif: Gagner avec un seul bâtiment debout.
+		Partie: victoire >= 1, avoir.batiment = 1, temps >= 300
+	attila:
+		Titre: Ils passaient juste par là
+		Texte: Le dossier est chez notre avocat.
+		Objectif: Tuer 15 civils dans une partie.
+		Partie: tues.civil >= 15
+	ingenieurs:
+		Titre: Accident du travail
+		Texte: Il avait pourtant son casque.
+		Objectif: Perdre 15 ingénieurs dans une partie.
+		Partie: perdus:e6 >= 15
+	chenil:
+		Titre: Les 101 dalmatiens
+		Texte: Cruella a raccroché, elle trouvait ça excessif.
+		Objectif: Entraîner 101 chiens dans une partie.
+		Partie: produits:dog >= 101
+	medecins:
+		Titre: C'est un lupus ?
+		Texte: Ce n'est jamais un lupus.
+		Objectif: Avoir 10 médecins en même temps.
+		Partie: max.avoir:medi >= 10
+	avignon:
+		Titre: Sur le pont d'Avignon
+		Texte: On y danse. Puis il s'effondre.
+		Objectif: Construire 25 travées de pont CPC dans une partie.
+		Partie: produits:pont.cpc >= 25
+	pi:
+		Titre: Rond-point
+		Texte: 3,14159... on a arrêté de compter, pas vous.
+		Objectif: Terminer une partie en exactement 31 min 41 s (à 5 s près).
+		Secret: True
+		Partie: fin >= 1, temps >= 1896, temps <= 1906
+
+Elielistan:
+	eli-disparaitre:
+		Titre: Vous n'avez rien vu
+		Texte: L'endroit où nous étions il y a dix secondes vous salue.
+		Objectif: Elielistan : gagner en moins de 15 min avec 10 pertes au plus.
+		Partie: pays:elielistan >= 1, victoire >= 1, temps <= 900, perdus.unite <= 10
+	eli-nathan:
+		Titre: Nathan, pose ça
+		Texte: Il a dit « une dernière et j'arrive ». C'était il y a trente ennemis.
+		Objectif: Elielistan : Nathan fait 30 victimes dans une partie.
+		Partie: pays:elielistan >= 1, tues_par:nathan >= 30
+	eli-requin:
+		Titre: Baby Shark
+		Texte: Vous l'avez dans la tête, maintenant. Tiburón doo doo doo doo.
+		Objectif: Elielistan : les Tiburón coulent ou détruisent 10 cibles.
+		Partie: pays:elielistan >= 1, tues_par:tiburon >= 10
+	eli-cigognes:
+		Titre: Livraison en point relais
+		Texte: Vous étiez absent. Vos soldats ont été déposés chez le voisin.
+		Objectif: Elielistan : avoir 4 Pelícano en même temps.
+		Partie: pays:elielistan >= 1, max.avoir:pelicano >= 4
+	eli-zancudo:
+		Titre: Vous avez laissé la lumière allumée
+		Texte: Bzzzzzzzzzzzzzzzzzzz.
+		Objectif: Elielistan : lancer 150 Zancudo dans une partie.
+		Partie: pays:elielistan >= 1, produits:zancudo >= 150
+	eli-kirov:
+		Titre: Kirov reporting
+		Texte: On l'entend arriver. C'est tout l'intérêt.
+		Objectif: Elielistan : avoir 5 Kirov en même temps.
+		Partie: pays:elielistan >= 1, max.avoir:kirov >= 5
+	eli-portal:
+		Titre: Portal 3 confirmé
+		Texte: Speedy thing goes in, speedy thing comes out.
+		Objectif: Elielistan : ouvrir 6 Aguila Gate dans une partie.
+		Partie: pays:elielistan >= 1, pouvoir:elielistangate >= 6
+	eli-ojo:
+		Titre: Voyeurisme d'État
+		Texte: Jolis rideaux.
+		Objectif: Elielistan : utiliser 40 fois l'Ojo del Aguila au total.
+		Carriere: pouvoir:elielistanojo >= 40
+
+Rubénie:
+	rub-touche-rien:
+		Titre: J'AI DIT : TOUCHE À RIEN
+		Texte: L'ingénieur au pinceau a été muté.
+		Objectif: Rubénie : gagner sans rien vendre, avec 5 chars « Si ça tient, touche à rien » encore debout.
+		Partie: pays:rubenie >= 1, victoire >= 1, vendus <= 0, avoir:sicatient >= 5
+	rub-laden:
+		Titre: Il habitait à côté depuis cinq ans
+		Texte: Voisin discret, commandait beaucoup de pizzas.
+		Objectif: Rubénie : Rubenla-DEN réussit 5 captures dans une partie.
+		Partie: pays:rubenie >= 1, captures_par:rubenla.den >= 5
+	rub-bunkers:
+		Titre: Plus de bunkers que d'habitants
+		Texte: Le recensement a été annulé, faute de portes.
+		Objectif: Rubénie : avoir 20 bunkers en même temps.
+		Partie: pays:rubenie >= 1, max.avoir:bunker.rub >= 20
+	rub-taupe:
+		Titre: Le voisin du dessous
+		Texte: Il perce. Un dimanche.
+		Objectif: Rubénie : lancer 5 Opérations Taupe dans une partie.
+		Partie: pays:rubenie >= 1, pouvoir:rubenietaupe >= 5
+	rub-galactique:
+		Titre: Et le premier, il est où ?
+		Texte: Il n'accepte pas d'en parler.
+		Objectif: Rubénie : le Second Galactique fait 25 victimes dans une partie.
+		Partie: pays:rubenie >= 1, tues_par:second.galactique >= 25
+	rub-snowpiercer:
+		Titre: Snowpiercer
+		Texte: Mille et un wagons, et toujours pas de prise pour charger son téléphone.
+		Objectif: Rubénie : avoir eu BP-42, BP-43 et Zaamurets dans une partie.
+		Partie: pays:rubenie >= 1, max.avoir:bp42 >= 1, max.avoir:bp43 >= 1, max.avoir:zaamurets >= 1
+	rub-canal:
+		Titre: C'est ici qu'on a coincé un bateau ?
+		Texte: L'Ever Given vous envoie une carte postale.
+		Objectif: Rubénie : construire 3 Ferdinand de Lesseps dans une partie.
+		Partie: pays:rubenie >= 1, produits:tunnelier.avance >= 3
+	rub-longue:
+		Titre: Je ne cède pas un mètre
+		Texte: Pas même pour laisser passer l'ambulance.
+		Objectif: Rubénie : gagner une partie de plus de 90 minutes.
+		Partie: pays:rubenie >= 1, victoire >= 1, temps >= 5400
+
+Australouis:
+	aus-revolution:
+		Titre: Vous êtes des nôtres (glou, glou)
+		Texte: Il a changé de camp comme les autres.
+		Objectif: Australouis : faire changer de camp 20 unités ou bâtiments ennemis dans une partie.
+		Partie: pays:australouis >= 1, ralliements >= 20
+	aus-cheaper:
+		Titre: Vu sur Temu
+		Texte: Livré en 3 semaines. Le canon était en option.
+		Objectif: Australouis : construire 40 Cheaper dans une partie.
+		Partie: pays:australouis >= 1, produits:cheaper >= 40
+	aus-louis:
+		Titre: Louis, Louis, Louis et Louis
+		Texte: À table ! ... Non, pas toi. Toi non plus.
+		Objectif: Australouis : avoir 8 L-0U15 en même temps.
+		Partie: pays:australouis >= 1, max.avoir:l0u15 >= 8
+	aus-tsunami:
+		Titre: Surf's up
+		Texte: La serviette est trempée. La base aussi.
+		Objectif: Australouis : déclencher 4 tsunamis dans une partie.
+		Partie: pays:australouis >= 1, pouvoir:australouistsunami >= 4
+	aus-moustique:
+		Titre: Prise anti-moustiques vide
+		Texte: Il y en a un dans la chambre. Il y en a cent dans la base.
+		Objectif: Australouis : construire 100 Moustiques dans une partie.
+		Partie: pays:australouis >= 1, produits:moustique >= 100
+	aus-baleine:
+		Titre: Sauvez les baleines
+		Texte: En les produisant en série.
+		Objectif: Australouis : avoir 8 Baleine en même temps.
+		Partie: pays:australouis >= 1, max.avoir:baleine >= 8
+	aus-warthog:
+		Titre: Hakuna Matata
+		Texte: BRRRRRRRRRRT. Ça veut dire « sans souci ».
+		Objectif: Australouis : les Warthog font 40 victimes dans une partie.
+		Partie: pays:australouis >= 1, tues_par:warthog >= 40
+	aus-mothership:
+		Titre: Agence immobilière des îles
+		Texte: Bien rare. Inexistant hier.
+		Objectif: Australouis : avoir 2 Mothership en même temps.
+		Partie: pays:australouis >= 1, max.avoir:mothership >= 2
+
+Ananthanie:
+	ana-sept:
+		Titre: Sept minutes, montre en main
+		Texte: Et on a eu le temps de rincer les tasses.
+		Objectif: Ananthanie : gagner en 7 minutes ou moins.
+		Partie: pays:ananthanie >= 1, victoire >= 1, temps <= 420
+	ana-the:
+		Titre: Les six premières, on prend le thé
+		Texte: Un nuage de lait, deux nuages de drones.
+		Objectif: Ananthanie : ne rien détruire pendant 6 minutes, puis gagner avant la 20e.
+		Partie: pays:ananthanie >= 1, victoire >= 1, premier.tue >= 360, temps <= 1200
+	ana-blitz:
+		Titre: Blitz 7 fois 7
+		Texte: La table de 7, la seule que Zarathen connaisse par cœur.
+		Objectif: Ananthanie : utiliser 49 fois le Blitz 7 au total.
+		Carriere: pouvoir:ananthanieblitz >= 49
+	ana-gustav:
+		Titre: Gustav a éternué
+		Texte: À vos souhaits, code postal 75.
+		Objectif: Ananthanie : le Schwerer Gustav détruit 25 cibles dans une partie.
+		Partie: pays:ananthanie >= 1, tues_par:gustav >= 25
+	ana-ruches:
+		Titre: Apiculteur sans masque
+		Texte: Le miel a un goût de kérosène.
+		Objectif: Ananthanie : avoir 7 Ruches en même temps.
+		Partie: pays:ananthanie >= 1, max.avoir:ruche >= 7
+	ana-vyn:
+		Titre: Dégustation de vyn
+		Texte: Notes de fruits rouges, longue en bouche, explosive à l'arrivée.
+		Objectif: Ananthanie : avoir eu un Lunkravyn, un Vidravyn et un Agnivyn dans une partie.
+		Partie: pays:ananthanie >= 1, max.avoir:lunkravyn >= 1, max.avoir:vidravyn >= 1, max.avoir:agnivyn >= 1
+	ana-orthophoniste:
+		Titre: Rendez-vous chez l'orthophoniste
+		Texte: Vidrakarn, Karnvasha, Karnthal, Kheshkarn. Répétez, plus vite.
+		Objectif: Ananthanie : avoir eu ces quatre-là dans une partie.
+		Partie: pays:ananthanie >= 1, max.avoir:vidrakarn >= 1, max.avoir:karnvasha >= 1, max.avoir:karnthal >= 1, max.avoir:kheshkarn >= 1
+	ana-fraternite:
+		Titre: Fraternité obligatoire
+		Texte: On est tous frères. Signe ici.
+		Objectif: Ananthanie : invoquer 3 Pactes de Fraternité dans une partie.
+		Partie: pays:ananthanie >= 1, pouvoir:ananthaniefraternite >= 3
+
+Fétichistan:
+	fet-pied:
+		Titre: C'est le pied
+		Texte: Liberté, égalité, voûte plantaire.
+		Objectif: Fétichistan : gagner 3 parties.
+		Carriere: victoires:fetichistan >= 3
+	fet-pointure:
+		Titre: Vous l'avez en 67 ?
+		Texte: Le vendeur est parti en réserve en 2019.
+		Objectif: Fétichistan : avoir 67 unités en même temps.
+		Partie: pays:fetichistan >= 1, avoir.unite >= 67
+	fet-mode:
+		Titre: Crime contre la mode
+		Texte: La Cour de La Haye a été saisie.
+		Objectif: Fétichistan : avoir une Sandale et une Chaussette en même temps.
+		Partie: pays:fetichistan >= 1, avoir:sandale >= 1, avoir:chaussette >= 1
+	fet-machine:
+		Titre: Où va la deuxième chaussette ?
+		Texte: La machine à laver refuse de témoigner.
+		Objectif: Fétichistan : perdre 7 Chaussettes dans une partie.
+		Partie: pays:fetichistan >= 1, perdus:chaussette >= 7
+	fet-firo:
+		Titre: Ce succès n'existe pas
+		Texte: Le FIRO vous remercie de ne pas l'avoir lu.
+		Objectif: Fétichistan : réussir 8 infiltrations dans une partie.
+		Secret: True
+		Partie: pays:fetichistan >= 1, infiltrations >= 8
+	fet-maxi:
+		Titre: Oups, j'ai marché dedans
+		Texte: C'était un char, je crois. Ça porte bonheur du pied gauche.
+		Objectif: Fétichistan : le Maxi Panard écrase 30 ennemis dans une partie.
+		Partie: pays:fetichistan >= 1, ecrases_par:maxi.panard >= 30
+	fet-achille:
+		Titre: Le talon d'Achille du Talon d'Achille
+		Texte: C'était la DCA.
+		Objectif: Fétichistan : perdre 3 Talon d'Achille dans une partie.
+		Partie: pays:fetichistan >= 1, perdus:talon.achille >= 3
+	fet-semelle:
+		Titre: Marcher sur les nuages
+		Texte: Semelle à mémoire de forme, coussin d'air, canons de série.
+		Objectif: Fétichistan : faire décoller une Semelle céleste.
+		Partie: pays:fetichistan >= 1, avoir:semelle.celeste >= 1
+	fet-suisse:
+		Titre: Optimisation fiscale agressive
+		Texte: Tout est légal. On a vérifié avec la loi qu'on a écrite.
+		Objectif: Fétichistan : avoir 30 000 $ en caisse.
+		Partie: pays:fetichistan >= 1, tresor >= 30000

@@ -92,7 +92,8 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 				{
 					var pm = Moi?.PlayerActor.TraitOrDefault<PowerManager>();
 					var surplus = pm != null ? pm.ExcessPower : 0;
-					return $"Énergie : 10 MW coûtent {D?.Info.Prix ?? 11} $ par minute. Votre surplus : {surplus} MW.";
+					var reputation = Moi != null && D != null ? D.Reputation(Moi) : 100;
+					return $"Vous : {Diplomatie.NomReputation(reputation)} ({reputation}/100). 10 MW coûtent {D?.Info.Prix ?? 11} $/min, surplus : {surplus} MW. Caution de trêve : {D?.Info.Caution ?? 3000} $.";
 				};
 
 			var fermer = bas.GetOrNull<ButtonWidget>("FERMER");
@@ -158,6 +159,10 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 			nom.GetText = () => p.PlayerName;
 			nom.GetColor = () => p.Color;
 
+			var reputation = ligne.Get<LabelWidget>("REPUTATION");
+			reputation.GetText = () => $"{Diplomatie.NomReputation(D.Reputation(p))} ({D.Reputation(p)}/100)";
+			reputation.GetColor = () => D.Reputation(p) > 75 ? Color.LightGreen : D.Reputation(p) > 25 ? Color.Orange : Color.Red;
+
 			// --- Cessez-le-feu ---
 			ligne.Get<LabelWidget>("ETAT").GetText = () => EtatTreve(p);
 			Bouton(ligne, "B1", () => BoutonTreve(p, 0));
@@ -178,6 +183,9 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 				return "Allié";
 
 			var t = D.TreveEntre(Moi, p);
+			if (t != null && t.Rupture < 0 && t.CasusBelli(Moi, D.Tick))
+				return $"Casus belli ! Trêve : encore {Diplomatie.DureeRestante(t.Fin - D.Tick)}";
+
 			if (t != null)
 				return t.Rupture >= 0
 					? $"Trêve rompue : guerre dans {Diplomatie.DureeRestante(t.Rupture - D.Tick)}"
@@ -191,6 +199,9 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 			if (envoyee != null)
 				return $"Trêve de {envoyee.Valeur} min proposée...";
 
+			if (D.Ennemis(Moi, p) && !D.PeutPayerCaution(Moi))
+				return $"En guerre — trêve : il faut {D.Info.Caution} $";
+
 			return D.Ennemis(Moi, p) ? "En guerre — proposer une trêve :" : "Neutre";
 		}
 
@@ -201,7 +212,7 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 
 			var t = D.TreveEntre(Moi, p);
 			if (t != null)
-				return i == 0 && t.Rupture < 0 ? ("Rompre", () => Ordre(p, "treve-rompre")) : (null, null);
+				return i == 0 && D.PeutRompre(t, Moi) ? (t.CasusBelli(Moi, D.Tick) ? "Riposter" : "Trahir", () => Ordre(p, "treve-rompre")) : (null, null);
 
 			if (D.PropositionDe(p, Moi, TypeProposition.Treve) != null)
 				return i == 0 ? ("Accepter", () => Ordre(p, "treve-accepter"))
@@ -210,7 +221,7 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 			if (D.PropositionDe(Moi, p, TypeProposition.Treve) != null)
 				return i == 0 ? ("Annuler", () => Ordre(p, "treve-annuler")) : (null, null);
 
-			if (!D.PeutProposerTreve(Moi, p) || i >= D.Info.Durees.Length)
+			if (!D.PeutProposerTreve(Moi, p) || !D.PeutPayerCaution(Moi) || i >= D.Info.Durees.Length)
 				return (null, null);
 
 			var minutes = D.Info.Durees[i];

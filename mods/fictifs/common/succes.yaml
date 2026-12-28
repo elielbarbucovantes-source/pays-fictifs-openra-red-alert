@@ -1,0 +1,13 @@
+# =====================================================================
+# PAYS FICTIFS — succès
+# Liste, textes et conditions : mods/fictifs/succes.yaml.
+# Ces deux traits ne font qu'observer la partie, pour le joueur de ce PC.
+# Code : Traits/World/SuiviSucces.cs, Succes/StockSucces.cs,
+#   Widgets/Logic/SuccesLogic.cs. Écran : chrome/succes.yaml.
+# =====================================================================
+
+World:
+	SuiviSucces:
+
+^ExistsInWorld:
+	SujetSucces:

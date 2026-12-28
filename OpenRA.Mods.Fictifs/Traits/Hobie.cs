@@ -109,6 +109,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 		void Poser(Actor self)
 		{
 			charge = 0;
+			SuiviSucces.Signaler(self.Owner, "gateaux");
 			var cell = self.Location;
 			var owner = self.Owner;
 			self.World.AddFrameEndTask(w =>
@@ -301,6 +302,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 			var proprio = self.Owner.PlayerActor.Trait<PlayerResources>();
 			var partis = new List<Actor>();
 			var n = 0;
+			var gourmands = 0;
 			foreach (var kv in mangeurs)
 			{
 				var a = kv.Key;
@@ -316,18 +318,26 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 				n++;
 				if (a.Owner == self.Owner)
+				{
+					gourmands++;
 					continue;
+				}
 
 				var pris = -a.Owner.PlayerActor.Trait<PlayerResources>().ChangeCash(-info.DrainPerSecond);
 				if (pris > 0)
 				{
 					proprio.GiveCash(pris);
 					gains += pris;
+					SuiviSucces.Signaler(self.Owner, "gateau.gains", pris);
+					SuiviSucces.Signaler(a.Owner, "gateau.note", pris);
 				}
 			}
 
 			foreach (var a in partis)
 				mangeurs.Remove(a);
+
+			SuiviSucces.SignalerMaximum(self.Owner, "gateau.convives.max", n);
+			SuiviSucces.SignalerMaximum(self.Owner, "gateau.gourmands.max", gourmands);
 
 			if (n == 0)
 				return;

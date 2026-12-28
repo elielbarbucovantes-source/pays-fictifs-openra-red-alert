@@ -1,0 +1,104 @@
+# Écran « Succès » du menu principal (Widgets/Logic/SuccesLogic.cs, liste : succes.yaml).
+Background@SUCCES_PANEL:
+	Logic: SuccesLogic
+	X: (WINDOW_RIGHT - WIDTH) / 2
+	Y: (WINDOW_BOTTOM - HEIGHT) / 2
+	Width: 880
+	Height: 620
+	Children:
+		Label@TITRE:
+			Y: 18
+			Width: PARENT_RIGHT
+			Height: 25
+			Font: Bold
+			Align: Center
+			Text: Succès
+		ProgressBar@BARRE_TOTAL:
+			X: 20
+			Y: 50
+			Width: PARENT_RIGHT - 40
+			Height: 20
+		Label@TEXTE_TOTAL:
+			X: 20
+			Y: 50
+			Width: PARENT_RIGHT - 40
+			Height: 20
+			Font: Bold
+			Align: Center
+			Contrast: true
+		Container@CATEGORIES:
+			X: 20
+			Y: 82
+			Width: 180
+			Height: 480
+			Children:
+				Button@CATEGORIE_MODELE:
+					Width: 180
+					Height: 30
+					Font: Bold
+		ScrollPanel@LISTE:
+			X: 210
+			Y: 82
+			Width: PARENT_RIGHT - 230
+			Height: 480
+			TopBottomSpacing: 6
+			ItemSpacing: 4
+			Children:
+				Container@SUCCES_MODELE:
+					X: 6
+					Width: PARENT_RIGHT - 36
+					Height: 60
+					Children:
+						Image@INSIGNE:
+							X: 6
+							Y: 6
+							Width: 16
+							Height: 16
+							ImageCollection: grades
+							ImageName: marechal
+						Label@NOM:
+							X: 32
+							Y: 2
+							Width: PARENT_RIGHT - 190
+							Height: 22
+							Font: Bold
+						Label@TEXTE:
+							X: 32
+							Y: 24
+							Width: PARENT_RIGHT - 190
+							Height: 16
+							Font: Small
+							VAlign: Top
+						Label@OBJECTIF:
+							X: 32
+							Y: 40
+							Width: PARENT_RIGHT - 190
+							Height: 16
+							Font: Small
+							VAlign: Top
+						Label@ETAT:
+							X: PARENT_RIGHT - 150
+							Y: 2
+							Width: 145
+							Height: 22
+							Font: Small
+							Align: Right
+						ProgressBar@BARRE:
+							X: PARENT_RIGHT - 150
+							Y: 27
+							Width: 145
+							Height: 12
+		Label@AIDE:
+			X: 20
+			Y: PARENT_BOTTOM - 45
+			Width: PARENT_RIGHT - 220
+			Height: 25
+			Font: Small
+		Button@FERMER:
+			X: PARENT_RIGHT - 180
+			Y: PARENT_BOTTOM - 45
+			Width: 160
+			Height: 25
+			Text: Fermer
+			Font: Bold
+			Key: escape

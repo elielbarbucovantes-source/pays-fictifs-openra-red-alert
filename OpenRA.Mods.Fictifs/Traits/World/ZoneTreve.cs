@@ -1,0 +1,202 @@
+#region Copyright & License Information
+/*
+ * Copyright (c) The OpenRA Developers and Contributors
+ * This file is part of OpenRA, which is free software. It is made
+ * available to you under the terms of the GNU General Public License
+ * as published by the Free Software Foundation, either version 3 of
+ * the License, or (at your option) any later version. For more
+ * information, see COPYING.
+ */
+#endregion
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using OpenRA.Mods.Common.Traits;
+using OpenRA.Traits;
+
+namespace OpenRA.Mods.Fictifs.Traits
+{
+	// Zone interdite d'une trêve (Diplomatie.cs) : les cases proches des bâtiments de l'autre camp.
+	//
+	// Une case disputée appartient au bâtiment le plus proche : deux bases voisines restent
+	// utilisables. Une unité qui entre est renvoyée à la dernière case qu'elle occupait dehors.
+	// Celles qui étaient déjà dedans (signature, débarquement) ont un délai pour sortir, puis
+	// donnent un casus belli. Une unité rattrapée par une base qui s'agrandit est tolérée : sinon,
+	// il suffirait de construire à côté d'une armée pour gagner sa caution. Les collecteurs et les avions qui ne
+	// savent pas s'arrêter en vol sont libres ; les unités des IA rentrent toutes seules.
+	public class ZoneTreve
+	{
+		sealed class Suivi
+		{
+			public CPos? Dehors;
+			public int Entree = -1;
+			public bool Toleree;
+			public int Renvoi = int.MinValue / 2;
+		}
+
+		readonly World world;
+		readonly DiplomatieInfo info;
+		readonly Player j1, j2;
+		readonly CellLayer<int> d1, d2;
+		readonly Dictionary<Actor, Suivi> suivis = new();
+
+		public readonly List<(WPos A, WPos B, CPos Case)> Bords = new();
+
+		public ZoneTreve(World world, DiplomatieInfo info, Player j1, Player j2)
+		{
+			this.world = world;
+			this.info = info;
+			this.j1 = j1;
+			this.j2 = j2;
+			d1 = new CellLayer<int>(world.Map);
+			d2 = new CellLayer<int>(world.Map);
+			Calculer();
+		}
+
+		/// <summary>La case est-elle dans la zone de ce joueur, interdite à l'autre ?</summary>
+		public bool Contient(Player proprietaire, CPos c)
+		{
+			var (sienne, autre) = proprietaire == j1 ? (d1, d2) : (d2, d1);
+			return sienne.Contains(c) && sienne[c] != int.MaxValue && sienne[c] < autre[c];
+		}
+
+		public void Calculer()
+		{
+			d1.Clear(int.MaxValue);
+			d2.Clear(int.MaxValue);
+			var r = info.RayonZone;
+			foreach (var b in world.ActorsHavingTrait<Building>())
+			{
+				if (b.IsDead || !b.IsInWorld || (b.Owner != j1 && b.Owner != j2) || b.Info.HasTraitInfo<LineBuildInfo>())
+					continue;
+
+				var couche = b.Owner == j1 ? d1 : d2;
+				var centre = world.Map.CellContaining(b.CenterPosition);
+				for (var y = -r; y <= r; y++)
+				{
+					for (var x = -r; x <= r; x++)
+					{
+						var d = x * x + y * y;
+						var c = centre + new CVec(x, y);
+						if (d <= r * r && couche.Contains(c) && d < couche[c])
+							couche[c] = d;
+					}
+				}
+			}
+
+			// Contour dessiné chez le joueur local : affichage seulement.
+			Bords.Clear();
+			var local = world.LocalPlayer;
+			if (local != j1 && local != j2)
+				return;
+
+			var hote = local == j1 ? j2 : j1;
+			foreach (var c in world.Map.AllCells)
+			{
+				if (!Contient(hote, c))
+					continue;
+
+				var p = world.Map.CenterOfCell(c);
+				void Bord(int dx, int dy, WVec a, WVec b)
+				{
+					if (!Contient(hote, c + new CVec(dx, dy)))
+						Bords.Add((p + a, p + b, c));
+				}
+
+				Bord(0, -1, new WVec(-512, -512, 0), new WVec(512, -512, 0));
+				Bord(0, 1, new WVec(-512, 512, 0), new WVec(512, 512, 0));
+				Bord(-1, 0, new WVec(-512, -512, 0), new WVec(-512, 512, 0));
+				Bord(1, 0, new WVec(512, -512, 0), new WVec(512, 512, 0));
+			}
+		}
+
+		static bool Concernee(Actor a)
+		{
+			if (a.IsDead || !a.IsInWorld || a.Info.HasTraitInfo<HarvesterInfo>())
+				return false;
+
+			var avion = a.Info.TraitInfoOrDefault<AircraftInfo>();
+			return avion == null || avion.CanHover;
+		}
+
+		/// <summary>Bloque les entrées et surveille les unités déjà dedans.</summary>
+		public void Surveiller(int tick, Action<Player, Player> premiereEntree, Action<Player, Player> violation)
+		{
+			foreach (var a in suivis.Keys.Where(a => a.IsDead || a.Disposed || (a.Owner != j1 && a.Owner != j2)).ToList())
+				suivis.Remove(a);
+
+			var dedansAvant = suivis.Where(s => s.Value.Entree >= 0).Select(s => s.Key.Owner).ToHashSet();
+			var entres = new HashSet<Player>();
+			var fautifs = new HashSet<Player>();
+			foreach (var am in world.ActorsWithTrait<IMove>().ToList())
+			{
+				var a = am.Actor;
+				if ((a.Owner != j1 && a.Owner != j2) || !Concernee(a))
+					continue;
+
+				var hote = a.Owner == j1 ? j2 : j1;
+				if (!suivis.TryGetValue(a, out var s))
+					suivis[a] = s = new Suivi();
+
+				if (!Contient(hote, a.Location))
+				{
+					s.Dehors = a.Location;
+					s.Entree = -1;
+					s.Toleree = false;
+					continue;
+				}
+
+				if (s.Dehors != null && Contient(hote, s.Dehors.Value))
+				{
+					s.Dehors = null;
+					s.Entree = -1;
+					s.Toleree = true;
+				}
+
+				if (s.Toleree && !a.Owner.IsBot)
+					continue;
+
+				if (s.Dehors != null)
+				{
+					if (tick - s.Renvoi >= info.IntervalleRenvoi)
+						Renvoyer(a, am.Trait, s, s.Dehors.Value, 0, tick);
+				}
+				else if (a.Owner.IsBot && tick - s.Renvoi >= 5 * info.IntervalleRenvoi)
+				{
+					var maison = world.ActorsHavingTrait<Building>()
+						.Where(b => b.Owner == a.Owner && !b.IsDead && b.IsInWorld && !b.Info.HasTraitInfo<LineBuildInfo>())
+						.OrderBy(b => (b.Location - a.Location).LengthSquared).ThenBy(b => b.ActorID).FirstOrDefault();
+					if (maison != null)
+						Renvoyer(a, am.Trait, s, maison.Location, 5, tick);
+				}
+
+				if (s.Entree < 0)
+				{
+					s.Entree = tick;
+					if (s.Dehors == null)
+						entres.Add(a.Owner);
+				}
+				else if (!a.Owner.IsBot && tick - s.Entree >= info.DelaiSortie)
+					fautifs.Add(a.Owner);
+			}
+
+			foreach (var p in new[] { j1, j2 })
+			{
+				var hote = p == j1 ? j2 : j1;
+				if (entres.Contains(p) && !dedansAvant.Contains(p))
+					premiereEntree(p, hote);
+
+				if (fautifs.Contains(p))
+					violation(p, hote);
+			}
+		}
+
+		static void Renvoyer(Actor a, IMove move, Suivi s, CPos vers, int proche, int tick)
+		{
+			s.Renvoi = tick;
+			a.CancelActivity();
+			a.QueueActivity(move.MoveTo(vers, proche, evaluateNearestMovableCell: true));
+		}
+	}
+}

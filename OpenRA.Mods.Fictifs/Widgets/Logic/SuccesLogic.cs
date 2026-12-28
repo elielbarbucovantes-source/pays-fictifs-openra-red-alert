@@ -1,0 +1,209 @@
+#region Copyright & License Information
+/*
+ * Copyright (c) The OpenRA Developers and Contributors
+ * This file is part of OpenRA, which is free software. It is made
+ * available to you under the terms of the GNU General Public License
+ * as published by the Free Software Foundation, either version 3 of
+ * the License, or (at your option) any later version. For more
+ * information, see COPYING.
+ */
+#endregion
+
+using System.Collections.Generic;
+using System.Linq;
+using OpenRA.Mods.Common.Widgets;
+using OpenRA.Mods.Fictifs.Succes;
+using OpenRA.Primitives;
+using OpenRA.Widgets;
+
+namespace OpenRA.Mods.Fictifs.Widgets.Logic
+{
+	/// <summary>Bouton « Succès » du menu principal, avec le nombre de succès pas encore vus.</summary>
+	public class SuccesBoutonLogic : ChromeLogic
+	{
+		[ObjectCreator.UseCtor]
+		public SuccesBoutonLogic(ButtonWidget widget)
+		{
+			widget.GetText = () => StockSucces.NonVus > 0 ? $"Succès ({StockSucces.NonVus} new)" : "Succès";
+			widget.OnClick = () =>
+			{
+				// Le menu reste en place derrière la fenêtre : on le masque le temps de l'écran.
+				var masques = new[] { widget.Parent.Parent, Ui.Root.GetOrNull("NEWS_BG") }.Where(w => w != null).ToArray();
+				var visibles = masques.Select(w => w.IsVisible).ToArray();
+				foreach (var w in masques)
+					w.IsVisible = () => false;
+
+				Ui.OpenWindow("SUCCES_PANEL", new WidgetArgs
+				{
+					{
+						"onExit", () =>
+						{
+							for (var i = 0; i < masques.Length; i++)
+								masques[i].IsVisible = visibles[i];
+						}
+					}
+				});
+			};
+		}
+	}
+
+	/// <summary>Écran des succès : catégories à gauche, liste et avancement à droite.</summary>
+	public class SuccesLogic : ChromeLogic
+	{
+		static readonly Color Or = Color.FromArgb(255, 208, 64);
+		static readonly Color Gris = Color.FromArgb(205, 205, 205);
+		static readonly Color Sombre = Color.FromArgb(175, 165, 160);
+
+		static readonly Dictionary<string, string> Drapeaux = new()
+		{
+			{ "Elielistan", "elielistan" },
+			{ "Rubénie", "rubenie" },
+			{ "Australouis", "australouis" },
+			{ "Ananthanie", "ananthanie" },
+			{ "Fétichistan", "fetichistan" },
+		};
+
+		readonly ScrollPanelWidget liste;
+		readonly Widget modele;
+		readonly HashSet<string> nouveaux;
+		string categorie;
+
+		[ObjectCreator.UseCtor]
+		public SuccesLogic(Widget widget, System.Action onExit)
+		{
+			var tous = CatalogueSucces.Tous;
+			nouveaux = tous.Where(s => StockSucces.EstNouveau(s.Id)).Select(s => s.Id).ToHashSet();
+			StockSucces.ToutVu();
+
+			liste = widget.Get<ScrollPanelWidget>("LISTE");
+			modele = liste.Get("SUCCES_MODELE");
+
+			var faits = tous.Count(s => StockSucces.Debloque(s.Id));
+			var part = tous.Count > 0 ? faits * 100 / tous.Count : 0;
+			widget.Get<ProgressBarWidget>("BARRE_TOTAL").Percentage = part;
+			widget.Get<LabelWidget>("TEXTE_TOTAL").Text = $"{faits} / {tous.Count} succès ({part} %)";
+			widget.Get<LabelWidget>("AIDE").Text = "Escarmouches et parties en ligne, sans triche. Les « ??? » se méritent.";
+
+			var categories = widget.Get("CATEGORIES");
+			var bouton = categories.Get<ButtonWidget>("CATEGORIE_MODELE");
+			categories.RemoveChild(bouton);
+			var y = 0;
+			foreach (var c in new string[] { null }.Concat(tous.Select(s => s.Categorie).Distinct()))
+			{
+				var cat = c;
+				var membres = tous.Where(s => cat == null || s.Categorie == cat).ToList();
+				var texte = $"{cat ?? "Tous"}  {membres.Count(s => StockSucces.Debloque(s.Id))}/{membres.Count}";
+				var b = (ButtonWidget)bouton.Clone();
+				b.Bounds = new Rectangle(0, y, b.Bounds.Width, b.Bounds.Height);
+				b.GetText = () => texte;
+				b.IsHighlighted = () => categorie == cat;
+				b.OnClick = () => Afficher(cat);
+				categories.AddChild(b);
+				y += b.Bounds.Height + 6;
+			}
+
+			widget.Get<ButtonWidget>("FERMER").OnClick = () =>
+			{
+				Ui.CloseWindow();
+				onExit();
+			};
+
+			Afficher(null);
+		}
+
+		static int Remplir(LabelWidget label, string texte, int y, Color couleur)
+		{
+			var police = Game.Renderer.Fonts[label.Font];
+			var coupe = WidgetUtils.WrapText(texte, label.Bounds.Width, police);
+			var hauteur = police.Measure(coupe).Y;
+			label.GetText = () => coupe;
+			label.GetColor = () => couleur;
+			label.Bounds = new Rectangle(label.Bounds.X, y, label.Bounds.Width, hauteur);
+			return y + hauteur + 4;
+		}
+
+		void Afficher(string cat)
+		{
+			categorie = cat;
+			liste.RemoveChildren();
+			foreach (var s in CatalogueSucces.Tous.Where(s => cat == null || s.Categorie == cat))
+			{
+				var debloque = StockSucces.Debloque(s.Id);
+				var cache = s.Secret && !debloque;
+				var ligne = modele.Clone();
+
+				var insigne = ligne.Get<ImageWidget>("INSIGNE");
+				insigne.IsVisible = () => debloque;
+
+				var nom = ligne.Get<LabelWidget>("NOM");
+				var titre = cache ? "???" : s.Titre;
+				if (cat == null && Drapeaux.ContainsKey(s.Categorie))
+					titre += $"  [{s.Categorie}]";
+				if (nouveaux.Contains(s.Id))
+					titre += "  — NEW";
+				nom.GetText = () => titre;
+				nom.GetColor = () => debloque ? Or : Color.White;
+
+				var y = Remplir(ligne.Get<LabelWidget>("TEXTE"), cache ? "Indice : " + s.Texte : s.Texte, 25, debloque ? Color.White : Gris);
+				y = Remplir(ligne.Get<LabelWidget>("OBJECTIF"), cache ? "Succès secret." : s.Objectif, y, debloque ? Gris : Sombre);
+
+				var (part, texte) = StockSucces.Avancement(s);
+				var etat = ligne.Get<LabelWidget>("ETAT");
+				var date = StockSucces.Date(s.Id);
+				var texteEtat = date != null ? date.Value.ToString("dd/MM/yyyy") : cache ? "" : texte ?? "";
+				etat.GetText = () => texteEtat;
+				etat.GetColor = () => debloque ? Or : Gris;
+
+				var barre = ligne.Get<ProgressBarWidget>("BARRE");
+				var pourcent = (int)(part * 100);
+				barre.GetPercentage = () => pourcent;
+				barre.IsVisible = () => !debloque && !cache && texte != null;
+
+				ligne.Bounds = new Rectangle(ligne.Bounds.X, ligne.Bounds.Y, ligne.Bounds.Width, y + 6);
+				liste.AddChild(ligne);
+			}
+
+			liste.ScrollToTop();
+		}
+	}
+
+	/// <summary>Bandeau affiché quelques secondes en partie quand un succès est débloqué.</summary>
+	public class SuccesAnnonceLogic : ChromeLogic
+	{
+		const int Duree = 6000;
+
+		readonly World world;
+		readonly LabelWidget titre;
+		readonly LabelWidget texte;
+		DefinitionSucces affiche;
+		long fin;
+
+		[ObjectCreator.UseCtor]
+		public SuccesAnnonceLogic(Widget widget, World world)
+		{
+			this.world = world;
+			titre = widget.Get<LabelWidget>("TITRE");
+			texte = widget.Get<LabelWidget>("TEXTE");
+			// Seul le fond est masqué : un widget invisible ne reçoit plus Tick.
+			widget.Get("FOND").IsVisible = () => affiche != null;
+			titre.GetText = () => affiche?.Titre ?? "";
+			texte.GetText = () => affiche == null ? "" : WidgetUtils.TruncateText(affiche.Texte, texte.Bounds.Width, Game.Renderer.Fonts[texte.Font]);
+
+			// Ceux gagnés en quittant la partie précédente se voient dans le menu.
+			StockSucces.Annonces.Clear();
+		}
+
+		public override void Tick()
+		{
+			if (affiche != null && Game.RunTime >= fin)
+				affiche = null;
+
+			if (affiche != null || StockSucces.Annonces.Count == 0)
+				return;
+
+			affiche = StockSucces.Annonces.Dequeue();
+			fin = Game.RunTime + Duree;
+			Game.Sound.PlayNotification(world.Map.Rules, null, "Sounds", "Beacon", null);
+		}
+	}
+}
