@@ -1059,7 +1059,8 @@ SOMMAIRE
 ■ RUBENLA-DEN
   Pays : Rubénie
   Description :
-    Steals enemy credits. Hijacks enemy vehicles.  Unarmed
+    Vole l'argent des raffineries et silos ennemis. Capture les autres bâtiments ennemis (8 s).
+    Détourne les véhicules ennemis. Sans arme
   Statistiques :
     Coût 500 $ · PV 5 000 · Blindage aucun · Vitesse 68 · Vision 5 cases
     Arme : aucune

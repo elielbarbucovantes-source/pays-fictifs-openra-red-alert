@@ -145,15 +145,22 @@ ECLAIREUR:
 		IsPlayerPalette: true
 		UncloakOn: Attack, Move, Load, Unload, Dock, Damage
 
-# Rubenla-DEN : le voleur soviétique, sous son nom rubénien.
+# Rubenla-DEN : le voleur soviétique, sous son nom rubénien. Il capture aussi
+# les bâtiments, comme l'ingénieur (8 s, l'unité est consommée). Sur une raffinerie
+# ou un silo, le vol d'argent reste prioritaire (ordre Infiltrate avant CaptureActor).
 RUBENLA.DEN:
 	Inherits: THF
 	RenderSprites:
 		Image: thf
 	Buildable:
 		Prerequisites: ~infantry.rubenie, dome, ~techlevel.medium
+		Description: Vole l'argent des raffineries et silos ennemis.\nCapture les autres bâtiments ennemis (8 s).\nDétourne les véhicules ennemis.\n  Sans arme
 	Tooltip:
 		Name: Rubenla-DEN
+	Captures@BATIMENT:
+		CaptureTypes: building
+		PlayerExperience: 10
+		CaptureDelay: 200
 
 # Second Galactique : à la fois officier (aura sur les unités rubéniennes
 # proches) et combattant d'élite (Tesla, charges de démolition), chaque
