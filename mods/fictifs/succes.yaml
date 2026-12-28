@@ -20,6 +20,7 @@
 #	base              produits.unite, produits.G, produits.mur, produits:X, vendus, vendus:X
 #	                  avoir.unite, avoir.batiment, avoir.elite, avoir.types, avoir:X (en ce moment) ; max.avoir... (record)
 #	capture           captures.G, captures:X, captures_par:X, captures.neutre, voles, voles:X, ralliements, infiltrations
+#	transport         parachutes (mes unités posées en parachute), debarquement.max (barges ayant déposé une unité en 2 min)
 #	argent, énergie   tresor, tresor.max, fauche (s à 0 $), energie, panne (s), virements, virements.total
 #	                  energie.vendue, energie.vendue.ennemi ($)
 #	trêves            treves, treves.minutes, treves.tenues, treves.rompues, treves.eclair (rompue en 30 s), treves.trahies
@@ -275,6 +276,21 @@ Guerre:
 		Texte: La guerre se gagne depuis un fauteuil, avec un gros bouton rouge.
 		Objectif: Gagner en ne détruisant qu'avec des pouvoirs spéciaux : bombe atomique, frappes... (défenses permises, 10 cibles au moins).
 		Partie: victoire >= 1, tues.arme.pouvoir >= 10, tues.arme.terre <= 0, tues.arme.mer <= 0, tues.arme.air <= 0
+	colonisateur:
+		Titre: Le colonisateur
+		Texte: « C'est joli chez vous. C'est chez moi. »
+		Objectif: Capturer 5 MCV et 10 bâtiments ennemis (au total, toutes parties confondues).
+		Carriere: captures:mcv >= 5, captures.batiment >= 10
+	six-juin:
+		Titre: 6 juin 45
+		Texte: Un an de retard, mais quelle entrée.
+		Objectif: Débarquer des unités avec au moins 12 barges de débarquement différentes en 2 minutes.
+		Partie: debarquement.max >= 12
+	quatorze-juillet:
+		Titre: 14 juillet
+		Texte: Le défilé passe par chez vous. Par le toit.
+		Objectif: Parachuter 100 unités dans une partie.
+		Partie: parachutes >= 100
 
 Économie:
 	picsou:

@@ -44,6 +44,9 @@ namespace OpenRA.Mods.Fictifs.Traits
 		const int TicksParSeconde = 25;
 		const int IntervalleSauvegarde = 60 * TicksParSeconde;
 
+		// Durée d'un débarquement (2 min).
+		const int DureeDebarquement = 120 * TicksParSeconde;
+
 		// Coût d'un « David » et d'un « Goliath ».
 		const int CoutDavid = 200;
 		const int CoutGoliath = 2500;
@@ -57,6 +60,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 		readonly Dictionary<Player, int> ruptures = new();
 		readonly HashSet<Player> adversaires = new();
 		readonly Queue<int> victimes = new();
+		readonly Dictionary<uint, int> debarquements = new();
 		readonly Dictionary<string, string> genres = new();
 
 		HashSet<string> avionsDePouvoirs;
@@ -558,6 +562,38 @@ namespace OpenRA.Mods.Fictifs.Traits
 				Observer(() => Ajouter("infiltrations"));
 		}
 
+		// Un débarquement : les barges différentes qui ont déposé une unité depuis DureeDebarquement.
+		public void Debarque(Actor barge, Actor passager)
+		{
+			if (barge.Owner != moi || barge.IsDead)
+				return;
+
+			Observer(() =>
+			{
+				if (Genre(barge.Info) != "navire" || Genre(passager.Info) == null)
+					return;
+
+				var limite = world.WorldTick - DureeDebarquement;
+				debarquements[barge.ActorID] = world.WorldTick;
+				foreach (var id in debarquements.Where(d => d.Value < limite).Select(d => d.Key).ToList())
+					debarquements.Remove(id);
+
+				Maximum("debarquement.max", debarquements.Count);
+			});
+		}
+
+		public void Parachute(Actor a)
+		{
+			if (a.Owner != moi)
+				return;
+
+			Observer(() =>
+			{
+				if (EstUnite(Genre(a.Info)))
+					Ajouter("parachutes");
+			});
+		}
+
 		public void Vendu(Actor a)
 		{
 			if (a.Owner != moi)
@@ -783,7 +819,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 	public class SujetSuccesInfo : TraitInfo<SujetSucces> { }
 
 	public class SujetSucces : INotifyCreated, INotifyKilled, INotifyCapture, INotifyOwnerChanged,
-		INotifyInfiltrated, INotifySold, INotifyCrushed
+		INotifyInfiltrated, INotifySold, INotifyCrushed, INotifyPassengerExited, INotifyParachute
 	{
 		SuiviSucces suivi;
 
@@ -809,6 +845,12 @@ namespace OpenRA.Mods.Fictifs.Traits
 		{
 			suivi?.Infiltre(self, infiltrator);
 		}
+
+		void INotifyPassengerExited.OnPassengerExited(Actor self, Actor passenger) { suivi?.Debarque(self, passenger); }
+
+		void INotifyParachute.OnParachute(Actor self) { }
+
+		void INotifyParachute.OnLanded(Actor self) { suivi?.Parachute(self); }
 
 		void INotifySold.Selling(Actor self) { }
 
