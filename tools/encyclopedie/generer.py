@@ -252,7 +252,8 @@ def main():
                 "Énergie : vendez de l'énergie à un allié ou à un ennemi en trêve (10 MW pour 11 $ par "
                 "minute), par des transformateurs reliés par des lignes haute tension. Les IA acceptent une "
                 "trêve sauf si leur armée vaut plus de 125 % de la vôtre (moins si votre réputation est "
-                "mauvaise).", ""),
+                "mauvaise). Elles bâtissent aussi leur ambassade et, à partir de 7 min, proposent la paix à "
+                "l'ennemi le plus fort si elles n'ont pas l'avantage.", ""),
            "",
            para("Titres de partie : à partir de 3 min, le jeu décerne des titres au meilleur du moment, "
                 "annoncés dans le chat, avec un palmarès à la fin. Équipe seulement : « Je te carry, mec » "
@@ -260,7 +261,7 @@ def main():
                 "qui le papa ? » (armée), « Le vrai patron du CAC 40 » (gains). Tous les joueurs : « Sors de "
                 "ce corps, Rambo », « Permis de démolir », « Chair à canon premium », « Expulsé sans préavis "
                 "», « Rapport qualité-prix », « Doigts en feu », « Touriste », « Couteau dans le dos ». Ils "
-                "n'ont aucun effet sur la partie. Succès : menu principal > Succès.", ""),
+                "n'ont aucun effet sur la partie. Succès et titres décrochés : menu principal > Succès.", ""),
            "",
            para("IA : quand aucune route terrestre ne mène à l'ennemi (îles), l'IA construit un transport "
                 "amphibie (ou une Base logistique amphibie), charge ses unités et débarque sur la côte la "

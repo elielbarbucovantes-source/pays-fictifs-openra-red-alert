@@ -17,6 +17,9 @@
 #   se raccordent). Ligne coupée : plus d'énergie, plus de paiement.
 # - IA : accepte une trêve sauf si son armée vaut plus de 125 % de celle
 #   du demandeur (seuil réduit par sa réputation) ; ne fait pas de commerce d'énergie.
+#   Bâtit vite une ambassade, y met un ambassadeur et propose la paix à partir de
+#   7 min, si elle n'a pas l'avantage (DiplomatieBotModule.cs, réglé dans ia.yaml).
+#   Personne ne tire tout seul sur une ambassade (NoAutoTarget) et les IA ne la visent pas.
 #
 # Code : Traits/World/Diplomatie.cs, Traits/ReseauElectrique.cs,
 #   Widgets/Logic/DiplomatieLogic.cs.
@@ -79,6 +82,9 @@ AMBASSADE:
 		HP: 60000
 	Armor:
 		Type: Wood
+	# La détruire coûte la moitié de sa vision : seulement sur ordre, jamais en tir automatique.
+	Targetable:
+		TargetTypes: GroundActor, C4, DetonateAttack, Structure, NoAutoTarget, Ambassade
 	RevealsShroud:
 		Range: 5c0
 	Cargo:

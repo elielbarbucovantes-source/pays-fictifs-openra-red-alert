@@ -15,6 +15,7 @@
 #	adversaires       ennemis, allies, ennemis.humains, ennemis.ia:TYPE, ennemis.pays:PAYS, pays:PAYS (le mien)
 #	combat            tues, tues.unite, tues.G, tues:X, tues_par:X, tues.serie (en 2 s), tues.civil, tues.allie, tues.moi
 #	                  tues.arme.X : détruits par terre, mer, air, pouvoir, defense ou divers (mines...)
+#	                  tues.atome.ingenieur : ingénieurs (e6 ou CPC) tués par une bombe atomique
 #	                  perdus.unite, perdus.G, perdus:X, perdus.gateau, ecrases, ecrases_par:X, david
 #	                  premier.sang, premier.tue (s), rapport.min (mon armée en % des adversaires, au pire moment)
 #	base              produits.unite, produits.G, produits.mur, produits:X, vendus, vendus:X
@@ -27,6 +28,8 @@
 #	                  treves.propositions, treves.refus.recus, treves.refus.donnes, treves.actives.max, treve.premiere (s), trahison.tues
 #	gâteau de Hobie   gateaux, gateau.gains, gateau.note ($ perdus), gateau.convives.max, gateau.gourmands.max (mes unités)
 #	exploration       nomade (% de la carte découvert avec un MCV, une autre unité au plus et aucun bâtiment)
+#	lecture           citations (total de carrière : citations de chroniques.txt déjà affichées ; vérifié avec leur nombre)
+#	titres de partie  titre:ID (nombre de fois décroché, identifiants dans TitresPartie.cs)
 #	divers            ordres, ordres:NOM, pouvoirs, pouvoir:NOM, sieste.max (s sans ordre), sauvegardes, chat, chat.gg, chat.ez
 #
 # Une condition « <= » seule est vraie dès le début : toujours l'accompagner de victoire, defaite ou fin.
@@ -251,6 +254,11 @@ Guerre:
 		Texte: Trois heures de film, dix secondes de vol.
 		Objectif: Lancer 25 bombes atomiques au total.
 		Carriere: pouvoir:nukepowerinfoorder >= 25
+	ingenieur-atomise:
+		Titre: Il avait l'air menaçant
+		Texte: Il tenait une mallette. On n'a pas voulu prendre de risque.
+		Objectif: Détruire un ingénieur ennemi à la bombe atomique.
+		Partie: tues.atome.ingenieur >= 1
 	pouvoirs:
 		Titre: Mes pouvoirs sont prêts, Seigneur
 		Texte: Avec de grands pouvoirs vient un grand temps de recharge.
@@ -590,6 +598,16 @@ Barjots:
 		Texte: Le dossier est chez notre avocat.
 		Objectif: Tuer 15 civils dans une partie.
 		Partie: tues.civil >= 15
+	collection-titres:
+		Titre: Duc, comte et marquis
+		Texte: Sa carte de visite se déplie en trois volets.
+		Objectif: Décrocher au moins une fois chacun des 14 titres de partie.
+		Carriere: titre:carry >= 1, titre:sac-a-dos >= 1, titre:banque >= 1, titre:picsou >= 1, titre:papa >= 1, titre:cac40 >= 1, titre:rambo >= 1, titre:demolir >= 1, titre:chair-a-canon >= 1, titre:expulse >= 1, titre:qualite-prix >= 1, titre:doigts-en-feu >= 1, titre:touriste >= 1, titre:couteau >= 1
+	lecteur-omniscient:
+		Titre: Lecteur omniscient
+		Texte: Il connaît déjà la fin. Et le beau-frère de Benito.
+		Objectif: Avoir vu les 78 citations des écrans de chargement et du salon.
+		Carriere: citations >= 78
 	ingenieurs:
 		Titre: Accident du travail
 		Texte: Il avait pourtant son casque.

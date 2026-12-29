@@ -32,7 +32,8 @@ namespace OpenRA.Mods.Fictifs.Traits
 	//
 	// Ce qui rend la trêve sérieuse :
 	// - ambassade : pour proposer une trêve, il faut un ambassadeur dans son ambassade
-	//   (Ambassade.cs). Accepter ne demande rien, donc les IA n'en ont pas besoin ;
+	//   (Ambassade.cs). Accepter ne demande rien. Les IA suivent la même règle
+	//   (DiplomatieBotModule.cs) ;
 	// - zone interdite autour des bâtiments de l'autre (ZoneTreve.cs), pouvoirs spéciaux compris ;
 	// - préavis d'autant plus long que la trêve l'est ; la victime voit les unités du traître ;
 	// - casus belli : qui laisse des unités dans la zone de l'autre lui permet de rompre sans
@@ -47,7 +48,8 @@ namespace OpenRA.Mods.Fictifs.Traits
 	// trêve, si l'acheteur ne peut plus payer, ou à la demande de l'un des deux.
 	//
 	// Tout passe par des ordres (OrdresDiplomatie sur l'acteur joueur) : l'état est le même chez
-	// tous les clients. Les IA répondent seules aux propositions qu'on leur fait.
+	// tous les clients. Les IA répondent seules aux propositions qu'on leur fait
+	// (DecisionIA) et proposent elles-mêmes des trêves (DiplomatieBotModule.cs).
 
 	public enum TypeProposition { Treve, Energie }
 
@@ -235,8 +237,8 @@ namespace OpenRA.Mods.Fictifs.Traits
 				: reputation > 0 ? "Traître" : "Judas";
 		}
 
-		/// <summary>Une IA ne construit pas d'ambassade ; elle ne propose jamais, elle répond.</summary>
-		public static bool AAmbassadeur(Player p) { return p.IsBot || Ambassade.Occupee(p); }
+		/// <summary>Peut-il proposer une trêve ? IA et humains suivent la même règle.</summary>
+		public static bool AAmbassadeur(Player p) { return Ambassade.Occupee(p); }
 
 		public int DelaiPour(Treve t, Player p) { return t.CasusBelli(p, ticks) ? Info.Preavis[0] : t.Preavis; }
 

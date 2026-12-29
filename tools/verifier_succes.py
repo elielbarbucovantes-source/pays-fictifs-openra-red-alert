@@ -16,6 +16,7 @@ FIN = {"victoire", "defaite", "fin", "abandon"}
 # Compteurs qui ne font qu'augmenter : les seuls additionnables d'une partie à l'autre.
 PAS_CUMULABLES = re.compile(r"^(avoir|max\.|tresor|energie$|temps$|heure|jour|mois|semaine|rapport|premier\.tue|treve\.premiere)|\.max$")
 
+titres_partie = re.findall(r'new Titre\("([\w-]+)"', code)
 succes, cat, cur, erreurs = {}, None, None, []
 for n, l in enumerate(open(R + "/mods/fictifs/succes.yaml", encoding="utf-8"), 1):
     l = l.rstrip("\n")
@@ -47,6 +48,8 @@ def connu(c):
             return x in IA
         if base == "pouvoir":
             return x in pouvoirs or x == "nukepowerinfoorder"
+        if base == "titre":
+            return x in titres_partie
         if base == "ordres":
             return x in ("stop", "scatter", "surrender")
         return f'"{base}:"' in code and x in acteurs
@@ -83,6 +86,17 @@ for i, s in succes.items():
         erreurs.append(f"{i} : vrai dès le début de la partie")
     if s["cat"] in ("Elielistan", "Rubénie", "Australouis", "Ananthanie", "Fétichistan") and not re.search(r"pays:|victoires:", cl + s.get("Carriere", "")) and "pouvoir:" not in s.get("Carriere", ""):
         erreurs.append(f"{i} : succès de pays sans condition de pays")
+
+# « Avoir tout lu » doit suivre le nombre de citations.
+lignes = [l.strip() for l in open(R + "/mods/fictifs/chroniques.txt", encoding="utf-8")]
+citations = len({l.split("|")[0].strip() for l in lignes if l and not l.startswith(";")})
+if succes["lecteur-omniscient"].get("Carriere") != f"citations >= {citations}" or f" {citations} " not in succes["lecteur-omniscient"]["Objectif"]:
+    erreurs.append(f"lecteur-omniscient : il y a {citations} citations dans chroniques.txt")
+
+# « Tous les titres » doit suivre la liste de TitresPartie.cs.
+collection = succes["collection-titres"]
+if {n.partition(":")[2] for n in collection["CarriereNoms"]} != set(titres_partie) or f" {len(titres_partie)} " not in collection["Objectif"]:
+    erreurs.append(f"collection-titres : il y a {len(titres_partie)} titres dans TitresPartie.cs")
 
 compte = {}
 for s in succes.values():

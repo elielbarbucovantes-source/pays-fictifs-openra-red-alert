@@ -41,7 +41,8 @@ trêve tenue ; plus elle baisse, plus les IA se méfient, et à 25 elles refusen
 Énergie : vendez de l'énergie à un allié ou à un ennemi en trêve (10 MW pour 11 $ par
 minute), par des transformateurs reliés par des lignes haute tension. Les IA acceptent une
 trêve sauf si leur armée vaut plus de 125 % de la vôtre (moins si votre réputation est
-mauvaise).
+mauvaise). Elles bâtissent aussi leur ambassade et, à partir de 7 min, proposent la paix à
+l'ennemi le plus fort si elles n'ont pas l'avantage.
 
 Titres de partie : à partir de 3 min, le jeu décerne des titres au meilleur du moment,
 annoncés dans le chat, avec un palmarès à la fin. Équipe seulement : « Je te carry, mec »
@@ -49,7 +50,7 @@ annoncés dans le chat, avec un palmarès à la fin. Équipe seulement : « Je t
 qui le papa ? » (armée), « Le vrai patron du CAC 40 » (gains). Tous les joueurs : « Sors de
 ce corps, Rambo », « Permis de démolir », « Chair à canon premium », « Expulsé sans préavis
 », « Rapport qualité-prix », « Doigts en feu », « Touriste », « Couteau dans le dos ». Ils
-n'ont aucun effet sur la partie. Succès : menu principal > Succès.
+n'ont aucun effet sur la partie. Succès et titres décrochés : menu principal > Succès.
 
 IA : quand aucune route terrestre ne mène à l'ennemi (îles), l'IA construit un transport
 amphibie (ou une Base logistique amphibie), charge ses unités et débarque sur la côte la
@@ -675,7 +676,8 @@ SOMMAIRE
     d'un allié, et voit à 5 cases. Elle n'agrandit pas la zone constructible et ne compte
     pas pour survivre. Déploiement (F) ou vente : l'ambassadeur sort. Détruite : il meurt
     avec elle, mais les trêves déjà signées continuent. Celui qui l'a détruite perd 50 % de
-    sa vision, unités et bâtiments, jusqu'à la fin de la partie.
+    sa vision, unités et bâtiments, jusqu'à la fin de la partie : les unités ne tirent donc
+    dessus que sur ordre.
 --------------------------------------------------------------------------------------------
 ■ AMBASSADEUR
   Pays : Tous les pays

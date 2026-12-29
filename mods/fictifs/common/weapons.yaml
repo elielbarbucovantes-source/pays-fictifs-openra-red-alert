@@ -15,3 +15,16 @@ DerrickCluster:
 	Inherits: BarrelCluster
 	Warhead@1Dam: SpreadDamage
 		InvalidTargets: Pipeline
+
+# Bombe atomique : type de dégâts « Atomique » en plus, pour les succès (SuiviSucces.cs).
+Atomic:
+	Warhead@1Dam_impact: SpreadDamage
+		DamageTypes: Prone50Percent, TriggerProne, FireDeath, Incendiary, Atomique
+	Warhead@5Dam_areanuke1: SpreadDamage
+		DamageTypes: Prone50Percent, TriggerProne, FireDeath, Incendiary, Atomique
+	Warhead@9Dam_areanuke2: SpreadDamage
+		DamageTypes: Prone50Percent, TriggerProne, FireDeath, Incendiary, Atomique
+	Warhead@13Dam_areanuke3: SpreadDamage
+		DamageTypes: Prone50Percent, TriggerProne, FireDeath, Incendiary, Atomique
+	Warhead@17Dam_areanuke4: SpreadDamage
+		DamageTypes: Prone50Percent, TriggerProne, FireDeath, Incendiary, Atomique

@@ -371,6 +371,10 @@ namespace OpenRA.Mods.Fictifs.Traits
 			return genres[a.Name] = g;
 		}
 
+		// Type de dégâts propre à la bombe atomique (common/weapons.yaml).
+		static readonly BitSet<DamageType> Atomique = new("Atomique");
+		static readonly HashSet<string> Ingenieurs = new() { "e6", "ingenieur.cpc" };
+
 		// Qui a détruit : terre, mer, air, pouvoir (pouvoir spécial), defense ou divers (mine, baril...).
 		string Arme(Actor tueur)
 		{
@@ -480,6 +484,9 @@ namespace OpenRA.Mods.Fictifs.Traits
 				Ajouter("tues." + genre);
 				Ajouter("tues_par:" + tueur.Info.Name);
 				Ajouter("tues.arme." + Arme(tueur));
+				if (Ingenieurs.Contains(victime.Info.Name) && e.Damage.DamageTypes.Overlaps(Atomique))
+					Ajouter("tues.atome.ingenieur");
+
 				if (EstUnite(genre))
 					Ajouter("tues.unite");
 

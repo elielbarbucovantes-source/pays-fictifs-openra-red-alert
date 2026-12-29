@@ -9,6 +9,7 @@
  */
 #endregion
 
+using OpenRA.Mods.Fictifs.Succes;
 using OpenRA.Primitives;
 using OpenRA.Widgets;
 
@@ -21,7 +22,7 @@ namespace OpenRA.Mods.Fictifs.Widgets
 	/// </summary>
 	public class ChroniquesWidget : Widget
 	{
-		public readonly string Fichier = "fictifs|chroniques.txt";
+		public readonly string Fichier = Chroniques.Fichier;
 		public readonly double Duree = 12;
 		public readonly int Interligne = 20;
 		public readonly int MargeBas = 16;
@@ -40,13 +41,17 @@ namespace OpenRA.Mods.Fictifs.Widgets
 
 			var ecran = new Rectangle(0, 0, Game.Renderer.Resolution.Width, Game.Renderer.Resolution.Height);
 			var largeur = System.Math.Min(LargeurMax, ecran.Width - 80);
-			var lignes = Chroniques.Lignes(Tirage.Courante(), gras, normal, largeur);
+			var chronique = Tirage.Courante();
+			var lignes = Chroniques.Lignes(chronique, gras, normal, largeur);
 
 			// Sous le panneau parent : si la place manque, on n'affiche rien plutôt que de le recouvrir.
 			var basPanneau = Parent != null ? Parent.RenderBounds.Bottom : 0;
 			var y = ecran.Bottom - MargeBas - lignes.Count * Interligne;
 			if (y < basPanneau + 8)
 				return;
+
+			if (StockSucces.NoterCitation(chronique.Citation))
+				StockSucces.VerifierCitations();
 
 			foreach (var (texte, police, couleur) in lignes)
 			{

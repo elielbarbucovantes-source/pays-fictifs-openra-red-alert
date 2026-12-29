@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Linq;
 using OpenRA.Mods.Common.Widgets;
 using OpenRA.Mods.Fictifs.Succes;
+using OpenRA.Mods.Fictifs.Traits;
 using OpenRA.Primitives;
 using OpenRA.Widgets;
 
@@ -24,6 +25,7 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 		[ObjectCreator.UseCtor]
 		public SuccesBoutonLogic(ButtonWidget widget)
 		{
+			StockSucces.VerifierCitations();
 			widget.GetText = () => StockSucces.NonVus > 0 ? $"Succès ({StockSucces.NonVus} new)" : "Succès";
 			widget.OnClick = () =>
 			{
@@ -49,10 +51,13 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 
 	/// <summary>
 	/// Écran des succès : catégories à gauche, liste et avancement à droite.
+	/// Les titres de partie (TitresPartie) ont leur catégorie, à part : ils ne comptent pas dans le total.
 	/// Un succès secret n'apparaît, dans la liste comme dans les totaux, qu'une fois obtenu.
 	/// </summary>
 	public class SuccesLogic : ChromeLogic
 	{
+		const string CategorieTitres = "Titres";
+
 		static readonly Color Or = Color.FromArgb(255, 208, 64);
 		static readonly Color Gris = Color.FromArgb(205, 205, 205);
 		static readonly Color Sombre = Color.FromArgb(175, 165, 160);
@@ -96,9 +101,14 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 			var y = 0;
 			foreach (var c in new string[] { null }.Concat(tous.Select(s => s.Categorie).Distinct()))
 			{
-				var cat = c;
-				var membres = tous.Where(s => cat == null || s.Categorie == cat).ToList();
-				var texte = $"{cat ?? "Tous"}  {membres.Count(s => StockSucces.Debloque(s.Id))}/{membres.Count}";
+				var membres = tous.Where(s => c == null || s.Categorie == c).ToList();
+				AjouterBouton(c, $"{c ?? "Tous"}  {membres.Count(s => StockSucces.Debloque(s.Id))}/{membres.Count}");
+			}
+
+			AjouterBouton(CategorieTitres, $"{CategorieTitres}  {TitresPartie.Titres.Count(t => StockSucces.Carriere(t.Compteur) > 0)}/{TitresPartie.Titres.Length}");
+
+			void AjouterBouton(string cat, string texte)
+			{
 				var b = (ButtonWidget)bouton.Clone();
 				b.Bounds = new Rectangle(0, y, b.Bounds.Width, b.Bounds.Height);
 				b.GetText = () => texte;
@@ -132,43 +142,72 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 		{
 			categorie = cat;
 			liste.RemoveChildren();
+			if (cat == CategorieTitres)
+			{
+				AfficherTitres();
+				liste.ScrollToTop();
+				return;
+			}
+
 			foreach (var s in Visibles.Where(s => cat == null || s.Categorie == cat))
 			{
 				var debloque = StockSucces.Debloque(s.Id);
-				var ligne = modele.Clone();
-
-				var insigne = ligne.Get<ImageWidget>("INSIGNE");
-				insigne.IsVisible = () => debloque;
-
-				var nom = ligne.Get<LabelWidget>("NOM");
 				var titre = s.Secret ? s.Titre + "  (secret)" : s.Titre;
 				if (cat == null && Drapeaux.ContainsKey(s.Categorie))
 					titre += $"  [{s.Categorie}]";
 				if (nouveaux.Contains(s.Id))
 					titre += "  — NEW";
-				nom.GetText = () => titre;
-				nom.GetColor = () => debloque ? Or : Color.White;
-
-				var y = Remplir(ligne.Get<LabelWidget>("TEXTE"), s.Texte, 25, debloque ? Color.White : Gris);
-				y = Remplir(ligne.Get<LabelWidget>("OBJECTIF"), s.Objectif, y, debloque ? Gris : Sombre);
 
 				var (part, texte) = StockSucces.Avancement(s);
-				var etat = ligne.Get<LabelWidget>("ETAT");
 				var date = StockSucces.Date(s.Id);
-				var texteEtat = date != null ? date.Value.ToString("dd/MM/yyyy") : texte ?? "";
-				etat.GetText = () => texteEtat;
-				etat.GetColor = () => debloque ? Or : Gris;
-
-				var barre = ligne.Get<ProgressBarWidget>("BARRE");
-				var pourcent = (int)(part * 100);
-				barre.GetPercentage = () => pourcent;
-				barre.IsVisible = () => !debloque && texte != null;
-
-				ligne.Bounds = new Rectangle(ligne.Bounds.X, ligne.Bounds.Y, ligne.Bounds.Width, y + 6);
-				liste.AddChild(ligne);
+				var etat = date != null ? date.Value.ToString("dd/MM/yyyy") : texte ?? "";
+				AjouterLigne(titre, s.Texte, s.Objectif, etat, debloque, !debloque && texte != null ? (int)(part * 100) : null);
 			}
 
 			liste.ScrollToTop();
+		}
+
+		// Un titre n'apparaît qu'une fois décroché ; la dernière ligne dit combien il en reste.
+		void AfficherTitres()
+		{
+			var reste = 0;
+			foreach (var t in TitresPartie.Titres)
+			{
+				var fois = StockSucces.Carriere(t.Compteur);
+				if (fois > 0)
+					AjouterLigne(t.Nom, char.ToUpper(t.Raison[0]) + t.Raison[1..] + ".", t.Equipe ? "Titre d'équipe" : "Titre de la partie",
+						$"{fois} fois", true, null);
+				else
+					reste++;
+			}
+
+			if (reste > 0)
+				AjouterLigne(reste == 1 ? "Encore 1 titre à décrocher" : $"Encore {reste} titres à décrocher",
+					"Les titres se gagnent en pleine partie, à partir de 3 minutes.", "Certains demandent d'avoir un allié.", "", false, null);
+		}
+
+		void AjouterLigne(string titre, string texte, string detail, string texteEtat, bool obtenu, int? pourcent)
+		{
+			var ligne = modele.Clone();
+			ligne.Get<ImageWidget>("INSIGNE").IsVisible = () => obtenu;
+
+			var nom = ligne.Get<LabelWidget>("NOM");
+			nom.GetText = () => titre;
+			nom.GetColor = () => obtenu ? Or : Color.White;
+
+			var y = Remplir(ligne.Get<LabelWidget>("TEXTE"), texte, 25, obtenu ? Color.White : Gris);
+			y = Remplir(ligne.Get<LabelWidget>("OBJECTIF"), detail, y, obtenu ? Gris : Sombre);
+
+			var etat = ligne.Get<LabelWidget>("ETAT");
+			etat.GetText = () => texteEtat;
+			etat.GetColor = () => obtenu ? Or : Gris;
+
+			var barre = ligne.Get<ProgressBarWidget>("BARRE");
+			barre.GetPercentage = () => pourcent ?? 0;
+			barre.IsVisible = () => pourcent != null;
+
+			ligne.Bounds = new Rectangle(ligne.Bounds.X, ligne.Bounds.Y, ligne.Bounds.Width, y + 6);
+			liste.AddChild(ligne);
 		}
 	}
 

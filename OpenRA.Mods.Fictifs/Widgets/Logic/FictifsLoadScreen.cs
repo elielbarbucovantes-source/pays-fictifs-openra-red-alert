@@ -15,6 +15,7 @@ using OpenRA.Graphics;
 using OpenRA.Mods.Common.LoadScreens;
 using OpenRA.Primitives;
 using OpenRA.Mods.Common.Widgets;
+using OpenRA.Mods.Fictifs.Succes;
 using OpenRA.Mods.Fictifs.Widgets;
 
 namespace OpenRA.Mods.Fictifs.Widgets.Logic
@@ -85,7 +86,9 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 
 			// Citation en gras, attribution en dessous, centrées sous la bande.
 			var largeur = System.Math.Min(900, r.Resolution.Width - 80);
-			var lignes = Chroniques.Lignes(tirage.Courante(), gras, normal, largeur);
+			var chronique = tirage.Courante();
+			StockSucces.NoterCitation(chronique.Citation);
+			var lignes = Chroniques.Lignes(chronique, gras, normal, largeur);
 
 			var hauteur = 20;
 			var y = r.Resolution.Height - 24 - lignes.Count * hauteur;

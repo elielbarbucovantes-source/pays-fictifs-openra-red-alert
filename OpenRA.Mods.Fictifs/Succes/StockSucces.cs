@@ -16,6 +16,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using OpenRA.FileSystem;
+using OpenRA.Mods.Fictifs.Widgets;
 
 namespace OpenRA.Mods.Fictifs.Succes
 {
@@ -146,6 +147,9 @@ namespace OpenRA.Mods.Fictifs.Succes
 		public List<PartieSucces> Recentes { get; set; } = new();
 		public Dictionary<string, DateTime> Debloques { get; set; } = new();
 		public List<string> NonVus { get; set; } = new();
+
+		/// <summary>Citations de chroniques.txt déjà affichées (écran de chargement ou salon).</summary>
+		public HashSet<string> CitationsVues { get; set; } = new();
 	}
 
 	/// <summary>
@@ -212,8 +216,39 @@ namespace OpenRA.Mods.Fictifs.Succes
 			Sauver();
 		}
 
+		const string CompteurCitations = "citations";
+		static HashSet<string> citations;
+
+		/// <summary>
+		/// Note une citation affichée ; vrai si c'est la première fois. Appelé dès l'écran de chargement,
+		/// avant que Game.ModData soit prêt : ne pas toucher ici au catalogue des succès.
+		/// </summary>
+		public static bool NoterCitation(string citation)
+		{
+			if (!Donnees.CitationsVues.Add(citation))
+				return false;
+
+			Sauver();
+			return true;
+		}
+
+		/// <summary>Débloque les succès de lecture, qui se gagnent hors partie (menu principal, salon).</summary>
+		public static void VerifierCitations()
+		{
+			foreach (var s in CatalogueSucces.Tous)
+				if (s.Partie.Length == 0 && s.Carriere.All(c => c.Compteur == CompteurCitations && c.Vraie(Carriere(c.Compteur))))
+					Debloquer(s);
+		}
+
 		public static long Carriere(string compteur)
 		{
+			// Seules comptent les citations encore présentes dans le fichier.
+			if (compteur == CompteurCitations)
+			{
+				citations ??= Chroniques.Charger(Game.ModData.DefaultFileSystem, Chroniques.Fichier).Select(c => c.Citation).ToHashSet();
+				return citations.Count(Donnees.CitationsVues.Contains);
+			}
+
 			Donnees.Total.TryGetValue(compteur, out var v);
 			foreach (var p in Donnees.Recentes)
 				if (p.Compteurs.TryGetValue(compteur, out var n))

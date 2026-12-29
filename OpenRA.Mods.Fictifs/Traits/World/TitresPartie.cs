@@ -24,6 +24,10 @@ namespace OpenRA.Mods.Fictifs.Traits
 	// Chaque client les calcule seul, à partir de statistiques identiques partout : aucun ordre,
 	// aucun effet sur la partie. Les titres d'équipe (points, argent, armée) ne sont montrés qu'à
 	// l'équipe concernée, pour ne rien apprendre à l'adversaire.
+	//
+	// Les titres du joueur de ce PC sont comptés avec les succès (compteurs « titre:ID », voir
+	// SuiviSucces) et rangés dans la catégorie « Titres » de l'écran des succès. Les identifiants
+	// sont sauvegardés : ne pas les changer.
 	[TraitLocation(SystemActors.World)]
 	[Desc("Awards fun titles to players during a game.")]
 	public class TitresPartieInfo : TraitInfo
@@ -48,22 +52,26 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 	public class TitresPartie : ITick, IWorldLoaded, IGameOver
 	{
-		sealed class Titre
+		public sealed class Titre
 		{
+			public readonly string Id;
 			public readonly string Nom;
 			public readonly string Raison;
 			public readonly bool Equipe;
 			public readonly long Minimum;
-			public readonly Func<Player, long> Mesure;
+			public readonly Func<TitresPartie, Player, long> Mesure;
 
-			public Titre(string nom, string raison, bool equipe, long minimum, Func<Player, long> mesure)
+			public Titre(string id, string nom, string raison, bool equipe, long minimum, Func<TitresPartie, Player, long> mesure)
 			{
+				Id = id;
 				Nom = nom;
 				Raison = raison;
 				Equipe = equipe;
 				Minimum = minimum;
 				Mesure = mesure;
 			}
+
+			public string Compteur => "titre:" + Id;
 		}
 
 		sealed class Attribution
@@ -93,35 +101,32 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 		long MeilleurScore(Player p) { return equipes[p].Max(e => S(e).Experience); }
 
-		Titre[] Titres()
+		public static readonly Titre[] Titres =
 		{
-			return new[]
-			{
-				// Équipe
-				new Titre("Je te carry, mec", "le plus de points de l'équipe", true, 100, p => S(p).Experience),
-				new Titre("Sac à dos", "deux fois moins de points que le meilleur de l'équipe", true, 100,
-					p => 2 * S(p).Experience < MeilleurScore(p) ? MeilleurScore(p) - S(p).Experience : 0),
-				new Titre("La Banque de Maman", "le plus d'argent envoyé aux alliés", true, 1000,
-					p => virements.TryGetValue(p, out var v) ? v : 0),
-				new Titre("Picsou", "la plus grosse caisse de l'équipe, et il ne partage pas", true, 10000,
-					p => R(p).GetCashAndResources()),
-				new Titre("C'est qui le papa ?", "la plus grosse armée de l'équipe", true, 8000, p => S(p).ArmyValue),
-				new Titre("Le vrai patron du CAC 40", "le plus d'argent gagné de l'équipe", true, 15000, p => R(p).Earned),
+			// Équipe
+			new Titre("carry", "Je te carry, mec", "le plus de points de l'équipe", true, 100, (t, p) => S(p).Experience),
+			new Titre("sac-a-dos", "Sac à dos", "deux fois moins de points que le meilleur de l'équipe", true, 100,
+				(t, p) => 2 * S(p).Experience < t.MeilleurScore(p) ? t.MeilleurScore(p) - S(p).Experience : 0),
+			new Titre("banque", "La Banque de Maman", "le plus d'argent envoyé aux alliés", true, 1000,
+				(t, p) => t.virements.TryGetValue(p, out var v) ? v : 0),
+			new Titre("picsou", "Picsou", "la plus grosse caisse de l'équipe, et il ne partage pas", true, 10000,
+				(t, p) => R(p).GetCashAndResources()),
+			new Titre("papa", "C'est qui le papa ?", "la plus grosse armée de l'équipe", true, 8000, (t, p) => S(p).ArmyValue),
+			new Titre("cac40", "Le vrai patron du CAC 40", "le plus d'argent gagné de l'équipe", true, 15000, (t, p) => R(p).Earned),
 
-				// Tout le monde
-				new Titre("Sors de ce corps, Rambo", "le plus d'unités détruites", false, 25, p => S(p).UnitsKilled),
-				new Titre("Permis de démolir", "le plus de bâtiments détruits", false, 5, p => S(p).BuildingsKilled),
-				new Titre("Chair à canon premium", "le plus d'unités perdues", false, 30, p => S(p).UnitsDead),
-				new Titre("Expulsé sans préavis", "le plus de bâtiments perdus", false, 5, p => S(p).BuildingsDead),
-				new Titre("Rapport qualité-prix", "détruit au moins 3 fois plus cher qu'il ne perd", false, 300,
-					p => S(p).KillsCost < 5000 ? 0 : S(p).KillsCost * 100L / Math.Max(1000, S(p).DeathsCost)),
-				new Titre("Doigts en feu", "le plus d'ordres donnés", false, 600, p => p.IsBot ? 0 : S(p).OrderCount),
-				new Titre("Touriste", "le seul à n'avoir rien détruit après 10 minutes", false, 1,
-					p => world.WorldTick >= 15000 && S(p).UnitsKilled + S(p).BuildingsKilled == 0 ? 1 : 0),
-				new Titre("Couteau dans le dos", "la pire réputation après ses trahisons", false, 25,
-					p => 100 - (world.WorldActor.TraitOrDefault<Diplomatie>()?.Reputation(p) ?? 100)),
-			};
-		}
+			// Tout le monde
+			new Titre("rambo", "Sors de ce corps, Rambo", "le plus d'unités détruites", false, 25, (t, p) => S(p).UnitsKilled),
+			new Titre("demolir", "Permis de démolir", "le plus de bâtiments détruits", false, 5, (t, p) => S(p).BuildingsKilled),
+			new Titre("chair-a-canon", "Chair à canon premium", "le plus d'unités perdues", false, 30, (t, p) => S(p).UnitsDead),
+			new Titre("expulse", "Expulsé sans préavis", "le plus de bâtiments perdus", false, 5, (t, p) => S(p).BuildingsDead),
+			new Titre("qualite-prix", "Rapport qualité-prix", "détruit au moins 3 fois plus cher qu'il ne perd", false, 300,
+				(t, p) => S(p).KillsCost < 5000 ? 0 : S(p).KillsCost * 100L / Math.Max(1000, S(p).DeathsCost)),
+			new Titre("doigts-en-feu", "Doigts en feu", "le plus d'ordres donnés", false, 600, (t, p) => p.IsBot ? 0 : S(p).OrderCount),
+			new Titre("touriste", "Touriste", "le seul à n'avoir rien détruit après 10 minutes", false, 1,
+				(t, p) => t.world.WorldTick >= 15000 && S(p).UnitsKilled + S(p).BuildingsKilled == 0 ? 1 : 0),
+			new Titre("couteau", "Couteau dans le dos", "la pire réputation après ses trahisons", false, 25,
+				(t, p) => 100 - (t.world.WorldActor.TraitOrDefault<Diplomatie>()?.Reputation(p) ?? 100)),
+		};
 
 		void IWorldLoaded.WorldLoaded(World w, OpenRA.Graphics.WorldRenderer wr)
 		{
@@ -133,7 +138,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 			foreach (var p in joueurs)
 				equipes[p] = joueurs.Where(q => q == p || (p.IsAlliedWith(q) && q.IsAlliedWith(p))).ToArray();
 
-			foreach (var t in Titres())
+			foreach (var t in Titres)
 			{
 				var groupes = t.Equipe ? joueurs.Where(p => equipes[p][0] == p).Select(p => equipes[p]) : new[] { joueurs };
 				foreach (var g in groupes.Where(g => g.Length > 1))
@@ -183,7 +188,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 				if (annonces >= info.MaxParTour || world.WorldTick - a.Depuis < info.Duree)
 					continue;
 
-				var classes = a.Groupe.Where(EnJeu).Select(p => (Joueur: p, Valeur: a.Titre.Mesure(p)))
+				var classes = a.Groupe.Where(EnJeu).Select(p => (Joueur: p, Valeur: a.Titre.Mesure(this, p)))
 					.OrderByDescending(c => c.Valeur).ToArray();
 				if (classes.Length == 0 || classes[0].Valeur < a.Titre.Minimum)
 				{
@@ -208,6 +213,9 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 		void Annoncer(Attribution a)
 		{
+			// Compté même pendant le rejeu d'une sauvegarde : les compteurs de la partie sont remplacés, pas ajoutés.
+			SuiviSucces.Signaler(a.Tenant, a.Titre.Compteur);
+
 			// Une partie rechargée est rejouée depuis le début : pas d'annonces en rafale.
 			if (world.IsLoadingGameSave)
 				return;

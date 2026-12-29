@@ -25,6 +25,8 @@ namespace OpenRA.Mods.Fictifs.Widgets
 	/// </summary>
 	public static class Chroniques
 	{
+		public const string Fichier = "fictifs|chroniques.txt";
+
 		public static List<(string Citation, string Auteur)> Charger(IReadOnlyFileSystem fs, string fichier)
 		{
 			var res = new List<(string, string)>();
