@@ -58,6 +58,8 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 			self.World.AddFrameEndTask(w =>
 			{
+				// Chez un joueur en trêve, les drones se partagent les cibles proches.
+				var cibles = Diplomatie.CiblesDePouvoir(self.Owner, target, info.Spread + WDist.FromCells(3));
 				for (var i = 0; i < info.Count; i++)
 				{
 					var angle = new WAngle(1024 * i / info.Count);
@@ -71,6 +73,12 @@ namespace OpenRA.Mods.Fictifs.Traits
 						new CenterPositionInit(spawn),
 						new FacingInit(facing),
 					});
+
+					if (cibles.Count > 0)
+					{
+						Diplomatie.AttaquerDePouvoir(drone, cibles[i % cibles.Count]);
+						continue;
+					}
 
 					var attackMove = new Order("AttackMove", drone, Target.FromCell(w, cell), false);
 					foreach (var ro in drone.TraitsImplementing<IResolveOrder>())

@@ -7,9 +7,12 @@
 #   entre les deux joueurs (ils restent ennemis : pas de vision partagée).
 #   Pour proposer : un ambassadeur (500 $) dans son ambassade (500 $). Accepter est libre.
 #   Zone interdite à 12 cases des bâtiments de l'autre ; y laisser des unités 30 s
-#   donne un casus belli (rompre sans trahir).
+#   donne un casus belli (rompre sans trahir). Exceptions, qui entrent et agissent
+#   librement : les pouvoirs spéciaux, et les unités d'espionnage ou sans arme des
+#   joueurs humains (sauf transporteurs, poseurs de mines, MAD, porte-drones).
 #   Trahir : guerre 30, 50 ou 90 s plus tard selon la durée, unités du traître visibles.
-#   Réputation : -25 par trahison, -10 par violation, +10 par trêve tenue.
+#   Réputation : -25 par trahison, -10 par violation, +10 par trêve tenue ; pendant la
+#   trêve, -50 par frappe d'un pouvoir et -30 par capture, avec casus belli pour la victime.
 # - Énergie : vendre de l'énergie à un allié ou à un ennemi en trêve,
 #   10 MW pour 11 $ par minute, payés chaque seconde par l'acheteur.
 #   L'énergie passe d'un transformateur du vendeur à un transformateur de
@@ -31,13 +34,33 @@ World:
 
 Player:
 	OrdresDiplomatie:
-	# Qui détruit une ambassade voit moitié moins loin, jusqu'à la fin de la partie (Duree: 0).
+	# Qui détruit une ambassade voit moitié moins loin pendant 10 minutes (15000 ticks ; 0 : toute la partie).
 	SanctionAmbassade:
 		Vision: 50
-		Duree: 0
+		Duree: 15000
 
 ^ExistsInWorld:
 	VisionSanctionnee:
+	# Frappes de pouvoirs et captures pendant une trêve : réputation (Diplomatie.cs).
+	TemoinTreve:
+
+# Appareils envoyés par les pouvoirs : la zone d'une trêve ne les arrête pas (ZoneTreve.cs).
+BADR.Bomber:
+	AppareilDePouvoir:
+ESSAIM.DRONE:
+	AppareilDePouvoir:
+PATROUILLE.CHASSEUR:
+	AppareilDePouvoir:
+PONT.AERIEN:
+	AppareilDePouvoir:
+RAID.FURTIF:
+	AppareilDePouvoir:
+RAYO.FLYBY:
+	AppareilDePouvoir:
+RAYO.STRIKE:
+	AppareilDePouvoir:
+QTNK:
+	ExplosionSansArme:
 
 # Pendant une trêve, l'infanterie du joueur ne peut plus être écrasée.
 ^Infantry:
@@ -48,7 +71,7 @@ Player:
 
 # ---------------------------------------------------------------------
 # Ambassade et ambassadeur : nécessaires pour proposer un cessez-le-feu.
-# L'ambassade se pose près de ses bâtiments ou de ceux d'un allié
+# L'ambassade se pose près de ses bâtiments, de ceux d'un allié ou d'un ennemi déjà découvert
 # (Traits/Ambassade.cs), et n'agrandit pas la zone constructible.
 # ---------------------------------------------------------------------
 AMBASSADE:
@@ -62,7 +85,7 @@ AMBASSADE:
 		Queue: Building
 		BuildPaletteOrder: 55
 		Prerequisites: anypower, ~techlevel.low
-		Description: Avec un ambassadeur à l'intérieur, permet de proposer\nun cessez-le-feu à n'importe quel ennemi (drapeau blanc).\nSe pose près de vos bâtiments ou de ceux d'un allié.\nDéploiement (F) : fait sortir l'ambassadeur.\nDétruite : il meurt avec elle, et celui qui l'a détruite\nperd 50 % de sa vision.
+		Description: Avec un ambassadeur à l'intérieur, permet de proposer\nun cessez-le-feu à n'importe quel ennemi (drapeau blanc).\nSe pose près de vos bâtiments, de ceux d'un allié\nou d'un ennemi déjà découvert, même en trêve.\nDéploiement (F) : fait sortir l'ambassadeur.\nDétruite : il meurt avec elle, et celui qui l'a détruite\nperd 50 % de sa vision pendant 10 minutes.
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -75,7 +98,7 @@ AMBASSADE:
 		Distance: 8
 	-GivesBuildableArea:
 	-SpawnActorsOnSell:
-	# Cachée chez un allié, elle ne doit pas empêcher la défaite.
+	# Cachée chez un autre joueur, elle ne doit pas empêcher la défaite.
 	MustBeDestroyed:
 		RequiredForShortGame: false
 	Health:

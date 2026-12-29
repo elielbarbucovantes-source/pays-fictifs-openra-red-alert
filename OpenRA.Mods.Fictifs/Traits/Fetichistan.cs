@@ -146,7 +146,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 			PlayLaunchSounds();
 
 			var victime = self.World.Players
-				.Where(p => !p.NonCombatant && p.WinState == WinState.Undefined && self.Owner.RelationshipWith(p) == PlayerRelationship.Enemy)
+				.Where(p => !p.NonCombatant && p.WinState == WinState.Undefined && Diplomatie.EnnemiOuTreve(self.Owner, p))
 				.Select(p => (Joueur: p, Res: p.PlayerActor.TraitOrDefault<PlayerResources>()))
 				.Where(v => v.Res != null)
 				.OrderByDescending(v => v.Res.Cash + v.Res.Resources)
@@ -217,7 +217,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 		{
 			return a.IsInWorld && !a.IsDead && a.OccupiesSpace != null && !a.Info.HasTraitInfo<BuildingInfo>()
 				&& (a.Info.HasTraitInfo<MobileInfo>() || a.Info.HasTraitInfo<AircraftInfo>())
-				&& self.Owner.RelationshipWith(a.Owner) == PlayerRelationship.Enemy;
+				&& Diplomatie.EnnemiOuTreve(self.Owner, a.Owner);
 		}
 
 		void UpdateVision(Actor self)

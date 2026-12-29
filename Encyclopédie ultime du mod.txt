@@ -32,12 +32,14 @@ seul quand une proposition arrive). Pendant la trêve, plus de tirs, de captures
 d'espionnage ni d'écrasement entre vous ; vous restez ennemis (pas de vision partagée). Pour
 proposer, il faut un ambassadeur (500 $) dans votre ambassade (500 $) ; la paix est gratuite
 et accepter ne demande rien. Zone interdite : on n'entre pas à moins de 12 cases des
-bâtiments de l'autre (contour rouge), et les pouvoirs spéciaux n'y visent pas ; les
-collecteurs et les avions sont libres. Trahir : la victime voit les unités du traître
+bâtiments de l'autre (contour rouge). Les collecteurs et les avions sont libres. Les
+pouvoirs spéciaux, les espions et les unités sans arme (sauf les transporteurs) y entrent et
+y agissent aussi : frappe, infiltration, vol, capture... Trahir : la victime voit les unités du traître
 jusqu'à la guerre, 30, 50 ou 90 s plus tard selon la durée de la trêve (2, 5 ou 10 min).
 Casus belli : une unité laissée plus de 30 s dans la base de l'autre lui permet de rompre
 sans trahir. Réputation (sur 100) : -25 par trahison, -10 par casus belli subi, +10 par
-trêve tenue ; plus elle baisse, plus les IA se méfient, et à 25 elles refusent toujours.
+trêve tenue ; pendant la trêve, -50 par frappe d'un pouvoir et -30 par capture, et la victime
+a un casus belli. Plus elle baisse, plus les IA se méfient, et à 25 elles refusent toujours.
 Énergie : vendez de l'énergie à un allié ou à un ennemi en trêve (10 MW pour 11 $ par
 minute), par des transformateurs reliés par des lignes haute tension. Les IA acceptent une
 trêve sauf si leur armée vaut plus de 125 % de la vôtre (moins si votre réputation est
@@ -672,12 +674,12 @@ SOMMAIRE
   Stratégie :
     Il faut un ambassadeur à l'intérieur pour proposer un cessez-le-feu à n'importe quel
     ennemi (drapeau blanc en haut à gauche). La paix elle-même est gratuite, et celui qui
-    accepte n'a besoin de rien. Elle se pose à 8 cases au plus de vos bâtiments ou de ceux
-    d'un allié, et voit à 5 cases. Elle n'agrandit pas la zone constructible et ne compte
+    accepte n'a besoin de rien. Elle se pose à 8 cases au plus de vos bâtiments, de ceux d'un
+    allié ou de ceux d'un ennemi déjà découvert (même en trêve), et voit à 5 cases. Elle n'agrandit pas la zone constructible et ne compte
     pas pour survivre. Déploiement (F) ou vente : l'ambassadeur sort. Détruite : il meurt
     avec elle, mais les trêves déjà signées continuent. Celui qui l'a détruite perd 50 % de
-    sa vision, unités et bâtiments, jusqu'à la fin de la partie : les unités ne tirent donc
-    dessus que sur ordre.
+    sa vision, unités et bâtiments, pendant 10 minutes : les unités ne tirent donc dessus que
+    sur ordre.
 --------------------------------------------------------------------------------------------
 ■ AMBASSADEUR
   Pays : Tous les pays

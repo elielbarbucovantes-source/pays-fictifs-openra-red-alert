@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Linq;
 using OpenRA.Activities;
 using OpenRA.Graphics;
+using OpenRA.Mods.Common.Activities;
 using OpenRA.Mods.Common.Graphics;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Network;
@@ -34,11 +35,13 @@ namespace OpenRA.Mods.Fictifs.Traits
 	// - ambassade : pour proposer une trêve, il faut un ambassadeur dans son ambassade
 	//   (Ambassade.cs). Accepter ne demande rien. Les IA suivent la même règle
 	//   (DiplomatieBotModule.cs) ;
-	// - zone interdite autour des bâtiments de l'autre (ZoneTreve.cs), pouvoirs spéciaux compris ;
+	// - zone interdite autour des bâtiments de l'autre (ZoneTreve.cs), sauf pour les pouvoirs
+	//   spéciaux et les unités d'espionnage ou sans arme, qui peuvent y agir ;
 	// - préavis d'autant plus long que la trêve l'est ; la victime voit les unités du traître ;
 	// - casus belli : qui laisse des unités dans la zone de l'autre lui permet de rompre sans
 	//   être un traître ;
-	// - réputation (0 à 100) : baisse à chaque trahison, remonte à chaque trêve tenue ; plus elle
+	// - réputation (0 à 100) : baisse à chaque trahison, et plus encore pour une frappe ou une
+	//   capture pendant la trêve (TemoinTreve), remonte à chaque trêve tenue ; plus elle
 	//   est basse, moins les IA acceptent.
 	//
 	// Énergie : un joueur propose de vendre X MW à un allié ou à un ennemi en trêve. Accepté, le
@@ -77,6 +80,12 @@ namespace OpenRA.Mods.Fictifs.Traits
 		// Fin du casus belli de chacun contre l'autre.
 		public int CasusBelli1 = -1;
 		public int CasusBelli2 = -1;
+
+		// Ceux qui ont frappé ou capturé pendant la trêve : pas de bonus pour l'avoir « tenue ».
+		public readonly HashSet<Player> Coupables = new();
+
+		// Dernier coup de chaque pouvoir, par auteur et par source.
+		public readonly Dictionary<(Player, string), int> Frappes = new();
 
 		// Clé du dévoilement des unités du traître chez la victime.
 		public readonly object Devoilement = new();
@@ -123,6 +132,15 @@ namespace OpenRA.Mods.Fictifs.Traits
 		public readonly int ReputationTrahison = 25;
 		public readonly int ReputationViolation = 10;
 		public readonly int ReputationTenue = 10;
+
+		[Desc("Reputation lost by a player who hits the other side with a support power during a ceasefire.")]
+		public readonly int ReputationFrappe = 50;
+
+		[Desc("Reputation lost for each building or unit captured from the other side during a ceasefire.")]
+		public readonly int ReputationCapture = 30;
+
+		[Desc("Hits of the same power within this delay (ticks) count as one strike.")]
+		public readonly int DelaiFrappe = 750;
 
 		[Desc("AIs always refuse a ceasefire at or below this reputation.")]
 		public readonly int ReputationRefusIA = 25;
@@ -484,6 +502,45 @@ namespace OpenRA.Mods.Fictifs.Traits
 			Signal(autre);
 		}
 
+		// Frappe d'un pouvoir ou capture pendant la trêve : permis, mais cher. La victime reçoit un casus belli.
+		void ActeHostile(Treve t, Player auteur, int cout, string acte)
+		{
+			var victime = t.Autre(auteur);
+			t.Coupables.Add(auteur);
+			ChangerReputation(auteur, -cout);
+			if (victime == t.J1)
+				t.CasusBelli1 = ticks + Info.DureeCasusBelli;
+			else
+				t.CasusBelli2 = ticks + Info.DureeCasusBelli;
+
+			Message(auteur, $"Vous avez {acte} {victime.PlayerName} en pleine trêve : réputation -{cout} ({Reputation(auteur)}/100).");
+			Message(victime, $"{auteur.PlayerName} vous a {acte} en pleine trêve : vous avez un casus belli.");
+			Signal(victime);
+		}
+
+		public void Frappe(Actor source, Player victime)
+		{
+			var auteur = source.Owner;
+			var t = TreveEntre(auteur, victime);
+
+			// Les missiles d'un pouvoir partent au nom du joueur ou du bâtiment qui le donne.
+			if (t == null || (source != auteur.PlayerActor && !ZoneTreve.DePouvoir(source) && !source.Info.HasTraitInfo<SupportPowerInfo>()))
+				return;
+
+			var cle = (auteur, source.Info.Name);
+			var nouvelle = !t.Frappes.TryGetValue(cle, out var derniere) || ticks - derniere >= Info.DelaiFrappe;
+			t.Frappes[cle] = ticks;
+			if (nouvelle)
+				ActeHostile(t, auteur, Info.ReputationFrappe, "bombardé");
+		}
+
+		public void Capture(Player auteur, Player victime)
+		{
+			var t = TreveEntre(auteur, victime);
+			if (t != null)
+				ActeHostile(t, auteur, Info.ReputationCapture, "dépouillé");
+		}
+
 		// Pendant le préavis d'une trahison, la victime voit autour de chaque unité du traître.
 		void Devoiler(Treve t)
 		{
@@ -562,6 +619,11 @@ namespace OpenRA.Mods.Fictifs.Traits
 				if (actor.IsDead || !actor.IsInWorld || (actor.Owner != a && actor.Owner != b))
 					continue;
 
+				// Frappe d'un pouvoir, ou infiltration et capture par une unité libre : permis.
+				if (ZoneTreve.DePouvoir(actor) || (actor.CurrentActivity != null && ZoneTreve.Libre(actor)
+					&& actor.CurrentActivity.ActivitiesImplementing<Enter>().Any()))
+					continue;
+
 				var partenaire = actor.Owner == a ? b : a;
 				var vise = false;
 				if (actor.CurrentActivity != null)
@@ -594,6 +656,44 @@ namespace OpenRA.Mods.Fictifs.Traits
 			}
 		}
 
+		/// <summary>Ennemi, même en trêve : les pouvoirs spéciaux s'appliquent aussi à un joueur en trêve.</summary>
+		public static bool EnnemiOuTreve(Player a, Player b)
+		{
+			return a.RelationshipWith(b) == PlayerRelationship.Enemy
+				|| (a.World.WorldActor.TraitOrDefault<Diplomatie>()?.EnTreve(a, b) ?? false);
+		}
+
+		/// <summary>
+		/// Cibles d'un pouvoir lancé dans la zone d'un joueur en trêve, de la plus proche à la plus
+		/// lointaine : neutre, il n'est pas visé tout seul, il faut un ordre d'attaque forcée.
+		/// </summary>
+		public static List<Actor> CiblesDePouvoir(Player p, WPos centre, WDist rayon)
+		{
+			var d = p.World.WorldActor.TraitOrDefault<Diplomatie>();
+			var c = p.World.Map.CellContaining(centre);
+			var hotes = d?.treves.Where(t => (t.J1 == p || t.J2 == p) && t.Zone.Contient(t.Autre(p), c)).Select(t => t.Autre(p)).ToHashSet();
+			if (hotes == null || hotes.Count == 0)
+				return new List<Actor>();
+
+			return p.World.FindActorsInCircle(centre, rayon)
+				.Where(a => hotes.Contains(a.Owner) && !a.IsDead && a.Info.HasTraitInfo<HealthInfo>() && !a.GetEnabledTargetTypes().IsEmpty)
+				.OrderBy(a => (a.CenterPosition - centre).HorizontalLengthSquared).ThenBy(a => a.ActorID)
+				.ToList();
+		}
+
+		public static void AttaquerDePouvoir(Actor appareil, Actor cible)
+		{
+			var ordre = new Order("ForceAttack", appareil, Target.FromActor(cible), false);
+			foreach (var ro in appareil.TraitsImplementing<IResolveOrder>())
+				ro.ResolveOrder(appareil, ordre);
+		}
+
+		static bool OrdreDePouvoir(Order order)
+		{
+			return order.Subject == order.Subject.Owner.PlayerActor && order.OrderString != null
+				&& (order.Subject.TraitOrDefault<SupportPowerManager>()?.Powers.ContainsKey(order.OrderString) ?? false);
+		}
+
 		void ActualiserProtection(Player p)
 		{
 			var actif = ATreve(p);
@@ -608,6 +708,10 @@ namespace OpenRA.Mods.Fictifs.Traits
 			if (order.Subject == null || treves.Count == 0)
 				return true;
 
+			// Les pouvoirs spéciaux, l'espionnage et les unités sans arme passent ; un espion armé ne tire pas.
+			if (OrdreDePouvoir(order) || (ZoneTreve.Libre(order.Subject) && order.OrderString != "Attack" && order.OrderString != "ForceAttack"))
+				return true;
+
 			var cible = Proprietaire(order.Target);
 			var sujet = order.Subject.Owner;
 			if (cible == null && order.Target.Type == TargetType.Terrain)
@@ -620,11 +724,16 @@ namespace OpenRA.Mods.Fictifs.Traits
 			return false;
 		}
 
-		// Déplacement, tir au sol, construction ou pouvoir spécial visant la zone de l'autre : refusé.
+		// Déplacement, tir au sol ou construction visant la zone de l'autre : refusé.
 		bool ZoneAutorisee(Order order, Player sujet)
 		{
 			if (order.OrderString == "PlaceBeacon" || order.OrderString == "SetRallyPoint"
 				|| order.Subject.Info.HasTraitInfo<HarvesterInfo>())
+				return true;
+
+			// Une ambassade se bâtit aussi chez l'autre.
+			if (order.OrderString == "PlaceBuilding" && order.TargetString != null
+				&& world.Map.Rules.Actors.TryGetValue(order.TargetString, out var bati) && bati.HasTraitInfo<AmbassadeInfo>())
 				return true;
 
 			var c = world.Map.CellContaining(order.Target.CenterPosition);
@@ -795,10 +904,11 @@ namespace OpenRA.Mods.Fictifs.Traits
 					FinirTreve(t, "Fin du cessez-le-feu");
 					if (t.Rupture < 0)
 					{
-						ChangerReputation(t.J1, Info.ReputationTenue);
-						ChangerReputation(t.J2, Info.ReputationTenue);
-						SuiviSucces.Signaler(t.J1, "treves.tenues");
-						SuiviSucces.Signaler(t.J2, "treves.tenues");
+						foreach (var p in new[] { t.J1, t.J2 }.Where(p => !t.Coupables.Contains(p)))
+						{
+							ChangerReputation(p, Info.ReputationTenue);
+							SuiviSucces.Signaler(p, "treves.tenues");
+						}
 					}
 				}
 				else
@@ -849,6 +959,23 @@ namespace OpenRA.Mods.Fictifs.Traits
 		{
 			if (order.OrderString == Diplomatie.OrderName)
 				self.World.WorldActor.TraitOrDefault<Diplomatie>()?.Resoudre(self.Owner, order);
+		}
+	}
+
+	[Desc("Reports support power hits and captures suffered during a ceasefire to " + nameof(Diplomatie) + ".")]
+	public class TemoinTreveInfo : TraitInfo<TemoinTreve> { }
+
+	public class TemoinTreve : INotifyDamage, INotifyCapture
+	{
+		void INotifyDamage.Damaged(Actor self, AttackInfo e)
+		{
+			if (e.Damage.Value > 0 && e.Attacker != null && e.Attacker.Owner != self.Owner)
+				self.World.WorldActor.TraitOrDefault<Diplomatie>()?.Frappe(e.Attacker, self.Owner);
+		}
+
+		void INotifyCapture.OnCapture(Actor self, Actor captor, Player oldOwner, Player newOwner, BitSet<CaptureType> captureTypes)
+		{
+			self.World.WorldActor.TraitOrDefault<Diplomatie>()?.Capture(newOwner, oldOwner);
 		}
 	}
 

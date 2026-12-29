@@ -72,7 +72,8 @@ namespace OpenRA.Mods.Fictifs.Traits
 			reste = info.Duree;
 			if (!puni)
 				TextNotificationsManager.AddSystemLine("Diplomatie",
-					$"{fautif.PlayerName} a détruit l'ambassade de {victime.PlayerName} : sa vision est réduite de {100 - info.Vision} %.");
+					$"{fautif.PlayerName} a détruit l'ambassade de {victime.PlayerName} : sa vision est réduite de {100 - info.Vision} %"
+					+ (info.Duree > 0 ? $" pendant {info.Duree / 1500} min." : "."));
 
 			puni = true;
 		}
@@ -80,7 +81,10 @@ namespace OpenRA.Mods.Fictifs.Traits
 		void ITick.Tick(Actor self)
 		{
 			if (puni && info.Duree > 0 && --reste <= 0)
+			{
 				puni = false;
+				TextNotificationsManager.AddTransientLine("Votre vision est rétablie.", self.Owner);
+			}
 		}
 	}
 
@@ -101,14 +105,20 @@ namespace OpenRA.Mods.Fictifs.Traits
 		int IRevealsShroudModifier.GetRevealsShroudModifier() { return sanction?.Vision ?? 100; }
 	}
 
-	[Desc("Building that can be placed near any building of its owner or of an ally,",
-		"whatever the lobby options about build radius are.")]
+	[Desc("Building that can be placed near any building of its owner, of an ally, or of an enemy",
+		"whose building has been explored (humans only), whatever the lobby options about build radius are.")]
 	public class BuildingChezAlliesInfo : BuildingInfo
 	{
 		[Desc("Largest distance, in cells, to a building that gives buildable area.")]
 		public readonly int Distance = 8;
 
 		public override object Create(ActorInitializer init) { return new Building(init, this); }
+
+		// Seulement près d'un bâtiment déjà découvert : les cases permises ne doivent pas révéler une base.
+		static bool ChezEnnemi(Player p, Actor a)
+		{
+			return !p.IsBot && !a.Owner.NonCombatant && a.OccupiesSpace.OccupiedCells().Any(o => p.Shroud.IsExplored(o.Cell));
+		}
 
 		public override bool IsCloseEnoughToBase(World world, Player p, ActorInfo ai, CPos topLeft)
 		{
@@ -117,7 +127,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 			var cases = Tiles(topLeft).ToArray();
 			return world.ActorsHavingTrait<GivesBuildableArea>().Any(a => a.IsInWorld && !a.IsDead
-				&& (a.Owner == p || a.Owner.RelationshipWith(p) == PlayerRelationship.Ally)
+				&& (a.Owner == p || a.Owner.RelationshipWith(p) == PlayerRelationship.Ally || ChezEnnemi(p, a))
 				&& a.OccupiesSpace.OccupiedCells().Any(o => cases.Any(c =>
 					Math.Max(Math.Abs(o.Cell.X - c.X), Math.Abs(o.Cell.Y - c.Y)) <= Distance)));
 		}

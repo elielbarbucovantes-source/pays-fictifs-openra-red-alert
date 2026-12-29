@@ -9,6 +9,7 @@
  */
 #endregion
 
+using System.Linq;
 using OpenRA.Mods.Common.Activities;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Traits;
@@ -74,6 +75,17 @@ namespace OpenRA.Mods.Fictifs.Traits
 			{
 				arrived = distance <= info.ArrivalRange.Length;
 				return;
+			}
+
+			// Chez un joueur en trêve, la patrouille ne vise rien toute seule : on lui désigne ses avions.
+			if (self.CurrentActivity is FlyIdle && remaining % 25 == 0)
+			{
+				var avion = Diplomatie.CiblesDePouvoir(self.Owner, center, info.LeashRange).FirstOrDefault(a => a.Info.HasTraitInfo<AircraftInfo>());
+				if (avion != null)
+				{
+					Diplomatie.AttaquerDePouvoir(self, avion);
+					return;
+				}
 			}
 
 			// Chasing a target may have drawn the aircraft away: bring it back once it has nothing to do.

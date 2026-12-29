@@ -12,6 +12,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using OpenRA.Mods.Cnc.Traits;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Traits;
 
@@ -25,6 +26,9 @@ namespace OpenRA.Mods.Fictifs.Traits
 	// donnent un casus belli. Une unité rattrapée par une base qui s'agrandit est tolérée : sinon,
 	// il suffirait de construire à côté d'une armée pour salir sa réputation. Les collecteurs et les avions qui ne
 	// savent pas s'arrêter en vol sont libres ; les unités des IA rentrent toutes seules.
+	//
+	// Entrent aussi librement (et y agissent, voir Diplomatie) : les unités d'espionnage ou sans arme
+	// des joueurs humains (Libre), et les appareils envoyés par un pouvoir spécial (DePouvoir).
 	public class ZoneTreve
 	{
 		sealed class Suivi
@@ -66,9 +70,12 @@ namespace OpenRA.Mods.Fictifs.Traits
 			d1.Clear(int.MaxValue);
 			d2.Clear(int.MaxValue);
 			var r = info.RayonZone;
+
+			// Une ambassade n'a pas de zone : bâtie chez l'autre, elle lui interdirait sa propre base.
 			foreach (var b in world.ActorsHavingTrait<Building>())
 			{
-				if (b.IsDead || !b.IsInWorld || (b.Owner != j1 && b.Owner != j2) || b.Info.HasTraitInfo<LineBuildInfo>())
+				if (b.IsDead || !b.IsInWorld || (b.Owner != j1 && b.Owner != j2) || b.Info.HasTraitInfo<LineBuildInfo>()
+					|| b.Info.HasTraitInfo<AmbassadeInfo>())
 					continue;
 
 				var couche = b.Owner == j1 ? d1 : d2;
@@ -111,9 +118,34 @@ namespace OpenRA.Mods.Fictifs.Traits
 			}
 		}
 
+		/// <summary>
+		/// Unité d'espionnage ou sans arme : la zone et les cibles de l'autre lui restent permises pendant
+		/// une trêve. Pas les transporteurs, ni ce qui fait des dégâts sans avoir d'arme (mines, MAD, drones).
+		/// Les IA n'ont pas cette liberté : leurs ingénieurs captureraient tout pendant la paix.
+		/// </summary>
+		public static bool Libre(Actor a)
+		{
+			var i = a.Info;
+			if (a.Owner.IsBot || !i.HasTraitInfo<IMoveInfo>() || i.HasTraitInfo<CargoInfo>() || i.HasTraitInfo<CarryallInfo>()
+				|| i.HasTraitInfo<MinelayerInfo>() || i.HasTraitInfo<DroneCarrierInfo>() || i.HasTraitInfo<EssaimDronesInfo>()
+				|| i.HasTraitInfo<ExplosionSansArmeInfo>())
+				return false;
+
+			if (i.HasTraitInfo<InfiltratesInfo>())
+				return true;
+
+			// Une arme qui ne vise que les alliés (soin, réparation) ne compte pas.
+			var armes = i.TraitInfos<ArmamentInfo>();
+			return armes.Any() ? armes.All(w => !w.TargetRelationships.HasRelationship(PlayerRelationship.Enemy))
+				: !i.HasTraitInfo<AttackBaseInfo>();
+		}
+
+		/// <summary>Appareil envoyé par un pouvoir spécial, jamais ceux qu'on construit.</summary>
+		public static bool DePouvoir(Actor a) { return a.Info.HasTraitInfo<AppareilDePouvoirInfo>(); }
+
 		static bool Concernee(Actor a)
 		{
-			if (a.IsDead || !a.IsInWorld || a.Info.HasTraitInfo<HarvesterInfo>())
+			if (a.IsDead || !a.IsInWorld || a.Info.HasTraitInfo<HarvesterInfo>() || DePouvoir(a) || Libre(a))
 				return false;
 
 			var avion = a.Info.TraitInfoOrDefault<AircraftInfo>();
@@ -199,4 +231,14 @@ namespace OpenRA.Mods.Fictifs.Traits
 			a.QueueActivity(move.MoveTo(vers, proche, evaluateNearestMovableCell: true));
 		}
 	}
+
+	[Desc("Aircraft sent by a support power: free to enter and strike the other side's zone during a ceasefire.")]
+	public class AppareilDePouvoirInfo : TraitInfo<AppareilDePouvoir> { }
+
+	public class AppareilDePouvoir { }
+
+	[Desc("Harmful unit without any Armament (MAD tank...): treated as armed during a ceasefire.")]
+	public class ExplosionSansArmeInfo : TraitInfo<ExplosionSansArme> { }
+
+	public class ExplosionSansArme { }
 }
