@@ -1,0 +1,44 @@
+# Records à battre, affichés dans l'écran « Succès » (catégorie Records).
+# Partie de référence : Stal1n (Elielistan) et Suricate (Rubénie) contre 3 Desperate AI, le 30/12/2026,
+# sur « Monde immense (continents reliés par des ponts) 1237655064 ». Chaque record revient au meilleur des deux.
+# Paliers : valeur atteinte à 10, 20, 30... minutes par le détenteur du record.
+# Les identifiants sont ceux de RecordsPartie.Mesures et de fictifs-records.json : ne pas les changer.
+valeur-detruite:
+	Titre: Valeur détruite
+	Texte: Le prix de tout ce qu'un joueur a détruit chez l'ennemi en une partie.
+	Valeur: 978875
+	Joueur: Stal1n
+	Paliers: 400, 6490, 15630, 430990
+unites-detruites:
+	Titre: Unités détruites
+	Texte: Soldats, véhicules, avions et navires ennemis détruits en une partie.
+	Unite: unités
+	Valeur: 1674
+	Joueur: Stal1n
+	Paliers: 1, 14, 55, 698
+batiments-detruits:
+	Titre: Bâtiments détruits
+	Texte: Bâtiments ennemis rasés en une partie.
+	Unite: bâtiments
+	Valeur: 169
+	Joueur: Stal1n
+	Paliers: 0, 2, 3, 90
+argent-gagne:
+	Titre: Argent gagné
+	Texte: Tout ce que l'économie a rapporté en une partie, sans les virements reçus.
+	Valeur: 2982686
+	Joueur: Stal1n
+	Paliers: 64815, 296299, 1061158, 2469821
+armee-max:
+	Titre: Plus grosse armée
+	Texte: La plus grande valeur d'armée atteinte en une partie.
+	Valeur: 1592490
+	Joueur: Stal1n
+	Paliers: 30400, 154950, 832290, 1487790
+points:
+	Titre: Points de combat
+	Texte: L'expérience gagnée en une partie.
+	Unite: points
+	Valeur: 7894
+	Joueur: Stal1n
+	Paliers: 4, 60, 127, 3530

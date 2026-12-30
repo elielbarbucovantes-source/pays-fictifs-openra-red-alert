@@ -10,6 +10,8 @@ World:
 	SuiviSucces:
 	# Titres décernés pendant la partie : Traits/World/TitresPartie.cs.
 	TitresPartie:
+	# Records à battre : mods/fictifs/records.yaml, Traits/World/RecordsPartie.cs, Succes/StockRecords.cs.
+	RecordsPartie:
 
 ^ExistsInWorld:
 	SujetSucces:

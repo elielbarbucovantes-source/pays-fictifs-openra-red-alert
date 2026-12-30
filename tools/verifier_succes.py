@@ -68,6 +68,8 @@ for i, s in succes.items():
     if s.get("Titre") in titres:
         erreurs.append(f"{i} : même titre que {titres[s['Titre']]}")
     titres[s.get("Titre")] = i
+    if s.get("Son") and not (s["Son"].startswith("fictifs|") and os.path.isfile(R + "/mods/fictifs/" + s["Son"][8:]) and s.get("DureeSon", "").isdigit()):
+        erreurs.append(f"{i} : son introuvable ou DureeSon manquante")
     for ch in ("Partie", "Carriere"):
         noms = []
         for cl in filter(None, s.get(ch, "").split(",")):

@@ -7,6 +7,8 @@
 #		Secret: True        (absent de l'écran des succès tant qu'il n'est pas obtenu)
 #		Partie:   conditions à réunir dans UNE partie, séparées par des virgules
 #		Carriere: conditions sur le TOTAL de toutes les parties
+#		Offert:   pseudos (séparés par des virgules) qui le reçoivent en ouvrant le jeu, sans remplir les conditions
+#		Son / DureeSon: son (fictifs|bits/fichier.wav) joué en boucle pendant DureeSon secondes quand il est débloqué en partie
 #	Opérateurs : >=  <=  =
 #
 # Compteurs (X = nom de l'acteur en minuscules, G = infanterie, vehicule, avion, navire, batiment) :
@@ -24,6 +26,7 @@
 #	transport         parachutes (mes unités posées en parachute), debarquement.max (barges ayant déposé une unité en 2 min)
 #	argent, énergie   tresor, tresor.max, fauche (s à 0 $), energie, panne (s), virements, virements.total
 #	                  energie.vendue, energie.vendue.ennemi ($)
+#	                  or.recolte (mon minerai récolté, en % de celui de la carte au départ ; 0 si la carte en a moins de 400)
 #	trêves            treves, treves.minutes, treves.tenues, treves.rompues, treves.eclair (rompue en 30 s), treves.trahies
 #	                  treves.propositions, treves.refus.recus, treves.refus.donnes, treves.actives.max, treve.premiere (s), trahison.tues
 #	gâteau de Hobie   gateaux, gateau.gains, gateau.note ($ perdus), gateau.convives.max, gateau.gourmands.max (mes unités)
@@ -346,6 +349,17 @@ Guerre:
 		Texte: C'est pour tes chars, pas pour des bêtises.
 		Objectif: Envoyer 5 000 $ à des alliés dans une partie.
 		Partie: virements.total >= 5000
+	millionnaire-genereux:
+		Titre: Millionnaire généreux
+		Texte: Le premier million est toujours le plus dur à donner.
+		Objectif: Envoyer 1 000 000 $ à des alliés dans une partie.
+		Partie: virements.total >= 1000000
+		Offert: Suricate
+	capitaliste:
+		Titre: Capitaliste
+		Texte: Les ressources de la planète sont limitées. Raison de plus pour se dépêcher.
+		Objectif: Récolter dans une partie l'équivalent de 80 % de l'or présent sur la carte au départ.
+		Partie: or.recolte >= 80
 	edf:
 		Titre: Votre conseiller EDF
 		Texte: Avez-vous pensé à passer en heures creuses ?
@@ -536,6 +550,14 @@ Barjots:
 		Objectif: Avoir exactement 69 $ en caisse.
 		Secret: True
 		Partie: tresor = 69
+	six-sept:
+		Titre: 67777777
+		Texte: Six seveeeeen. Six seveeeeen. Six seveeeeen...
+		Objectif: Avoir exactement 67 $ en caisse.
+		Secret: True
+		Partie: tresor = 67
+		Son: fictifs|bits/six-sept.wav
+		DureeSon: 240
 	leet:
 		Titre: h4ck3r m4n
 		Texte: « Je suis dans le système. »

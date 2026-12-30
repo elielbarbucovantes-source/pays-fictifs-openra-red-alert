@@ -51,6 +51,9 @@ namespace OpenRA.Mods.Fictifs.Traits
 		const int CoutDavid = 200;
 		const int CoutGoliath = 2500;
 
+		const string Or = "Ore";
+		const int OrMinimum = 400;
+
 		static readonly BitSet<TargetableType> Naval = new("Ship", "Submarine", "WaterActor");
 		static readonly char[] Separateurs = { ' ', ',', '.', '!', '?', ';', ':' };
 
@@ -71,12 +74,18 @@ namespace OpenRA.Mods.Fictifs.Traits
 		bool triche;
 		int dejaDecouvertes;
 		int casesNomades;
+		int orDepart = -1;
+		int orRecolte;
 		string idPartie;
 		string dernierType;
 		int dernierOrdre;
 		int messagesLus;
 		bool actif;
 		bool termine;
+
+		// Son de succès en cours, joué en boucle sur ce PC seulement.
+		ISound son;
+		long finSon;
 
 		public SuiviSucces(Actor self, SuiviSuccesInfo info)
 		{
@@ -187,12 +196,30 @@ namespace OpenRA.Mods.Fictifs.Traits
 		// Relevé chaque seconde
 		// ------------------------------------------------------------------
 		// Après la victoire, le jeu est souvent en pause : seul l'affichage continue.
-		void ITickRender.TickRender(OpenRA.Graphics.WorldRenderer wr, Actor self) { LireApresFin(); }
+		void ITickRender.TickRender(OpenRA.Graphics.WorldRenderer wr, Actor self)
+		{
+			LireApresFin();
+
+			// Temps réel : le son continue même en pause.
+			if (son != null && Game.RunTime >= finSon)
+				ArreterSon();
+		}
+
+		void ArreterSon()
+		{
+			if (son != null)
+				Game.Sound.StopSound(son);
+
+			son = null;
+		}
 
 		void ITick.Tick(Actor self)
 		{
 			if (!actif || termine)
 				return;
+
+			if (orDepart < 0)
+				Observer(CompterOr);
 
 			if (world.WorldTick % TicksParSeconde == 0)
 				Observer(Relever);
@@ -288,6 +315,36 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 			dejaDecouvertes = decouvertes;
 			Fixer("nomade", casesNomades * 100L / cases.Length);
+		}
+
+		// Or présent sur la carte au début, en unités de minerai (sans les gemmes).
+		void CompterOr()
+		{
+			orDepart = 0;
+			var couche = world.WorldActor.TraitOrDefault<IResourceLayer>();
+			if (couche == null)
+				return;
+
+			foreach (var c in world.Map.AllCells)
+			{
+				var contenu = couche.GetResource(c);
+				if (contenu.Type == Or)
+					orDepart += contenu.Density;
+			}
+		}
+
+		// Mes collecteurs seulement, repousse comprise. Une carte presque sans or ne compte pas.
+		public void Recolte(Actor a, string type)
+		{
+			if (a.Owner != moi || type != Or)
+				return;
+
+			Observer(() =>
+			{
+				orRecolte++;
+				if (orDepart >= OrMinimum)
+					Fixer("or.recolte", orRecolte * 100L / orDepart);
+			});
 		}
 
 		static long Armee(Player p) { return p.PlayerActor.TraitOrDefault<PlayerStatistics>()?.ArmyValue ?? 0; }
@@ -714,6 +771,8 @@ namespace OpenRA.Mods.Fictifs.Traits
 			LireApresFin();
 			if (actif && !termine && !world.IsLoadingGameSave && !ReprisePartie.EstDesynchronisee(world))
 				Terminer();
+
+			ArreterSon();
 		}
 
 		void Terminer()
@@ -818,6 +877,12 @@ namespace OpenRA.Mods.Fictifs.Traits
 				restants.Remove(s);
 				StockSucces.Debloquer(s);
 				TextNotificationsManager.AddSystemLine("Succès", $"{s.Titre} — {s.Objectif}");
+				if (s.Son.Length > 0)
+				{
+					ArreterSon();
+					son = Game.Sound.PlayLooped(SoundType.UI, s.Son);
+					finSon = Game.RunTime + s.DureeSon * 1000L;
+				}
 			}
 		}
 	}
@@ -826,7 +891,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 	public class SujetSuccesInfo : TraitInfo<SujetSucces> { }
 
 	public class SujetSucces : INotifyCreated, INotifyKilled, INotifyCapture, INotifyOwnerChanged,
-		INotifyInfiltrated, INotifySold, INotifyCrushed, INotifyPassengerExited, INotifyParachute
+		INotifyInfiltrated, INotifySold, INotifyCrushed, INotifyPassengerExited, INotifyParachute, INotifyHarvesterAction
 	{
 		SuiviSucces suivi;
 
@@ -866,5 +931,13 @@ namespace OpenRA.Mods.Fictifs.Traits
 		void INotifyCrushed.OnCrush(Actor self, Actor crusher, BitSet<CrushClass> crushClasses) { suivi?.Ecrase(self, crusher); }
 
 		void INotifyCrushed.WarnCrush(Actor self, Actor crusher, BitSet<CrushClass> crushClasses) { }
+
+		void INotifyHarvesterAction.Harvested(Actor self, string resourceType) { suivi?.Recolte(self, resourceType); }
+
+		void INotifyHarvesterAction.MovingToResources(Actor self, CPos targetCell) { }
+
+		void INotifyHarvesterAction.MovingToRefinery(Actor self, Actor refineryActor) { }
+
+		void INotifyHarvesterAction.MovementCancelled(Actor self) { }
 	}
 }

@@ -26,6 +26,7 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 		public SuccesBoutonLogic(ButtonWidget widget)
 		{
 			StockSucces.VerifierCitations();
+			StockSucces.VerifierOfferts();
 			widget.GetText = () => StockSucces.NonVus > 0 ? $"Succès ({StockSucces.NonVus} new)" : "Succès";
 			widget.OnClick = () =>
 			{
@@ -57,6 +58,7 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 	public class SuccesLogic : ChromeLogic
 	{
 		const string CategorieTitres = "Titres";
+		const string CategorieRecords = "Records";
 
 		static readonly Color Or = Color.FromArgb(255, 208, 64);
 		static readonly Color Gris = Color.FromArgb(205, 205, 205);
@@ -107,6 +109,9 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 
 			AjouterBouton(CategorieTitres, $"{CategorieTitres}  {TitresPartie.Titres.Count(t => StockSucces.Carriere(t.Compteur) > 0)}/{TitresPartie.Titres.Length}");
 
+			if (StockRecords.Tous.Count > 0)
+				AjouterBouton(CategorieRecords, $"{CategorieRecords}  {StockRecords.Tous.Count(r => StockRecords.Battu(r) != null)}/{StockRecords.Tous.Count}");
+
 			void AjouterBouton(string cat, string texte)
 			{
 				var b = (ButtonWidget)bouton.Clone();
@@ -149,6 +154,13 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 				return;
 			}
 
+			if (cat == CategorieRecords)
+			{
+				AfficherRecords();
+				liste.ScrollToTop();
+				return;
+			}
+
 			foreach (var s in Visibles.Where(s => cat == null || s.Categorie == cat))
 			{
 				var debloque = StockSucces.Debloque(s.Id);
@@ -184,6 +196,23 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 			if (reste > 0)
 				AjouterLigne(reste == 1 ? "Encore 1 titre à décrocher" : $"Encore {reste} titres à décrocher",
 					"Les titres se gagnent en pleine partie, à partir de 3 minutes.", "Certains demandent d'avoir un allié.", "", false, null);
+		}
+
+		// Une ligne dorée : record du jeu battu sur ce PC.
+		void AfficherRecords()
+		{
+			foreach (var r in StockRecords.Tous)
+			{
+				var (valeur, joueur) = StockRecords.ABattre(r);
+				var battu = StockRecords.Battu(r);
+				var perso = StockRecords.Perso(r);
+				var detail = perso != null ? $"Votre meilleure partie : {StockRecords.Texte(r, perso.Valeur)}" : "Pas encore de partie à comparer";
+				if (battu != null)
+					detail += $"  -  ancien record : {StockRecords.Texte(r, r.Valeur)} ({r.Joueur})";
+
+				var part = perso == null || valeur <= 0 ? 0 : (int)System.Math.Min(100, perso.Valeur * 100 / valeur);
+				AjouterLigne($"{r.Titre} : {joueur}", r.Texte, detail, $"{StockRecords.Texte(r, valeur)}", battu != null, part);
+			}
 		}
 
 		void AjouterLigne(string titre, string texte, string detail, string texteEtat, bool obtenu, int? pourcent)

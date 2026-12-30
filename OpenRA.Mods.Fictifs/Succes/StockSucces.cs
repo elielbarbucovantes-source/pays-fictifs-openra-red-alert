@@ -71,6 +71,13 @@ namespace OpenRA.Mods.Fictifs.Succes
 		public readonly string Categorie;
 		public readonly bool Secret;
 
+		/// <summary>Pseudos à qui ce succès est offert, sans remplir les conditions.</summary>
+		public readonly string[] Offert;
+
+		/// <summary>Son joué en boucle pendant DureeSon secondes après l'obtention (vide : aucun).</summary>
+		public readonly string Son;
+		public readonly int DureeSon;
+
 		/// <summary>Conditions à réunir dans une même partie.</summary>
 		public readonly ClauseSucces[] Partie;
 
@@ -88,6 +95,9 @@ namespace OpenRA.Mods.Fictifs.Succes
 			Texte = Champ("Texte");
 			Objectif = Champ("Objectif");
 			Secret = Champ("Secret") == "True";
+			Offert = Champ("Offert").Split(',').Select(n => n.Trim()).Where(n => n.Length > 0).ToArray();
+			Son = Champ("Son");
+			DureeSon = Son.Length > 0 ? int.Parse(Champ("DureeSon"), NumberStyles.Integer, CultureInfo.InvariantCulture) : 0;
 			Partie = ClauseSucces.LireListe(Champ("Partie"));
 			Carriere = ClauseSucces.LireListe(Champ("Carriere"));
 			if (Partie.Length + Carriere.Length == 0)
@@ -237,6 +247,15 @@ namespace OpenRA.Mods.Fictifs.Succes
 		{
 			foreach (var s in CatalogueSucces.Tous)
 				if (s.Partie.Length == 0 && s.Carriere.All(c => c.Compteur == CompteurCitations && c.Vraie(Carriere(c.Compteur))))
+					Debloquer(s);
+		}
+
+		/// <summary>Débloque les succès offerts au pseudo de ce PC (champ Offert de succes.yaml).</summary>
+		public static void VerifierOfferts()
+		{
+			var pseudo = Game.Settings.Player.Name?.Trim();
+			foreach (var s in CatalogueSucces.Tous)
+				if (s.Offert.Contains(pseudo, StringComparer.OrdinalIgnoreCase))
 					Debloquer(s);
 		}
 
