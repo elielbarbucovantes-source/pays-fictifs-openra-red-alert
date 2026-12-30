@@ -52,7 +52,7 @@ BASTION:
 		InitialUnits: fusilier, fusilier, grenadier, chasseur.at
 		LoadedCondition: equipage
 		LoadingCondition: notmobile
-		EjectOnDeath: true
+	EjecteGarnison:
 	WithCargoPipsDecoration:
 		PipCount: 8
 	Turreted@PRIMARY:

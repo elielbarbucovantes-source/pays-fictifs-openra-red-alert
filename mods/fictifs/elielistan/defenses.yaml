@@ -43,7 +43,7 @@ TRANCHEE:
 	Cargo:
 		Types: Infantry
 		MaxWeight: 5
-		EjectOnDeath: true
+	EjecteGarnison:
 	WithCargoPipsDecoration:
 		PipCount: 5
 	AttackGarrisoned:

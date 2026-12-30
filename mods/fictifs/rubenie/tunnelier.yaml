@@ -49,7 +49,7 @@ TUNNELIER:
 		LoadingCondition: notmobile
 		MaxWeight: 10
 		InitialUnits: chasseur.at, chasseur.at, chasseur.at, chasseur.at, chasseur.at, chasseur.at, chasseur.at, chasseur.at, chasseur.at, chasseur.at
-		EjectOnDeath: true
+	EjecteGarnison:
 	WithCargoPipsDecoration:
 		PipCount: 10
 	# Sous terre dès qu'il roule.

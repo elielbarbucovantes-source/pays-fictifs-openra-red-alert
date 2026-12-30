@@ -91,7 +91,8 @@ BUNKER.RUB:
 		MaxWeight: 5
 		InitialUnits: fusilier
 		# Pas d'éjection à la destruction : la garnison sortie divergeait d'une machine
-		# à l'autre (désynchronisations du 21/12, 3 sur 3 sur un bunker détruit).
+		# à l'autre (désynchronisations du 21/12, 3 sur 3 sur un bunker détruit). Jamais
+		# « EjectOnDeath: true » : pour éjecter, utiliser EjecteGarnison (cause expliquée dedans).
 		EjectOnDeath: false
 	WithCargoPipsDecoration:
 		PipCount: 5
