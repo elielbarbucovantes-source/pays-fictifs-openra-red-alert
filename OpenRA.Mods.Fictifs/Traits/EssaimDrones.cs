@@ -116,8 +116,10 @@ namespace OpenRA.Mods.Fictifs.Traits
 			autoTarget ??= self.TraitOrDefault<AutoTarget>();
 
 			// Drones perdus : écrasés sur leur cible, abattus, à court de batterie ou capturés.
-			foreach (var d in enVol.Keys.Where(d => d.IsDead || d.Owner != self.Owner).ToList())
-				enVol.Remove(d);
+			// PERF: pas de liste quand aucun drone n'est en vol.
+			if (enVol.Count > 0)
+				foreach (var d in enVol.Keys.Where(d => d.IsDead || d.Owner != self.Owner).ToList())
+					enVol.Remove(d);
 
 			for (var i = 0; i < aBord.Count; i++)
 				aBord[i] = System.Math.Min(batterieInfo.Capacity, aBord[i] + Info.RechargeRate);
@@ -167,7 +169,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 		void Apponter(Actor self)
 		{
-			if (!self.IsInWorld)
+			if (!self.IsInWorld || enVol.Count == 0)
 				return;
 
 			foreach (var d in enVol.Keys.OrderBy(a => a.ActorID).ToList())

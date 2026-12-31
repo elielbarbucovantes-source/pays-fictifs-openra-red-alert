@@ -282,6 +282,11 @@ namespace OpenRA.Mods.Fictifs.Traits
 			foreach (var tp in self.World.ActorsWithTrait<CarrierAircraft>())
 			{
 				var a = tp.Actor;
+
+				// PERF: presque aucun avion ne vise ce porteur : on l'écarte avant les tests plus chers.
+				if (tp.Trait.Aircraft.ReservedActor != self && a.CurrentActivity is not ReturnToBase && a.CurrentActivity is not RejoindrePorteur)
+					continue;
+
 				if (a.IsDead || !a.IsInWorld || stowing.Contains(a) || !AcceptsOwner(a.Owner) || !Accepts(a))
 					continue;
 

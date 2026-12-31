@@ -145,7 +145,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 		public override object Create(ActorInitializer init) { return new MultiModeProductionQueue(init, this); }
 	}
 
-	public class MultiModeProductionQueue : ProductionQueue
+	public class MultiModeProductionQueue : ProductionQueue, ISleepingTick
 	{
 		readonly bool active;
 		readonly MultiModeProductionQueueInfo info;
@@ -161,6 +161,9 @@ namespace OpenRA.Mods.Fictifs.Traits
 			if (!active)
 				Enabled = false;
 		}
+
+		// PERF: une file qui ne sert pas dans ce mode de production n'aura jamais rien à faire.
+		bool ISleepingTick.CanSleep(Actor self) { return !active; }
 
 		static bool Serves(ProductionInfo p, MultiModeProductionQueueInfo info)
 		{
