@@ -9,7 +9,7 @@
  */
 #endregion
 
-using System.Reflection;
+using System.Collections.Generic;
 using OpenRA.GameRules;
 using OpenRA.Mods.Common.Warheads;
 using OpenRA.Traits;
@@ -27,11 +27,6 @@ namespace OpenRA.Mods.Fictifs.Warheads
 		[Desc("Players affected, relative to the firing player.")]
 		public readonly PlayerRelationship AffectedPlayers = PlayerRelationship.Enemy;
 
-		// Shroud has no public way to forget part of the map (only ResetExploration, for the whole map).
-		static readonly FieldInfo ExploredField = typeof(Shroud).GetField("explored", BindingFlags.Instance | BindingFlags.NonPublic);
-		static readonly FieldInfo TouchedField = typeof(Shroud).GetField("touched", BindingFlags.Instance | BindingFlags.NonPublic);
-		static readonly FieldInfo AnyCellTouchedField = typeof(Shroud).GetField("anyCellTouched", BindingFlags.Instance | BindingFlags.NonPublic);
-
 		public override void DoImpact(in Target target, WarheadArgs args)
 		{
 			var firedBy = args.SourceActor;
@@ -46,34 +41,16 @@ namespace OpenRA.Mods.Fictifs.Warheads
 				if (player.NonCombatant || !AffectedPlayers.HasRelationship(firedBy.Owner.RelationshipWith(player)))
 					continue;
 
-				Forget(player.Shroud, world.Map, cells);
+				Forget(player.Shroud, cells);
 			}
 		}
 
-		static void Forget(Shroud shroud, Map map, System.Collections.Generic.IEnumerable<PPos> cells)
+		static void Forget(Shroud shroud, IEnumerable<PPos> cells)
 		{
 			if (shroud == null || shroud.Disabled || shroud.ExploreMapEnabled)
 				return;
 
-			var explored = (ProjectedCellLayer<bool>)ExploredField.GetValue(shroud);
-			var touched = (ProjectedCellLayer<bool>)TouchedField.GetValue(shroud);
-			var any = false;
-			foreach (var puv in cells)
-			{
-				if (!map.Contains(puv) || shroud.IsVisible(puv))
-					continue;
-
-				var index = touched.Index(puv);
-				if (!explored[index])
-					continue;
-
-				explored[index] = false;
-				touched[index] = true;
-				any = true;
-			}
-
-			if (any)
-				AnyCellTouchedField.SetValue(shroud, true);
+			shroud.ForgetProjectedCells(cells);
 		}
 	}
 }
