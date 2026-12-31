@@ -66,11 +66,12 @@ namespace OpenRA.Mods.Fictifs.Traits
 			return sienne.Contains(c) && sienne[c] != int.MaxValue && sienne[c] < autre[c];
 		}
 
+		// PERF: la zone ne dépend que de l'emplacement et du camp de ces bâtiments.
+		List<(CPos Centre, bool Premier)> batiments;
+
 		public void Calculer()
 		{
-			d1.Clear(int.MaxValue);
-			d2.Clear(int.MaxValue);
-			var r = info.RayonZone;
+			var actuels = new List<(CPos Centre, bool Premier)>();
 
 			// Une ambassade n'a pas de zone : bâtie chez l'autre, elle lui interdirait sa propre base.
 			foreach (var b in world.ActorsHavingTrait<Building>())
@@ -79,8 +80,19 @@ namespace OpenRA.Mods.Fictifs.Traits
 					|| b.Info.HasTraitInfo<AmbassadeInfo>())
 					continue;
 
-				var couche = b.Owner == j1 ? d1 : d2;
-				var centre = world.Map.CellContaining(b.CenterPosition);
+				actuels.Add((world.Map.CellContaining(b.CenterPosition), b.Owner == j1));
+			}
+
+			if (batiments != null && batiments.SequenceEqual(actuels))
+				return;
+
+			batiments = actuels;
+			d1.Clear(int.MaxValue);
+			d2.Clear(int.MaxValue);
+			var r = info.RayonZone;
+			foreach (var (centre, premier) in actuels)
+			{
+				var couche = premier ? d1 : d2;
 				for (var y = -r; y <= r; y++)
 				{
 					for (var x = -r; x <= r; x++)
