@@ -51,5 +51,8 @@ else
 	RUNTIME_LAUNCHER="dotnet"
 fi
 
+# Mémoire .NET : 64 Mo de nouveaux objets entre deux nettoyages au lieu de quelques Mo (jusqu'à 60 fois moins de pauses).
+export DOTNET_GCgen0size="${DOTNET_GCgen0size:-0x4000000}"
+
 cd "${ENGINE_DIRECTORY}"
 ${RUNTIME_LAUNCHER} bin/OpenRA.dll Game.Mod="${MOD_ID}" Engine.EngineDir=".." Engine.LaunchPath="${TEMPLATE_LAUNCHER}" Engine.ModSearchPaths="${MOD_SEARCH_PATHS}" "$@"
