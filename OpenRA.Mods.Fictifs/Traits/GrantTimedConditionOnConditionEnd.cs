@@ -29,7 +29,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 		public override object Create(ActorInitializer init) { return new GrantTimedConditionOnConditionEnd(this); }
 	}
 
-	public class GrantTimedConditionOnConditionEnd : ConditionalTrait<GrantTimedConditionOnConditionEndInfo>, ITick
+	public class GrantTimedConditionOnConditionEnd : ConditionalTrait<GrantTimedConditionOnConditionEndInfo>, ISleepingTick
 	{
 		int token = Actor.InvalidConditionToken;
 		int remaining;
@@ -48,9 +48,12 @@ namespace OpenRA.Mods.Fictifs.Traits
 		protected override void TraitDisabled(Actor self)
 		{
 			remaining = Info.Duration;
+			self.World.WakeTick(self, this);
 			if (token == Actor.InvalidConditionToken)
 				token = self.GrantCondition(Info.Condition);
 		}
+
+		bool ISleepingTick.CanSleep(Actor self) { return remaining <= 0; }
 
 		void ITick.Tick(Actor self)
 		{

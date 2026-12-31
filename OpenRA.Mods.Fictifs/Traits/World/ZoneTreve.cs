@@ -12,6 +12,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using OpenRA.Mods.Cnc.Traits;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Traits;
@@ -125,8 +126,16 @@ namespace OpenRA.Mods.Fictifs.Traits
 		/// </summary>
 		public static bool Libre(Actor a)
 		{
-			var i = a.Info;
-			if (a.Owner.IsBot || !i.HasTraitInfo<IMoveInfo>() || i.HasTraitInfo<CargoInfo>() || i.HasTraitInfo<CarryallInfo>()
+			return !a.Owner.IsBot && LibreParType(a.Info);
+		}
+
+		// PERF: ne dépend que du type de l'unité.
+		static readonly ConditionalWeakTable<ActorInfo, object> Libres = new();
+		static bool LibreParType(ActorInfo type) { return (bool)Libres.GetValue(type, i => CalculerLibre(i)); }
+
+		static bool CalculerLibre(ActorInfo i)
+		{
+			if (!i.HasTraitInfo<IMoveInfo>() || i.HasTraitInfo<CargoInfo>() || i.HasTraitInfo<CarryallInfo>()
 				|| i.HasTraitInfo<MinelayerInfo>() || i.HasTraitInfo<DroneCarrierInfo>() || i.HasTraitInfo<EssaimDronesInfo>()
 				|| i.HasTraitInfo<ExplosionSansArmeInfo>())
 				return false;

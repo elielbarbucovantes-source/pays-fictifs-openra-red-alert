@@ -168,9 +168,17 @@ namespace OpenRA.Mods.Fictifs.Traits
 			if (!active || !Enabled || (productionTraits.Length > 0 && productionTraits.All(p => p.IsTraitDisabled)))
 				return false;
 
+			// Une longue file contient surtout des suites d'unités identiques.
+			string precedent = null;
 			foreach (var item in Queue)
+			{
+				if (item.Item == precedent)
+					continue;
+
+				precedent = item.Item;
 				if (!Actor.World.Map.Rules.Actors.TryGetValue(item.Item, out var actor) || !CanBuild(actor) || !CanProduceHere(actor))
 					return false;
+			}
 
 			return true;
 		}
