@@ -838,6 +838,16 @@ namespace OpenRA.Mods.Fictifs.Traits
 			return IsNotHiddenUnit(a);
 		}
 
+		/// <summary>PERF : mêmes acteurs, dans le même ordre, que FindActorsInCircle(...).Where(IsPreferredEnemyUnit),
+		/// sans examiner ceux des alliés et des neutres.</summary>
+		public List<Actor> EnnemisAutour(WPos pos, WDist rayon)
+		{
+			var ennemis = new List<Actor>();
+			World.ActorMap.AddPotentialEnemiesInCircle(pos, rayon, Player, ennemis);
+			ennemis.RemoveAll(a => !IsPreferredEnemyUnit(a));
+			return ennemis;
+		}
+
 		public bool IsPreferredEnemyBuilding(Actor a)
 		{
 			return IsValidEnemyUnit(a) && a.Info.HasTraitInfo<RepairableBuildingInfo>();

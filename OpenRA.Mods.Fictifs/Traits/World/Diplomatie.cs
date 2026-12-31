@@ -614,7 +614,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 		// Les unités qui visaient l'autre camp (attaque, capture, infiltration...) s'arrêtent.
 		void ArreterHostilites(Player a, Player b)
 		{
-			foreach (var actor in world.Actors.ToList())
+			foreach (var actor in world.Actors.Where(x => x.Owner == a || x.Owner == b).ToList())
 			{
 				if (actor.IsDead || !actor.IsInWorld || (actor.Owner != a && actor.Owner != b))
 					continue;

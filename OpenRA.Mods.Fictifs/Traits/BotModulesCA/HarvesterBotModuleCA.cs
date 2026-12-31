@@ -264,11 +264,11 @@ namespace OpenRA.Mods.Fictifs.Traits
 				var vec = new WVec(r, r, WDist.Zero);
 				var originCell = new CPos(bin.X * cellRadius + cellRadius / 2, bin.Y * cellRadius + cellRadius / 2);
 				var origin = world.Map.CenterOfCell(originCell);
-				var threatActors = world.ActorMap.ActorsInBox(origin - vec, origin + vec)
-					.Where(u => !u.IsDead && actor.Owner.RelationshipWith(u.Owner) == PlayerRelationship.Enemy && AIUtilsCA.Connu(actor.Owner, u));
+				var threats = world.ActorMap.CountEnemiesInBox(origin - vec, origin + vec, actor.Owner,
+					u => !u.IsDead && AIUtilsCA.Connu(actor.Owner, u));
 
 				// For each actor in the threat radius, every cell we want to move is an extra cost than a threat-free area.
-				return threatActors.Count() * minCellCost * cellCostMultipler;
+				return threats * minCellCost * cellCostMultipler;
 			}
 
 			var path = harv.Mobile.PathFinder.FindPathToTargetCells(

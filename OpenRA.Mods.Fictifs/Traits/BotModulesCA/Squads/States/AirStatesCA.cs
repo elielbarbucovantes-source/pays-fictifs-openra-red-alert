@@ -182,16 +182,14 @@ namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
 		{
 			detectedEnemyTarget = null;
 			var dangerRadius = owner.SquadManager.Info.DangerScanRadius;
-			var unitsAroundPos = owner.World.FindActorsInCircle(loc, WDist.FromCells(dangerRadius))
-				.Where(owner.SquadManager.IsPreferredEnemyUnit).ToList();
+			var unitsAroundPos = owner.SquadManager.EnnemisAutour(loc, WDist.FromCells(dangerRadius));
 
 			if (unitsAroundPos.Count == 0)
 				return true;
 
 			var possibleTargets = unitsAroundPos.Where(a => owner.SquadManager.IsAirSquadTargetArmorType(a, owner)).ToList();
-			var possibleAntiAir = unitsAroundPos.ToList();
 
-			if (CountStaticAntiAir(possibleAntiAir, owner) < owner.Units.Count)
+			if (CountStaticAntiAir(unitsAroundPos, owner) < owner.Units.Count)
 			{
 				if (possibleTargets.Count > 0)
 					detectedEnemyTarget = possibleTargets.Random(owner.Random);

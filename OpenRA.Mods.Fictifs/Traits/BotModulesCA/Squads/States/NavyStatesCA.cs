@@ -34,10 +34,10 @@ namespace OpenRA.Mods.Fictifs.Traits.BotModules.Squads
 
 			var navalProductions = owner.World.ActorsHavingTrait<Building>().Where(a
 				=> owner.SquadManager.Info.NavalProductionTypes.Contains(a.Info.Name)
-				&& mobile.PathFinder.PathExistsForLocomotor(mobile.Locomotor, first.Location, a.Location)
-				&& a.AppearsHostileTo(first) && AIUtilsCA.Connu(owner.Bot.Player, a));
+				&& a.AppearsHostileTo(first) && AIUtilsCA.Connu(owner.Bot.Player, a)
+				&& mobile.PathFinder.PathExistsForLocomotor(mobile.Locomotor, first.Location, a.Location)).ToList();
 
-			if (navalProductions.Any())
+			if (navalProductions.Count > 0)
 			{
 				var nearest = navalProductions.ClosestTo(first.CenterPosition);
 

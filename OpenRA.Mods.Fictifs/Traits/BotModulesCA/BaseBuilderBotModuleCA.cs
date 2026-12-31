@@ -599,9 +599,10 @@ namespace OpenRA.Mods.Fictifs.Traits
 				var desiredAmount = HasAdequateBarracksCount && HasAdequateFactoryCount ? Info.NormalMinimumRefineryCount : Info.InitialMinimumRefineryCount;
 
 				// Require at least one refinery, unless we can't build it.
-				return AIUtilsCA.CountBuildingByCommonName(Info.RefineryTypes, player) >= desiredAmount ||
-					AIUtilsCA.CountBuildingByCommonName(Info.PowerTypes, player) == 0 ||
-					AIUtilsCA.CountBuildingByCommonName(Info.ConstructionYardTypes, player) == 0;
+				// PERF : les index sont tenus à jour par le monde, sans parcourir tous les bâtiments de la carte.
+				return refineryBuildings.Actors.Count >= desiredAmount ||
+					powerBuildings.Actors.Count == 0 ||
+					constructionYardBuildings.Actors.Count == 0;
 			}
 		}
 

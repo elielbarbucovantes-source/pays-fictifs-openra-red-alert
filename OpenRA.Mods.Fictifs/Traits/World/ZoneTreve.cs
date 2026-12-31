@@ -154,10 +154,19 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 		static bool Concernee(Actor a)
 		{
-			if (a.IsDead || !a.IsInWorld || a.Info.HasTraitInfo<HarvesterInfo>() || DePouvoir(a) || Libre(a))
+			return !a.IsDead && a.IsInWorld && ConcerneeParType(a.Info) && !Libre(a);
+		}
+
+		// PERF: ne dépend que du type de l'unité.
+		static readonly ConditionalWeakTable<ActorInfo, object> Concernees = new();
+		static bool ConcerneeParType(ActorInfo type) { return (bool)Concernees.GetValue(type, i => CalculerConcernee(i)); }
+
+		static bool CalculerConcernee(ActorInfo i)
+		{
+			if (i.HasTraitInfo<HarvesterInfo>() || i.HasTraitInfo<AppareilDePouvoirInfo>())
 				return false;
 
-			var avion = a.Info.TraitInfoOrDefault<AircraftInfo>();
+			var avion = i.TraitInfoOrDefault<AircraftInfo>();
 			return avion == null || avion.CanHover;
 		}
 
@@ -170,7 +179,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 			var dedansAvant = suivis.Where(s => s.Value.Entree >= 0).Select(s => s.Key.Owner).ToHashSet();
 			var entres = new HashSet<Player>();
 			var fautifs = new HashSet<Player>();
-			foreach (var am in world.ActorsWithTrait<IMove>().ToList())
+			foreach (var am in world.ActorsWithTrait<IMove>().Where(x => x.Actor.Owner == j1 || x.Actor.Owner == j2).ToList())
 			{
 				var a = am.Actor;
 				if ((a.Owner != j1 && a.Owner != j2) || !Concernee(a))
