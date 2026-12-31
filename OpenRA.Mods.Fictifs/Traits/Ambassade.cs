@@ -76,6 +76,15 @@ namespace OpenRA.Mods.Fictifs.Traits
 					+ (info.Duree > 0 ? $" pendant {info.Duree / 1500} min." : "."));
 
 			puni = true;
+			PrevenirUnites(fautif);
+		}
+
+		// La vision des unités n'est recalculée que si on leur signale un changement.
+		static void PrevenirUnites(Player joueur)
+		{
+			foreach (var rs in joueur.World.ActorsWithTrait<RevealsShroud>())
+				if (rs.Actor.Owner == joueur)
+					rs.Trait.RangeModifierChanged(rs.Actor);
 		}
 
 		void ITick.Tick(Actor self)
@@ -83,6 +92,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 			if (puni && info.Duree > 0 && --reste <= 0)
 			{
 				puni = false;
+				PrevenirUnites(self.Owner);
 				TextNotificationsManager.AddTransientLine("Votre vision est rétablie.", self.Owner);
 			}
 		}
@@ -91,7 +101,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 	[Desc("Applies the owner's " + nameof(SanctionAmbassade) + " to this actor's vision.")]
 	public class VisionSanctionneeInfo : TraitInfo<VisionSanctionnee> { }
 
-	public class VisionSanctionnee : IRevealsShroudModifier, INotifyCreated, INotifyOwnerChanged
+	public class VisionSanctionnee : IEventDrivenRevealsShroudModifier, INotifyCreated, INotifyOwnerChanged
 	{
 		SanctionAmbassade sanction;
 

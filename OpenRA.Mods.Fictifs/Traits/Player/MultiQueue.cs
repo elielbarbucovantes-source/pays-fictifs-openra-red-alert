@@ -162,6 +162,19 @@ namespace OpenRA.Mods.Fictifs.Traits
 				Enabled = false;
 		}
 
+		// PERF: vérifier les quelques objets en file coûte bien moins que de lister tout le constructible à chaque image.
+		protected override bool AreAllQueuedItemsBuildable()
+		{
+			if (!active || !Enabled || (productionTraits.Length > 0 && productionTraits.All(p => p.IsTraitDisabled)))
+				return false;
+
+			foreach (var item in Queue)
+				if (!Actor.World.Map.Rules.Actors.TryGetValue(item.Item, out var actor) || !CanBuild(actor) || !CanProduceHere(actor))
+					return false;
+
+			return true;
+		}
+
 		// PERF: une file qui ne sert pas dans ce mode de production n'aura jamais rien à faire.
 		bool ISleepingTick.CanSleep(Actor self) { return !active; }
 
