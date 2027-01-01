@@ -1,0 +1,11 @@
+# =====================================================================
+# Option de partie « Limite de 100 unités » (décochée par défaut) :
+# les usines ne livrent plus rien à un joueur, humain ou IA, qui a déjà
+# 100 unités. L'unité prête attend et sort dès qu'une place se libère.
+# Code : Traits/World/LimiteUnites.cs, Traits/Player/MultiQueue.cs,
+#   Widgets/Logic/LimiteUnitesLogic.cs (compteur à gauche de l'argent).
+# =====================================================================
+
+World:
+	LimiteUnites:
+		Limite: 100

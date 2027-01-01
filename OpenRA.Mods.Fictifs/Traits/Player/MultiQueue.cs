@@ -90,12 +90,14 @@ namespace OpenRA.Mods.Fictifs.Traits
 	{
 		readonly bool active;
 		readonly HashSet<string> extraTypes;
+		readonly LimiteUnites limite;
 
 		public NormalModeProductionQueue(ActorInitializer init, NormalModeProductionQueueInfo info)
 			: base(init, info)
 		{
 			active = !ProductionModeOptionInfo.IsMultiQueue(init.World);
 			extraTypes = info.ExtraProductionTypes;
+			limite = init.World.WorldActor.TraitOrDefault<LimiteUnites>();
 
 			// Désactivée avant Created : la file ne s'inscrit pas dans l'arbre technologique.
 			if (!active)
@@ -133,6 +135,19 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 			TickInner(self, !isActive);
 		}
+
+		protected override bool BuildUnit(ActorInfo unit)
+		{
+			// Limite d'unités atteinte : l'unité reste prête dans la file et réessaie à chaque tick.
+			if (limite != null && !limite.PeutLivrer(Actor.Owner, unit))
+				return false;
+
+			if (!base.BuildUnit(unit))
+				return false;
+
+			limite?.Livree(Actor.Owner, unit);
+			return true;
+		}
 	}
 
 	[Desc("Per-factory production queue, active only in the \"multi\" queue mode",
@@ -149,12 +164,14 @@ namespace OpenRA.Mods.Fictifs.Traits
 	{
 		readonly bool active;
 		readonly MultiModeProductionQueueInfo info;
+		readonly LimiteUnites limite;
 		bool extraTraitsAdded;
 
 		public MultiModeProductionQueue(ActorInitializer init, MultiModeProductionQueueInfo info)
 			: base(init, info)
 		{
 			this.info = info;
+			limite = init.World.WorldActor.TraitOrDefault<LimiteUnites>();
 			active = ProductionModeOptionInfo.IsMultiQueue(init.World)
 				&& init.Self.Info.TraitInfos<ProductionInfo>().Any(p => Serves(p, info));
 
@@ -206,6 +223,19 @@ namespace OpenRA.Mods.Fictifs.Traits
 			}
 
 			base.Tick(self);
+		}
+
+		protected override bool BuildUnit(ActorInfo unit)
+		{
+			// Limite d'unités atteinte : l'unité reste prête dans la file et réessaie à chaque tick.
+			if (limite != null && !limite.PeutLivrer(Actor.Owner, unit))
+				return false;
+
+			if (!base.BuildUnit(unit))
+				return false;
+
+			limite?.Livree(Actor.Owner, unit);
+			return true;
 		}
 
 		public override TraitPair<Production> MostLikelyProducer()
