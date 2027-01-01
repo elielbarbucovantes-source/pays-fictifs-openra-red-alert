@@ -12,47 +12,6 @@ Container@PLAYER_WIDGETS:
 			CombineWithGroupKeyPrefix: ControlGroupCombineWith
 			JumpToGroupKeyPrefix: ControlGroupJumpTo
 		LogicTicker@SIDEBAR_TICKER:
-		# Bandeau « succès débloqué » (SuccesAnnonceLogic), en haut au centre ; laisse passer les clics.
-		Container@SUCCES_ANNONCE:
-			Logic: SuccesAnnonceLogic
-			X: (WINDOW_RIGHT - WIDTH) / 2
-			Y: 60
-			Width: 460
-			Height: 78
-			Children:
-				Background@FOND:
-					Width: PARENT_RIGHT
-					Height: PARENT_BOTTOM
-					Background: dialog
-					ClickThrough: true
-					Children:
-						Image@INSIGNE:
-							X: 18
-							Y: 30
-							Width: 16
-							Height: 16
-							ImageCollection: grades
-							ImageName: marechal
-						Label@ENTETE:
-							X: 50
-							Y: 6
-							Width: PARENT_RIGHT - 60
-							Height: 16
-							Font: Small
-							Text: Succès débloqué
-						Label@TITRE:
-							X: 50
-							Y: 22
-							Width: PARENT_RIGHT - 60
-							Height: 26
-							Font: MediumBold
-							TextColor: FFD040
-						Label@TEXTE:
-							X: 50
-							Y: 49
-							Width: PARENT_RIGHT - 60
-							Height: 18
-							Font: Small
 		Container@SUPPORT_POWERS:
 			Logic: SupportPowerBinLogic
 			X: 10
@@ -78,7 +37,7 @@ Container@PLAYER_WIDGETS:
 							ImageCollection: sidebar
 							ImageName: background-supportoverlay
 		SupportPowerTimer@SUPPORT_POWER_TIMER:
-			X: 126
+			X: 156
 			Y: 10
 			Order: Descending
 		# Virements entre alliés (VirementLogic, Traits/Player/Virements.cs) : icône en
@@ -331,6 +290,152 @@ Container@PLAYER_WIDGETS:
 									Width: 90
 									Height: 26
 									Text: Fermer
+		# Succès en direct (SuccesPartieLogic, Traits/World/SuiviSucces.cs) : étoile à droite du
+		# drapeau blanc ; avancement de chaque succès pendant la partie.
+		Container@SUCCES_PARTIE:
+			Logic: SuccesPartieLogic
+			X: 102
+			Y: 10
+			Width: 680
+			Height: 560
+			Children:
+				Button@SUCCES_BOUTON:
+					Width: 40
+					Height: 40
+					TooltipText: Succès
+					TooltipDesc: Voir où vous en êtes de chaque succès,\nles plus proches en premier.
+					TooltipContainer: TOOLTIP_CONTAINER
+					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
+					Children:
+						Image@ICONE:
+							X: 12
+							Y: 12
+							Width: 16
+							Height: 16
+							ImageCollection: grades
+							ImageName: marechal
+				Background@SUCCES_PANNEAU:
+					X: 0
+					Y: 46
+					Width: 660
+					Height: 506
+					Background: dialog
+					Children:
+						Label@TITRE:
+							X: 10
+							Y: 6
+							Width: 640
+							Height: 20
+							Font: Bold
+						Container@CATEGORIES:
+							X: 10
+							Y: 34
+							Width: 140
+							Height: 432
+							Children:
+								Button@CATEGORIE_MODELE:
+									Width: 140
+									Height: 30
+									Font: TinyBold
+						ScrollPanel@LISTE:
+							X: 156
+							Y: 34
+							Width: 494
+							Height: 430
+							TopBottomSpacing: 6
+							ItemSpacing: 4
+							Children:
+								Container@SUCCES_MODELE:
+									X: 6
+									Width: PARENT_RIGHT - 36
+									Height: 60
+									Children:
+										Image@INSIGNE:
+											X: 2
+											Y: 4
+											Width: 16
+											Height: 16
+											ImageCollection: grades
+											ImageName: marechal
+										Label@NOM:
+											X: 22
+											Y: 2
+											Width: PARENT_RIGHT - 176
+											Height: 20
+											Font: Bold
+										Label@OBJECTIF:
+											X: 22
+											Y: 23
+											Width: PARENT_RIGHT - 176
+											Height: 16
+											Font: Small
+											VAlign: Top
+										Label@ETAT:
+											X: PARENT_RIGHT - 150
+											Y: 2
+											Width: 148
+											Height: 20
+											Font: Small
+											Align: Right
+										ProgressBar@BARRE:
+											X: PARENT_RIGHT - 130
+											Y: 25
+											Width: 128
+											Height: 12
+						Label@AIDE:
+							X: 10
+							Y: 472
+							Width: 540
+							Height: 26
+							Font: Small
+						Button@FERMER:
+							X: 560
+							Y: 472
+							Width: 90
+							Height: 26
+							Text: Fermer
+		# Bandeau « succès débloqué » (SuccesAnnonceLogic), en haut au centre ; laisse passer les clics.
+		# Après les panneaux, pour rester visible par-dessus.
+		Container@SUCCES_ANNONCE:
+			Logic: SuccesAnnonceLogic
+			X: (WINDOW_RIGHT - WIDTH) / 2
+			Y: 60
+			Width: 460
+			Height: 78
+			Children:
+				Background@FOND:
+					Width: PARENT_RIGHT
+					Height: PARENT_BOTTOM
+					Background: dialog
+					ClickThrough: true
+					Children:
+						Image@INSIGNE:
+							X: 18
+							Y: 30
+							Width: 16
+							Height: 16
+							ImageCollection: grades
+							ImageName: marechal
+						Label@ENTETE:
+							X: 50
+							Y: 6
+							Width: PARENT_RIGHT - 60
+							Height: 16
+							Font: Small
+							Text: Succès débloqué
+						Label@TITRE:
+							X: 50
+							Y: 22
+							Width: PARENT_RIGHT - 60
+							Height: 26
+							Font: MediumBold
+							TextColor: FFD040
+						Label@TEXTE:
+							X: 50
+							Y: 49
+							Width: PARENT_RIGHT - 60
+							Height: 18
+							Font: Small
 		Image@COMMAND_BAR_BACKGROUND:
 			X: 5
 			Y: WINDOW_BOTTOM - HEIGHT - 5
