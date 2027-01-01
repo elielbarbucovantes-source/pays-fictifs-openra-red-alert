@@ -23,18 +23,6 @@
 # =====================================================================
 
 Player:
-	BaseBuilderBotModuleCA@rush:
-		BuildingDelays:
-			base.aeronavale: 4500
-			chantier.avance: 9000
-			centrale.enrichissement: 9000
-		BuildingLimits:
-			base.aeronavale: 2
-			chantier.avance: 1
-		BuildingFractions:
-			base.aeronavale: 3
-			chantier.avance: 1
-			centrale.enrichissement: 1
 	BaseBuilderBotModuleCA@normal:
 		BuildingDelays:
 			base.aeronavale: 4500
@@ -71,15 +59,6 @@ Player:
 			base.aeronavale: 10
 			chantier.avance: 3
 			centrale.enrichissement: 1
-	UnitBuilderBotModuleCA@rush:
-		UnitsToBuild:
-			cheaper: 70
-			albatros: 20
-			warthog: 10
-			manta: 5
-			moustique: 25
-		UnitLimits:
-			moustique: 8
 	UnitBuilderBotModuleCA@normal:
 		UnitsToBuild:
 			cheaper: 60

@@ -38,6 +38,14 @@ namespace OpenRA.Mods.Fictifs.Traits
 		[Desc("When should the AI start train specific units.")]
 		public readonly Dictionary<string, int> UnitDelays = null;
 
+		[Desc("Fictifs : with the unit limit option, places kept free (percent of the limit) for MCVs, engineers",
+			"and other requested units (0 : no adaptation to the limit at all).")]
+		public readonly int PlafondReserve = 5;
+
+		[Desc("Fictifs : with the unit limit option, cheap units (less than half of the average cost) take at most",
+			"this percent of the allowed units, when better ones can be built.")]
+		public readonly int PlafondPartBonMarche = 35;
+
 		[Desc("Minimum duration between building a specific unit.")]
 		public readonly Dictionary<string, int> UnitIntervals = null;
 
@@ -103,6 +111,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 		TechTree techTree;
 
 		IBotRequestPauseUnitProduction[] requestPause;
+		LimiteUnites limite;
 		int idleUnitCount;
 		int currentQueueIndex = 0;
 		PlayerResources playerResources;
@@ -121,6 +130,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 			requestPause = self.Owner.PlayerActor.TraitsImplementing<IBotRequestPauseUnitProduction>().ToArray();
 			playerResources = self.Owner.PlayerActor.Trait<PlayerResources>();
 			techTree = self.Owner.PlayerActor.TraitOrDefault<TechTree>();
+			limite = LimiteUnites.Pour(world);
 			compositionsModule = Info.UseCompositions ? self.World.WorldActor.TraitOrDefault<UnitCompositionsBotModule>() : null;
 
 			var referencedUnitTypes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -229,6 +239,9 @@ namespace OpenRA.Mods.Fictifs.Traits
 			if (queue == null)
 				return;
 
+			if (ArmeeComplete())
+				return;
+
 			var unit = ChooseRandomUnitToBuild(queue, false);
 			if (unit == null)
 			{
@@ -236,10 +249,90 @@ namespace OpenRA.Mods.Fictifs.Traits
 				return;
 			}
 
+			if (TropDeBonMarche(unit))
+				return;
+
 			AddToActiveCompositionProducedValue(unit);
 
 			SetUnitInterval(unit.Name);
 			bot.QueueOrder(Order.StartProduction(queue.Actor, unit.Name, 1));
+		}
+
+		// --- Fictifs : option « Limite de 100 unités » ---
+		// Chaque place compte : on en garde pour les VCM et les ingénieurs, et on préfère les unités fortes.
+		static int Cout(ActorInfo a) => a.TraitInfoOrDefault<ValuedInfo>()?.Cost ?? 0;
+
+		// Unités en vie et unités déjà en file.
+		int PlacesPrises()
+		{
+			var n = limite.Unites(player);
+			foreach (var queues in AIUtilsCA.FindQueuesByCategory(player))
+				foreach (var q in queues)
+					foreach (var item in q.AllQueued())
+						if (world.Map.Rules.Actors.TryGetValue(item.Item, out var a) && limite.Compte(a))
+							n++;
+
+			return n;
+		}
+
+		bool ArmeeComplete()
+		{
+			return limite != null && Info.PlafondReserve > 0
+				&& PlacesPrises() >= limite.Info.Limite - Math.Max(1, limite.Info.Limite * Info.PlafondReserve / 100);
+		}
+
+		// Coût moyen des unités de combat que l'IA peut produire en ce moment.
+		int CoutMoyen()
+		{
+			var total = 0;
+			var n = 0;
+			var queues = AIUtilsCA.FindQueuesByCategory(player);
+			foreach (var category in Info.UnitQueues)
+			{
+				var queue = queues[category].FirstOrDefault();
+				var parts = queue == null ? null : GetUnitsToBuildForCategory(queue.Info.Type);
+				if (parts == null)
+					continue;
+
+				foreach (var a in queue.BuildableItems())
+				{
+					if (!parts.TryGetValue(a.Name, out var part) || part <= 0)
+						continue;
+
+					total += Cout(a);
+					n++;
+				}
+			}
+
+			return n == 0 ? 0 : total / n;
+		}
+
+		bool TropDeBonMarche(ActorInfo unit)
+		{
+			if (limite == null || Info.PlafondReserve <= 0 || !limite.Compte(unit))
+				return false;
+
+			var seuil = CoutMoyen() / 2;
+			if (Cout(unit) >= seuil)
+				return false;
+
+			// Les ingénieurs, chiens… ont déjà leur propre maximum.
+			if (Info.UnitLimits != null && Info.UnitLimits.ContainsKey(unit.Name))
+				return false;
+
+			var bonMarche = world.Actors.Count(a => !a.IsDead && a.Owner == player && limite.Compte(a.Info) && Cout(a.Info) < seuil);
+			return bonMarche * 100 >= limite.Info.Limite * Info.PlafondPartBonMarche;
+		}
+
+		// Part d'une unité, d'autant plus liée à son coût que les places se font rares (à partir de 40 % de la limite).
+		int PartSelonPlafond(ActorInfo unit, int part, int coutMoyen)
+		{
+			if (coutMoyen <= 0)
+				return part;
+
+			var rempli = (limite.Unites(player) * 100 / limite.Info.Limite - 40).Clamp(0, 50) * 2;
+			var valeur = (Cout(unit) * 100 / coutMoyen).Clamp(30, 250);
+			return part * (100 * 100 + rempli * (valeur - 100)) / (100 * 100);
 		}
 
 		// In cases where we want to build a specific unit but don't know the queue name (because there's more than one possibility)
@@ -254,6 +347,10 @@ namespace OpenRA.Mods.Fictifs.Traits
 				return;
 
 			if (!ShouldBuild(name, true))
+				return;
+
+			// Fictifs : une unité refusée à la sortie bloquerait sa file.
+			if (limite != null && Info.PlafondReserve > 0 && limite.Compte(actorInfo) && PlacesPrises() >= limite.Info.Limite)
 				return;
 
 			ProductionQueue queue = null;
@@ -318,6 +415,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 			ActorInfo desiredUnit = null;
 			var desiredError = int.MaxValue;
 			var adaptation = AdaptationBotModule.Pour(player);
+			var coutMoyen = limite != null && Info.PlafondReserve > 0 ? CoutMoyen() : 0;
 			foreach (var unit in buildableThings)
 			{
 				if (!unitsToBuildShares.TryGetValue(unit.Name, out var share) ||
@@ -327,6 +425,9 @@ namespace OpenRA.Mods.Fictifs.Traits
 				// Fictifs : Desperate AI : parts pondérées par les contre-mesures (AdaptationBotModule).
 				if (adaptation != null)
 					share = share * adaptation.Poids(unit.Name) / 100;
+
+				if (coutMoyen > 0)
+					share = PartSelonPlafond(unit, share, coutMoyen);
 
 				if (Info.UnitIntervals != null &&
 					Info.UnitIntervals.ContainsKey(unit.Name) &&

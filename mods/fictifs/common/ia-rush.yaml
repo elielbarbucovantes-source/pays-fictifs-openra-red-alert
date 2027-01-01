@@ -1,0 +1,416 @@
+# =====================================================================
+# RUSH AI — réglages (@rush)
+#
+# Issue de l'entraînement (30/12/2026 - 01/01/2027, 78 essais, 10 générations) :
+# modules et réglages des autres IA, mélangés et ajustés par sélection en duel.
+# Elle remplace l'ancienne Rush AI et garde son nom et son type (succès, Elo).
+# En duel : 56 % contre l'ancienne (28 duels), 76 % contre normal, 63 % contre desperate,
+# 90 % contre turtle, 59 % contre naval (10 duels chacune), sans voir à travers
+# le brouillard (RenseignementBotModule), contrairement à l'ancienne. Aucun bonus.
+#
+# Fichier complet : les fichiers <pays>/ia.yaml ne contiennent plus de bloc @rush
+# (les unités et bâtiments de tous les pays sont ici). Hobie : common/hobie.yaml.
+# =====================================================================
+
+Player:
+	BaseBuilderBotModuleCA@rush:
+		RequiresCondition: enable-rush-ai
+		MinimumExcessPower: 45
+		MaximumExcessPower: 350
+		ExcessPowerIncrement: 40
+		ExcessPowerIncreaseThreshold: 2
+		PlaceDefenseTowardsEnemyChance: 90
+		MaxBaseRadius: 26
+		StructureProductionInactiveDelay: 67
+		StructureProductionActiveDelay: 36
+		CheckForNewBasesDelay: 750
+		BuildingProductionMinCashRequirement: 300
+		DefenseProductionMinCashRequirement: 2792
+		NewProductionCashThreshold: 4000
+		MaxExtraRefineries: 4
+		NormalMinimumRefineryCount: 3
+		ConstructionYardTypes: fact
+		RefineryTypes: proc
+		PowerTypes: powr,apwr
+		BarracksTypes: barr,tent
+		VehiclesFactoryTypes: weap
+		SiloTypes: silo
+		AntiAirTypes: agun, sam, tourelle.aa, sam.rub, batterie.ambar, ruche
+		DefenseTypes: hbox,pbox,gun,ftur,tsla,agun,sam, bunker.rub, casemate.at, tourelle.aa, sam.rub, kheshkarn, batterie.ambar, ruche, durillon, hallux, coup.de.pied
+		ProductionTypes: barr,tent,weap,afld,hpad, aerodromo, base.aerienne, base.ananthanie, base.aeronavale
+		NavalProductionTypes: spen, syrd, chantier.rub, chantier.ana, chantier.avance
+		PriorityTypes: ambassade, dome, cale.semelle, atelier.semelle
+		PriorityCounts:
+			atelier.semelle: 4
+		BuildingIntervals:
+			proc: 1000
+			weap: 1500
+		BuildingDelays:
+			kenn: 3000
+			dome: 1500
+			fix: 2000
+			afld: 2500
+			hpad: 2500
+			spen: 2500
+			syrd: 2500
+			atek: 4500
+			stek: 4500
+			mslo: 7500
+			iron: 7500
+			pdox: 7500
+			base.aeronavale: 2500
+			chantier.avance: 6000
+			centrale.enrichissement: 6000
+			haut.commandement: 4500
+			institut: 7500
+			chantier.ana: 4500
+			base.ananthanie: 3000
+			fabrique.drones: 3000
+			kheshkarn: 4500
+			batterie.ambar: 6000
+			ruche: 6000
+			temple.pied: 15000
+			aeroport.hortielle: 7500
+			banque.hortielle: 3000
+			siege.firo: 4500
+			academie: 6000
+			durillon: 4500
+			hallux: 6000
+			coup.de.pied: 3000
+			cale.semelle: 12000
+		BuildingLimits:
+			barr: 2
+			tent: 2
+			kenn: 1
+			dome: 1
+			weap: 3
+			hpad: 6
+			afld: 6
+			afld.ukraine: 6
+			spen: 3
+			syrd: 3
+			atek: 1
+			stek: 1
+			fix: 2
+			gap: 1
+			mslo: 1
+			iron: 1
+			pdox: 1
+			palacio: 1
+			aerodromo: 5
+			qg.rub: 1
+			centre.logistique: 3
+			base.aerienne: 6
+			chantier.rub: 3
+			base.aeronavale: 6
+			chantier.avance: 2
+			haut.commandement: 1
+			fabrique.drones: 2
+			institut: 1
+			base.ananthanie: 5
+			chantier.ana: 3
+			temple.pied: 1
+			aeroport.hortielle: 1
+			banque.hortielle: 1
+			siege.firo: 1
+			academie: 1
+			cale.semelle: 1
+			atelier.semelle: 6
+		BuildingFractions:
+			proc: 30
+			barr: 10
+			tent: 10
+			kenn: 1
+			weap: 14
+			hpad: 7
+			afld: 7
+			afld.ukraine: 7
+			spen: 4
+			syrd: 4
+			pbox: 3
+			hbox: 3
+			gun: 3
+			tsla: 3
+			ftur: 3
+			agun: 3
+			sam: 3
+			gap: 1
+			atek: 1
+			stek: 1
+			fix: 5
+			dome: 10
+			mslo: 1
+			iron: 1
+			pdox: 1
+			palacio: 1
+			aerodromo: 7
+			qg.rub: 1
+			centre.logistique: 4
+			base.aerienne: 7
+			chantier.rub: 4
+			bunker.rub: 3
+			casemate.at: 3
+			tourelle.aa: 3
+			sam.rub: 2
+			base.aeronavale: 9
+			chantier.avance: 3
+			centrale.enrichissement: 1
+			haut.commandement: 1
+			fabrique.drones: 3
+			institut: 1
+			base.ananthanie: 7
+			chantier.ana: 4
+			kheshkarn: 2
+			batterie.ambar: 2
+			ruche: 2
+			temple.pied: 1
+			aeroport.hortielle: 1
+			banque.hortielle: 1
+			siege.firo: 1
+			academie: 1
+			durillon: 2
+			hallux: 1
+			coup.de.pied: 2
+			cale.semelle: 2
+			atelier.semelle: 6
+	SquadManagerBotModuleCA@rush:
+		RequiresCondition: enable-rush-ai
+		MinimumAttackForceDelay: 25
+		SquadValue: 10000
+		SquadValueMaxEarlyBonus: 4428
+		SquadValueMinLateBonus: 10000
+		SquadValueMaxLateBonus: 25000
+		IdleScanRadius: 12
+		AttackScanRadius: 9
+		MaxBaseRadius: 16
+		ProtectUnitScanRadius: 28
+		ProtectionScanRadius: 16
+		HighValueTargetPriority: 15
+		IndirectRouteChance: 30
+		AirToAirPriority: 70
+		NavalUnitsTypes: ss, msub, dd, ca, lst, pt, centinela, tormenta, tiburon, escorteur, fregate, sous.marin, vasha, ambarkarn, agnikhesh, ulmar, l0u15, porte.drone, sousmarin.icbm, semelle, ongle, bunion
+		AirUnitsTypes: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, moustique, plante, talon.achille
+		ExcludeFromSquadsTypes: harv, mcv, dog, e6, ingenieur.cpc, ambassadeur, hobie, agent.firo, chaussette, badr, badr.bomber, u2, essaim.drone, raid.furtif, pont.aerien, rayo.flyby, rayo.strike, drone.ambaroth, rodeuse, zancudo, mollet, pantoufle
+		ConstructionYardTypes: fact
+		NavalProductionTypes: spen, syrd, chantier.rub, chantier.ana, chantier.avance
+		StaticAntiAirTypes: agun, sam, tourelle.aa, sam.rub, batterie.ambar, ruche
+		BigAirThreats: kirov, b2.spirit
+		HighValueTargetTypes: fact, proc, harv, mcv, atek, stek, dome, raffinerie.petrole, palacio, qg.rub, haut.commandement, institut, centrale.enrichissement, banque.hortielle, academie, siege.firo, aeroport.hortielle, temple.pied
+		IgnoredEnemyTargetTypes: Wall, Ambassade
+		ProtectionTypes: harv, mcv, mslo, gap, spen, syrd, iron, pdox, tsla, agun, dome, pbox, hbox, gun, ftur, sam, atek, weap, fact, proc, silo, hpad, afld, afld.ukraine, powr, apwr, stek, barr, kenn, tent, fix, fpwr, tenf, syrf, spef, weaf, domf, fixf, fapw, atef, pdof, mslf, facf, palacio, aerodromo, antena, tranchee, trancheev, qg.rub, centre.logistique, base.aerienne, chantier.rub, bunker.rub, casemate.at, tourelle.aa, sam.rub, cotiere, tranchee.rub, trancheev.rub, haut.commandement, fabrique.drones, institut, base.ananthanie, chantier.ana, kheshkarn, batterie.ambar, ruche, base.aeronavale, chantier.avance, centrale.enrichissement, banque.hortielle, academie, siege.firo, durillon, hallux, coup.de.pied, aeroport.hortielle, temple.pied
+		DangerScanRadius: 8
+	UnitBuilderBotModuleCA@rush:
+		RequiresCondition: enable-rush-ai
+		UnitQueues: Vehicle, Infantry, Aircraft, Ship
+		IdleBaseUnitsMaximum: 200
+		ProductionMinCashRequirement: 100
+		MaximiseProductionCashRequirement: 0
+		MaxAircraft: 0
+		MaintainAirSuperiority: true
+		MaxAirSuperiority: 14
+		AirToAirUnits: chasseur.poly, intercepteur, albatros, vidravyn, ambaroth, plante
+		AirThreatUnits: mig, yak, heli, hind, mh60, blackhawk, harpia, avispa, pico, garra, bombardier.tactique, b2.spirit, kirov, chasseur.poly, intercepteur, avion.attaque, lunkravyn, vidravyn, agnivyn, ulkar, kheshar, ambaroth, albatros, warthog, manta, plante, talon.achille
+		UnitIntervals:
+			harv: 1000
+			mcv: 2000
+		UnitsToBuild:
+			e1: 50
+			e2: 15
+			e3: 35
+			e4: 15
+			e6: 5
+			dog: 5
+			shok: 15
+			apc: 25
+			jeep: 20
+			arty: 25
+			v2rl: 45
+			ftrk: 30
+			1tnk: 5
+			2tnk: 60
+			3tnk: 60
+			4tnk: 35
+			ttnk: 30
+			stnk: 10
+			heli: 40
+			mh60: 40
+			mig: 40
+			yak: 40
+			ss: 8
+			msub: 10
+			dd: 10
+			ca: 6
+			pt: 8
+			aguila: 55
+			cazador: 35
+			explorador: 5
+			nathan: 5
+			gavilan: 20
+			halcon: 30
+			jaguar: 60
+			trueno: 25
+			vigia: 25
+			carro.aguila: 50
+			caiman: 20
+			aguila.nuclear: 20
+			lanzador: 15
+			avispa: 20
+			pico: 15
+			garra: 20
+			harpia: 30
+			bombardier.tactique: 15
+			b2.spirit: 8
+			kirov: 8
+			centinela: 10
+			tormenta: 10
+			tiburon: 8
+			bastion: 15
+			fusilier: 55
+			grenadier: 25
+			chasseur.at: 35
+			eclaireur: 5
+			second.galactique: 5
+			reco.rub: 15
+			vehicule.logistique: 10
+			ravitailleur: 10
+			contreattaque: 55
+			sicatient: 60
+			forteresse: 30
+			aa.rub: 25
+			canon.auto: 20
+			lrm: 25
+			artillerie.lourde: 15
+			lancemissile: 15
+			chasseur.poly: 40
+			intercepteur: 30
+			avion.attaque: 40
+			escorteur: 10
+			fregate: 10
+			sous.marin: 8
+			cheaper: 60
+			albatros: 40
+			warthog: 25
+			manta: 12
+			moustique: 35
+			l0u15: 13
+			porte.drone: 5
+			sousmarin.icbm: 5
+			thal: 60
+			khesh.thal: 40
+			nayrak: 25
+			lunkar: 5
+			karnthal: 20
+			vidra: 35
+			lunkra: 65
+			karnvasha: 25
+			ratha: 25
+			mukhar: 15
+			agnar: 15
+			ambarkesh: 25
+			vidrakarn: 8
+			ananta: 8
+			lunkravyn: 40
+			vidravyn: 30
+			agnivyn: 20
+			ulkar: 25
+			kheshar: 25
+			ambaroth: 8
+			vasha: 13
+			ambarkarn: 10
+			agnikhesh: 8
+			ulmar: 10
+			maxi.panard: 6
+			plante: 10
+			talon.achille: 6
+			mollet: 4
+			semelle: 4
+			ongle: 2
+			bunion: 2
+			talonnier: 60
+			voute: 35
+			cheville: 6
+			phalange: 6
+			panard: 32
+			tong: 15
+			escarpin: 15
+			grand.panard: 65
+			orteil7: 10
+			sandale: 3
+		UnitLimits:
+			dog: 2
+			e6: 3
+			harv: 18
+			jeep: 4
+			ftrk: 6
+			gavilan: 5
+			vidra: 6
+			explorador: 2
+			nathan: 2
+			eclaireur: 2
+			vehicule.logistique: 2
+			ravitailleur: 3
+			reco.rub: 5
+			aa.rub: 8
+			artillerie.lourde: 5
+			moustique: 14
+			porte.drone: 4
+			lunkar: 3
+			mukhar: 4
+			agnar: 4
+			ambarkesh: 8
+			maxi.panard: 1
+			talon.achille: 2
+			mollet: 1
+			cheville: 3
+			phalange: 3
+			orteil7: 4
+			sandale: 1
+	HarvesterBotModuleCA@rush:
+		RequiresCondition: enable-rush-ai
+		HarvesterTypes: harv
+		RefineryTypes: proc
+		HarvestersPerRefinery: 5
+		MaxHarvesters: 18
+		ProduceHarvestersInterval: 250
+	McvManagerBotModuleCA@rush:
+		RequiresCondition: enable-rush-ai
+		McvTypes: mcv
+		ConstructionYardTypes: fact
+		McvFactoryTypes: weap
+		ScanForNewMcvInterval: 40
+		MaxBaseRadius: 30
+		MinimumConstructionYardCount: 4
+		ValeurArmeeParChantier: 4000
+		RestrictMCVDeploymentFallbackToBase: false
+	DebarquementBotModule@rush:
+		RequiresCondition: enable-rush-ai
+		Offensif: true
+		MaxTransports: 4
+		WaitingFactor: 2
+		IntervalleOffensif: 3000
+		ValeurMinimale: 4000
+	PontsCPCBotModule@rush:
+		RequiresCondition: enable-rush-ai
+		PontsMax: 6
+		ArgentFortification: 2000
+	AdaptationBotModule@rush:
+		RequiresCondition: enable-rush-ai
+		BonusParEchec: 1465
+	LogistiqueBotModule@rush:
+		RequiresCondition: enable-rush-ai
+		ConvoiTypes: semelle.celeste
+	OffensiveCoordonneeBotModule@rush:
+		RequiresCondition: enable-rush-ai
+		ChasseursExclus: chasseur.poly, intercepteur, albatros, vidravyn, ambaroth, plante
+	SemelleBotModule@rush:
+		RequiresCondition: enable-rush-ai
+	RenseignementBotModule@rush:
+		RequiresCondition: enable-rush-ai
+		ScoutTypes: jeep, reco.rub, gavilan, vidra, panard, dog
+		JamaisEclaireurs: e6, ingenieur.cpc, ambassadeur, hobie, agent.firo, chaussette, medi, mech, spy, thf, maxi.panard
+		ScoutAirTypes: mollet
+	CooperationBotModule@rush:
+		RequiresCondition: enable-rush-ai
+	EcrasementBotModule@rush:
+		RequiresCondition: enable-rush-ai
+		Types: maxi.panard

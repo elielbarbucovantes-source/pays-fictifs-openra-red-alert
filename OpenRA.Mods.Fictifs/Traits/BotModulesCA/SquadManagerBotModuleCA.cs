@@ -109,6 +109,10 @@ namespace OpenRA.Mods.Fictifs.Traits
 		[Desc("The random number added to squad value increases to this value over the first 20 minutes.")]
 		public readonly int SquadValueMaxLateBonus = 0;
 
+		[Desc("Fictifs : with the unit limit option, when the army is full, attack as soon as the units waiting at the base",
+			"are this percent of the allowed units, whatever their value (0 : never).")]
+		public readonly int PlafondPartAssaut = 25;
+
 		[Desc("Percent change for ground squads to attack a random priority target rather than the closest enemy.")]
 		public readonly int HighValueTargetPriority = 0;
 
@@ -651,7 +655,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 			// Fictifs : Desperate AI : pas d'assaut d'une unité isolée (formation interarmes minimale).
 			var effectifMin = FormationBotModule.Pour(Player)?.Info.EffectifMin ?? 0;
-			if (idleUnitsValue >= desiredAttackForceValue && unitsHangingAroundTheBase.Count >= effectifMin)
+			if ((idleUnitsValue >= desiredAttackForceValue || ArmeePleine()) && unitsHangingAroundTheBase.Count >= effectifMin)
 			{
 				var attackForce = RegisterNewSquad(bot, SquadCAType.Assault);
 
@@ -667,6 +671,15 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 				SetNextDesiredAttackForce();
 			}
+		}
+
+		// Fictifs : limite d'unités presque atteinte : attendre ne renforce plus l'armée, et les pertes libèrent des places.
+		bool ArmeePleine()
+		{
+			var limite = LimiteUnites.Pour(World);
+			return limite != null && Info.PlafondPartAssaut > 0
+				&& limite.Unites(Player) * 100 >= limite.Info.Limite * 90
+				&& unitsHangingAroundTheBase.Count * 100 >= limite.Info.Limite * Info.PlafondPartAssaut;
 		}
 
 		void SetNextDesiredAttackForce()

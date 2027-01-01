@@ -18,31 +18,6 @@
 # =====================================================================
 
 Player:
-	BaseBuilderBotModuleCA@rush:
-		BuildingDelays:
-			temple.pied: 15000
-			aeroport.hortielle: 7500
-			banque.hortielle: 4500
-			siege.firo: 7500
-			academie: 9000
-			durillon: 4500
-			hallux: 7500
-			coup.de.pied: 3000
-		BuildingLimits:
-			temple.pied: 1
-			aeroport.hortielle: 1
-			banque.hortielle: 1
-			siege.firo: 1
-			academie: 1
-		BuildingFractions:
-			temple.pied: 1
-			aeroport.hortielle: 1
-			banque.hortielle: 1
-			siege.firo: 1
-			academie: 1
-			durillon: 3
-			hallux: 1
-			coup.de.pied: 3
 	BaseBuilderBotModuleCA@normal:
 		BuildingDelays:
 			temple.pied: 15000
@@ -148,33 +123,6 @@ Player:
 			coup.de.pied: 4
 			cale.semelle: 2
 			atelier.semelle: 6
-	UnitBuilderBotModuleCA@rush:
-		UnitsToBuild:
-			maxi.panard: 6
-			plante: 10
-			talon.achille: 6
-			mollet: 4
-			semelle: 8
-			ongle: 3
-			bunion: 4
-			talonnier: 72
-			voute: 35
-			cheville: 6
-			phalange: 6
-			panard: 40
-			tong: 15
-			escarpin: 15
-			grand.panard: 50
-			orteil7: 5
-			sandale: 3
-		UnitLimits:
-			maxi.panard: 1
-			talon.achille: 2
-			mollet: 1
-			cheville: 3
-			phalange: 3
-			orteil7: 4
-			sandale: 1
 	UnitBuilderBotModuleCA@normal:
 		UnitsToBuild:
 			maxi.panard: 6

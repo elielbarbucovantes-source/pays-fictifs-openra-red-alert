@@ -172,9 +172,23 @@ Les cinq IA (Rush, Normale, Turtle, Naval, Desperate) utilisent les modules d'IA
 - **Base** : plusieurs casernes et usines, un deuxième chantier de construction (VCM), défenses tournées vers l'ennemi, coupure de l'énergie des bâtiments secondaires en cas de manque, réparations automatiques.
 - **Économie** : jusqu'à 2 récolteurs par raffinerie, qui évitent les zones ennemies ; des ingénieurs capturent les derricks et les bâtiments neutres.
 
+### Rush AI
+
+Issue d'un entraînement (78 essais en duel), elle remplace l'ancienne Rush AI et garde son nom. C'est la plus forte des cinq en 1 contre 1. Elle développe d'abord son économie, puis attaque avec de grosses armées ; elle fabrique très peu d'avions. Contrairement à l'ancienne, elle ne voit pas à travers le brouillard : elle envoie des éclaireurs. Réglages : `mods/fictifs/common/ia-rush.yaml`.
+
+### Les IA et la limite de 100 unités
+
+Quand cette option de partie est cochée, les cinq IA changent leur façon de jouer :
+
+- elles gardent quelques places libres pour les véhicules de construction et les ingénieurs ;
+- plus les places se font rares, plus elles préfèrent les unités chères et fortes ; les unités bon marché prennent au plus 35 places ;
+- elles attaquent dès que l'armée est pleine, au lieu d'attendre une armée plus chère qu'elles ne pourraient pas construire.
+
+Sans l'option, rien ne change. Réglages : `Plafond…` dans `UnitBuilderBotModuleCA` et `SquadManagerBotModuleCA`.
+
 ### Desperate AI
 
-La plus dangereuse : hyper-agressive, expansionniste et forte partout (économie, armée, marine, aviation).
+Hyper-agressive, expansionniste et forte partout (économie, armée, marine, aviation).
 
 - **Expansion** : jusqu'à 4 chantiers de construction, dont les VCM partent s'installer sur les champs de minerai libres, loin de la base ; jusqu'à 4 raffineries de plus et 3 récolteurs par raffinerie (18 au maximum) ; 3 ingénieurs pour les derricks.
 - **Production** : 5 usines, 3 casernes, 6 aérodromes, 3 chantiers navals, technologie et superarmes plus tôt ; elle produit dès 100 $ en caisse, 16 avions et jusqu'à 14 chasseurs pour la supériorité aérienne, une marine nombreuse.
@@ -188,7 +202,7 @@ Les IA ne trichent pas, la Desperate AI non plus (pas de bonus d'argent ni de pr
 
 ## Classement Elo et grades
 
-Chaque escarmouche ou partie en ligne terminée (avec un gagnant) compte pour le classement Elo. Tout le monde commence à 1000. Les parties contre l'IA comptent aussi : chaque IA a un Elo fixe (Turtle 900, Naval 1000, Normal 1100, Rush 1200, Desperate 1400) et ne gagne ni ne perd de points. Chaque camp est comparé à tous les autres réunis, dont les forces s'additionnent : seul contre deux joueurs de son niveau, on a une chance sur trois. Plus il y a d'adversaires, plus une victoire rapporte et moins une défaite coûte. Les points gagnés augmentent en plus de 10 % par adversaire au-delà du premier. Dans un camp, chaque joueur reçoit la même variation. Exemple à 1000 : contre la seule IA Rush, +30 ou −10 ; contre les IA Rush et Normale, +37 ou −7. Les 10 premières parties bougent plus vite (K = 40, puis 24). Les missions et les replays ne comptent pas.
+Chaque escarmouche ou partie en ligne terminée (avec un gagnant) compte pour le classement Elo. Tout le monde commence à 1000. Les parties contre l'IA comptent aussi : chaque IA a un Elo fixe (Turtle 1050, Naval 1050, Desperate 1100, Normal 1150, Rush 1250 : valeurs calculées sur 128 duels entre IA) et ne gagne ni ne perd de points. Chaque camp est comparé à tous les autres réunis, dont les forces s'additionnent : seul contre deux joueurs de son niveau, on a une chance sur trois. Plus il y a d'adversaires, plus une victoire rapporte et moins une défaite coûte. Les points gagnés augmentent en plus de 10 % par adversaire au-delà du premier. Dans un camp, chaque joueur reçoit la même variation. Exemple à 1000 : contre la seule IA Rush, +32 ou −8 ; contre les IA Rush et Normale, +38 ou −5. Les 10 premières parties bougent plus vite (K = 40, puis 24). Les missions et les replays ne comptent pas.
 
 Grades : Soldat (< 1050), Caporal (1050), Sergent (1100), Lieutenant (1175), Capitaine (1250), Commandant (1350), Colonel (1450), Général (1575), Maréchal (1700).
 
