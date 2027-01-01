@@ -297,6 +297,10 @@ namespace OpenRA.Mods.Fictifs.Traits
 					Minimum("rapport.min", armee * 100 / adverse);
 			}
 
+			// Même calcul que les statistiques de la partie (mes alliés du départ et moi ; seul : mon score).
+			Maximum("score.equipe", world.Players.Where(p => p.Playable && !p.NonCombatant && !Adverse(p))
+				.Sum(p => (long)(p.PlayerActor.TraitOrDefault<PlayerStatistics>()?.Experience ?? 0)));
+
 			var diplomatie = world.WorldActor.TraitOrDefault<Diplomatie>();
 			if (diplomatie != null)
 				Maximum("treves.actives.max", diplomatie.Treves.Count(t => t.J1 == moi || t.J2 == moi));

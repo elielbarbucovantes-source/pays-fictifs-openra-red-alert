@@ -20,6 +20,7 @@
 #	                  tues.atome.ingenieur : ingénieurs (e6 ou CPC) tués par une bombe atomique
 #	                  perdus.unite, perdus.G, perdus:X, perdus.gateau, ecrases, ecrases_par:X, david
 #	                  premier.sang, premier.tue (s), rapport.min (mon armée en % des adversaires, au pire moment)
+#	                  score.equipe (score des statistiques de la partie, mes alliés et moi)
 #	base              produits.unite, produits.G, produits.mur, produits:X, vendus, vendus:X
 #	                  avoir.unite, avoir.batiment, avoir.elite, avoir.types, avoir:X (en ce moment) ; max.avoir... (record)
 #	capture           captures.G, captures:X, captures_par:X, captures.neutre, voles, voles:X, ralliements, infiltrations
@@ -564,6 +565,11 @@ Barjots:
 		Objectif: Avoir exactement 1 337 $ en caisse.
 		Secret: True
 		Partie: tresor = 1337
+	over-9000:
+		Titre: It's Over 9000!!!
+		Texte: « Vegeta, que dit le détecteur ? » Il ne dit plus rien. Il a explosé.
+		Objectif: Atteindre un score d'équipe d'au moins 9 000 dans une partie.
+		Partie: score.equipe >= 9000
 	quicksave:
 		Titre: F5 F5 F5 F5 F5
 		Texte: On ne sait jamais.
