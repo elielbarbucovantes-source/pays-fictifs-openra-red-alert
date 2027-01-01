@@ -176,7 +176,7 @@ Les cinq IA (Rush, Normale, Turtle, Naval, Desperate) utilisent les modules d'IA
 
 Issue d'un entraînement (78 essais en duel sur vega), elle remplace l'ancienne Rush AI et garde son nom. C'est la plus forte des cinq en 1 contre 1. Elle développe d'abord son économie, puis attaque avec de grosses armées ; elle fabrique très peu d'avions. Contrairement à l'ancienne, elle ne voit pas à travers le brouillard : elle envoie des éclaireurs. Réglages : `mods/fictifs/common/ia-rush.yaml`.
 
-### Limite de 100 unités
+### Les IA et la limite de 100 unités
 
 Quand cette option de partie est cochée, les cinq IA changent leur façon de jouer :
 
