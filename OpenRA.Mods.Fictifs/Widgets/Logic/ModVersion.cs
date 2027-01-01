@@ -25,7 +25,7 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 	/// désynchroniser dès la première image (« out of sync frame 1 »).
 	/// Le numéro de commit n'entre PAS dans la version : deux installations au contenu
 	/// identique (dépôt Linux/Mac et dépôt Windows, clone git ou ZIP) doivent pouvoir
-	/// jouer ensemble. L'empreinte couvre aussi les modifications locales.
+	/// jouer ensemble. L'empreinte couvre aussi les modifications locales et la version du moteur.
 	/// </summary>
 	public static class ModVersion
 	{
@@ -81,6 +81,11 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 					.OrderBy(f => f, StringComparer.Ordinal);
 
 				using var sha = SHA1.Create();
+
+				// Le moteur installé compte aussi : deux moteurs différents ne doivent pas jouer ensemble.
+				var moteur = Path.Combine(Platform.EngineDir, "VERSION");
+				var version = Encoding.UTF8.GetBytes("moteur " + (File.Exists(moteur) ? File.ReadAllText(moteur).Trim() : "?") + "\n");
+				sha.TransformBlock(version, 0, version.Length, null, 0);
 				foreach (var file in files)
 				{
 					var bytes = File.ReadAllBytes(Path.Combine(root, file));

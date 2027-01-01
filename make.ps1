@@ -325,20 +325,6 @@ if ($command -eq "all" -or $command -eq "clean" -or $command -eq "check")
 	{
 		Write-Host "OpenRA engine version $env:ENGINE_VERSION is required."
 
-		if (Test-Path $env:ENGINE_DIRECTORY)
-		{
-			if ($currentEngine -ne "")
-			{
-				Write-Host "Deleting engine version $currentEngine."
-			}
-			else
-			{
-				Write-Host "Deleting existing engine (unknown version)."
-			}
-
-			rm $env:ENGINE_DIRECTORY -r
-		}
-
 		Write-Host "Downloading engine..."
 
 		if (Test-Path $env:AUTOMATIC_ENGINE_EXTRACT_DIRECTORY)
@@ -355,11 +341,34 @@ if ($command -eq "all" -or $command -eq "clean" -or $command -eq "check")
 
 		$client = new-object System.Net.WebClient
 		[Net.ServicePointManager]::SecurityProtocol = 'Tls12'
-		$client.DownloadFile($url, $dlPath)
+		try
+		{
+			$client.DownloadFile($url, $dlPath)
 
-		Add-Type -assembly "system.io.compression.filesystem"
-		[io.compression.zipfile]::ExtractToDirectory($dlPath, $env:AUTOMATIC_ENGINE_EXTRACT_DIRECTORY)
+			Add-Type -assembly "system.io.compression.filesystem"
+			[io.compression.zipfile]::ExtractToDirectory($dlPath, $env:AUTOMATIC_ENGINE_EXTRACT_DIRECTORY)
+		}
+		catch
+		{
+			# The previous engine is only deleted once the new one has been downloaded and extracted.
+			Write-Host "Engine download failed: $_" -ForegroundColor Red
+			exit 3
+		}
 		rm $dlPath
+
+		if (Test-Path $env:ENGINE_DIRECTORY)
+		{
+			if ($currentEngine -ne "")
+			{
+				Write-Host "Deleting engine version $currentEngine."
+			}
+			else
+			{
+				Write-Host "Deleting existing engine (unknown version)."
+			}
+
+			rm $env:ENGINE_DIRECTORY -r
+		}
 
 		$extractedDir = Get-ChildItem $env:AUTOMATIC_ENGINE_EXTRACT_DIRECTORY -Recurse | ?{ $_.PSIsContainer } | Select-Object -First 1
 		Move-Item $extractedDir.FullName -Destination $templateDir

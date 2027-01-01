@@ -119,7 +119,7 @@ Prérequis (Linux) : `git`, `make`, `curl`, `unzip` et le [SDK .NET 6](https://d
 ```sh
 git clone https://github.com/elielbarbucovantes-source/pays-fictifs-openra-red-alert.git
 cd pays-fictifs-openra-red-alert
-make              # télécharge le moteur OpenRA (release-20231010) et compile le mod
+make              # télécharge le moteur OpenRA optimisé (release-20231010-pf1) et compile le mod
 ./launch-game.sh
 ```
 

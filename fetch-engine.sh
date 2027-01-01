@@ -46,6 +46,15 @@ if [ "${AUTOMATIC_ENGINE_MANAGEMENT}" = "True" ]; then
 
 	echo "OpenRA engine version ${ENGINE_VERSION} is required."
 
+	# L'ancien moteur n'est supprimé qu'une fois le nouveau téléchargé et vérifié.
+	echo "Downloading engine..."
+	if command -v curl > /dev/null 2>&1; then
+		curl -fsSL -o "${AUTOMATIC_ENGINE_TEMP_ARCHIVE_NAME}" "${AUTOMATIC_ENGINE_SOURCE}" || exit 3
+	else
+		wget -cq "${AUTOMATIC_ENGINE_SOURCE}" -O "${AUTOMATIC_ENGINE_TEMP_ARCHIVE_NAME}" || exit 3
+	fi
+	unzip -tqq "${AUTOMATIC_ENGINE_TEMP_ARCHIVE_NAME}" || { rm -f "${AUTOMATIC_ENGINE_TEMP_ARCHIVE_NAME}"; exit 3; }
+
 	if [ -d "${ENGINE_DIRECTORY}" ]; then
 		if [ "${CURRENT_ENGINE_VERSION}" != "" ]; then
 			echo "Deleting engine version ${CURRENT_ENGINE_VERSION}."
@@ -54,13 +63,6 @@ if [ "${AUTOMATIC_ENGINE_MANAGEMENT}" = "True" ]; then
 		fi
 
 		rm -rf "${ENGINE_DIRECTORY}"
-	fi
-
-	echo "Downloading engine..."
-	if command -v curl > /dev/null 2>&1; then
-		curl -s -L -o "${AUTOMATIC_ENGINE_TEMP_ARCHIVE_NAME}" -O "${AUTOMATIC_ENGINE_SOURCE}" || exit 3
-	else
-		wget -cq "${AUTOMATIC_ENGINE_SOURCE}" -O "${AUTOMATIC_ENGINE_TEMP_ARCHIVE_NAME}" || exit 3
 	fi
 
 	# Github zipballs package code with a top level directory named based on the refspec
