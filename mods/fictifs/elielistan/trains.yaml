@@ -2,6 +2,9 @@
 # ELIELISTAN — Krajina Ekspres (réseau ferroviaire : common/ferroviaire.yaml)
 # Raid éclair, bien plus rapide que les trains rubéniens. Composition créée
 # attelée : locomotive blindée + wagon lance-roquettes + wagon canon de 30 mm.
+# Les 3 voitures sont motrices (RailCar.Motorise) : dételées (partout, pas
+# seulement en gare), elles roulent et combattent chacune de leur côté.
+# Attelées, elles ne comptent que pour 1 unité (common/limite-unites.yaml).
 # =====================================================================
 
 KRAJINA:
@@ -11,15 +14,16 @@ KRAJINA:
 	Buildable:
 		BuildPaletteOrder: 313
 		Prerequisites: chantier.ferroviaire, fix, ~vehicles.elielistan, ~techlevel.medium
-		Description: Train blindé rapide (3 voitures) : locomotive blindée,\nwagon lance-roquettes (salve de 8, longue à recharger), wagon canon de 30 mm.\nRaid, attaque éclair, interception de renforts.\nBlindage moyen. 3 fantassins à bord, peut tirer 1 wagon de plus.
+		Description: Train blindé rapide (3 voitures) : locomotive blindée,\nwagon lance-roquettes (salve de 8, portée 9 cases), wagon canon de 30 mm antiaérien.\nRaid, attaque éclair, interception de renforts.\nLes 3 voitures sont motrices : clic droit de la locomotive sur une voiture\npour la détacher, n'importe où ; elle roule alors seule.\nBlindage moyen. 3 fantassins à bord, peut tirer 1 wagon de plus.
 	Valued:
-		Cost: 2200
+		Cost: 2500
 	Tooltip:
 		Name: Krajina Ekspres
 	Health:
-		HP: 50000
+		HP: 70000
 	RailCar:
 		Cells: 2
+		Motorise: true
 		Speed: 260
 		MaxWagons: 3
 	Cargo:
@@ -35,14 +39,21 @@ KRAJINA:
 
 KRAJINA.ROQUETTES:
 	Inherits: ^WagonArme
+	Inherits@REPARABLE: ^LocomotiveReparable
 	RenderSprites:
 		Image: krajina.roquettes
 	RailCar:
 		Cells: 2
+		Motorise: true
+		Speed: 260
+		MaxWagons: 3
 	Tooltip:
 		Name: Wagon lance-roquettes
+	# Voit aussi loin qu'il tire.
+	RevealsShroud:
+		Range: 9c0
 	Health:
-		HP: 40000
+		HP: 60000
 	Turreted:
 		Offset: 0,0,0
 		TurnSpeed: 40
@@ -52,17 +63,26 @@ KRAJINA.ROQUETTES:
 
 KRAJINA.CANON:
 	Inherits: ^WagonArme
+	Inherits@auto: ^AutoTargetAll
+	Inherits@REPARABLE: ^LocomotiveReparable
 	RenderSprites:
 		Image: krajina.canon
 	RailCar:
 		Cells: 2
+		Motorise: true
+		Speed: 260
+		MaxWagons: 3
 	Tooltip:
 		Name: Wagon canon de 30 mm
 	Health:
-		HP: 40000
+		HP: 60000
 	Turreted:
 		Offset: 0,0,0
 		TurnSpeed: 40
 	Armament@PRIMARY:
 		Weapon: KrajinaCanon
+		LocalOffset: 461,0,512
+	Armament@AA:
+		Name: secondary
+		Weapon: KrajinaDCA
 		LocalOffset: 461,0,512

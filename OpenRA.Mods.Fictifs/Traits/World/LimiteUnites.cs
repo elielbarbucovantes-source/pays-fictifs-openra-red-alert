@@ -10,6 +10,7 @@
 #endregion
 
 using System.Collections.Generic;
+using System.Linq;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Traits;
 
@@ -18,8 +19,10 @@ namespace OpenRA.Mods.Fictifs.Traits
 	// Option de partie « Limite de 100 unités » : les usines ne livrent plus rien à un joueur
 	// (humain ou IA) qui a déjà 100 unités. L'unité prête attend dans la file et sort dès qu'une place se libère.
 	// Comptent : tout ce qui se produit dans une file d'unités, y compris à bord d'un transport.
-	// Ne comptent pas : bâtiments et drones lancés par un porte-drones. Les unités obtenues autrement
-	// (caisses, capture, renforts, collecteur livré avec une raffinerie) comptent mais ne sont jamais refusées.
+	// Ne comptent pas : bâtiments, collecteurs et drones lancés par un porte-drones. Les unités obtenues
+	// autrement (caisses, capture, renforts) comptent mais ne sont jamais refusées.
+	// Les voitures motrices d'un train blindé (RailCar.Motorise) comptent pour une seule unité tant qu'elles
+	// sont attelées ensemble, et pour une chacune une fois dételées.
 
 	[TraitLocation(SystemActors.World)]
 	[Desc("Lobby checkbox limiting how many units each player can own through production.")]
@@ -40,7 +43,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 		IEnumerable<LobbyOption> ILobbyOptions.LobbyOptions(MapPreview map)
 		{
 			yield return new LobbyBooleanOption(map, OptionId, $"Limite de {Limite} unités",
-				$"Chaque joueur, IA comprises, est limité à {Limite} unités.\nLes bâtiments ne comptent pas.",
+				$"Chaque joueur, IA comprises, est limité à {Limite} unités.\nLes bâtiments et les collecteurs ne comptent pas.",
 				true, DisplayOrder, Default, Locked);
 		}
 
@@ -72,7 +75,8 @@ namespace OpenRA.Mods.Fictifs.Traits
 			if (!compte.TryGetValue(actor, out var resultat))
 			{
 				var buildable = actor.TraitInfoOrDefault<BuildableInfo>();
-				resultat = buildable != null && !actor.HasTraitInfo<BuildingInfo>() && buildable.Queue.Overlaps(Info.Files);
+				resultat = buildable != null && !actor.HasTraitInfo<BuildingInfo>() && !actor.HasTraitInfo<HarvesterInfo>()
+					&& buildable.Queue.Overlaps(Info.Files);
 				compte.Add(actor, resultat);
 			}
 
@@ -86,8 +90,13 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 			unites.Clear();
 			foreach (var a in self.World.ActorsHavingTrait<Buildable>())
-				if (!a.IsDead && Compte(a.Info))
+				if (!a.IsDead && Compte(a.Info) && a.Info.TraitInfoOrDefault<RailCarInfo>()?.Motorise != true)
 					unites[a.Owner] = Unites(a.Owner) + 1;
+
+			foreach (var t in self.World.ActorsWithTrait<RailCar>())
+				if (t.Trait.Info.Motorise && !t.Actor.IsDead
+					&& (t.Trait.Train == null || t.Trait.Train.Cars.First(c => c.Info.Motorise) == t.Trait))
+					unites[t.Actor.Owner] = Unites(t.Actor.Owner) + 1;
 		}
 
 		public int Unites(Player player) { return unites.TryGetValue(player, out var n) ? n : 0; }

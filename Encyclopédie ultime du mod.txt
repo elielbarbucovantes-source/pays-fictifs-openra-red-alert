@@ -3092,10 +3092,11 @@ SOMMAIRE
   Pays : Elielistan
   Lore :
     Train blindé rapide, bien plus vif que les trains rubéniens.
-    Trois voitures : locomotive blindée, wagon lance-roquettes (salve de huit, longue à recharger), wagon canon de 30 mm.
+    Trois voitures : locomotive blindée, wagon lance-roquettes (salve de huit, portée 9 cases), wagon canon de 30 mm qui tire aussi sur les avions.
+    Les trois voitures sont motrices : détachées, même hors d'une gare, elles roulent et combattent chacune de leur côté.
     Arriver vite, frapper fort, repartir avant la réaction ennemie.
   Statistiques :
-    Coût 2 200 $ · PV 50 000 · Blindage lourd · Vision 6 cases
+    Coût 2 500 $ · PV 70 000 · Blindage lourd · Vision 6 cases
     Arme : M60mg : 1 000 dégâts, rafale de 5, portée 4 cases, recharge 1,2 s
     Transport 3 places
     Prérequis : Chantier ferroviaire, Service Depot · Niveau technologique : moyen

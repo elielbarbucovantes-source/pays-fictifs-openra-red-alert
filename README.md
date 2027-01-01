@@ -106,7 +106,7 @@ Option de partie **Files de production** : *Normale* (une file par type, comme R
 
 ### Limite de 100 unités
 
-Option de partie **Limite de 100 unités** (décochée par défaut) : chaque joueur, IA comprises, ne peut pas produire au-delà de 100 unités. L'unité prête attend et sort dès qu'une place se libère. Un compteur s'affiche à gauche de l'argent. Les bâtiments et les drones des porte-drones ne comptent pas ; les renforts, captures et caisses peuvent faire dépasser un peu la limite.
+Option de partie **Limite de 100 unités** (décochée par défaut) : chaque joueur, IA comprises, ne peut pas produire au-delà de 100 unités. L'unité prête attend et sort dès qu'une place se libère. Un compteur s'affiche à gauche de l'argent. Les bâtiments, les collecteurs et les drones des porte-drones ne comptent pas ; les voitures du Krajina Ekspres comptent pour une seule unité tant qu'elles sont attelées ; les renforts, captures et caisses peuvent faire dépasser un peu la limite.
 
 ### Succès pendant la partie
 

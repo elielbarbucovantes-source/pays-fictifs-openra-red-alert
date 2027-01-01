@@ -386,9 +386,11 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 		public bool Moving { get; private set; }
 
-		public RailCar Locomotive => Cars.FirstOrDefault(c => c.Info.Locomotive);
+		// Voiture qui conduit : la locomotive, ou à défaut la première motrice (null : la rame ne bouge pas seule).
+		public RailCar Locomotive => Cars.FirstOrDefault(c => c.Info.Locomotive) ?? Cars.FirstOrDefault(c => c.Info.Motorise);
 
-		public int WagonCount => Cars.Count(c => !c.Info.Locomotive);
+		// Toutes les voitures sauf celle qui conduit.
+		public int WagonCount => Locomotive != null ? Cars.Count - 1 : Cars.Count;
 
 		public IReadOnlyList<CPos> Chain => chain;
 
@@ -504,8 +506,9 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 		static bool Adjacent(CPos a, CPos b) { return Math.Abs(a.X - b.X) + Math.Abs(a.Y - b.Y) == 1; }
 
-		// Rame : wagons attelés entre eux, sans locomotive (un wagon seul en est une). Elle ne bouge pas seule.
-		public bool IsRake => Locomotive == null;
+		// Rame : wagons attelés entre eux, sans locomotive (un wagon seul en est une) : une locomotive peut
+		// venir la chercher. Elle ne bouge pas seule, sauf si elle a une motrice.
+		public bool IsRake => !Cars.Any(c => c.Info.Locomotive);
 
 		// Atteler une rame par son bout qui est sur la case at, devant (atFront) ou derrière le train.
 		public bool CanCouple(Train rake, CPos at)
