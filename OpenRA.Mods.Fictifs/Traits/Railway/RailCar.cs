@@ -30,12 +30,18 @@ namespace OpenRA.Mods.Fictifs.Traits
 	//  - locomotive + clic droit sur un wagon dételé, ou wagon + clic droit sur la locomotive : atteler ;
 	//  - locomotive + clic droit sur un de ses wagons, en gare : dételer ce wagon et ceux qui le suivent ;
 	//  - touche de déploiement sur la locomotive : décharger tous les wagons.
+	// Une voiture motrice (Motorise) suit sa locomotive comme un wagon ; sans locomotive, elle roule seule et
+	// emmène ce qui lui est attelé. Elle se dételle partout, pas seulement en gare. Un ordre de mouvement
+	// donné à une motrice attelée est transmis à la voiture qui conduit le train.
 
 	[Desc("Train car (locomotive or wagon) moving only on the tracks of the " + nameof(RailNetwork) + ".")]
 	public class RailCarInfo : PausableConditionalTraitInfo, IPositionableInfo, IFacingInfo
 	{
 		[Desc("A locomotive moves the train; wagons only follow it.")]
 		public readonly bool Locomotive = false;
+
+		[Desc("Self-propelled car: follows its locomotive, or drives by itself when there is none. Can be uncoupled anywhere.")]
+		public readonly bool Motorise = false;
 
 		[Desc("Locomotive speed (WDist per tick).")]
 		public readonly int Speed = 190;
@@ -160,6 +166,12 @@ namespace OpenRA.Mods.Fictifs.Traits
 		}
 
 		public Actor Self => self;
+
+		// Voiture qui conduit son train : la locomotive, ou à défaut la première motrice.
+		public bool Conduit => !IsTraitDisabled && Train != null && Train.Locomotive == this;
+
+		// Une motrice dételée peut repartir seule : pas besoin de gare.
+		public static bool PeutDeteler(RailCar wagon) { return wagon.InStation || wagon.Info.Motorise; }
 
 		public CPos TopLeft => Cell;
 
@@ -352,11 +364,11 @@ namespace OpenRA.Mods.Fictifs.Traits
 				if (IsTraitDisabled)
 					yield break;
 
-				if (Info.Locomotive)
-				{
+				if (Info.Locomotive || Info.Motorise)
 					yield return new RailMoveOrderTargeter(this);
+
+				if (Info.Locomotive || Conduit)
 					yield return new UncoupleOrderTargeter(this);
-				}
 
 				yield return new CoupleOrderTargeter(this);
 			}
@@ -372,13 +384,13 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 		Order IIssueDeployOrder.IssueDeployOrder(Actor self, bool queued)
 		{
-			return Info.Locomotive ? new Order(UnloadAllOrder, self, queued) : null;
+			return Info.Locomotive || Conduit ? new Order(UnloadAllOrder, self, queued) : null;
 		}
 
 		// Seulement s'il y a des passagers à décharger (le Schwerer Gustav garde la touche pour sa mise en batterie).
 		bool IIssueDeployOrder.CanIssueDeployOrder(Actor self, bool queued)
 		{
-			return Info.Locomotive && !IsTraitDisabled && Train != null && Train.Cars.Any(c => c.Self.Info.HasTraitInfo<TrainCargoInfo>());
+			return (Info.Locomotive || Conduit) && !IsTraitDisabled && Train != null && Train.Cars.Any(c => c.Self.Info.HasTraitInfo<TrainCargoInfo>());
 		}
 
 		public void ResolveOrder(Actor self, Order order)
@@ -390,7 +402,9 @@ namespace OpenRA.Mods.Fictifs.Traits
 			{
 				case MoveOrder:
 				{
-					if (!Info.Locomotive)
+					// Une motrice attelée transmet l'ordre à la voiture qui conduit.
+					var conducteur = Info.Motorise ? Train?.Locomotive : Info.Locomotive ? this : null;
+					if (conducteur == null)
 						return;
 
 					var cell = self.World.Map.CellContaining(order.Target.CenterPosition);
@@ -398,8 +412,8 @@ namespace OpenRA.Mods.Fictifs.Traits
 					if (track == null)
 						return;
 
-					self.QueueActivity(order.Queued, new RailMove(self, track.Value));
-					self.ShowTargetLines();
+					conducteur.Self.QueueActivity(order.Queued, new RailMove(conducteur.Self, track.Value));
+					conducteur.Self.ShowTargetLines();
 					break;
 				}
 
@@ -431,7 +445,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 				case UncoupleOrder:
 				{
-					if (!Info.Locomotive || order.Target.Type != TargetType.Actor)
+					if (!(Info.Locomotive || Conduit) || order.Target.Type != TargetType.Actor)
 						return;
 
 					var wagon = order.Target.Actor.TraitOrDefault<RailCar>();
@@ -440,7 +454,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 					self.QueueActivity(order.Queued, new CallFunc(() =>
 					{
-						if (Train != null && wagon.Train == Train && wagon.InStation)
+						if (Train != null && wagon.Train == Train && PeutDeteler(wagon))
 							Train.Uncouple(wagon);
 					}));
 
@@ -449,7 +463,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 
 				case UnloadAllOrder:
 				{
-					if (!Info.Locomotive || Train == null)
+					if (!(Info.Locomotive || Conduit) || Train == null)
 						return;
 
 					foreach (var car in Train.Cars)
@@ -473,8 +487,18 @@ namespace OpenRA.Mods.Fictifs.Traits
 			if (!ta.IsRake && !tb.IsRake)
 				return (null, null, false);
 
+			// Une rame qui a une motrice va chercher l'autre, comme une locomotive.
 			if (ta.IsRake && tb.IsRake)
+			{
+				var motrice = ta.Locomotive ?? tb.Locomotive;
+				if (motrice != null)
+				{
+					var visee = motrice.Train == ta ? b : a;
+					return (motrice, visee, motrice.Train.WagonCount + visee.Train.Cars.Count > motrice.Info.MaxWagons);
+				}
+
 				return (null, b, ta.Cars.Count + tb.Cars.Count > a.Info.MaxWagons || !ta.CanJoin(tb));
+			}
 
 			var loco = ta.IsRake ? tb.Locomotive : ta.Locomotive;
 			var rake = ta.IsRake ? a : b;
@@ -566,7 +590,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 				if (other == null || other == car || car.Train == null || other.Train != car.Train)
 					return false;
 
-				cursor = other.InStation ? car.Info.UncoupleCursor : car.Info.UncoupleBlockedCursor;
+				cursor = PeutDeteler(other) ? car.Info.UncoupleCursor : car.Info.UncoupleBlockedCursor;
 				return true;
 			}
 

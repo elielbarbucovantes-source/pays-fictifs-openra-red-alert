@@ -696,16 +696,16 @@ AvispaDive:
 		ValidTargets: Ground, GroundActor, Water, WaterActor
 
 # ---------------------------------------------------------------------
-# Krajina Ekspres (elielistan/trains.yaml) : grosse salve, recharge lente.
+# Krajina Ekspres (elielistan/trains.yaml) : grosse salve, canon de 30 mm antiaérien.
 # ---------------------------------------------------------------------
 KrajinaRoquettes:
 	Inherits: Dragon
-	Range: 7c0
+	Range: 9c0
 	Burst: 8
 	BurstDelays: 5
-	ReloadDelay: 175
+	ReloadDelay: 125
 	Projectile: Missile
-		RangeLimit: 8c512
+		RangeLimit: 10c512
 	Warhead@1Dam: SpreadDamage
 		Damage: 4500
 
@@ -715,6 +715,9 @@ KrajinaCanon:
 	ReloadDelay: 30
 	Warhead@1Dam: SpreadDamage
 		Damage: 2000
+
+KrajinaDCA:
+	Inherits: ZSU-23
 
 # ---------------------------------------------------------------------
 # Caimán (elielistan/caiman.yaml) : tourelleau de 30 mm, cadence élevée,

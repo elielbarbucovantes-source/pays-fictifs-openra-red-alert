@@ -157,7 +157,8 @@ Deux ateliers : deux fois plus vite. Jamais de réparation instantanée.
 Un avion ou un hélicoptère elielistanais peut s'y poser : réarmé et réparé à bord.""",
 "Faites tourner les avions abîmés au-dessus du train entre deux passes."),
 "KRAJINA": ("Krajina Ekspres", """Train blindé rapide, bien plus vif que les trains rubéniens.
-Trois voitures : locomotive blindée, wagon lance-roquettes (salve de huit, longue à recharger), wagon canon de 30 mm.
+Trois voitures : locomotive blindée, wagon lance-roquettes (salve de huit, portée 9 cases), wagon canon de 30 mm qui tire aussi sur les avions.
+Les trois voitures sont motrices : détachées, même hors d'une gare, elles roulent et combattent chacune de leur côté.
 Arriver vite, frapper fort, repartir avant la réaction ennemie.""",
 "Raid éclair sur les renforts et les gares ennemies : tirez la salve puis repliez-vous, il ne gagne pas les combats prolongés."),
 "LOCOMOTIVE.NUCLEAIRE": ("Locomotive nucléaire", """Locomotive blindée à réacteur nucléaire : rapide, endurante, elle tire jusqu'à 12 wagons sans ralentir.

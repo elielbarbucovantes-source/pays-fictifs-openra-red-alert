@@ -33,7 +33,7 @@ namespace OpenRA.Mods.Fictifs.Scripting
 		public void RailMove(CPos cell)
 		{
 			var track = car.Network.NearestTrack(cell, car.Info.TrackSearchRange);
-			if (car.Info.Locomotive && track != null)
+			if ((car.Info.Locomotive || car.Conduit) && track != null)
 				Self.QueueActivity(new RailMove(Self, track.Value));
 		}
 
@@ -41,7 +41,7 @@ namespace OpenRA.Mods.Fictifs.Scripting
 		[Desc("Locomotive: drive to the uncoupled wagon and couple it.")]
 		public void CoupleWagon(Actor wagon)
 		{
-			if (car.Info.Locomotive)
+			if (car.Info.Locomotive || car.Conduit)
 				Self.QueueActivity(new RailMove(Self, wagon.Trait<RailCar>()));
 		}
 
@@ -62,11 +62,11 @@ namespace OpenRA.Mods.Fictifs.Scripting
 			return true;
 		}
 
-		[Desc("Locomotive: uncouple the wagon and the wagons behind it (only in a station).")]
+		[Desc("Locomotive: uncouple the wagon and the wagons behind it (only in a station, or anywhere if it is self-propelled).")]
 		public bool UncoupleWagon(Actor wagon)
 		{
 			var w = wagon.Trait<RailCar>();
-			if (car.Train == null || w.Train != car.Train || !w.InStation)
+			if (car.Train == null || w.Train != car.Train || !RailCar.PeutDeteler(w))
 				return false;
 
 			car.Train.Uncouple(w);
