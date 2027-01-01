@@ -104,6 +104,10 @@ L'icône en haut à gauche (pièces et flèche) ouvre un petit panneau : choisir
 
 Option de partie **Files de production** : *Normale* (une file par type, comme Red Alert) ou *Multi-file* (chaque usine a sa propre file, comme Combined Arms). En multi-file, chaque chantier de construction et chaque porte-avions a aussi ses propres files Bâtiments et Défenses : plusieurs bâtiments se construisent en parallèle.
 
+### Limite de 100 unités
+
+Option de partie **Limite de 100 unités** (décochée par défaut) : chaque joueur, IA comprises, ne peut pas produire au-delà de 100 unités. L'unité prête attend et sort dès qu'une place se libère. Un compteur s'affiche à gauche de l'argent. Les bâtiments et les drones des porte-drones ne comptent pas ; les renforts, captures et caisses peuvent faire dépasser un peu la limite.
+
 ## Installation
 
 Prérequis (Linux) : `git`, `make`, `curl`, `unzip` et le [SDK .NET 6](https://dotnet.microsoft.com/download/dotnet/6.0). Avec seulement .NET 8, exporter `DOTNET_ROLL_FORWARD=LatestMajor`.

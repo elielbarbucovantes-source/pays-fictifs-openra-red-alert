@@ -64,6 +64,7 @@ Rules:
 	fictifs|common/petrole.yaml
 	fictifs|common/zones.yaml
 	fictifs|common/multiqueue.yaml
+	fictifs|common/limite-unites.yaml
 	fictifs|common/ferroviaire.yaml
 	fictifs|mapgen/map-generators.yaml
 	fictifs|elielistan/rules.yaml

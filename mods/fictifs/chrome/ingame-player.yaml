@@ -1259,6 +1259,16 @@ Container@PLAYER_WIDGETS:
 							Y: 4
 							ImageCollection: power-icons
 							ImageName: power-normal
+		# Compteur d'unités (option de partie « Limite de 100 unités », LimiteUnitesLogic).
+		Label@LIMITE_UNITES:
+			Logic: LimiteUnitesLogic
+			X: WINDOW_RIGHT - 420
+			Y: 275
+			Width: 160
+			Height: 23
+			Align: Right
+			Font: Bold
+			Contrast: true
 		Container@HPF_ROOT:
 			Logic: LoadIngameHierarchicalPathFinderOverlayLogic
 			X: WINDOW_RIGHT - WIDTH - 260
