@@ -39,6 +39,11 @@ namespace OpenRA.Mods.Fictifs.Traits
 		public override object Create(ActorInitializer init) { return new SuiviSucces(init.Self, this); }
 	}
 
+	public enum StadeSucces { EnCours, ResteLaFin, Impossible, Obtenu }
+
+	/// <summary>Avancement d'un succès pendant la partie : stade, part de 0 à 1 et texte court.</summary>
+	public readonly record struct AvancementPartie(StadeSucces Stade, float Part, string Texte);
+
 	public class SuiviSucces : ITick, ITickRender, IWorldLoaded, IValidateOrder, IGameOver, INotifyActorDisposing, INotifyGameSaved
 	{
 		const int TicksParSeconde = 25;
@@ -853,6 +858,111 @@ namespace OpenRA.Mods.Fictifs.Traits
 			StockSucces.RetablirPartie(idPartie, dejaNotes);
 			if (!world.IsLoadingGameSave)
 				TextNotificationsManager.AddSystemLine("Succès", "Menu debug utilisé : aucun succès ne sera reçu dans cette partie.");
+		}
+
+		// ------------------------------------------------------------------
+		// Avancement en direct (panneau « Succès » en partie, SuccesPartieLogic) : lecture seule
+		// ------------------------------------------------------------------
+		static readonly HashSet<string> CompteursFin = new() { "victoire", "defaite", "abandon", "fin" };
+		static readonly HashSet<string> CompteursDate = new() { "heure", "jour", "mois", "semaine" };
+		static readonly HashSet<string> CompteursSecondes = new() { "temps", "fauche", "panne", "sieste.max" };
+
+		/// <summary>Succès suivis dans cette partie (faux pour un spectateur, une rediffusion ou une mission).</summary>
+		public bool Suivi => actif;
+
+		/// <summary>Menu debug utilisé : plus aucun succès dans cette partie.</summary>
+		public bool Triche => triche;
+
+		static bool Fixe(string c) { return c == "allies" || c.StartsWith("ennemis", StringComparison.Ordinal) || c.StartsWith("pays:", StringComparison.Ordinal); }
+
+		// Ceux-là montent et descendent : une limite dépassée peut encore être rattrapée.
+		static bool Variable(string c) { return c == "tresor" || c == "energie" || c == "rapport.min" || c.StartsWith("avoir", StringComparison.Ordinal); }
+
+		static string Nombre(string compteur, long v)
+		{
+			if (CompteursSecondes.Contains(compteur))
+				return $"{v / 60}:{v % 60:00}";
+
+			if (compteur == "minutes")
+				return $"{v / 60} h";
+
+			return compteur == "or.recolte" || compteur == "nomade" || compteur == "rapport.min" ? $"{v} %" : v.ToString();
+		}
+
+		// Condition de partie devenue impossible à remplir.
+		bool Perdue(ClauseSucces c)
+		{
+			var v = Valeur(c.Compteur);
+			if (CompteursDate.Contains(c.Compteur))
+				return false;
+
+			if (CompteursFin.Contains(c.Compteur))
+				return (c.Compteur == "victoire" && moi.WinState == WinState.Lost) || (c.Compteur == "defaite" && moi.WinState == WinState.Won);
+
+			if (c.Operateur == ">=")
+				return !c.Vraie(v) && ((c.Compteur == "premier.sang" && Valeur("tues") + Valeur("perdus.unite") + Valeur("perdus.batiment") > 0)
+					|| (c.Compteur == "nomade" && (Valeur("allies") > 0 || moi.Shroud.ExploreMapEnabled))
+					|| (c.Compteur == "or.recolte" && orDepart >= 0 && orDepart < OrMinimum));
+
+			// Délai déjà passé sans que la première trêve soit signée.
+			if (c.Compteur == "treve.premiere" && v == 0)
+				return Valeur("temps") > c.Valeur;
+
+			return !Variable(c.Compteur) && v > c.Valeur;
+		}
+
+		/// <summary>Où en est un succès en ce moment, partie en cours comprise.</summary>
+		public AvancementPartie Avancement(DefinitionSucces s)
+		{
+			if (StockSucces.Debloque(s.Id))
+				return new AvancementPartie(StadeSucces.Obtenu, 1, "");
+
+			if (s.Partie.Any(c => Fixe(c.Compteur) && !c.Vraie(Valeur(c.Compteur))))
+				return new AvancementPartie(StadeSucces.Impossible, 0, "Pas dans cette partie");
+
+			if (s.Partie.Any(Perdue))
+				return new AvancementPartie(StadeSucces.Impossible, 0, "Raté cette fois");
+
+			// Ce qui se compte : « 12 / 30 ».
+			var comptes = s.Partie.Where(c => c.Operateur == ">=" && !Fixe(c.Compteur) && !CompteursFin.Contains(c.Compteur) && !CompteursDate.Contains(c.Compteur))
+				.Select(c => (Clause: c, Valeur: Valeur(c.Compteur)))
+				.Concat(s.Carriere.Where(c => c.Operateur == ">=").Select(c => (Clause: c, Valeur: StockSucces.Carriere(c.Compteur))))
+				.ToList();
+
+			var part = comptes.Count == 0 ? 0 : comptes.Average(c => Math.Clamp((float)c.Valeur / c.Clause.Valeur, 0, 1));
+			string texte;
+			if (comptes.Count > 1 && comptes.All(c => c.Clause.Valeur == 1))
+				texte = $"{comptes.Count(c => c.Valeur >= 1)} / {comptes.Count}";
+			else
+				texte = string.Join("  -  ", comptes.Select(c =>
+					$"{Nombre(c.Clause.Compteur, Math.Min(c.Valeur, c.Clause.Valeur))} / {Nombre(c.Clause.Compteur, c.Clause.Valeur)}"));
+
+			if (s.Carriere.Length > 0 && comptes.Count == 1)
+				texte += " au total";
+
+			// Conditions qui montent et descendent : « 34 (il faut 1) ».
+			var autres = s.Partie.Where(c => c.Operateur != ">=" && Variable(c.Compteur) && !c.Vraie(Valeur(c.Compteur))).ToList();
+			if (autres.Count > 0)
+			{
+				if (comptes.All(c => c.Clause.Vraie(c.Valeur)))
+					texte = string.Join("  -  ", autres.Select(c => $"{Nombre(c.Compteur, Valeur(c.Compteur))} (il faut {Nombre(c.Compteur, c.Valeur)})"));
+
+				return new AvancementPartie(StadeSucces.EnCours, comptes.Count == 0 ? 0 : Math.Min(part, 0.9f), texte);
+			}
+
+			if (comptes.Any(c => !c.Clause.Vraie(c.Valeur)))
+				return new AvancementPartie(StadeSucces.EnCours, part, texte);
+
+			if (s.Partie.Any(c => CompteursDate.Contains(c.Compteur)))
+				return new AvancementPartie(StadeSucces.EnCours, 0, "Selon l'heure de fin");
+
+			// Tout le reste est rempli : il ne manque que la fin de la partie.
+			var fin = s.Partie.FirstOrDefault(c => CompteursFin.Contains(c.Compteur))?.Compteur;
+			if (fin == null)
+				return new AvancementPartie(StadeSucces.EnCours, 1, texte);
+
+			var reste = fin == "victoire" ? "Reste à gagner" : fin == "defaite" ? "Reste à perdre" : fin == "abandon" ? "Reste à abandonner" : "Reste à finir la partie";
+			return new AvancementPartie(StadeSucces.ResteLaFin, comptes.Count > 0 ? 1 : 0.5f, reste);
 		}
 
 		void NoterPartie()

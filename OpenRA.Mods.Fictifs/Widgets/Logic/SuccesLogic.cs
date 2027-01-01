@@ -132,7 +132,7 @@ namespace OpenRA.Mods.Fictifs.Widgets.Logic
 			Afficher(null);
 		}
 
-		static int Remplir(LabelWidget label, string texte, int y, Color couleur)
+		internal static int Remplir(LabelWidget label, string texte, int y, Color couleur)
 		{
 			var police = Game.Renderer.Fonts[label.Font];
 			var coupe = WidgetUtils.WrapText(texte, label.Bounds.Width, police);
