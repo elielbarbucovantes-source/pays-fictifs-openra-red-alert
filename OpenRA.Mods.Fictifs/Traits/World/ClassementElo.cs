@@ -28,7 +28,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 		[Desc("Elo fixe de chaque type d'IA (Type du ModularBot). Les IA ne gagnent ni ne perdent de points.")]
 		public readonly Dictionary<string, int> EloIa = new()
 		{
-			// Calculés sur 128 duels entre IA (vega, 30/12/2026 - 01/01/2027, 1 contre 1), moyenne gardée à 1120.
+			// Calculés sur 128 duels entre IA (30/12/2026 - 01/01/2027, 1 contre 1), moyenne gardée à 1120.
 			// Marge d'environ 60 points ; les parties déjà jouées gardent l'Elo de l'époque.
 			{ "turtle", 1050 },
 			{ "naval", 1050 },
