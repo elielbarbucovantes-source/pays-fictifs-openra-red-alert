@@ -12,17 +12,6 @@
 # =====================================================================
 
 Player:
-	BaseBuilderBotModuleCA@rush:
-		BuildingLimits:
-			qg.rub: 1
-			centre.logistique: 2
-		BuildingFractions:
-			qg.rub: 1
-			centre.logistique: 3
-			bunker.rub: 7
-			casemate.at: 7
-			tourelle.aa: 5
-			sam.rub: 3
 	BaseBuilderBotModuleCA@normal:
 		BuildingLimits:
 			qg.rub: 1
@@ -68,32 +57,6 @@ Player:
 			casemate.at: 12
 			tourelle.aa: 5
 			sam.rub: 5
-	UnitBuilderBotModuleCA@rush:
-		UnitsToBuild:
-			bastion: 8
-			fusilier: 65
-			grenadier: 20
-			chasseur.at: 30
-			eclaireur: 5
-			second.galactique: 5
-			reco.rub: 15
-			vehicule.logistique: 10
-			ravitailleur: 10
-			contreattaque: 45
-			sicatient: 50
-			forteresse: 20
-			aa.rub: 25
-			canon.auto: 20
-			lrm: 15
-			artillerie.lourde: 10
-			lancemissile: 10
-		UnitLimits:
-			eclaireur: 2
-			vehicule.logistique: 2
-			ravitailleur: 2
-			reco.rub: 4
-			aa.rub: 6
-			artillerie.lourde: 3
 	UnitBuilderBotModuleCA@normal:
 		UnitsToBuild:
 			bastion: 10

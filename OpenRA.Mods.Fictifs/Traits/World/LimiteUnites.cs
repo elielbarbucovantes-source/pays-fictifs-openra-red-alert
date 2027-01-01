@@ -67,7 +67,7 @@ namespace OpenRA.Mods.Fictifs.Traits
 			Active = world.LobbyInfo.GlobalSettings.OptionOrDefault(LimiteUnitesInfo.OptionId, info.Default);
 		}
 
-		bool Compte(ActorInfo actor)
+		public bool Compte(ActorInfo actor)
 		{
 			if (!compte.TryGetValue(actor, out var resultat))
 			{
@@ -88,6 +88,13 @@ namespace OpenRA.Mods.Fictifs.Traits
 			foreach (var a in self.World.ActorsHavingTrait<Buildable>())
 				if (!a.IsDead && Compte(a.Info))
 					unites[a.Owner] = Unites(a.Owner) + 1;
+		}
+
+		/// <summary>La limite si l'option est cochée, sinon null (pour les IA, qui adaptent alors leur jeu).</summary>
+		public static LimiteUnites Pour(World world)
+		{
+			var limite = world.WorldActor.TraitOrDefault<LimiteUnites>();
+			return limite != null && limite.Active ? limite : null;
 		}
 
 		public int Unites(Player player) { return unites.TryGetValue(player, out var n) ? n : 0; }

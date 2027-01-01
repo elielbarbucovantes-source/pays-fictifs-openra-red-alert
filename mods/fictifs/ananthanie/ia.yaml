@@ -20,27 +20,6 @@
 # =====================================================================
 
 Player:
-	BaseBuilderBotModuleCA@rush:
-		BuildingDelays:
-			haut.commandement: 6000
-			institut: 9000
-			chantier.ana: 7500
-			base.ananthanie: 6000
-			fabrique.drones: 4500
-			kheshkarn: 4500
-			batterie.ambar: 6000
-			ruche: 6000
-		BuildingLimits:
-			haut.commandement: 1
-			fabrique.drones: 1
-			institut: 1
-		BuildingFractions:
-			haut.commandement: 1
-			fabrique.drones: 2
-			institut: 1
-			kheshkarn: 4
-			batterie.ambar: 2
-			ruche: 3
 	BaseBuilderBotModuleCA@normal:
 		BuildingDelays:
 			haut.commandement: 6000
@@ -116,27 +95,6 @@ Player:
 			kheshkarn: 4
 			batterie.ambar: 2
 			ruche: 3
-	UnitBuilderBotModuleCA@rush:
-		UnitsToBuild:
-			thal: 70
-			khesh.thal: 35
-			nayrak: 20
-			lunkar: 4
-			karnthal: 15
-			vidra: 35
-			lunkra: 55
-			karnvasha: 20
-			ratha: 20
-			mukhar: 12
-			agnar: 10
-			ambarkesh: 20
-			vidrakarn: 5
-			ananta: 5
-		UnitLimits:
-			lunkar: 2
-			mukhar: 3
-			agnar: 3
-			ambarkesh: 6
 	UnitBuilderBotModuleCA@normal:
 		UnitsToBuild:
 			thal: 70

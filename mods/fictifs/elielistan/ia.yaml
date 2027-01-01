@@ -11,11 +11,6 @@
 # =====================================================================
 
 Player:
-	BaseBuilderBotModuleCA@rush:
-		BuildingLimits:
-			palacio: 1
-		BuildingFractions:
-			palacio: 1
 	BaseBuilderBotModuleCA@normal:
 		BuildingLimits:
 			palacio: 1
@@ -37,19 +32,6 @@ Player:
 		BuildingFractions:
 			palacio: 1
 			aerodromo: 15
-	UnitBuilderBotModuleCA@rush:
-		UnitsToBuild:
-			aguila: 65
-			cazador: 30
-			gavilan: 25
-			halcon: 25
-			jaguar: 50
-			trueno: 15
-			vigia: 20
-			carro.aguila: 30
-			caiman: 10
-			aguila.nuclear: 10
-			nathan: 5
 	UnitBuilderBotModuleCA@normal:
 		UnitsToBuild:
 			aguila: 65
